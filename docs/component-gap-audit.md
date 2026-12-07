@@ -1,0 +1,125 @@
+# Component gap audit
+
+_7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against the shadcn component index (66 components, Base UI variant)._
+
+**Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
+
+Code status: nothing is in the Wright registry yet. Every row below starts as "not in registry".
+
+## 1. In Wright Figma and in shadcn (34)
+
+| shadcn | Wright Figma page | Wright parts / extras |
+|---|---|---|
+| Alert | Alerts | outline and subtle variants; colour from Intent |
+| Avatar | Avatars | Avatar, Avatar group; status badge from Intent |
+| Badge | Badges | colour from Intent |
+| Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page … |
+| Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading |
+| Button Group | Button groups | |
+| Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip |
+| Checkbox | Checkboxes | |
+| Dropdown Menu | Menus | Menu.Popup, Item, CheckboxItem, GroupLabel, Separator, Trigger (Base UI `Menu`) |
+| Field | Inputs | Field |
+| Hover Card | Hover cards | HoverCard.Popup with content slot (Base UI `PreviewCard`) |
+| Input | Inputs | |
+| Input Group | Input groups | |
+| Kbd | Kbd | Kbd.Group |
+| Label | Labels | |
+| Menubar | Menubars | |
+| Navigation Menu | Navigation menus | |
+| Pagination | Pagination | |
+| Popover | Popovers | Popover.Title, Popup slot |
+| Progress | Progress indicators | |
+| Radio Group | Radio groups | |
+| Scroll Area | Scroll areas | |
+| Select | Select | Select.Trigger, Item, Popup, GroupLabel, Separator |
+| Separator | Separators | |
+| Sidebar | Sidebars | Sidebar + MenuButton, MenuBadge, MenuSub, MenuSubButton, GroupLabel, Trigger |
+| Skeleton | Progress indicators | |
+| Slider | Sliders | |
+| Spinner | Progress indicators | |
+| Switch | Switches | **skeuomorphic** style, oval thumb, brand type |
+| Tabs | Tabs | |
+| Textarea | Inputs | |
+| Toggle | Toggles | |
+| Toggle Group | Toggle groups | |
+| Tooltip | Tooltips | |
+
+_(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-component-per-page rule they may each need their own page.)_
+
+## 2. Wright-only (custom)
+
+| Component | Page | Recommendation |
+|---|---|---|
+| Brand button (7 colours) | Buttons | Ship as Button `variant="brand"` + `color` prop. Not in code yet. |
+| Switch skeuomorphic / oval | Switches | Ship as a Switch style prop |
+| Social button | Buttons | Ship (sign-in with Google etc.) |
+| Featured icons | Featured icons | Ship |
+| Comment, Comment input, Comment menu, Comment list | Comments | Ship as a block built on shadcn Item |
+| PnL chart card | Charts | Ship as a chart block (Card + Area chart) |
+| Title menu | Menus | Ship if generic; review |
+| Market activity (Holder / Position / Trade rows and lists) | Shared assets | **Keep private** (trading product) |
+| Outcome buttons, One-tap buy button, Result dot | Shared assets | **Keep private** (trading product) |
+| Glass effects, Prism Dark gradients | Foundations | Ship as tokens / effect styles |
+
+## 3. In shadcn, missing from Wright Figma (32)
+
+Grouped by priority for a general-purpose design system.
+
+**P1: core, most products need these**
+
+| Component | Notes |
+|---|---|
+| Card | Used inside PnL chart card already; needs its own page |
+| Dialog | Store and auth modals exist in products but not in the kit |
+| Alert Dialog | |
+| Sheet | |
+| Drawer | Mobile counterpart of Sheet |
+| Accordion | Products already ship an accordion (Activity) |
+| Collapsible | |
+| Table | |
+| Toast (Sonner) | |
+| Empty | Empty states |
+| Context Menu | Can reuse the Menu parts |
+| Combobox | Base UI has a native Combobox |
+| Command | |
+| Item | Comment is already built on it |
+
+**P2: common**
+
+| Component | Notes |
+|---|---|
+| Data Table | Composition of Table + Pagination |
+| Calendar | |
+| Date Picker | Calendar + Popover |
+| Input OTP | |
+| Native Select | |
+| Carousel | |
+| Resizable | |
+| Aspect Ratio | Utility, minimal design |
+
+**P3: AI and chat set (newer in shadcn)**
+
+| Component | Notes |
+|---|---|
+| Message | |
+| Message Scroller | |
+| Bubble | |
+| Attachment | |
+| Marker | |
+| Code Block | New |
+| Trace | New |
+| Questionnaire | |
+
+**No Figma page needed**
+
+| Component | Why |
+|---|---|
+| Typography | Covered by Wright text styles |
+| Direction | RTL utility, no visual design |
+
+## Next steps
+
+1. Ryan picks which P1 gaps to design first (Todoist: "Design missing Figma components").
+2. Registry starts with components in section 1, Button first.
+3. Re-run this audit when shadcn adds components; the weekly upstream diff Action (phase 4) will flag them.
