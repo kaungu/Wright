@@ -3,7 +3,7 @@
 Design-system verification is a required part of QA. Run this before calling UI work done.
 
 - [ ] Every component comes from Wright (or is a flagged Wright gap).
-- [ ] No raw colour, spacing, radius, border width, size or duration. Sizes, spacing and radii are multiples of 4, apart from the exceptions in `tokens.md`.
+- [ ] No raw colour, spacing, radius, border width, size or duration. Sizes and spacing are multiples of 4, apart from the exceptions in `tokens.md`; radii use the radius tokens.
 - [ ] No fixed heights where padding + hug should size it.
 - [ ] Every text element uses a Wright text style; figures use Mono Label; Strong styles only where needed; numbers have thousands separators.
 - [ ] Intent components take colour from Intent, not overrides. Chevrons are content-secondary.
