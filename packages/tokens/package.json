@@ -1,0 +1,12 @@
+{
+  "name": "@wright-ui/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Wright design tokens exported from the Figma kit: CSS variables and a Tailwind theme, light and dark.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaungu/Wright.git",
+    "directory": "packages/tokens"
+  }
+}

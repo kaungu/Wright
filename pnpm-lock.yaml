@@ -12,6 +12,10 @@ importers:
         specifier: 4.24.1
         version: 4.24.1
 
+  packages/ai-rules: {}
+
+  packages/tokens: {}
+
 packages:
 
   '@babel/code-frame@7.29.17':

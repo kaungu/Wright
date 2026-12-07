@@ -1,4 +1,4 @@
-# Tokens
+# Tokens (`@wright-ui/tokens`)
 
 Wright's design tokens (colour, spacing, size, radius, border, type, the brand colour modes, glass) exported from the Figma kit as code, in light and dark:
 
@@ -8,4 +8,4 @@ Wright's design tokens (colour, spacing, size, radius, border, type, the brand c
 
 Figma is the source of truth. These files are generated from it and never edited by hand.
 
-Empty until Step 2 of the roadmap. The package name is not decided yet.
+Package: `@wright-ui/tokens`. Empty until Step 2 of the roadmap, and not published to npm yet (`"private": true` until launch).
