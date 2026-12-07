@@ -1,17 +1,19 @@
 # Tokens
 
+- **Code matches the Figma kit.** Figma is the source of truth: every value in code is the value of the Wright token in Figma. Never fall back to a shadcn or Tailwind default where Wright has a token, even when the default looks close (shadcn's `secondary-foreground` is neutral-900; Wright's is neutral-950). If code and Figma disagree, Figma wins: fix the code, or flag it to the design owner if Figma looks wrong.
 - Every padding, gap, radius, border width, colour, size and duration is a Wright token. No raw numbers or hex values, in Figma or code.
 - Size elements with padding and hug (auto-layout in Figma, flex/padding in code), not fixed heights or x/y offsets.
 - If no token fits, flag the value. Don't invent a token or leave a silent raw value.
 - **Multiples of 4 only.** Every size, padding, gap and icon size sits on the 4-step scale: 4, 8, 12, 16, 20, 24, then usually 32, sometimes 36, then 40. Never odd or off-scale values (3, 5, 7, 9, 10, 14, 18 …), even where shadcn uses them: map shadcn's value to the nearest Wright token instead of accepting the difference. Applies in Figma and in code.
 - **Allowed exceptions**, and only these: spacing `xxs` 2 and spacing `sm` 6, border widths 1 and 2, and the 1px scrollbar padding.
+- **Inherited from shadcn, allowed for now** (Ryan, 7 Dec 2026): Badge (xs height 22, padding-x 10 and 14, small icon 14), `spacing-md-lg` 10, and icon-button padding `control-padding-icon` (Small 10, Medium 14). Changing them now is too costly; they may move onto the 4 scale later. Use the tokens as they are, and don't copy these values to other components.
 - **Radius is exempt for now.** Radius tokens stay on shadcn's scale (4, 6, 8, 10, 14, 18). Always use a radius token, never a raw value.
 
 ## Scales
 
 | Scale | Tokens |
 |---|---|
-| Spacing | none 0 · xxs 2 · xs 4 · sm 6 · md 8 · lg 12 · lg-xl 16 · xl 16 · 2xl 20 · 3xl 24 · 4xl 32 · 5xl 40 · 6xl 48 · 7xl 64 |
+| Spacing | none 0 · xxs 2 · xs 4 · sm 6 · md 8 · md-lg 10 · lg 12 · lg-xl 16 · xl 16 · 2xl 20 · 3xl 24 · 4xl 32 · 5xl 40 · 6xl 48 · 7xl 64 |
 | Radius | xs 4 · sm 6 · md 8 · lg 10 · xl 14 · 2xl 18 · full |
 | Border width | sm 1 · md 2 · lg 4 |
 

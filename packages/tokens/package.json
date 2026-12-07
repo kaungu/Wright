@@ -8,5 +8,16 @@
     "type": "git",
     "url": "git+https://github.com/kaungu/Wright.git",
     "directory": "packages/tokens"
+  },
+  "type": "module",
+  "files": ["tokens.css", "theme.css", "tokens.json"],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./theme.css": "./theme.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "import-figma": "node scripts/import-figma.mjs"
   }
 }

@@ -1,0 +1,601 @@
+/* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-07. */
+
+/* Wright primitives (internal). Tailwind's own colour ramps are used for the rest. */
+:root {
+  --color-brand-50: #f3f7ff;
+  --color-brand-100: #e4eeff;
+  --color-brand-200: #c9ddff;
+  --color-brand-300: #a0c2ff;
+  --color-brand-400: #6c9dff;
+  --color-brand-500: #3f79ff;
+  --color-brand-600: #225cf4;
+  --color-brand-700: #184ad2;
+  --color-brand-800: #143ca5;
+  --color-brand-900: #13317e;
+  --color-brand-950: #0b1e4e;
+  --color-brand-sheen-start: #1e82e0;
+  --color-brand-sheen-end: #1c38ea;
+  --color-neutral-sheen-start: #787878;
+  --color-neutral-sheen-end: #333333;
+  --color-brand-sheen-start-dark: #0284eb;
+  --color-brand-sheen-end-dark: #1c3cf5;
+  --color-brand-sheen-rim: #bfe5fb;
+  --color-brand-sheen-glow: #94acf3;
+  --color-brand-sheen-shade: #131ae4;
+  --color-neutral-bevel-glow: #85868b;
+  --color-neutral-bevel-ambient: #7785a4;
+  --color-neutral-bevel-shade: #1c1d22;
+  --color-neutral-bevel-rim: #464853;
+}
+
+/* Light (1. Color modes → Light) and the default of every mode set */
+:root {
+  --radius: 0.625rem;
+  --paragraph-max-width: 45rem;
+  --background: var(--color-white, #ffffff);
+  --card: var(--color-white, #ffffff);
+  --background-secondary: var(--color-neutral-50, #fafafa);
+  --primary: var(--color-neutral-900, #171717);
+  --muted: var(--color-neutral-100, #f5f5f5);
+  --accent: var(--color-neutral-100, #f5f5f5);
+  --background-negative: var(--core-negative);
+  --foreground: var(--color-neutral-950, #0a0a0a);
+  --muted-foreground: var(--color-neutral-500, #737373);
+  --content-brand: var(--color-brand-600);
+  --content-on-color: var(--color-white, #ffffff);
+  --primary-foreground: var(--color-neutral-50, #fafafa);
+  --destructive: var(--color-red-600, #e7000b);
+  --border: var(--color-neutral-200, #e5e5e5);
+  --input: var(--color-neutral-200, #e5e5e5);
+  --border-tertiary: var(--color-neutral-100, #f5f5f5);
+  --ring: var(--color-brand-500);
+  --chart-1: var(--color-brand-300);
+  --chart-2: var(--color-brand-500);
+  --chart-3: var(--color-brand-600);
+  --chart-4: var(--color-brand-700);
+  --chart-5: var(--color-brand-800);
+  --status-neutral-subtle: var(--muted);
+  --status-neutral-subtle-foreground: var(--color-neutral-700, #404040);
+  --status-neutral-border: var(--input);
+  --status-neutral-solid: var(--color-neutral-800, #262626);
+  --status-neutral-solid-foreground: var(--primary-foreground);
+  --status-brand-subtle: var(--background-brand-light);
+  --status-brand-subtle-foreground: var(--color-brand-700);
+  --status-brand-border: var(--color-brand-200);
+  --status-brand-solid: var(--background-brand);
+  --status-brand-solid-foreground: var(--content-on-color);
+  --status-success-subtle: var(--background-positive-light);
+  --status-success-subtle-foreground: var(--content-positive);
+  --status-success-border: var(--color-green-200, #b9f8cf);
+  --status-success-solid: var(--background-positive);
+  --status-success-solid-foreground: var(--content-on-color);
+  --status-warning-subtle: var(--background-warning-light);
+  --status-warning-subtle-foreground: var(--content-warning);
+  --status-warning-border: var(--color-amber-200, #fee685);
+  --status-warning-solid: var(--background-warning);
+  --status-warning-solid-foreground: var(--color-amber-950, #461901);
+  --status-danger-subtle: var(--background-negative-light);
+  --status-danger-subtle-foreground: var(--color-red-700, #c10007);
+  --status-danger-border: var(--color-red-200, #ffc9c9);
+  --status-danger-solid: var(--background-negative);
+  --status-danger-solid-foreground: var(--content-on-color);
+  --sheen-brand-start: var(--color-brand-sheen-start);
+  --sheen-brand-end: var(--color-brand-sheen-end);
+  --sheen-primary-start: var(--color-neutral-700, #404040);
+  --sheen-primary-end: var(--color-black, #000000);
+  --border-focus-ring: color-mix(in oklab, var(--color-brand-500) 50%, transparent);
+  --border-negative-focus-ring: color-mix(in oklab, var(--color-red-600, #e7000b) 20%, transparent);
+  --progress-track: color-mix(in oklab, var(--color-neutral-900, #171717) 20%, transparent);
+  --menu-destructive-highlight: color-mix(in oklab, var(--color-red-600, #e7000b) 10%, transparent);
+  --overlay-hover: color-mix(in oklab, var(--color-black, #000000) 4%, transparent);
+  --border-positive-focus-ring: color-mix(in oklab, var(--color-green-700, #008236) 20%, transparent);
+  --overlay-hover-on-dark: color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent);
+  --overlay-hover-on-light: color-mix(in oklab, var(--color-black, #000000) 4%, transparent);
+  --border-inverse-transparent: color-mix(in oklab, var(--color-white, #ffffff) 20%, transparent);
+  --tabs-inactive-label: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 60%, transparent);
+  --tabs-active-fill: var(--color-white, #ffffff);
+  --tabs-active-border: transparent;
+  --background-brand: var(--color-brand-600);
+  --core-negative: var(--color-red-600, #e7000b);
+  --background-warning: var(--color-amber-400, #ffb900);
+  --background-positive: var(--color-green-700, #008236);
+  --content-tertiary: var(--color-neutral-400, #a1a1a1);
+  --content-warning: var(--color-amber-800, #973c00);
+  --content-positive: var(--color-green-700, #008236);
+  --background-brand-light: var(--color-brand-50);
+  --background-negative-light: var(--color-red-50, #fef2f2);
+  --background-warning-light: var(--color-amber-50, #fffbeb);
+  --background-positive-light: var(--color-green-50, #f0fdf4);
+  --background-overlay-dark: color-mix(in oklab, var(--color-black, #000000) 50%, transparent);
+  --sheen-secondary-start: var(--color-neutral-50, #fafafa);
+  --sheen-secondary-end: var(--color-neutral-100, #f5f5f5);
+  --switch-skeuo-on-start: var(--color-neutral-700, #404040);
+  --switch-skeuo-on-end: var(--color-black, #000000);
+  --switch-skeuo-off-track: var(--color-neutral-100, #f5f5f5);
+  --featured-icon-brand-subtle: var(--color-brand-100);
+  --featured-icon-brand-foreground: var(--color-brand-700);
+  --featured-icon-brand-border: var(--color-brand-300);
+  --featured-icon-neutral-subtle: var(--color-neutral-100, #f5f5f5);
+  --featured-icon-neutral-foreground: var(--color-neutral-700, #404040);
+  --featured-icon-neutral-border: var(--color-neutral-300, #d4d4d4);
+  --sheen-neutral-start: var(--color-neutral-sheen-start);
+  --sheen-neutral-end: var(--color-neutral-sheen-end);
+  --featured-icon-glint: color-mix(in oklab, var(--color-white, #ffffff) 50%, transparent);
+  --featured-icon-hairline: color-mix(in oklab, var(--color-white, #ffffff) 50%, transparent);
+  --featured-icon-highlight: color-mix(in oklab, var(--color-white, #ffffff) 35%, transparent);
+  --featured-icon-brand-rim: color-mix(in oklab, var(--color-brand-50) 55%, transparent);
+  --featured-icon-neutral-rim: color-mix(in oklab, var(--color-neutral-50, #fafafa) 55%, transparent);
+  --sheen-brand-rim: color-mix(in oklab, var(--color-brand-sheen-rim) 40%, transparent);
+  --sheen-brand-rim-pressed: color-mix(in oklab, var(--color-brand-sheen-rim) 25%, transparent);
+  --sheen-brand-glow: color-mix(in oklab, var(--color-brand-sheen-glow) 40%, transparent);
+  --bevel-rim-blur: 4px;
+  --switch-skeuo-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
+  --switch-skeuo-lip: color-mix(in oklab, var(--color-white, #ffffff) 70%, transparent);
+  --chart-positive: var(--color-green-700, #008236);
+  --chart-negative: var(--color-red-600, #e7000b);
+  --chart-positive-fill-top: color-mix(in oklab, var(--color-green-700, #008236) 32%, transparent);
+  --chart-positive-fill-bottom: color-mix(in oklab, var(--color-green-700, #008236) 0%, transparent);
+  --chart-negative-fill-top: color-mix(in oklab, var(--color-red-600, #e7000b) 32%, transparent);
+  --chart-negative-fill-bottom: color-mix(in oklab, var(--color-red-600, #e7000b) 0%, transparent);
+  --chart-grid: color-mix(in oklab, var(--color-neutral-200, #e5e5e5) 50%, transparent);
+  --chart-neutral: var(--color-brand-500);
+  --chart-neutral-start: var(--color-violet-500, #8e51ff);
+  --chart-neutral-fill-top: color-mix(in oklab, var(--color-indigo-500, #615fff) 24%, transparent);
+  --chart-neutral-fill-bottom: color-mix(in oklab, var(--color-violet-500, #8e51ff) 0%, transparent);
+  --effect-shadow: var(--color-black, #000000);
+  --effect-highlight: var(--color-white, #ffffff);
+  --effect-brand-glow: var(--color-brand-sheen-glow);
+  --effect-brand-shade: var(--color-brand-sheen-shade);
+  --effect-primary-glow: var(--color-neutral-bevel-glow);
+  --effect-primary-ambient: var(--color-neutral-bevel-ambient);
+  --effect-primary-shade: var(--color-neutral-bevel-shade);
+  --effect-primary-rim: var(--color-neutral-bevel-rim);
+  --effect-negative-shade: var(--color-red-900, #82181a);
+  --effect-negative-glow: var(--color-red-300, #ffa2a2);
+  --effect-destructive-glow: var(--color-red-600, #e7000b);
+  --effect-positive-shade: var(--color-green-900, #0d542b);
+  --effect-positive-glow: var(--color-green-300, #7bf1a8);
+  --border-transparent: transparent;
+  --avatar-placeholder-start: var(--color-brand-200);
+  --avatar-placeholder-end: var(--color-brand-500);
+  --background-primary-fade: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
+  --effect-primary-edge: color-mix(in oklab, var(--color-black, #000000) 65%, transparent);
+  --effect-primary-pressed-shade: color-mix(in oklab, var(--color-black, #000000) 60%, transparent);
+  --effect-primary-pressed-rim: color-mix(in oklab, var(--color-neutral-bevel-rim) 80%, transparent);
+  --overlay-hover-primary: color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent);
+  --kbd-tooltip-background: color-mix(in oklab, var(--color-white, #ffffff) 20%, transparent);
+  --background-translucent: color-mix(in oklab, var(--color-white, #ffffff) 80%, transparent);
+  --background-secondary-translucent: color-mix(in oklab, var(--color-neutral-50, #fafafa) 80%, transparent);
+  --glass-blur: 20px;
+  --glass-blur-inset: 12px;
+  --border-translucent: color-mix(in oklab, var(--color-black, #000000) 12%, transparent);
+  --input-translucent: color-mix(in oklab, var(--color-black, #000000) 8%, transparent);
+  --sheen-red-start: var(--color-red-500, #fb2c36);
+  --sheen-red-end: var(--color-red-700, #c10007);
+  --sheen-red-rim: color-mix(in oklab, var(--color-red-100, #ffe2e2) 40%, transparent);
+  --sheen-red-rim-pressed: color-mix(in oklab, var(--color-red-100, #ffe2e2) 25%, transparent);
+  --sheen-red-glow: color-mix(in oklab, var(--color-red-300, #ffa2a2) 40%, transparent);
+  --sheen-red-content: var(--color-white, #ffffff);
+  --sheen-orange-start: var(--color-orange-600, #f54900);
+  --sheen-orange-end: var(--color-orange-800, #9f2d00);
+  --sheen-orange-rim: color-mix(in oklab, var(--color-orange-100, #ffedd4) 40%, transparent);
+  --sheen-orange-rim-pressed: color-mix(in oklab, var(--color-orange-100, #ffedd4) 25%, transparent);
+  --sheen-orange-glow: color-mix(in oklab, var(--color-orange-300, #ffb86a) 40%, transparent);
+  --sheen-orange-content: var(--color-white, #ffffff);
+  --sheen-yellow-start: var(--color-yellow-400, #fdc700);
+  --sheen-yellow-end: var(--color-yellow-600, #d08700);
+  --sheen-yellow-rim: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 40%, transparent);
+  --sheen-yellow-rim-pressed: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 25%, transparent);
+  --sheen-yellow-glow: color-mix(in oklab, var(--color-yellow-300, #ffdf20) 40%, transparent);
+  --sheen-yellow-content: var(--color-neutral-950, #0a0a0a);
+  --sheen-green-start: var(--color-green-600, #00a63e);
+  --sheen-green-end: var(--color-green-800, #016630);
+  --sheen-green-rim: color-mix(in oklab, var(--color-green-100, #dcfce7) 40%, transparent);
+  --sheen-green-rim-pressed: color-mix(in oklab, var(--color-green-100, #dcfce7) 25%, transparent);
+  --sheen-green-glow: color-mix(in oklab, var(--color-green-300, #7bf1a8) 40%, transparent);
+  --sheen-green-content: var(--color-white, #ffffff);
+  --sheen-purple-start: var(--color-purple-500, #ad46ff);
+  --sheen-purple-end: var(--color-purple-700, #8200db);
+  --sheen-purple-rim: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 40%, transparent);
+  --sheen-purple-rim-pressed: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 25%, transparent);
+  --sheen-purple-glow: color-mix(in oklab, var(--color-purple-300, #dab2ff) 40%, transparent);
+  --sheen-purple-content: var(--color-white, #ffffff);
+  --foreground-translucent: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 80%, transparent);
+  --muted-foreground-translucent: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 56%, transparent);
+  /* shadcn names, as aliases of Wright tokens */
+  --popover: var(--card);
+  --secondary: var(--muted);
+  --sidebar: var(--background-secondary);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  /* 5. Intent → Neutral */
+  --intent-subtle: var(--status-neutral-subtle);
+  --intent-subtle-foreground: var(--status-neutral-subtle-foreground);
+  --intent-border: var(--status-neutral-border);
+  --intent-solid: var(--status-neutral-solid);
+  --intent-solid-foreground: var(--status-neutral-solid-foreground);
+  /* 7. Switch → Default */
+  --switch-track-on: var(--primary);
+  --switch-thumb-on: var(--primary-foreground);
+  --switch-sheen-on-start: var(--switch-skeuo-on-start);
+  --switch-sheen-on-end: var(--switch-skeuo-on-end);
+  --switch-track-off: var(--input);
+  --switch-thumb-off: var(--content-on-color);
+  --switch-skeuo-track-off: var(--switch-skeuo-off-track);
+  --switch-skeuo-thumb-top: var(--content-on-color);
+  --switch-skeuo-thumb-bottom: var(--color-neutral-200, #e5e5e5);
+  /* 8. Brand colour → Blue */
+  --brand-sheen-start: var(--sheen-brand-start);
+  --brand-sheen-end: var(--sheen-brand-end);
+  --brand-rim: var(--sheen-brand-rim);
+  --brand-rim-pressed: var(--sheen-brand-rim-pressed);
+  --brand-glow: var(--sheen-brand-glow);
+  --brand-shade: color-mix(in oklab, var(--color-brand-sheen-shade) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent);
+  --brand-content: var(--content-on-color);
+  /* 3. Size → Small */
+  --control-height: calc(var(--spacing) * 9);
+  --control-padding-x: calc(var(--spacing) * 4);
+  --control-padding-icon: 0.625rem;
+  --control-gap: calc(var(--spacing) * 2);
+  --control-icon-size: calc(var(--spacing) * 4);
+  --control-font-size: 0.875rem;
+  --control-line-height: 1.25rem;
+}
+
+/* Dark (1. Color modes → Dark) */
+.dark {
+  --background: var(--color-neutral-950, #0a0a0a);
+  --card: var(--color-neutral-900, #171717);
+  --background-secondary: var(--color-neutral-900, #171717);
+  --primary: var(--color-neutral-200, #e5e5e5);
+  --muted: var(--color-neutral-800, #262626);
+  --accent: var(--color-neutral-800, #262626);
+  --background-negative: color-mix(in oklab, var(--color-red-500, #fb2c36) 60%, transparent);
+  --foreground: var(--color-neutral-50, #fafafa);
+  --muted-foreground: var(--color-neutral-400, #a1a1a1);
+  --content-brand: var(--color-brand-400);
+  --primary-foreground: var(--color-neutral-900, #171717);
+  --destructive: var(--color-red-500, #fb2c36);
+  --border: var(--color-neutral-800, #262626);
+  --input: color-mix(in oklab, var(--color-white, #ffffff) 15%, transparent);
+  --border-tertiary: var(--color-neutral-900, #171717);
+  --ring: var(--color-brand-400);
+  --status-neutral-subtle: var(--muted);
+  --status-neutral-subtle-foreground: var(--color-neutral-200, #e5e5e5);
+  --status-neutral-border: var(--input);
+  --status-neutral-solid: var(--color-neutral-100, #f5f5f5);
+  --status-neutral-solid-foreground: var(--primary-foreground);
+  --status-brand-subtle: var(--background-brand-light);
+  --status-brand-subtle-foreground: var(--color-brand-300);
+  --status-brand-border: var(--color-brand-900);
+  --status-brand-solid: var(--background-brand);
+  --status-brand-solid-foreground: var(--content-on-color);
+  --status-success-subtle: var(--background-positive-light);
+  --status-success-subtle-foreground: var(--content-positive);
+  --status-success-border: var(--color-green-900, #0d542b);
+  --status-success-solid: var(--background-positive);
+  --status-success-solid-foreground: var(--content-on-color);
+  --status-warning-subtle: var(--background-warning-light);
+  --status-warning-subtle-foreground: var(--content-warning);
+  --status-warning-border: var(--color-amber-900, #7b3306);
+  --status-warning-solid: var(--background-warning);
+  --status-danger-subtle: var(--background-negative-light);
+  --status-danger-subtle-foreground: var(--color-red-300, #ffa2a2);
+  --status-danger-border: var(--color-red-900, #82181a);
+  --status-danger-solid: var(--core-negative);
+  --status-danger-solid-foreground: var(--content-on-color);
+  --sheen-brand-start: var(--color-brand-sheen-start-dark);
+  --sheen-brand-end: var(--color-brand-sheen-end-dark);
+  --sheen-primary-start: var(--color-neutral-50, #fafafa);
+  --sheen-primary-end: var(--color-neutral-100, #f5f5f5);
+  --border-focus-ring: color-mix(in oklab, var(--color-brand-400) 50%, transparent);
+  --border-negative-focus-ring: color-mix(in oklab, var(--color-red-500, #fb2c36) 40%, transparent);
+  --progress-track: color-mix(in oklab, var(--color-neutral-200, #e5e5e5) 20%, transparent);
+  --menu-destructive-highlight: color-mix(in oklab, var(--color-red-600, #e7000b) 20%, transparent);
+  --overlay-hover: color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent);
+  --border-positive-focus-ring: color-mix(in oklab, var(--color-green-500, #00c950) 40%, transparent);
+  --border-inverse-transparent: color-mix(in oklab, var(--color-black, #000000) 20%, transparent);
+  --tabs-inactive-label: var(--color-neutral-400, #a1a1a1);
+  --tabs-active-fill: color-mix(in oklab, var(--color-neutral-700, #404040) 30%, transparent);
+  --tabs-active-border: var(--input);
+  --content-tertiary: var(--color-neutral-500, #737373);
+  --content-warning: var(--color-amber-300, #ffd230);
+  --content-positive: var(--color-green-400, #05df72);
+  --background-brand-light: var(--color-brand-950);
+  --background-negative-light: var(--color-red-950, #460809);
+  --background-warning-light: var(--color-amber-950, #461901);
+  --background-positive-light: var(--color-green-950, #032e15);
+  --sheen-secondary-start: var(--color-neutral-700, #404040);
+  --sheen-secondary-end: var(--color-neutral-800, #262626);
+  --switch-skeuo-on-start: var(--color-neutral-300, #d4d4d4);
+  --switch-skeuo-on-end: var(--color-neutral-500, #737373);
+  --switch-skeuo-off-track: var(--color-neutral-700, #404040);
+  --featured-icon-brand-subtle: var(--color-brand-950);
+  --featured-icon-brand-foreground: var(--color-brand-300);
+  --featured-icon-brand-border: var(--color-brand-900);
+  --featured-icon-neutral-subtle: var(--color-neutral-900, #171717);
+  --featured-icon-neutral-foreground: var(--color-neutral-300, #d4d4d4);
+  --featured-icon-neutral-border: var(--color-neutral-800, #262626);
+  --featured-icon-glint: color-mix(in oklab, var(--color-white, #ffffff) 18%, transparent);
+  --featured-icon-hairline: color-mix(in oklab, var(--color-white, #ffffff) 20%, transparent);
+  --featured-icon-highlight: color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent);
+  --featured-icon-brand-rim: color-mix(in oklab, var(--color-brand-50) 20%, transparent);
+  --featured-icon-neutral-rim: color-mix(in oklab, var(--color-neutral-50, #fafafa) 20%, transparent);
+  --sheen-brand-rim: color-mix(in oklab, var(--color-brand-sheen-rim) 18%, transparent);
+  --sheen-brand-rim-pressed: color-mix(in oklab, var(--color-brand-sheen-rim) 11%, transparent);
+  --sheen-brand-glow: color-mix(in oklab, var(--color-brand-sheen-end-dark) 24%, transparent);
+  --bevel-rim-blur: 6px;
+  --switch-skeuo-highlight: color-mix(in oklab, var(--color-white, #ffffff) 24%, transparent);
+  --switch-skeuo-lip: color-mix(in oklab, var(--color-white, #ffffff) 24%, transparent);
+  --chart-positive: var(--color-green-600, #00a63e);
+  --chart-negative: var(--color-red-500, #fb2c36);
+  --chart-positive-fill-top: color-mix(in oklab, var(--color-green-600, #00a63e) 32%, transparent);
+  --chart-positive-fill-bottom: color-mix(in oklab, var(--color-green-600, #00a63e) 0%, transparent);
+  --chart-negative-fill-top: color-mix(in oklab, var(--color-red-500, #fb2c36) 32%, transparent);
+  --chart-negative-fill-bottom: color-mix(in oklab, var(--color-red-500, #fb2c36) 0%, transparent);
+  --chart-grid: color-mix(in oklab, var(--color-neutral-800, #262626) 50%, transparent);
+  --effect-primary-shade: color-mix(in oklab, var(--color-black, #000000) 0%, transparent);
+  --effect-primary-rim: color-mix(in oklab, var(--color-black, #000000) 0%, transparent);
+  --background-primary-fade: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 0%, transparent);
+  --effect-primary-edge: color-mix(in oklab, var(--color-black, #000000) 6%, transparent);
+  --effect-primary-pressed-shade: color-mix(in oklab, var(--color-black, #000000) 10%, transparent);
+  --effect-primary-pressed-rim: color-mix(in oklab, var(--color-black, #000000) 0%, transparent);
+  --overlay-hover-primary: color-mix(in oklab, var(--color-black, #000000) 6%, transparent);
+  --kbd-tooltip-background: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 10%, transparent);
+  --background-translucent: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 80%, transparent);
+  --background-secondary-translucent: color-mix(in oklab, var(--color-neutral-900, #171717) 80%, transparent);
+  --border-translucent: color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent);
+  --input-translucent: color-mix(in oklab, var(--color-white, #ffffff) 8%, transparent);
+  --sheen-red-rim: color-mix(in oklab, var(--color-red-100, #ffe2e2) 18%, transparent);
+  --sheen-red-rim-pressed: color-mix(in oklab, var(--color-red-100, #ffe2e2) 11%, transparent);
+  --sheen-red-glow: color-mix(in oklab, var(--color-red-700, #c10007) 24%, transparent);
+  --sheen-orange-rim: color-mix(in oklab, var(--color-orange-100, #ffedd4) 18%, transparent);
+  --sheen-orange-rim-pressed: color-mix(in oklab, var(--color-orange-100, #ffedd4) 11%, transparent);
+  --sheen-orange-glow: color-mix(in oklab, var(--color-orange-800, #9f2d00) 24%, transparent);
+  --sheen-yellow-rim: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 18%, transparent);
+  --sheen-yellow-rim-pressed: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 11%, transparent);
+  --sheen-yellow-glow: color-mix(in oklab, var(--color-yellow-600, #d08700) 24%, transparent);
+  --sheen-green-rim: color-mix(in oklab, var(--color-green-100, #dcfce7) 18%, transparent);
+  --sheen-green-rim-pressed: color-mix(in oklab, var(--color-green-100, #dcfce7) 11%, transparent);
+  --sheen-green-glow: color-mix(in oklab, var(--color-green-800, #016630) 24%, transparent);
+  --sheen-purple-rim: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 18%, transparent);
+  --sheen-purple-rim-pressed: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 11%, transparent);
+  --sheen-purple-glow: color-mix(in oklab, var(--color-purple-700, #8200db) 24%, transparent);
+  --foreground-translucent: color-mix(in oklab, var(--color-neutral-50, #fafafa) 80%, transparent);
+  --muted-foreground-translucent: color-mix(in oklab, var(--color-neutral-50, #fafafa) 56%, transparent);
+  /* shadcn names, as aliases of Wright tokens */
+  --popover: var(--card);
+  --secondary: var(--muted);
+  --sidebar: var(--background-secondary);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  /* 5. Intent → Neutral */
+  --intent-subtle: var(--status-neutral-subtle);
+  --intent-subtle-foreground: var(--status-neutral-subtle-foreground);
+  --intent-border: var(--status-neutral-border);
+  --intent-solid: var(--status-neutral-solid);
+  --intent-solid-foreground: var(--status-neutral-solid-foreground);
+  /* 7. Switch → Default */
+  --switch-track-on: var(--primary);
+  --switch-thumb-on: var(--primary-foreground);
+  --switch-sheen-on-start: var(--switch-skeuo-on-start);
+  --switch-sheen-on-end: var(--switch-skeuo-on-end);
+  --switch-track-off: var(--input);
+  --switch-thumb-off: var(--content-on-color);
+  --switch-skeuo-track-off: var(--switch-skeuo-off-track);
+  --switch-skeuo-thumb-top: var(--content-on-color);
+  /* 8. Brand colour → Blue */
+  --brand-sheen-start: var(--sheen-brand-start);
+  --brand-sheen-end: var(--sheen-brand-end);
+  --brand-rim: var(--sheen-brand-rim);
+  --brand-rim-pressed: var(--sheen-brand-rim-pressed);
+  --brand-glow: var(--sheen-brand-glow);
+  --brand-content: var(--content-on-color);
+}
+
+/* 5. Intent → Neutral (default) */
+[data-intent="neutral"] {
+  --intent-subtle: var(--status-neutral-subtle);
+  --intent-subtle-foreground: var(--status-neutral-subtle-foreground);
+  --intent-border: var(--status-neutral-border);
+  --intent-solid: var(--status-neutral-solid);
+  --intent-solid-foreground: var(--status-neutral-solid-foreground);
+}
+
+/* 5. Intent → Brand */
+[data-intent="brand"] {
+  --intent-subtle: var(--status-brand-subtle);
+  --intent-subtle-foreground: var(--status-brand-subtle-foreground);
+  --intent-border: var(--status-brand-border);
+  --intent-solid: var(--status-brand-solid);
+  --intent-solid-foreground: var(--status-brand-solid-foreground);
+}
+
+/* 5. Intent → Success */
+[data-intent="success"] {
+  --intent-subtle: var(--status-success-subtle);
+  --intent-subtle-foreground: var(--status-success-subtle-foreground);
+  --intent-border: var(--status-success-border);
+  --intent-solid: var(--status-success-solid);
+  --intent-solid-foreground: var(--status-success-solid-foreground);
+}
+
+/* 5. Intent → Warning */
+[data-intent="warning"] {
+  --intent-subtle: var(--status-warning-subtle);
+  --intent-subtle-foreground: var(--status-warning-subtle-foreground);
+  --intent-border: var(--status-warning-border);
+  --intent-solid: var(--status-warning-solid);
+  --intent-solid-foreground: var(--status-warning-solid-foreground);
+}
+
+/* 5. Intent → Danger */
+[data-intent="danger"] {
+  --intent-subtle: var(--status-danger-subtle);
+  --intent-subtle-foreground: var(--status-danger-subtle-foreground);
+  --intent-border: var(--status-danger-border);
+  --intent-solid: var(--status-danger-solid);
+  --intent-solid-foreground: var(--status-danger-solid-foreground);
+}
+
+/* 7. Switch → Default (default) */
+[data-switch-theme="default"] {
+  --switch-track-on: var(--primary);
+  --switch-thumb-on: var(--primary-foreground);
+  --switch-sheen-on-start: var(--switch-skeuo-on-start);
+  --switch-sheen-on-end: var(--switch-skeuo-on-end);
+  --switch-track-off: var(--input);
+  --switch-thumb-off: var(--content-on-color);
+  --switch-skeuo-track-off: var(--switch-skeuo-off-track);
+  --switch-skeuo-thumb-top: var(--content-on-color);
+  --switch-skeuo-thumb-bottom: var(--color-neutral-200, #e5e5e5);
+}
+
+/* 7. Switch → Brand */
+[data-switch-theme="brand"] {
+  --switch-track-on: var(--background-brand);
+  --switch-thumb-on: var(--content-on-color);
+  --switch-sheen-on-start: var(--sheen-brand-start);
+  --switch-sheen-on-end: var(--sheen-brand-end);
+  --switch-track-off: var(--input);
+  --switch-thumb-off: var(--content-on-color);
+  --switch-skeuo-track-off: var(--switch-skeuo-off-track);
+  --switch-skeuo-thumb-top: var(--content-on-color);
+  --switch-skeuo-thumb-bottom: var(--color-neutral-200, #e5e5e5);
+}
+
+/* 8. Brand colour → Blue (default) */
+[data-brand="blue"] {
+  --brand-sheen-start: var(--sheen-brand-start);
+  --brand-sheen-end: var(--sheen-brand-end);
+  --brand-rim: var(--sheen-brand-rim);
+  --brand-rim-pressed: var(--sheen-brand-rim-pressed);
+  --brand-glow: var(--sheen-brand-glow);
+  --brand-shade: color-mix(in oklab, var(--color-brand-sheen-shade) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent);
+  --brand-content: var(--content-on-color);
+}
+
+/* 8. Brand colour → Red */
+[data-brand="red"] {
+  --brand-sheen-start: var(--sheen-red-start);
+  --brand-sheen-end: var(--sheen-red-end);
+  --brand-rim: var(--sheen-red-rim);
+  --brand-rim-pressed: var(--sheen-red-rim-pressed);
+  --brand-glow: var(--sheen-red-glow);
+  --brand-shade: color-mix(in oklab, var(--color-red-800, #9f0712) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-red-800, #9f0712) 35%, transparent);
+  --brand-content: var(--sheen-red-content);
+}
+
+/* 8. Brand colour → Orange */
+[data-brand="orange"] {
+  --brand-sheen-start: var(--sheen-orange-start);
+  --brand-sheen-end: var(--sheen-orange-end);
+  --brand-rim: var(--sheen-orange-rim);
+  --brand-rim-pressed: var(--sheen-orange-rim-pressed);
+  --brand-glow: var(--sheen-orange-glow);
+  --brand-shade: color-mix(in oklab, var(--color-orange-900, #7e2a0c) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-orange-900, #7e2a0c) 35%, transparent);
+  --brand-content: var(--sheen-orange-content);
+}
+
+/* 8. Brand colour → Yellow */
+[data-brand="yellow"] {
+  --brand-sheen-start: var(--sheen-yellow-start);
+  --brand-sheen-end: var(--sheen-yellow-end);
+  --brand-rim: var(--sheen-yellow-rim);
+  --brand-rim-pressed: var(--sheen-yellow-rim-pressed);
+  --brand-glow: var(--sheen-yellow-glow);
+  --brand-shade: color-mix(in oklab, var(--color-yellow-700, #a65f00) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-yellow-700, #a65f00) 35%, transparent);
+  --brand-content: var(--sheen-yellow-content);
+}
+
+/* 8. Brand colour → Green */
+[data-brand="green"] {
+  --brand-sheen-start: var(--sheen-green-start);
+  --brand-sheen-end: var(--sheen-green-end);
+  --brand-rim: var(--sheen-green-rim);
+  --brand-rim-pressed: var(--sheen-green-rim-pressed);
+  --brand-glow: var(--sheen-green-glow);
+  --brand-shade: color-mix(in oklab, var(--color-green-900, #0d542b) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-green-900, #0d542b) 35%, transparent);
+  --brand-content: var(--sheen-green-content);
+}
+
+/* 8. Brand colour → Purple */
+[data-brand="purple"] {
+  --brand-sheen-start: var(--sheen-purple-start);
+  --brand-sheen-end: var(--sheen-purple-end);
+  --brand-rim: var(--sheen-purple-rim);
+  --brand-rim-pressed: var(--sheen-purple-rim-pressed);
+  --brand-glow: var(--sheen-purple-glow);
+  --brand-shade: color-mix(in oklab, var(--color-purple-800, #6e11b0) 10%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-purple-800, #6e11b0) 35%, transparent);
+  --brand-content: var(--sheen-purple-content);
+}
+
+/* 3. Size → Small (default) */
+[data-control-size="small"] {
+  --control-height: calc(var(--spacing) * 9);
+  --control-padding-x: calc(var(--spacing) * 4);
+  --control-padding-icon: 0.625rem;
+  --control-gap: calc(var(--spacing) * 2);
+  --control-icon-size: calc(var(--spacing) * 4);
+  --control-font-size: 0.875rem;
+  --control-line-height: 1.25rem;
+}
+
+/* 3. Size → Medium */
+[data-control-size="medium"] {
+  --control-height: calc(var(--spacing) * 12);
+  --control-padding-x: calc(var(--spacing) * 5);
+  --control-padding-icon: 0.875rem;
+  --control-gap: calc(var(--spacing) * 2);
+  --control-icon-size: calc(var(--spacing) * 5);
+  --control-font-size: 1rem;
+  --control-line-height: 1.5rem;
+}
+
+/* 3. Size → X Small [Web only] */
+[data-control-size="x-small"] {
+  --control-height: calc(var(--spacing) * 7);
+  --control-padding-x: calc(var(--spacing) * 2);
+  --control-padding-icon: 0.5rem;
+  --control-gap: calc(var(--spacing) * 1);
+  --control-icon-size: calc(var(--spacing) * 3);
+  --control-font-size: 0.75rem;
+  --control-line-height: 1rem;
+}
+
+/* 3. Size → Large */
+[data-control-size="large"] {
+  --control-height: calc(var(--spacing) * 14);
+  --control-padding-x: calc(var(--spacing) * 6);
+  --control-padding-icon: 1rem;
+  --control-gap: calc(var(--spacing) * 2);
+  --control-icon-size: calc(var(--spacing) * 6);
+  --control-font-size: 1.125rem;
+  --control-line-height: 1.75rem;
+}

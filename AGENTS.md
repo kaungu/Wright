@@ -5,13 +5,14 @@ You are working in a project that uses **Wright, the right design system**. Wrig
 ## Always
 
 1. **Use a Wright component when one exists.** Never hand-build UI, add custom styling or copy UI from older prototypes when Wright has a component for it. Check `docs/component-gap-audit.md` and the registry first.
-2. **Use Wright tokens, never raw values.** Every colour, padding, gap, radius, border width, size and duration comes from a Wright token, and sizes and spacing are multiples of 4 (radius and the few other exceptions are in `ai/rules/tokens.md`). If no token fits, say so and ask. Don't invent one.
-3. **Use Wright text styles.** Never set font family, size, weight or line height by hand.
-4. **Colour comes from Intent.** Components with an Intent or Appearance prop (Badge, Alert, Avatar status …) take their colour from it: Neutral, Brand, Success, Warning, Danger. Never override fills or add colour classes.
-5. **Base UI only.** Wright components are built on Base UI primitives. Don't add Radix or another primitive library.
-6. **Keep shadcn names.** Component and part names match shadcn and Base UI (`Breadcrumb.Link`, `Select.Trigger`), so Figma and code line up.
-7. **Check every interaction state:** default, hover, focus-visible, active, disabled, loading and error, in light and dark.
-8. **Flag gaps, don't fill them quietly.** If Wright has no component or token for what you need, report it as a "Wright gap" with what you used instead.
+2. **Code matches the Figma kit.** Figma is the source of truth. Use the value of the Wright token, never a shadcn or Tailwind default that looks close. If code and Figma disagree, Figma wins.
+3. **Use Wright tokens, never raw values.** Every colour, padding, gap, radius, border width, size and duration comes from a Wright token, and sizes and spacing are multiples of 4 (radius and the few other exceptions are in `ai/rules/tokens.md`). If no token fits, say so and ask. Don't invent one.
+4. **Use Wright text styles.** Never set font family, size, weight or line height by hand.
+5. **Colour comes from Intent.** Components with an Intent or Appearance prop (Badge, Alert, Avatar status …) take their colour from it: Neutral, Brand, Success, Warning, Danger. Never override fills or add colour classes.
+6. **Base UI only.** Wright components are built on Base UI primitives. Don't add Radix or another primitive library.
+7. **Keep shadcn names.** Component and part names match shadcn and Base UI (`Breadcrumb.Link`, `Select.Trigger`), so Figma and code line up.
+8. **Check every interaction state:** default, hover, focus-visible, active, disabled, loading and error, in light and dark.
+9. **Flag gaps, don't fill them quietly.** If Wright has no component or token for what you need, report it as a "Wright gap" with what you used instead.
 
 ## Detailed rules
 
