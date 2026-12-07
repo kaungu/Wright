@@ -6,7 +6,7 @@ Wright's design tokens, exported from the Figma kit as code, in light and dark. 
 |---|---|
 | `tokens.json` | The raw export from Figma, one token per line, so every change shows up clearly in a pull request |
 | `tokens.css` | The tokens as CSS variables: light in `:root`, dark in `.dark`, plus the mode switches below |
-| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `rounded-xl` and `text-label-sm` give the Wright value |
+| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `rounded-xl`, `text-label-sm` and `shadow-bevel-primary` give the Wright value |
 | `REPORT.md` | What the build had to decide, and any value that breaks the multiples-of-4 rule. Read it after every export |
 | `registry.json` item `theme` (repo root) | The same tokens as a shadcn theme, for `npx shadcn add` |
 
@@ -51,6 +51,10 @@ Some Figma collections have modes. In code, each mode is an attribute you put on
 
 Example: `<div data-brand="green">` turns every brand button inside it green.
 
+### Shadows
+
+Figma's Bevel and Skeuo effect styles are exported too, as `shadow-bevel-*` and `shadow-skeuo-*` (for example `shadow-bevel-primary`, `shadow-skeuo-destructive-pressed`). Each one is the Figma style layer for layer, in the same order, with the same colour tokens. Trading-only styles (Positive, Negative, crypto) are left out.
+
 ### Glass
 
 `glass` and `glass-inset` are Tailwind utilities for the frosted panel and the well inside it (fill, border and blur together). Don't rebuild them with opacity.
@@ -67,7 +71,7 @@ The full list is in `excluded` at the top of `tokens.json`.
 
 Figma's variables API needs an Enterprise plan, so the export runs inside the Figma file through the Figma MCP instead. Ask Claude (or any agent with the Figma MCP) to do this:
 
-1. Run `scripts/figma-export.js` in the Alpha file (`tP5K2hUBcRXSfm27ghPOFY`) with `PAGE = 0`, then 1, 2 … until `page + 1` equals `pages`, and once more with `PAGE = "styles"`. Each run is read-only and returns one page, because a tool call can only return about 48 KB.
+1. Run `scripts/figma-export.js` in the Alpha file (`tP5K2hUBcRXSfm27ghPOFY`) with `PAGE = 0`, then 1, 2 … until `page + 1` equals `pages`, and once more with `PAGE = "styles"` (text styles and the Bevel and Skeuo effect styles). Each run is read-only and returns one page, because a tool call can only return about 48 KB.
 2. Save each result as a `.json` file in one folder outside the repo (use its full path below).
 3. Rebuild:
 

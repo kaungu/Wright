@@ -4,7 +4,7 @@
 // Why this exists: Figma's REST variables API needs an Enterprise plan, so the variables are
 // read from inside the file instead. A tool call can only return about 48 KB, so the export
 // comes back in pages. Run it once per page (PAGE = 0, 1, 2 … until `page + 1 === pages`)
-// and once with PAGE = "styles" for the text styles. Save each result as its own .json file,
+// and once with PAGE = "styles" for the text styles and the Bevel/Skeuo effect styles. Save each result as its own .json file,
 // then run:
 //
 //   node scripts/import-figma.mjs page-0.json page-1.json …   # rewrites tokens.json
@@ -126,10 +126,41 @@ const rows = out.map(({ v, c }) => {
 })
 
 const pages = Math.ceil(rows.length / PAGE_SIZE)
+// Effect styles that become shadow tokens: the Bevel/* and Skeuo/* sets (buttons, inputs, featured
+// icons). Trading-only bevels (Up/Down outcomes, crypto featured icons) stay in Prometheus.
+const EFFECT_STYLES = /^(Bevel|Skeuo)\//
+const EXCLUDE_EFFECTS = /^(Bevel|Skeuo)\/(Positive|Negative|Bitcoin|Ethereum|Solana|Tether)( |$)/
+// A shadow colour is a variable: name it, and give its code (primitives get the name Tailwind uses)
+function colorRef(e) {
+  const id = e.boundVariables && e.boundVariables.color && e.boundVariables.color.id
+  const t = id && byId.get(id)
+  if (!t) return { raw: value({ ...e.color }) }
+  const isPrim = t.variableCollectionId === prim?.id
+  return { token: t.name, code: (t.codeSyntax && t.codeSyntax.WEB) || (isPrim ? deriveCode(t.name) : "") }
+}
 if (PAGE === "styles") {
   // Styles whose name starts with "." are kit-internal (doc styles) and stay out.
   const styles = (await figma.getLocalTextStylesAsync()).filter((s) => !s.name.startsWith("."))
+  const effects = (await figma.getLocalEffectStylesAsync()).filter((s) => EFFECT_STYLES.test(s.name) && !EXCLUDE_EFFECTS.test(s.name))
   return {
+    effectStyles: effects.map((s) => ({
+      name: s.name,
+      // Figma lists effects bottom to top; hidden effects are left out
+      effects: s.effects
+        .filter((e) => e.visible !== false && (e.type === "DROP_SHADOW" || e.type === "INNER_SHADOW"))
+        .map((e) => {
+          const r = e.boundVariables && e.boundVariables.radius && byId.get(e.boundVariables.radius.id)
+          return {
+            type: e.type,
+            x: num(e.offset.x),
+            y: num(e.offset.y),
+            blur: num(e.radius),
+            ...(r ? { blurToken: r.name } : {}),
+            spread: num(e.spread || 0),
+            color: colorRef(e),
+          }
+        }),
+    })),
     textStyles: styles.map((s) => ({
       name: s.name,
       fontFamily: s.fontName.family,
