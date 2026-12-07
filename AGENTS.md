@@ -5,7 +5,7 @@ You are working in a project that uses **Wright, the right design system**. Wrig
 ## Always
 
 1. **Use a Wright component when one exists.** Never hand-build UI, add custom styling or copy UI from older prototypes when Wright has a component for it. Check `docs/component-gap-audit.md` and the registry first.
-2. **Use Wright tokens, never raw values.** Every colour, padding, gap, radius, border width, size and duration comes from a Wright token, and sizes, spacing and radii are multiples of 4. If no token fits, say so and ask. Don't invent one.
+2. **Use Wright tokens, never raw values.** Every colour, padding, gap, radius, border width, size and duration comes from a Wright token, and sizes and spacing are multiples of 4 (radius and the few other exceptions are in `ai/rules/tokens.md`). If no token fits, say so and ask. Don't invent one.
 3. **Use Wright text styles.** Never set font family, size, weight or line height by hand.
 4. **Colour comes from Intent.** Components with an Intent or Appearance prop (Badge, Alert, Avatar status …) take their colour from it: Neutral, Brand, Success, Warning, Danger. Never override fills or add colour classes.
 5. **Base UI only.** Wright components are built on Base UI primitives. Don't add Radix or another primitive library.
