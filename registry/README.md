@@ -18,7 +18,13 @@ The source code for every Wright component. The shadcn CLI reads it, so a projec
 pnpm dlx shadcn@latest add kaungu/Wright/<component>
 ```
 
-The index is empty until the first components move in (Step 3 of the roadmap).
+What's in it now:
+
+| Item | What it installs |
+|---|---|
+| `theme` | The Wright tokens: colours light and dark, radius, text styles, the Bevel and Skeuo shadows, brand colour and other modes |
+| `utils` | `lib/utils.ts` with `cn()`, set up so Wright's text styles (`text-label-sm` …) don't get dropped as if they were colours |
+| `button` | The Wright Button ([docs](../docs/components/button.md)). Pulls in `theme` and `utils` |
 
 Check the index after editing it:
 

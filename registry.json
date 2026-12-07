@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Wright theme",
-      "description": "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the brand colour, intent, switch and control-size modes, and glass.",
+      "description": "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, and glass.",
       "cssVars": {
         "theme": {
           "color-background": "var(--background)",
@@ -244,7 +244,31 @@
           "text-paragraph-sm--font-weight": "440",
           "text-paragraph-xs": "0.75rem",
           "text-paragraph-xs--line-height": "1.25rem",
-          "text-paragraph-xs--font-weight": "440"
+          "text-paragraph-xs--font-weight": "440",
+          "shadow-skeuo-brand": "inset 4px 4px 4px 0 var(--brand-shade), inset -3px -3px var(--bevel-rim-blur) 0 var(--brand-rim)",
+          "shadow-skeuo-brand-pressed": "inset -2px -2px 4px 0 var(--sheen-brand-rim-pressed), inset 4px 4px 6px 0 color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent), 4px 4px 8px 0 color-mix(in oklab, var(--color-brand-sheen-glow) 35%, transparent)",
+          "shadow-skeuo-primary": "inset -0.5px -0.5px 1px 0 color-mix(in oklab, var(--color-white) 35%, transparent), inset -1px -1px 4px 0 var(--effect-primary-edge), inset -3px -3px 4px 0 var(--effect-primary-rim), inset 4px 4px 4px 0 var(--effect-primary-shade), 1px 1px 3px 0 color-mix(in oklab, var(--color-black) 20%, transparent), 5px 7px 7px 0 color-mix(in oklab, var(--color-neutral-bevel-ambient) 43%, transparent), 20px 20px 24px 0 color-mix(in oklab, var(--color-neutral-bevel-glow) 40%, transparent)",
+          "shadow-skeuo-primary-pressed": "inset -2px -2px 3px 0 var(--effect-primary-pressed-rim), inset 4px 4px 6px 0 var(--effect-primary-pressed-shade), 2px 3px 4px 0 color-mix(in oklab, var(--color-neutral-bevel-ambient) 35%, transparent)",
+          "shadow-skeuo-secondary": "0 2px 6px -2px color-mix(in oklab, var(--color-black) 6%, transparent), 0 1px 2px 0 color-mix(in oklab, var(--color-black) 8%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent)",
+          "shadow-skeuo-secondary-pressed": "inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent)",
+          "shadow-skeuo-outline": "0 2px 6px -2px color-mix(in oklab, var(--color-black) 6%, transparent), 0 1px 2px 0 color-mix(in oklab, var(--color-black) 8%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent)",
+          "shadow-skeuo-outline-pressed": "inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent)",
+          "shadow-skeuo-destructive": "0 6px 14px -4px color-mix(in oklab, var(--color-red-600) 45%, transparent), 0 1px 2px 0 color-mix(in oklab, var(--color-red-900) 30%, transparent), 0 0 0 1px color-mix(in oklab, var(--color-red-900) 55%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent)",
+          "shadow-skeuo-destructive-pressed": "0 1px 1px 0 color-mix(in oklab, var(--color-red-900) 20%, transparent), 0 0 0 1px color-mix(in oklab, var(--color-red-900) 60%, transparent), inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent)",
+          "shadow-skeuo-inset": "0 1px 2px 0 color-mix(in oklab, var(--color-black) 5%, transparent), inset 0 1px 2px 0 color-mix(in oklab, var(--color-black) 6%, transparent)",
+          "shadow-bevel-brand": "inset 4px 4px 4px 0 var(--brand-shade), inset -3px -3px var(--bevel-rim-blur) 0 var(--brand-rim)",
+          "shadow-bevel-brand-pressed": "inset -2px -2px var(--bevel-rim-blur) 0 var(--brand-rim-pressed), inset 4px 4px 6px 0 var(--brand-shade-pressed)",
+          "shadow-bevel-primary": "inset -0.5px -0.5px 1px 0 color-mix(in oklab, var(--color-white) 35%, transparent), inset -1px -1px 4px 0 var(--effect-primary-edge), inset -3px -3px 4px 0 var(--effect-primary-rim), inset 4px 4px 4px 0 var(--effect-primary-shade)",
+          "shadow-bevel-primary-pressed": "inset -2px -2px 3px 0 var(--effect-primary-pressed-rim), inset 4px 4px 6px 0 var(--effect-primary-pressed-shade)",
+          "shadow-bevel-secondary": "inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent)",
+          "shadow-bevel-secondary-hover": "inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 8%, transparent)",
+          "shadow-bevel-secondary-pressed": "inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent)",
+          "shadow-bevel-outline": "inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent)",
+          "shadow-bevel-outline-pressed": "inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent)",
+          "shadow-bevel-destructive": "inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent)",
+          "shadow-bevel-destructive-pressed": "inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent)",
+          "shadow-bevel-neutral": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim)",
+          "shadow-bevel-brand-featured": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim)"
         },
         "light": {
           "color-brand-50": "#f3f7ff",
@@ -805,6 +829,109 @@
         "@utility glass-inset": {
           "background-color": "var(--background-translucent)",
           "backdrop-filter": "blur(var(--glass-blur-inset))"
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Wright utils",
+      "description": "The cn() helper, set up so tailwind-merge treats Wright's text styles (text-label-sm …) as font sizes, not colours.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The Wright Button from the Figma kit: default, brand, secondary, outline, ghost, destructive and link, in five sizes, square and pill shapes, with the Bevel and Skeuo shadows. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ],
+      "css": {
+        "@utility button-hairline": {
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "0",
+            "border-radius": "inherit",
+            "padding": "1.5px",
+            "background": "linear-gradient(to bottom in srgb, color-mix(in oklab, var(--color-white) 50%, transparent) 8.56%, color-mix(in oklab, var(--color-white) 0%, transparent) 85.04%)",
+            "mask": "linear-gradient(black 0 0) content-box, linear-gradient(black 0 0)",
+            "mask-composite": "exclude",
+            "opacity": "var(--button-hairline, 0.3)",
+            "pointer-events": "none"
+          }
+        },
+        "@utility button-default": {
+          "background-image": "radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+        },
+        "@utility button-default-hover": {
+          "background-image": "linear-gradient(var(--overlay-hover-primary), var(--overlay-hover-primary)), radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+        },
+        "@utility button-default-pressed": {
+          "background-image": "radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+        },
+        "@utility button-focus-default": {
+          "box-shadow": "--theme(--shadow-bevel-primary), 0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background)"
+        },
+        "@utility button-brand": {
+          "--button-hairline": "0.45",
+          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, color-mix(in oklab, var(--color-white) 60%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-blend-mode": "overlay, normal"
+        },
+        "@utility button-brand-hover": {
+          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, color-mix(in oklab, var(--color-white) 60%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, color-mix(in oklab, var(--color-white) 60%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-blend-mode": "overlay, overlay, normal"
+        },
+        "@utility button-brand-pressed": {
+          "background-image": "radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-blend-mode": "normal"
+        },
+        "@utility button-focus-brand": {
+          "box-shadow": "inset 4px 4px 4px 0 var(--brand-shade), inset -3px -3px 4px 0 var(--brand-rim), 0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background)"
+        },
+        "@utility button-secondary": {
+          "background-image": "radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-secondary-start) 15.38%, var(--sheen-secondary-end))"
+        },
+        "@utility button-secondary-flat": {
+          "background-image": "radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-secondary-start) 15.38%, var(--sheen-secondary-end))"
+        },
+        "@utility button-focus-secondary": {
+          "box-shadow": "0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background), --theme(--shadow-bevel-secondary)"
+        },
+        "@utility button-outline": {
+          "background-image": "linear-gradient(to bottom in srgb, color-mix(in oklab, var(--color-black) 0%, transparent), color-mix(in oklab, var(--color-black) 4%, transparent))"
+        },
+        "@utility button-destructive": {
+          "background-image": "linear-gradient(to bottom in srgb, color-mix(in oklab, var(--color-white) 18%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent))"
+        },
+        "@utility button-destructive-hover": {
+          "background-image": "linear-gradient(color-mix(in oklab, var(--color-white) 8%, transparent), color-mix(in oklab, var(--color-white) 8%, transparent)), linear-gradient(to bottom in srgb, color-mix(in oklab, var(--color-white) 18%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent))"
+        },
+        "@utility button-focus-destructive": {
+          "box-shadow": "0 1px 2px 0 color-mix(in oklab, var(--color-red-900) 30%, transparent), 0 0 0 1px color-mix(in oklab, var(--color-red-900) 55%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent), 0 0 0 5px var(--border-negative-focus-ring), 0 0 0 2px var(--background)"
         }
       }
     }
