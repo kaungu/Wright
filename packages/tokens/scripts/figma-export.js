@@ -134,6 +134,8 @@ if (PAGE === "styles") {
       name: s.name,
       fontFamily: s.fontName.family,
       fontWeight: s.fontName.style,
+      // Variable fonts can render a named style at another weight (Paragraph: Regular at 440).
+      fontWeightValue: s.fontName.variationSettings && s.fontName.variationSettings.wght != null ? num(s.fontName.variationSettings.wght) : null,
       fontSize: num(s.fontSize),
       lineHeight: s.lineHeight.unit === "PIXELS" ? num(s.lineHeight.value) : s.lineHeight.unit === "PERCENT" ? `${num(s.lineHeight.value)}%` : "auto",
       letterSpacingPercent: s.letterSpacing.unit === "PERCENT" ? num(s.letterSpacing.value) : null,

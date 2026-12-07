@@ -20,16 +20,14 @@ Spacing 2 and 6, border widths 1 and 2 and every radius are allowed. Everything 
 
 These tokens share a code syntax with another token but hold a different value in at least one mode. The build gives them a variable of their own so nothing changes colour; the Figma code syntax should be updated to match.
 
-- `Colors/Components/Tabs/active-fill` says `var(--background)`, but `--background` is `Colors/Background/background-primary`. Exported as `--tabs-active-fill`.
-- `Colors/Background/background-negative (600)` says `var(--destructive)`, but `--destructive` is `Colors/Content/content-negative (600)`. Exported as `--background-negative`.
-- `Colors/Core/negative` says `var(--destructive)`, but `--destructive` is `Colors/Content/content-negative (600)`. Written inline where other tokens point at it.
+- None
 
 ## Tokens that share one CSS variable (same value)
 
 - `--background`: `Colors/Background/background-primary`, `Colors/Core/primary-b`, `Colors/Components/Tooltip/content`
 - `--primary`: `Colors/Background/background-inverse-primary (900)`, `Colors/Border/border-selected (900)`
-- `--destructive`: `Colors/Content/content-negative (600)`, `Colors/Border/border-negative (600)`
 - `--foreground`: `Colors/Content/content-primary (950)`, `Colors/Core/primary-a`, `Colors/Components/Tooltip/background`
+- `--destructive`: `Colors/Content/content-negative (600)`, `Colors/Border/border-negative (600)`
 - `--background-brand`: `Colors/Core/brand`, `Colors/Background/background-brand (600)`
 - `--background-warning`: `Colors/Core/warning`, `Colors/Background/background-warning (400)`
 - `--background-positive`: `Colors/Core/positive`, `Colors/Background/background-positive (700)`

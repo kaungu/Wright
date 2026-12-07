@@ -319,7 +319,12 @@ theme.push(["font-sans", `${famCss("font-family/sans")}, ui-sans-serif, system-u
 theme.push(["font-heading", "var(--font-sans)"])
 theme.push(["font-mono", `${famCss("font-family/mono")}, ui-monospace, monospace`])
 const WEIGHT = { Regular: 400, Medium: 500, Bold: 700 }
+// A text style's real weight: the variable-font axis value when Figma sets one (Paragraph renders
+// Regular at 440, Label/X Small renders Medium at 550), otherwise the named style.
+const styleWeight = (s) => s.fontWeightValue ?? WEIGHT[s.fontWeight]
 theme.push(["font-weight-label-strong", String(WEIGHT[deep("font-weight/label-strong")])])
+const paragraphStyle = T.textStyles.find((s) => s.name.startsWith("4. Paragraph/Medium"))
+theme.push(["font-weight-paragraph", String(styleWeight(paragraphStyle))])
 
 // text styles (Satoshi groups). Mono styles = font-mono + the same size utility.
 const SIZE_SUFFIX = { "XX Large": "2xl", "X Large": "xl", Large: "lg", Medium: "md", Small: "sm", "X Small": "xs" }
@@ -339,7 +344,7 @@ for (const s of T.textStyles) {
   }
   theme.push([base, rem(s.fontSize)])
   theme.push([`${base}--line-height`, rem(s.lineHeight)])
-  theme.push([`${base}--font-weight`, String(WEIGHT[s.fontWeight])])
+  theme.push([`${base}--font-weight`, String(styleWeight(s))])
   if (s.letterSpacingPercent) theme.push([`${base}--letter-spacing`, `${s.letterSpacingPercent / 100}em`])
 }
 

@@ -39,7 +39,7 @@
   --primary: var(--color-neutral-900, #171717);
   --muted: var(--color-neutral-100, #f5f5f5);
   --accent: var(--color-neutral-100, #f5f5f5);
-  --background-negative: var(--color-red-600, #e7000b);
+  --background-negative: var(--core-negative);
   --foreground: var(--color-neutral-950, #0a0a0a);
   --muted-foreground: var(--color-neutral-500, #737373);
   --content-brand: var(--color-brand-600);
@@ -97,6 +97,7 @@
   --tabs-active-fill: var(--color-white, #ffffff);
   --tabs-active-border: transparent;
   --background-brand: var(--color-brand-600);
+  --core-negative: var(--color-red-600, #e7000b);
   --background-warning: var(--color-amber-400, #ffb900);
   --background-positive: var(--color-green-700, #008236);
   --content-tertiary: var(--color-neutral-400, #a1a1a1);
@@ -292,7 +293,7 @@
   --status-danger-subtle: var(--background-negative-light);
   --status-danger-subtle-foreground: var(--color-red-300, #ffa2a2);
   --status-danger-border: var(--color-red-900, #82181a);
-  --status-danger-solid: var(--color-red-600, #e7000b);
+  --status-danger-solid: var(--core-negative);
   --status-danger-solid-foreground: var(--content-on-color);
   --sheen-brand-start: var(--color-brand-sheen-start-dark);
   --sheen-brand-end: var(--color-brand-sheen-end-dark);
