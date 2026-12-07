@@ -10,6 +10,26 @@ Wright is an open-source design system for product teams: a Figma kit, a code re
 
 > Status: **Alpha.** The repo is being set up. Follow the roadmap below.
 
+## Repo layout
+
+Wright is one repo with one folder per part. Each folder has a README saying what goes in it.
+
+| Folder | What it holds | Status |
+|---|---|---|
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`ai/rules/`](ai/rules) | The rules AI coding tools follow when they build with Wright | In use |
+| [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | Empty until Step 3 |
+| [`packages/tokens/`](packages/tokens) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | Empty until Step 2 |
+| [`packages/ai-rules/`](packages/ai-rules) | The rules bundled as an installable package | Empty until Step 4 |
+| [`apps/docs/`](apps/docs) | The Wright website | On hold: designed in Figma first |
+| [`docs/`](docs) | Internal notes, such as the component gap audit | In use |
+
+The repo uses [pnpm](https://pnpm.io) (Node 20 or later). To work on it:
+
+```bash
+pnpm install
+pnpm registry:build   # checks registry.json
+```
+
 ## How it's layered
 
 | Layer | What it holds | Changes when |
