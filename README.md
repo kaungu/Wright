@@ -54,6 +54,10 @@ See [docs/component-gap-audit.md](docs/component-gap-audit.md) for what exists i
 
 Agents that read `AGENTS.md` (Codex, Cursor, Copilot and others) pick up the rules automatically. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. An npm package that installs these files into your project is planned.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Licence
 
 [MIT](LICENSE) © 2026 Ryan Kaungu
