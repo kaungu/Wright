@@ -1,11 +1,82 @@
 # Tokens (`@wright-ui/tokens`)
 
-Wright's design tokens (colour, spacing, size, radius, border, type, the brand colour modes, glass) exported from the Figma kit as code, in light and dark:
+Wright's design tokens, exported from the Figma kit as code, in light and dark. Figma is the source of truth: everything in this folder is generated from it, so never edit these files by hand.
 
-- `tokens.json`: the raw export from Figma, kept in the repo so every change shows in a pull request
-- a CSS file with the tokens as CSS variables
-- a Tailwind theme, so `bg-content-primary` or `rounded-xl` give the Wright value
+| File | What it is |
+|---|---|
+| `tokens.json` | The raw export from Figma, one token per line, so every change shows up clearly in a pull request |
+| `tokens.css` | The tokens as CSS variables: light in `:root`, dark in `.dark`, plus the mode switches below |
+| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `rounded-xl` and `text-label-sm` give the Wright value |
+| `REPORT.md` | What the build had to decide, and any value that breaks the multiples-of-4 rule. Read it after every export |
+| `registry.json` item `theme` (repo root) | The same tokens as a shadcn theme, for `npx shadcn add` |
 
-Figma is the source of truth. These files are generated from it and never edited by hand.
+Not published to npm yet (`"private": true` until launch).
 
-Package: `@wright-ui/tokens`. Empty until Step 2 of the roadmap, and not published to npm yet (`"private": true` until launch).
+## Using the tokens in a project
+
+**With the shadcn CLI** (projects already set up with shadcn and Tailwind v4):
+
+```bash
+npx shadcn add kaungu/Wright/theme
+```
+
+This writes the light and dark variables and the Tailwind theme into your global CSS.
+
+**Or import the files** (after `tailwindcss`, in this order):
+
+```css
+@import "tailwindcss";
+@import "@wright-ui/tokens/tokens.css";
+@import "@wright-ui/tokens/theme.css";
+```
+
+### Fonts
+
+Wright uses Satoshi Variable for text and Geist Mono for numbers. The tokens point at `--font-satoshi` and `--font-geist-mono`, so the project loads the fonts and sets those two variables (for example with `next/font`). Until then, text falls back to the system font.
+
+### Light and dark
+
+Add the `dark` class to `<html>` (or to any section) for dark. A `.dark` section inside a light page works too.
+
+### Modes
+
+Some Figma collections have modes. In code, each mode is an attribute you put on an element; everything inside it picks up that mode. The first value is the default, so you only add the attribute to change it.
+
+| Figma collection | Attribute | Values |
+|---|---|---|
+| 5. Intent | `data-intent` | `neutral`, `brand`, `success`, `warning`, `danger` |
+| 8. Brand colour | `data-brand` | `blue`, `red`, `orange`, `yellow`, `green`, `purple` |
+| 7. Switch | `data-switch-theme` | `default`, `brand` |
+| 3. Size | `data-control-size` | `small`, `medium`, `x-small`, `large` |
+
+Example: `<div data-brand="green">` turns every brand button inside it green.
+
+### Glass
+
+`glass` and `glass-inset` are Tailwind utilities for the frosted panel and the well inside it (fill, border and blur together). Don't rebuild them with opacity.
+
+## What's left out
+
+- **Trading-only tokens** (outcome and result colours, the altitude ruler, crypto icon colours and sheens, the Up/Down button sheens) stay in Prometheus.
+- **6. Social** (social sign-in button colours) is not exported yet.
+- **Primitives** (the raw colour ramps) stay internal: only the ones a token points at are included, and Tailwind's own colour ramps are used where they match.
+
+The full list is in `excluded` at the top of `tokens.json`.
+
+## Updating from Figma
+
+Figma's variables API needs an Enterprise plan, so the export runs inside the Figma file through the Figma MCP instead. Ask Claude (or any agent with the Figma MCP) to do this:
+
+1. Run `scripts/figma-export.js` in the Alpha file (`tP5K2hUBcRXSfm27ghPOFY`) with `PAGE = 0`, then 1, 2 … until `page + 1` equals `pages`, and once more with `PAGE = "styles"`. Each run is read-only and returns one page, because a tool call can only return about 48 KB.
+2. Save each result as a `.json` file in one folder outside the repo (use its full path below).
+3. Rebuild:
+
+   ```bash
+   pnpm --filter @wright-ui/tokens import-figma <folder>   # rewrites tokens.json
+   pnpm --filter @wright-ui/tokens build                 # rewrites tokens.css, theme.css, REPORT.md and the registry item
+   pnpm registry:build                                   # checks the registry
+   ```
+
+4. Open a pull request. The `tokens.json` diff is the list of what changed in Figma; check `REPORT.md` for new flags.
+
+To change which tokens are exported, edit the lists at the top of `figma-export.js` and `excluded` in `tokens.json` together.
