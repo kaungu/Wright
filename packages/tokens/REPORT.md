@@ -6,6 +6,12 @@ Generated from tokens.json (2026-12-07) by scripts/build.mjs. It lists what the 
 
 Spacing 2 and 6, border widths 1 and 2 and every radius are allowed. Everything else should sit on 4, 8, 12, 16, 20, 24, 32, 36, 40 … These are flagged, not changed.
 
+- None
+
+### Inherited from shadcn, allowed for now
+
+Ryan kept these on 7 Dec 2026 because changing them now is too costly. They may move onto the 4 scale later; don't copy them to other components.
+
 - 8 · Badge/badge-height-xs: 22px
 - 8 · Badge/badge-padding-x-sm: 10px
 - 8 · Badge/badge-padding-x-lg: 14px

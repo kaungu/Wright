@@ -65,7 +65,7 @@ function deep(name, ctx = {}) {
 // Which CSS variable each token becomes
 
 const EMIT = [COLOR, INTENT, SIZE, SWITCH, BRAND] // collections that become CSS variables in tokens.css
-const report = { shared: [], conflicts: [], offGrid: [], notes: [] }
+const report = { shared: [], conflicts: [], offGrid: [], allowedForNow: [], notes: [] }
 
 // signature = the token's literal value in every light/dark x own-mode combination
 function signature(name) {
@@ -361,6 +361,9 @@ const glass = {
 
 // ---------------------------------------------------------------------------------------------
 // Multiples-of-4 check (spacing 2 and 6, border widths 1 and 2 and every radius are allowed)
+// Values Wright inherits from shadcn and keeps for now (Ryan, 7 Dec 2026). Listed, not flagged.
+// Keep in step with "Inherited from shadcn" in ai/rules/tokens.md.
+const SHADCN_FOR_NOW = [/^8 · Badge\//, /^1 · Spacing\/spacing-md-lg$/, /^Control\/control-padding-icon$/]
 
 for (const col of [DIM, SIZE]) {
   for (const v of colOf(col).variables) {
@@ -371,7 +374,9 @@ for (const col of [DIM, SIZE]) {
       if (typeof px !== "number" || px % 4 === 0) return
       if ((px === 2 || px === 6) && (v.name.startsWith("1 · Spacing/") || /gap/.test(v.name))) return
       const mode = colOf(col).modes.length > 1 ? ` (${colOf(col).modes[mi]})` : ""
-      report.offGrid.push(`${v.name}${mode}: ${px}px${isAlias(x) ? ` via ${x}` : ""}`)
+      const line = `${v.name}${mode}: ${px}px${isAlias(x) ? ` via ${x}` : ""}`
+      if (SHADCN_FOR_NOW.some((r) => r.test(v.name))) report.allowedForNow.push(line)
+      else report.offGrid.push(line)
     })
   }
 }
@@ -439,6 +444,9 @@ r.push(`Generated from tokens.json (${T.source.exported}) by scripts/build.mjs. 
 r.push("## Values off the multiples-of-4 rule\n")
 r.push("Spacing 2 and 6, border widths 1 and 2 and every radius are allowed. Everything else should sit on 4, 8, 12, 16, 20, 24, 32, 36, 40 … These are flagged, not changed.\n")
 r.push(report.offGrid.length ? report.offGrid.map((x) => `- ${x}`).join("\n") : "- None")
+r.push("\n### Inherited from shadcn, allowed for now\n")
+r.push("Ryan kept these on 7 Dec 2026 because changing them now is too costly. They may move onto the 4 scale later; don't copy them to other components.\n")
+r.push(report.allowedForNow.length ? report.allowedForNow.map((x) => `- ${x}`).join("\n") : "- None")
 r.push("\n## One CSS variable, different values in Figma\n")
 r.push("These tokens share a code syntax with another token but hold a different value in at least one mode. The build gives them a variable of their own so nothing changes colour; the Figma code syntax should be updated to match.\n")
 r.push(report.conflicts.length ? report.conflicts.map((c) => `- \`${c.token}\` says \`var(--${c.css})\`, but \`--${c.css}\` is \`${c.owner}\`. ${cssName.get(c.token) ? `Exported as \`--${cssName.get(c.token)}\`.` : "Written inline where other tokens point at it."}`).join("\n") : "- None")
