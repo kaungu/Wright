@@ -1,0 +1,5 @@
+# Wright is one repo with several parts. pnpm treats every folder listed here
+# as its own package once it has a package.json.
+packages:
+  - "apps/*"
+  - "packages/*"
