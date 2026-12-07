@@ -5,6 +5,7 @@
 - If no token fits, flag the value. Don't invent a token or leave a silent raw value.
 - **Multiples of 4 only.** Every size, padding, gap and icon size sits on the 4-step scale: 4, 8, 12, 16, 20, 24, then usually 32, sometimes 36, then 40. Never odd or off-scale values (3, 5, 7, 9, 10, 14, 18 …), even where shadcn uses them: map shadcn's value to the nearest Wright token instead of accepting the difference. Applies in Figma and in code.
 - **Allowed exceptions**, and only these: spacing `xxs` 2 and spacing `sm` 6, border widths 1 and 2, and the 1px scrollbar padding.
+- **Badge keeps shadcn's sizes for now** (Ryan, 7 Dec 2026): xs height 22, padding-x 10 and 14, small icon 14. They may move onto the 4 scale later; don't copy them to other components.
 - **Radius is exempt for now.** Radius tokens stay on shadcn's scale (4, 6, 8, 10, 14, 18). Always use a radius token, never a raw value.
 
 ## Scales
