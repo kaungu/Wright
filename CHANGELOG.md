@@ -8,6 +8,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ### 8 Dec 2026
 
+- **Kbd and Tooltip.** `npx shadcn add kaungu/Wright/tooltip kaungu/Wright/kbd` installs shadcn's Base UI Tooltip and Kbd with Wright's text style and tokens. A Kbd or KbdGroup after the label is the tooltip's keyboard shortcut, Figma's new Shortcut property. Matches Figma kit v0.18.0. ([#7](https://github.com/kaungu/Wright/pull/7))
 - **Spinner.** `npx shadcn add kaungu/Wright/spinner` installs the Figma Spinner: lucide loader-circle, muted on its own. Inside a Wright Button it takes the label colour and the button's icon size (12, 16, 20, 24), which completes the Button's loading state. Matches Figma kit v0.17.0. ([#6](https://github.com/kaungu/Wright/pull/6))
 - **Button follow-up.** Every variant gets an error state: with `aria-invalid`, a 3px red ring (`border-negative-focus-ring`) sits over the rest look. Link buttons underline on hover, 4px below the text. Brand focus now reads its rim blur from the `bevel-rim-blur` token through `shadow-bevel-brand`. Matches Figma kit v0.17.0. ([#5](https://github.com/kaungu/Wright/pull/5))
 - **Button.** `npx shadcn add kaungu/Wright/button` installs the Figma Button: 7 variants, 5 sizes, rectangle and pill shapes, icon sizes, and the brand colour modes. Also adds the `utils` item (`cn()` that knows Wright's text styles) and the Bevel and Skeuo shadow tokens. Matches Figma kit v0.16.1. ([#4](https://github.com/kaungu/Wright/pull/4))
