@@ -870,6 +870,90 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "shadcn's Avatar (Base UI, vega) at the Figma kit's sizes (xs 28, sm 36, md 48, lg 56): image, initials or icon fallback, a status badge coloured by Intent, and AvatarGroup with a count chip.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "The Wright Badge from the Figma kit: subtle, solid and outline variants coloured by data-intent, four sizes (xs 22 to lg 32), icons either side and a BadgeDot status dot. shadcn's default, secondary and destructive names still work.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "shadcn's Breadcrumb (Base UI, vega) with Wright's Label/Small text: links, the current page, chevron separators and a collapsed ellipsis.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "shadcn's Button Group (Base UI, vega) for Wright Buttons: horizontal or vertical, inner corners squared so each end keeps its Button's radius, merged borders and an optional Separator divider.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/base/button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -956,6 +1040,23 @@
       }
     },
     {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "shadcn's Kbd and KbdGroup (Base UI, vega) with Wright's tokens and text style: the key chip from the Figma Kbd page, and its tooltip look when it sits inside a Tooltip.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kbd.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -976,19 +1077,22 @@
       ]
     },
     {
-      "name": "kbd",
+      "name": "separator",
       "type": "registry:ui",
-      "title": "Kbd",
-      "description": "shadcn's Kbd and KbdGroup (Base UI, vega) with Wright's tokens and text style: the key chip from the Figma Kbd page, and its tooltip look when it sits inside a Tooltip.",
+      "title": "Separator",
+      "description": "shadcn's Separator (Base UI, vega), unchanged: a 1px border-opaque line, horizontal or vertical.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils"
       ],
       "files": [
         {
-          "path": "registry/base/kbd/kbd.tsx",
+          "path": "registry/base/separator/separator.tsx",
           "type": "registry:ui",
-          "target": "components/ui/kbd.tsx"
+          "target": "components/ui/separator.tsx"
         }
       ]
     },

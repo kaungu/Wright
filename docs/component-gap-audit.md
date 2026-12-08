@@ -4,18 +4,18 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Button, Spinner, Kbd and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Kbd, Separator, Spinner and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
 | shadcn | Wright Figma page | Wright parts / extras |
 |---|---|---|
 | Alert | Alerts | outline and subtle variants; colour from Intent; **in registry** |
-| Avatar | Avatars | Avatar, Avatar group; status badge from Intent |
-| Badge | Badges | colour from Intent |
-| Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page … |
+| Avatar | Avatars | Avatar, Avatar group; status badge from Intent; **in registry** |
+| Badge | Badges | colour from Intent; **in registry** |
+| Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page …; **in registry** |
 | Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading and error; **in registry** |
-| Button Group | Button groups | |
+| Button Group | Button groups | **in registry** |
 | Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip |
 | Checkbox | Checkboxes | |
 | Dropdown Menu | Menus | Menu.Popup, Item, CheckboxItem, GroupLabel, Separator, Trigger (Base UI `Menu`) |
@@ -33,7 +33,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Radio Group | Radio groups | |
 | Scroll Area | Scroll areas | |
 | Select | Select | Select.Trigger, Item, Popup, GroupLabel, Separator |
-| Separator | Separators | |
+| Separator | Separators | **in registry** |
 | Sidebar | Sidebars | Sidebar + MenuButton, MenuBadge, MenuSub, MenuSubButton, GroupLabel, Trigger |
 | Skeleton | Progress indicators | |
 | Slider | Sliders | |
