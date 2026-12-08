@@ -3,3 +3,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Packages allowed to run install scripts (pnpm 10 blocks them by default).
+# esbuild's script checks its platform binary; Storybook and Vite use esbuild.
+onlyBuiltDependencies:
+  - esbuild
