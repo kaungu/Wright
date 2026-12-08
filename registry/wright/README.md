@@ -6,6 +6,7 @@ Trading-only parts from Prometheus (market activity rows, outcome and one-tap bu
 
 | Item | Files | Notes |
 |---|---|---|
+| `alert` | [`alert/alert.tsx`](alert/alert.tsx) | The Figma Alert: outline and subtle, coloured by the Intent (`data-intent`). [Docs](../../docs/components/alert.md) |
 | `button` | [`button/button.tsx`](button/button.tsx), plus the `button-*` CSS utilities in `registry.json` | The Figma Button: every variant, size, shape and state. [Docs](../../docs/components/button.md) |
 | `spinner` | [`spinner/spinner.tsx`](spinner/spinner.tsx) | The Figma Spinner. Muted on its own; inside a Wright Button it takes the label colour and icon size. [Docs](../../docs/components/spinner.md) |
 | `utils` | [`lib/utils.ts`](lib/utils.ts) | `cn()` with Wright's text styles registered in tailwind-merge. Keep its list in step with the text styles in `packages/tokens/theme.css` |
