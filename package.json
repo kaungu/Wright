@@ -5,7 +5,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "registry:build": "shadcn build registry.json --output dist/r"
+    "registry:build": "shadcn build registry.json --output dist/r",
+    "storybook": "pnpm --filter @wright-ui/storybook dev",
+    "storybook:build": "pnpm --filter @wright-ui/storybook build"
   },
   "devDependencies": {
     "shadcn": "4.24.1"

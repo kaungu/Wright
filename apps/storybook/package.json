@@ -1,0 +1,38 @@
+{
+  "name": "@wright-ui/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Internal review Storybook for the Wright registry: every component, variant, size and state, light and dark.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "registry-css": "node scripts/registry-css.mjs",
+    "dev": "pnpm registry-css && storybook dev -p 6006",
+    "build": "pnpm registry-css && storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.89.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@storybook/addon-designs": "13.0.0",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/react-vite": "11.0.3",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "storybook": "11.0.3",
+    "storybook-addon-pseudo-states": "11.0.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  }
+}
