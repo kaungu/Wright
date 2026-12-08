@@ -15,5 +15,5 @@
       "*": ["./node_modules/@types/*", "./node_modules/*"]
     }
   },
-  "include": [".storybook/**/*", "stories/**/*", "../../registry/wright/**/*"]
+  "include": [".storybook/**/*", "stories/**/*", "../../registry/wright/**/*", "../../registry/base/kbd/**/*", "../../registry/base/tooltip/**/*"]
 }

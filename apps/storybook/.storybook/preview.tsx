@@ -1,4 +1,5 @@
 import type { Decorator, Preview } from "@storybook/react-vite"
+import { useEffect } from "react"
 
 import "./wright.css"
 
@@ -6,6 +7,12 @@ import "./wright.css"
 // as in a project. Both sit on the same wrapper so the brand variables resolve in that theme.
 const Theme: Decorator = (Story, context) => {
   const { theme, brand } = context.globals as { theme?: string; brand?: string }
+  // Popups (Tooltip and later Popover, Menu…) render in a layer on <body>, outside the wrapper, so the
+  // page itself follows the theme too. In "Light + dark" they open in light.
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark")
+    document.documentElement.dataset.brand = brand ?? "blue"
+  }, [theme, brand])
   // On a Docs page each story is a small block, so it shouldn't fill the screen.
   const fill = context.viewMode === "docs" ? "" : "min-h-screen"
   const pane = (mode: "light" | "dark", fill = "") => (
