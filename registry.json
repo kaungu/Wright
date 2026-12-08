@@ -1040,6 +1040,109 @@
       }
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "shadcn's Checkbox (Base UI, vega) in Wright's look: a 16px box with the Skeuo inset, inverse-primary when checked or indeterminate (check or minus icon), focus and invalid rings from the Wright tokens.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "shadcn's Input Group (Base UI, vega) in Wright's Input look: icons, text, buttons or a Kbd as inline or block addons around an Input or Textarea, with one focus and invalid ring for the whole group.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button",
+        "kaungu/Wright/input",
+        "kaungu/Wright/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/base/input-group/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "shadcn's Input (Base UI, vega) in Wright's look: control-height tall, radius-lg, background-primary with the Skeuo inset, Paragraph/Small text, focus and invalid rings from the Wright tokens.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "shadcn's Textarea (vega) in Wright's Input look: 80px minimum height that grows with its content, Paragraph/Small text, focus and invalid rings from the Wright tokens.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/textarea/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "shadcn's Field (vega) with Wright text styles: label, control, description and error stacked 8px apart, horizontal and responsive layouts, field sets, legends and groups. Invalid fields turn the label and error content-negative.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/label",
+        "kaungu/Wright/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/base/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field.tsx"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -1053,6 +1156,23 @@
           "path": "registry/base/kbd/kbd.tsx",
           "type": "registry:ui",
           "target": "components/ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "shadcn's Label (vega) with Wright's Label/Small text in content-primary; dims to 50% next to a disabled control.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/label/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label.tsx"
         }
       ]
     },
