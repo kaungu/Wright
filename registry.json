@@ -850,6 +850,26 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "The Wright Alert from the Figma kit: a message that stays on the page, with an optional icon, title and description. Two variants, outline (default) and subtle, coloured by data-intent (neutral, brand, success, warning, danger). shadcn's variant=\"destructive\" still works as outline with the Danger intent.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/alert/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

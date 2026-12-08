@@ -20,7 +20,7 @@ Wright is one repo with one folder per part. Each folder has a README saying wha
 | [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | In use: theme, Button |
 | [`packages/tokens/`](packages/tokens) (`@wright-ui/tokens`) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | In use |
 | [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | The rules bundled as an installable package | Empty until Step 4 |
-| [`apps/storybook/`](apps/storybook) | Internal review Storybook: every component, variant, size and state, light and dark. Every pull request gets a preview link | In use: Button, Spinner, Tooltip, Kbd |
+| [`apps/storybook/`](apps/storybook) | Internal review Storybook: every component, variant, size and state, light and dark. Every pull request gets a preview link | In use: Alert, Button, Spinner, Tooltip, Kbd |
 | [`apps/docs/`](apps/docs) | The Wright website | On hold: designed in Figma first |
 | [`docs/`](docs) | Internal notes, such as the component gap audit | In use |
 
