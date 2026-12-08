@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Overview" />
+
+# Wright Storybook
+
+An internal review tool for the [Wright registry](https://github.com/kaungu/Wright). Every component that installs with `npx shadcn add kaungu/Wright/<item>` gets a page here, rendered from the same code and CSS a project gets. It is not the public docs site.
+
+## Reviewing a pull request
+
+Each pull request gets its own preview of this Storybook. Vercel comments the link on the pull request when the build is ready. Open it, check the component, then merge.
+
+## What to check
+
+- **States:** every variant in every state (default, hover, pressed, focus, disabled, loading, error), laid out like the Figma page. Hover, pressed and focus are forced, so you see them without touching the mouse or keyboard.
+- **Theme** (toolbar): light, dark, or both side by side.
+- **Brand** (toolbar): the six brand colours from Figma's 8. Brand colour collection.
+- **Controls** (bottom panel, on a Playground story): change props live.
+- **Design** (bottom panel): the matching Figma node. Each component's Docs page also has an "Open in Figma" link.
+
+Figma is the source of truth. If something here doesn't match the kit, the code is wrong.

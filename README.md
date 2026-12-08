@@ -20,6 +20,7 @@ Wright is one repo with one folder per part. Each folder has a README saying wha
 | [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | In use: theme, Button |
 | [`packages/tokens/`](packages/tokens) (`@wright-ui/tokens`) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | In use |
 | [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | The rules bundled as an installable package | Empty until Step 4 |
+| [`apps/storybook/`](apps/storybook) | Internal review Storybook: every component, variant, size and state, light and dark. Every pull request gets a preview link | In use: Button, Spinner, Tooltip, Kbd |
 | [`apps/docs/`](apps/docs) | The Wright website | On hold: designed in Figma first |
 | [`docs/`](docs) | Internal notes, such as the component gap audit | In use |
 
@@ -28,6 +29,7 @@ The repo uses [pnpm](https://pnpm.io) (Node 20 or later). To work on it:
 ```bash
 pnpm install
 pnpm registry:build   # checks registry.json
+pnpm storybook        # the review Storybook on http://localhost:6006
 ```
 
 npm packages will be published under the `@wright-ui` scope (`@wright` on npm belongs to someone else). Components install through the shadcn CLI, not npm.

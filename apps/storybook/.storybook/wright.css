@@ -1,0 +1,18 @@
+/* The same CSS a project gets from `npx shadcn add kaungu/Wright/<item>`:
+   Tailwind, the Wright tokens, and the CSS each registry item adds. */
+@import "tailwindcss";
+@import "tw-animate-css"; /* shadcn init adds it; the Tooltip animates with it */
+@import "../../../packages/tokens/tokens.css";
+@import "../../../packages/tokens/theme.css";
+@import "./generated/registry.css";
+
+@source "../../../registry/wright";
+@source "../../../registry/base";
+@source "../stories";
+
+@custom-variant dark (&:is(.dark *, .dark));
+
+/* Satoshi comes from Fontshare (see preview-head.html). Geist Mono isn't loaded: no story needs it yet. */
+:root {
+  --font-satoshi: "Satoshi-Variable", "Satoshi";
+}
