@@ -55,6 +55,8 @@ The structure, parts, props and `data-slot` names are shadcn's (upstream `shadcn
 | Kbd text | `font-sans text-xs font-medium` | `font-sans text-label-xs` | 3. Label/X Small (12/16), Satoshi |
 | Kbd in a tooltip | `bg-background/20 dark:bg-background/10` | `bg-(--kbd-tooltip-background)` | Kbd/tooltip-background (white 20% light, neutral-950 10% dark) |
 
+The popup sits 4px from its trigger: `sideOffset={4}` is `spacing-xs`, the gap Figma builds into Tooltip.Popup as padding on the trigger side (Ryan, 9 Dec 2026). The arrow tip reaches about 1px into the trigger in both. Base UI positions the popup in JavaScript, so the prop takes the token's number rather than a CSS variable.
+
 Everything else already lands on the Figma tokens: `bg-foreground text-background` (Tooltip/background and /content), `rounded-md` (radius-md), `px-3 py-1.5` (spacing-lg, spacing-sm), and with a shortcut `gap-1.5 pr-1.5` (spacing-sm). Kbd is `h-5 min-w-5` (20), `px-1 gap-1` (4), `rounded-sm` (radius-sm).
 
 ## How it was checked
@@ -81,5 +83,4 @@ Contrast of the key text on its key: 11.2:1 in light and 15.3:1 in dark (AA need
 
 ## Not changed here
 
-- **Gap to the trigger.** Code keeps shadcn's `sideOffset={4}`, so the popup sits 4px from the trigger and the arrow tip reaches about 1px into it. The Figma Configuration table says `sideOffset={0}` with a 5px gap. One of the two needs updating; that's a decision for the design owner.
 - **Arrow.** shadcn's arrow is `size-2.5` (10) with `rounded-[2px]`. Figma draws the same 10 × 10 square with 2px corners, also without tokens.

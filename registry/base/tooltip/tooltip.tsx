@@ -10,6 +10,8 @@
 // Everything else already matches the Figma tokens: bg-foreground and text-background
 // (Tooltip/background and /content), rounded-md (radius-md), px-3 py-1.5 (spacing-lg, spacing-sm),
 // and, with a Kbd inside, gap-1.5 and pr-1.5 (spacing-sm), which is Figma's Shortcut property.
+// sideOffset 4 is spacing-xs, the gap Figma builds into the popup (Ryan, 9 Dec 2026). Base UI positions
+// the popup in JS, so the prop takes the token's number, not a CSS variable.
 //
 // Figma → code
 //   Side   top · right · bottom · left → <TooltipContent side="top">
@@ -44,7 +46,7 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
 function TooltipContent({
   className,
   side = "top",
-  sideOffset = 4,
+  sideOffset = 4, // spacing-xs
   align = "center",
   alignOffset = 0,
   children,
