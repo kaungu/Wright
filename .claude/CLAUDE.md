@@ -7,4 +7,5 @@ These notes are for work on the Wright repo itself. The root `CLAUDE.md` and `AG
 - npm packages use the `@wright-ui` scope and stay `"private": true` until launch. The shadcn install name is `@wright`.
 - Keep the GitHub About description and topics current: when Wright's scope changes, update them (`gh api -X PATCH repos/kaungu/Wright -f description=...`, `gh api -X PUT repos/kaungu/Wright/topics`) and say so in the pull request.
 - Pull requests: assign `kaungu`, use sentence-case labels, and leave out any "Generated with" line.
+- Changelog (Ryan, 8 Dec 2026): every change that ships gets an entry in `CHANGELOG.md` with a link to its pull request, in the same pull request. When the change matches the Figma kit, also log it on the kit's ❖ Changelog (and the component page's Changelog) with the pull request link.
 - Tokens: `packages/tokens` is generated from Figma. Never hand-edit `tokens.json`, `tokens.css`, `theme.css`, `REPORT.md` or the `theme` item in `registry.json`; re-export and rebuild as the package README says.

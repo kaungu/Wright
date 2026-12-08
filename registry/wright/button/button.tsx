@@ -34,7 +34,7 @@ const buttonVariants = cva(
           "text-foreground hover:bg-accent active:bg-accent focus-visible:ring-3 focus-visible:ring-border-focus-ring",
         destructive:
           "button-destructive bg-background-negative text-content-on-color shadow-skeuo-destructive hover:button-destructive-hover active:bg-none active:shadow-skeuo-destructive-pressed focus-visible:button-focus-destructive",
-        link: "text-foreground focus-visible:ring-3 focus-visible:ring-border-focus-ring",
+        link: "text-foreground underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-border-focus-ring",
       },
       size: {
         xs: "h-7 gap-1 rounded-md px-2 text-label-xs [&_svg:not([class*='size-'])]:size-3",
