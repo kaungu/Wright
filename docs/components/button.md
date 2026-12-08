@@ -27,6 +27,8 @@ import { Button } from "@/components/ui/button"
 | Shape: Square, Circle | `size="icon-xs"` … `"icon-lg"`, plus `shape="pill"` for Circle |
 | State: hover, active, focus-visible, disabled | Come from the browser. `disabled` is the prop |
 | State: loading | Put a spinner before the label and set `disabled`, as Figma does |
+| State: error | `aria-invalid` on the button (for example when its field fails validation): a 3px `border-negative-focus-ring` ring over the rest look |
+| Link hover underline | Built in: the label underlines on hover, 4px below the text (`underline-offset-4`) |
 | Brand colour mode (8. Brand colour) | `data-brand="blue"` (default), `red`, `orange`, `yellow`, `green`, `purple` on the button or any parent |
 
 shadcn's own size names still work: `size="default"` is Small and `size="icon"` is Small Square.
@@ -45,19 +47,19 @@ A shadow comes from a token only where the token matches Figma exactly. Where it
 | outline | `bevel-outline` | `bevel-outline` | `bevel-outline-pressed` |
 | destructive | `skeuo-destructive` | `skeuo-destructive` | `skeuo-destructive-pressed` |
 
-The focus states of default and secondary use their token plus the focus rings, in Figma's order.
+The focus states of default, brand and secondary use their token plus the focus rings, in Figma's order. Since kit v0.17.0 the brand focus rim blur is bound to `bevel-rim-blur` in Figma, so it now comes from `shadow-bevel-brand` too (4px light, 6px dark).
 
 **Written into the button**, because Figma's focus state isn't an effect style:
 
-- **brand focus:** Figma draws the rim with a fixed 4px blur instead of the `bevel-rim-blur` token (6px in dark). The button copies Figma.
 - **destructive focus:** Figma keeps Skeuo/Destructive without its red glow, then adds the ring. The button copies that list.
 - **ghost and link focus:** a 3px ring of `border-focus-ring`, like Figma's outside stroke.
+- **error (every variant):** a 3px ring of `border-negative-focus-ring` on top of the rest shadows. Figma draws it as a 3px drop shadow (an outside stroke on ghost and link, which have no fill).
 
 ## How it was checked
 
 Every variant and state was rendered in Chrome with the Wright tokens and compared with Figma two ways:
 
-1. **Values:** 532 checks of computed shadows (each layer's offset, blur, spread and colour), label colour, border, hairline, size, radius, text style and opacity against the values read from the Figma nodes. 0 mismatches. Dark mode uses the same layers with the dark token values.
+1. **Values:** 635 checks of computed shadows (each layer's offset, blur, spread and colour), label colour, border, hairline, size, radius, text style, opacity and the link underline against the values read from the Figma nodes. 0 mismatches. Dark mode uses the same layers with the dark token values.
 2. **Pixels:** each Small Rectangle state against its Figma screenshot. Average difference 0.8 to 3.5 out of 255 per pixel; most of what's left is how Figma and Chrome draw text.
 
 ![Figma and code side by side](button/figma-vs-code.png)

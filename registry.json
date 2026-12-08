@@ -910,7 +910,7 @@
           "background-blend-mode": "normal"
         },
         "@utility button-focus-brand": {
-          "box-shadow": "inset 4px 4px 4px 0 var(--brand-shade), inset -3px -3px 4px 0 var(--brand-rim), 0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background)"
+          "box-shadow": "--theme(--shadow-bevel-brand), 0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background)"
         },
         "@utility button-secondary": {
           "background-image": "radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-secondary-start) 15.38%, var(--sheen-secondary-end))"

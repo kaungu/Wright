@@ -26,6 +26,7 @@ pnpm registry:build   # checks registry.json
 ## Pull requests
 
 - One change per pull request, with a title that says what changes in plain words.
+- Add a line to [CHANGELOG.md](CHANGELOG.md) for every change that ships: what changed in plain words, the Figma kit version it matches (if any) and a link to the pull request.
 - Link the Figma node the change comes from.
 - Add the matching label (sentence case: `Tokens`, `AI rules`, `Figma`, `Repo setup`).
 - Check every interaction state in light and dark before asking for review (see [`ai/rules/qa.md`](ai/rules/qa.md)).

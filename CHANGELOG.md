@@ -1,0 +1,18 @@
+# Changelog
+
+Every change that ships to this repo is listed here, newest first, with a link to its pull request. When a change comes from the Figma kit, the entry names the kit version, and the kit's ❖ Changelog links back to the pull request.
+
+Nothing is published to npm yet, so everything sits under **Unreleased** until the v1.0 launch.
+
+## Unreleased
+
+### 8 Dec 2026
+
+- **Button follow-up.** Every variant gets an error state: with `aria-invalid`, a 3px red ring (`border-negative-focus-ring`) sits over the rest look. Link buttons underline on hover, 4px below the text. Brand focus now reads its rim blur from the `bevel-rim-blur` token through `shadow-bevel-brand`. Matches Figma kit v0.17.0. ([#5](https://github.com/kaungu/Wright/pull/5))
+- **Button.** `npx shadcn add kaungu/Wright/button` installs the Figma Button: 7 variants, 5 sizes, rectangle and pill shapes, icon sizes, and the brand colour modes. Also adds the `utils` item (`cn()` that knows Wright's text styles) and the Bevel and Skeuo shadow tokens. Matches Figma kit v0.16.1. ([#4](https://github.com/kaungu/Wright/pull/4))
+
+### 7 Dec 2026
+
+- **Tokens.** `packages/tokens` is exported from the Figma kit: 553 tokens and 40 text styles, light and dark, as CSS variables and a Tailwind v4 theme. `npx shadcn add kaungu/Wright/theme` installs them. Matches Figma kit v0.16.1. ([#3](https://github.com/kaungu/Wright/pull/3))
+- **Monorepo.** The repo is now a pnpm workspace: `registry/` (base, wright, ai), `packages/tokens`, `packages/ai-rules`, `apps/docs` (on hold) and a root `registry.json`, so components install straight from GitHub. Adds the Code of Conduct and contributing guide. ([#2](https://github.com/kaungu/Wright/pull/2))
+- **AI rules.** `ai/rules/tokens.md`: sizes and spacing use multiples of 4, with the listed exceptions; radius stays on the shadcn scale for now. Matches Figma kit v0.15.4. ([#1](https://github.com/kaungu/Wright/pull/1))
