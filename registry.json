@@ -954,6 +954,43 @@
           "target": "components/ui/spinner.tsx"
         }
       ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "shadcn's Kbd and KbdGroup (Base UI, vega) with Wright's tokens and text style: the key chip from the Figma Kbd page, and its tooltip look when it sits inside a Tooltip.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "shadcn's Tooltip (Base UI, vega) with Wright's tokens and text style: the Figma Tooltip.Popup, including its Shortcut, a Kbd or KbdGroup after the label.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        }
+      ]
     }
   ]
 }
