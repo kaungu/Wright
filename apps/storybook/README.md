@@ -14,7 +14,7 @@ pnpm storybook:build    # static build in apps/storybook/storybook-static
 
 ## Preview links on pull requests
 
-A Vercel project builds this folder (Root Directory `apps/storybook`; settings in [`vercel.json`](vercel.json)) for every pull request and comments the preview link on it. Review the component there before merging.
+The Vercel project builds Storybook from the repo root for every pull request and comments the preview link on it. Review the component there before merging. Its settings are in the root [`vercel.json`](../../vercel.json) (install with pnpm, build `pnpm storybook:build`, output `apps/storybook/storybook-static`), so the project's Root Directory stays `./` and the dashboard needs no build settings.
 
 ## How it's wired
 
