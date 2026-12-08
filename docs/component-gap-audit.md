@@ -23,7 +23,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Hover Card | Hover cards | HoverCard.Popup with content slot (Base UI `PreviewCard`) |
 | Input | Inputs | |
 | Input Group | Input groups | |
-| Kbd | Kbd | Kbd.Group |
+| Kbd | Kbd | Kbd.Group. In the registry as `kbd` |
 | Label | Labels | |
 | Menubar | Menubars | |
 | Navigation Menu | Navigation menus | |
@@ -43,7 +43,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Textarea | Inputs | |
 | Toggle | Toggles | |
 | Toggle Group | Toggle groups | |
-| Tooltip | Tooltips | |
+| Tooltip | Tooltips | Shortcut (a Kbd after the label). In the registry as `tooltip` |
 
 _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-component-per-page rule they may each need their own page.)_
 

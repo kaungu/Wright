@@ -25,6 +25,8 @@ What's in it now:
 | `theme` | The Wright tokens: colours light and dark, radius, text styles, the Bevel and Skeuo shadows, brand colour and other modes |
 | `utils` | `lib/utils.ts` with `cn()`, set up so Wright's text styles (`text-label-sm` …) don't get dropped as if they were colours |
 | `button` | The Wright Button ([docs](../docs/components/button.md)). Pulls in `theme` and `utils` |
+| `kbd` | Kbd and KbdGroup, the key chips ([docs](../docs/components/kbd.md)). Pulls in `theme` and `utils` |
+| `tooltip` | Tooltip, with an optional Kbd shortcut ([docs](../docs/components/tooltip.md)). Pulls in `theme` and `utils` |
 
 Check the index after editing it:
 
