@@ -4,13 +4,13 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Button, Spinner, Kbd and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Button, Spinner, Kbd and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
 | shadcn | Wright Figma page | Wright parts / extras |
 |---|---|---|
-| Alert | Alerts | outline and subtle variants; colour from Intent |
+| Alert | Alerts | outline and subtle variants; colour from Intent; **in registry** |
 | Avatar | Avatars | Avatar, Avatar group; status badge from Intent |
 | Badge | Badges | colour from Intent |
 | Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page … |
