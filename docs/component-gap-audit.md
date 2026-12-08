@@ -51,7 +51,7 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 
 | Component | Page | Recommendation |
 |---|---|---|
-| Brand button (7 colours) | Buttons | Ship as Button `variant="brand"` + `color` prop. Not in code yet. |
+| Brand button (6 colours) | Buttons | In the registry as Button `variant="brand"`. The colour comes from `data-brand` (the "8. Brand colour" mode in Figma) |
 | Switch skeuomorphic / oval | Switches | Ship as a Switch style prop |
 | Social button | Buttons | Ship (sign-in with Google etc.) |
 | Featured icons | Featured icons | Ship |

@@ -17,7 +17,7 @@ Wright is one repo with one folder per part. Each folder has a README saying wha
 | Folder | What it holds | Status |
 |---|---|---|
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`ai/rules/`](ai/rules) | The rules AI coding tools follow when they build with Wright | In use |
-| [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | Empty until Step 3 |
+| [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | In use: theme, Button |
 | [`packages/tokens/`](packages/tokens) (`@wright-ui/tokens`) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | In use |
 | [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | The rules bundled as an installable package | Empty until Step 4 |
 | [`apps/docs/`](apps/docs) | The Wright website | On hold: designed in Figma first |
@@ -38,7 +38,7 @@ npm packages will be published under the `@wright-ui` scope (`@wright` on npm be
 |---|---|---|
 | Tokens | Colours, spacing, radius, type and motion as CSS variables + a Tailwind theme, exported from the Figma kit | Wright Figma variables change |
 | Base | shadcn components on Base UI, kept close to upstream | shadcn ships an update |
-| Wright | Wright variants (Button `brand`, skeuomorphic and flat styles, Intent colours) and Wright-only components | Wright design changes |
+| Wright | Wright variants (Button `brand` and brand colours, the Bevel and Skeuo shadows, Intent colours) and Wright-only components | Wright design changes |
 
 ## Roadmap
 

@@ -2,7 +2,7 @@
 //
 //   tokens.json  ->  tokens.css   CSS variables: light (:root), dark (.dark) and the mode sets
 //                                 (data-intent, data-brand, data-control-size, data-switch-theme)
-//                ->  theme.css    Tailwind v4 theme: colour, radius, font and text utilities, glass
+//                ->  theme.css    Tailwind v4 theme: colour, radius, font, text and shadow utilities, glass
 //                ->  registry.json (repo root), item "theme": the same tokens as a shadcn install
 //                ->  REPORT.md    what the build had to decide, and values off the multiples-of-4 rule
 //
@@ -348,6 +348,30 @@ for (const s of T.textStyles) {
   if (s.letterSpacingPercent) theme.push([`${base}--letter-spacing`, `${s.letterSpacingPercent / 100}em`])
 }
 
+// shadows: the Bevel/* and Skeuo/* effect styles, as shadow-bevel-primary, shadow-skeuo-destructive …
+// Colours and the rim blur stay variables, so light, dark and the brand colour modes follow on their own.
+// Figma stacks effects bottom to top; CSS lists the top shadow first, so the order is reversed.
+const knownVars = new Set([...blocks.flatMap((b) => b.decls.map(([n]) => n)), ...theme.map(([n]) => n)])
+const shadowColor = (styleName, code) => {
+  for (const m of code.matchAll(/var\(--([a-z0-9-]+)\)/g))
+    if (!isTailwindColor(m[1]) && !knownVars.has(m[1])) throw new Error(`${styleName} uses --${m[1]}, which tokens.css doesn't define`)
+  return code
+}
+const px = (n) => (n === 0 ? "0" : `${n}px`)
+const shadows = []
+for (const st of T.effectStyles ?? []) {
+  const parts = [...st.effects].reverse().map((e) => {
+    const blurVar = e.blurToken && cssName.get(e.blurToken)
+    if (e.blurToken && !blurVar) throw new Error(`${st.name}: blur ${e.blurToken} has no CSS variable`)
+    const blur = blurVar ? `var(--${blurVar})` : px(e.blur)
+    return `${e.type === "INNER_SHADOW" ? "inset " : ""}${px(e.x)} ${px(e.y)} ${blur} ${px(e.spread)} ${shadowColor(st.name, e.color.code)}`
+  })
+  const name = `shadow-${kebab(st.name)}`
+  if (knownVars.has(name)) throw new Error(`--${name} is already taken`)
+  shadows.push([name, parts.join(", ") || "0 0 #0000", st.name])
+}
+theme.push(...shadows.map(([n, v]) => [n, v]))
+
 const glass = {
   "@utility glass": {
     "background-color": "var(--background-secondary-translucent)",
@@ -421,7 +445,7 @@ const item = {
   type: "registry:theme",
   title: "Wright theme",
   description:
-    "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the brand colour, intent, switch and control-size modes, and glass.",
+    "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, and glass.",
   cssVars: {
     theme: obj(theme),
     light: obj([...prim.decls, ...light.decls]),
@@ -452,6 +476,9 @@ r.push("These tokens share a code syntax with another token but hold a different
 r.push(report.conflicts.length ? report.conflicts.map((c) => `- \`${c.token}\` says \`var(--${c.css})\`, but \`--${c.css}\` is \`${c.owner}\`. ${cssName.get(c.token) ? `Exported as \`--${cssName.get(c.token)}\`.` : "Written inline where other tokens point at it."}`).join("\n") : "- None")
 r.push("\n## Tokens that share one CSS variable (same value)\n")
 r.push(report.shared.map((s) => `- \`--${s.css}\`: ${s.tokens.map((t) => `\`${t}\``).join(", ")}`).join("\n"))
+r.push("\n## Shadows from effect styles\n")
+r.push("Each Bevel/* and Skeuo/* effect style becomes a Tailwind shadow utility. Their offsets and blurs are plain numbers in Figma (only Bevel/Brand's rim blur is a variable), so the CSS uses the same numbers.\n")
+r.push(shadows.map(([n, , st]) => `- \`${n}\` ← ${st}`).join("\n"))
 if (report.notes.length) r.push("\n## Other notes\n\n" + report.notes.map((x) => `- ${x}`).join("\n"))
 writeFileSync(join(pkg, "REPORT.md"), r.join("\n") + "\n")
 

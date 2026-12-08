@@ -37,3 +37,32 @@ These tokens share a code syntax with another token but hold a different value i
 - `--background-brand`: `Colors/Core/brand`, `Colors/Background/background-brand (600)`
 - `--background-warning`: `Colors/Core/warning`, `Colors/Background/background-warning (400)`
 - `--background-positive`: `Colors/Core/positive`, `Colors/Background/background-positive (700)`
+
+## Shadows from effect styles
+
+Each Bevel/* and Skeuo/* effect style becomes a Tailwind shadow utility. Their offsets and blurs are plain numbers in Figma (only Bevel/Brand's rim blur is a variable), so the CSS uses the same numbers.
+
+- `shadow-skeuo-brand` ← Skeuo/Brand
+- `shadow-skeuo-brand-pressed` ← Skeuo/Brand pressed
+- `shadow-skeuo-primary` ← Skeuo/Primary
+- `shadow-skeuo-primary-pressed` ← Skeuo/Primary pressed
+- `shadow-skeuo-secondary` ← Skeuo/Secondary
+- `shadow-skeuo-secondary-pressed` ← Skeuo/Secondary pressed
+- `shadow-skeuo-outline` ← Skeuo/Outline
+- `shadow-skeuo-outline-pressed` ← Skeuo/Outline pressed
+- `shadow-skeuo-destructive` ← Skeuo/Destructive
+- `shadow-skeuo-destructive-pressed` ← Skeuo/Destructive pressed
+- `shadow-skeuo-inset` ← Skeuo/Inset
+- `shadow-bevel-brand` ← Bevel/Brand
+- `shadow-bevel-brand-pressed` ← Bevel/Brand pressed
+- `shadow-bevel-primary` ← Bevel/Primary
+- `shadow-bevel-primary-pressed` ← Bevel/Primary pressed
+- `shadow-bevel-secondary` ← Bevel/Secondary
+- `shadow-bevel-secondary-hover` ← Bevel/Secondary hover
+- `shadow-bevel-secondary-pressed` ← Bevel/Secondary pressed
+- `shadow-bevel-outline` ← Bevel/Outline
+- `shadow-bevel-outline-pressed` ← Bevel/Outline pressed
+- `shadow-bevel-destructive` ← Bevel/Destructive
+- `shadow-bevel-destructive-pressed` ← Bevel/Destructive pressed
+- `shadow-bevel-neutral` ← Bevel/Neutral
+- `shadow-bevel-brand-featured` ← Bevel/Brand featured

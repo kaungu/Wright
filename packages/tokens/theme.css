@@ -241,6 +241,30 @@
   --text-paragraph-xs: 0.75rem;
   --text-paragraph-xs--line-height: 1.25rem;
   --text-paragraph-xs--font-weight: 440;
+  --shadow-skeuo-brand: inset 4px 4px 4px 0 var(--brand-shade), inset -3px -3px var(--bevel-rim-blur) 0 var(--brand-rim);
+  --shadow-skeuo-brand-pressed: inset -2px -2px 4px 0 var(--sheen-brand-rim-pressed), inset 4px 4px 6px 0 color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent), 4px 4px 8px 0 color-mix(in oklab, var(--color-brand-sheen-glow) 35%, transparent);
+  --shadow-skeuo-primary: inset -0.5px -0.5px 1px 0 color-mix(in oklab, var(--color-white) 35%, transparent), inset -1px -1px 4px 0 var(--effect-primary-edge), inset -3px -3px 4px 0 var(--effect-primary-rim), inset 4px 4px 4px 0 var(--effect-primary-shade), 1px 1px 3px 0 color-mix(in oklab, var(--color-black) 20%, transparent), 5px 7px 7px 0 color-mix(in oklab, var(--color-neutral-bevel-ambient) 43%, transparent), 20px 20px 24px 0 color-mix(in oklab, var(--color-neutral-bevel-glow) 40%, transparent);
+  --shadow-skeuo-primary-pressed: inset -2px -2px 3px 0 var(--effect-primary-pressed-rim), inset 4px 4px 6px 0 var(--effect-primary-pressed-shade), 2px 3px 4px 0 color-mix(in oklab, var(--color-neutral-bevel-ambient) 35%, transparent);
+  --shadow-skeuo-secondary: 0 2px 6px -2px color-mix(in oklab, var(--color-black) 6%, transparent), 0 1px 2px 0 color-mix(in oklab, var(--color-black) 8%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent);
+  --shadow-skeuo-secondary-pressed: inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent);
+  --shadow-skeuo-outline: 0 2px 6px -2px color-mix(in oklab, var(--color-black) 6%, transparent), 0 1px 2px 0 color-mix(in oklab, var(--color-black) 8%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent);
+  --shadow-skeuo-outline-pressed: inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent);
+  --shadow-skeuo-destructive: 0 6px 14px -4px color-mix(in oklab, var(--color-red-600) 45%, transparent), 0 1px 2px 0 color-mix(in oklab, var(--color-red-900) 30%, transparent), 0 0 0 1px color-mix(in oklab, var(--color-red-900) 55%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent);
+  --shadow-skeuo-destructive-pressed: 0 1px 1px 0 color-mix(in oklab, var(--color-red-900) 20%, transparent), 0 0 0 1px color-mix(in oklab, var(--color-red-900) 60%, transparent), inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent);
+  --shadow-skeuo-inset: 0 1px 2px 0 color-mix(in oklab, var(--color-black) 5%, transparent), inset 0 1px 2px 0 color-mix(in oklab, var(--color-black) 6%, transparent);
+  --shadow-bevel-brand: inset 4px 4px 4px 0 var(--brand-shade), inset -3px -3px var(--bevel-rim-blur) 0 var(--brand-rim);
+  --shadow-bevel-brand-pressed: inset -2px -2px var(--bevel-rim-blur) 0 var(--brand-rim-pressed), inset 4px 4px 6px 0 var(--brand-shade-pressed);
+  --shadow-bevel-primary: inset -0.5px -0.5px 1px 0 color-mix(in oklab, var(--color-white) 35%, transparent), inset -1px -1px 4px 0 var(--effect-primary-edge), inset -3px -3px 4px 0 var(--effect-primary-rim), inset 4px 4px 4px 0 var(--effect-primary-shade);
+  --shadow-bevel-primary-pressed: inset -2px -2px 3px 0 var(--effect-primary-pressed-rim), inset 4px 4px 6px 0 var(--effect-primary-pressed-shade);
+  --shadow-bevel-secondary: inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent);
+  --shadow-bevel-secondary-hover: inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 8%, transparent);
+  --shadow-bevel-secondary-pressed: inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent);
+  --shadow-bevel-outline: inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 5%, transparent);
+  --shadow-bevel-outline-pressed: inset 0 1px 3px 0 color-mix(in oklab, var(--color-black) 10%, transparent);
+  --shadow-bevel-destructive: inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent);
+  --shadow-bevel-destructive-pressed: inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent);
+  --shadow-bevel-neutral: inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim);
+  --shadow-bevel-brand-featured: inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim);
 }
 
 @utility glass {
