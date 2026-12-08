@@ -934,6 +934,26 @@
           "box-shadow": "0 1px 2px 0 color-mix(in oklab, var(--color-red-900) 30%, transparent), 0 0 0 1px color-mix(in oklab, var(--color-red-900) 55%, transparent), inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent), 0 0 0 5px var(--border-negative-focus-ring), 0 0 0 2px var(--background)"
         }
       }
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "The Wright Spinner from the Figma kit: lucide loader-circle that spins, muted on its own and in the label colour inside a Wright Button. Use it for the Button's loading state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        }
+      ]
     }
   ]
 }
