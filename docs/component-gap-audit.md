@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Button since 8 Dec, Spinner since this PR); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Button, Spinner, Kbd and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -23,7 +23,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Hover Card | Hover cards | HoverCard.Popup with content slot (Base UI `PreviewCard`) |
 | Input | Inputs | |
 | Input Group | Input groups | |
-| Kbd | Kbd | Kbd.Group. In the registry as `kbd` |
+| Kbd | Kbd | **in registry**; Kbd.Group, and the tooltip look inside a Tooltip |
 | Label | Labels | |
 | Menubar | Menubars | |
 | Navigation Menu | Navigation menus | |
@@ -43,7 +43,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Textarea | Inputs | |
 | Toggle | Toggles | |
 | Toggle Group | Toggle groups | |
-| Tooltip | Tooltips | Shortcut (a Kbd after the label). In the registry as `tooltip` |
+| Tooltip | Tooltips | **in registry**; Shortcut (a Kbd after the label) |
 
 _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-component-per-page rule they may each need their own page.)_
 
