@@ -1,5 +1,5 @@
 /* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
-   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-07. */
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-08. */
 /* Tailwind v4 theme. Import after tailwindcss and tokens.css:
      @import "tailwindcss";
      @import "@wright-ui/tokens/tokens.css";
@@ -216,7 +216,7 @@
   --text-label-sm--font-weight: 500;
   --text-label-xs: 0.75rem;
   --text-label-xs--line-height: 1rem;
-  --text-label-xs--font-weight: 550;
+  --text-label-xs--font-weight: 500;
   --text-label-lg-strong: 1.125rem;
   --text-label-lg-strong--line-height: 1.5rem;
   --text-label-lg-strong--font-weight: 700;

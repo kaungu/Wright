@@ -71,7 +71,7 @@ The tooltip was rendered in Chrome with the Wright tokens, open, with no shortcu
 | Key | 20 × 20, padding 4, radius 6 | 20 × 20, padding 4, radius 6 |
 | Tooltip fill / text | neutral-950 / white · dark: neutral-50 / neutral-950 | same |
 | Key fill / text | white 20% / white · dark: neutral-950 10% / neutral-950 | same |
-| Text style | 12/16, weight 550 | 12/16, 550 |
+| Text style | 12/16, weight 500 | 12/16, 500 |
 
 `npx shadcn add` of both items into a fresh project writes the same component code as this folder.
 
