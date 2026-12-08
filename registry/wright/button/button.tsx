@@ -18,7 +18,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none [font-feature-settings:'ss02','ss03'] data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-border-negative-focus-ring [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button relative inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none [font-feature-settings:'ss02','ss03'] data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-border-negative-focus-ring [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_[data-slot=spinner]]:text-current",
   {
     variants: {
       variant: {
@@ -37,16 +37,16 @@ const buttonVariants = cva(
         link: "text-foreground underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-border-focus-ring",
       },
       size: {
-        xs: "h-7 gap-1 rounded-md px-2 text-label-xs [&_svg:not([class*='size-'])]:size-3",
+        xs: "h-7 gap-1 rounded-md px-2 text-label-xs [&_svg:not([class*='size-'])]:size-3 [&_[data-slot=spinner]]:size-3",
         sm: "h-9 gap-2 rounded-lg px-4 text-label-sm [&_svg:not([class*='size-'])]:size-4",
-        md: "h-12 gap-2 rounded-xl px-5 text-label-md [&_svg:not([class*='size-'])]:size-5",
-        lg: "h-14 gap-2 rounded-xl px-6 text-label-lg [&_svg:not([class*='size-'])]:size-6",
+        md: "h-12 gap-2 rounded-xl px-5 text-label-md [&_svg:not([class*='size-'])]:size-5 [&_[data-slot=spinner]]:size-5",
+        lg: "h-14 gap-2 rounded-xl px-6 text-label-lg [&_svg:not([class*='size-'])]:size-6 [&_[data-slot=spinner]]:size-6",
         docked:
-          "h-14 w-full gap-2 rounded-xl px-6 text-label-lg [&_svg:not([class*='size-'])]:size-6",
-        "icon-xs": "size-7 rounded-md [&_svg:not([class*='size-'])]:size-3",
+          "h-14 w-full gap-2 rounded-xl px-6 text-label-lg [&_svg:not([class*='size-'])]:size-6 [&_[data-slot=spinner]]:size-6",
+        "icon-xs": "size-7 rounded-md [&_svg:not([class*='size-'])]:size-3 [&_[data-slot=spinner]]:size-3",
         "icon-sm": "size-9 rounded-lg [&_svg:not([class*='size-'])]:size-4",
-        "icon-md": "size-12 rounded-xl [&_svg:not([class*='size-'])]:size-5",
-        "icon-lg": "size-14 rounded-xl [&_svg:not([class*='size-'])]:size-6",
+        "icon-md": "size-12 rounded-xl [&_svg:not([class*='size-'])]:size-5 [&_[data-slot=spinner]]:size-5",
+        "icon-lg": "size-14 rounded-xl [&_svg:not([class*='size-'])]:size-6 [&_[data-slot=spinner]]:size-6",
         // shadcn's names, kept so shadcn examples work: default is Small, icon is Small Square.
         default: "h-9 gap-2 rounded-lg px-4 text-label-sm [&_svg:not([class*='size-'])]:size-4",
         icon: "size-9 rounded-lg [&_svg:not([class*='size-'])]:size-4",

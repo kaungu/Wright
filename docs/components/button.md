@@ -26,7 +26,7 @@ import { Button } from "@/components/ui/button"
 | Shape: Rectangle, Pill | `shape="rectangle"` (default), `"pill"` |
 | Shape: Square, Circle | `size="icon-xs"` … `"icon-lg"`, plus `shape="pill"` for Circle |
 | State: hover, active, focus-visible, disabled | Come from the browser. `disabled` is the prop |
-| State: loading | Put a spinner before the label and set `disabled`, as Figma does |
+| State: loading | `disabled` plus the Wright [Spinner](spinner.md) before the label. Inside the Button the spinner takes the label colour and the button's icon size, as in Figma |
 | State: error | `aria-invalid` on the button (for example when its field fails validation): a 3px `border-negative-focus-ring` ring over the rest look |
 | Link hover underline | Built in: the label underlines on hover, 4px below the text (`underline-offset-4`) |
 | Brand colour mode (8. Brand colour) | `data-brand="blue"` (default), `red`, `orange`, `yellow`, `green`, `purple` on the button or any parent |

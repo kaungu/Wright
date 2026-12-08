@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: nothing is in the Wright registry yet. Every row below starts as "not in registry".
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Button since 8 Dec, Spinner since this PR); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -14,7 +14,7 @@ Code status: nothing is in the Wright registry yet. Every row below starts as "n
 | Avatar | Avatars | Avatar, Avatar group; status badge from Intent |
 | Badge | Badges | colour from Intent |
 | Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page … |
-| Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading |
+| Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading and error; **in registry** |
 | Button Group | Button groups | |
 | Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip |
 | Checkbox | Checkboxes | |
@@ -37,7 +37,7 @@ Code status: nothing is in the Wright registry yet. Every row below starts as "n
 | Sidebar | Sidebars | Sidebar + MenuButton, MenuBadge, MenuSub, MenuSubButton, GroupLabel, Trigger |
 | Skeleton | Progress indicators | |
 | Slider | Sliders | |
-| Spinner | Progress indicators | |
+| Spinner | Progress indicators | **in registry**; colours itself and sizes to the Button in its loading state |
 | Switch | Switches | **skeuomorphic** style, oval thumb, brand type |
 | Tabs | Tabs | |
 | Textarea | Inputs | |
