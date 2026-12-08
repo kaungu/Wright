@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 9 Dec 2026
+
+- **Tooltip offset.** The tooltip sits 4px from its trigger, and that gap is the `spacing-xs` token (Ryan, 9 Dec). Code already used `sideOffset={4}`; the source and docs now name the token. Matches Figma kit v0.18.2, which builds the gap into Tooltip.Popup. ([#12](https://github.com/kaungu/Wright/pull/12))
+
 ### 8 Dec 2026
 
 - **Label/X Small at 500.** Every label is now one weight: `text-label-xs` drops from 550 to 500, like the other Label sizes (Ryan, 8 Dec). Changes the X Small Button, Tooltip and Kbd text. Re-exported from Figma kit v0.18.1. ([#11](https://github.com/kaungu/Wright/pull/11))
