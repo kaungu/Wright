@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Field, Input, Input Group, Kbd, Label, Separator, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Popover, Separator, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -18,17 +18,17 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Button Group | Button groups | **in registry** |
 | Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip |
 | Checkbox | Checkboxes | **in registry** |
-| Dropdown Menu | Menus | Menu.Popup, Item, CheckboxItem, GroupLabel, Separator, Trigger (Base UI `Menu`) |
+| Dropdown Menu | Menus | Menu.Popup, Item, CheckboxItem, GroupLabel, Separator, Trigger (Base UI `Menu`); **in registry** |
 | Field | Inputs | Field; **in registry** |
-| Hover Card | Hover cards | HoverCard.Popup with content slot (Base UI `PreviewCard`) |
+| Hover Card | Hover cards | HoverCard.Popup with content slot (Base UI `PreviewCard`); **in registry** |
 | Input | Inputs | **in registry** |
 | Input Group | Input groups | **in registry** |
 | Kbd | Kbd | **in registry**; Kbd.Group, and the tooltip look inside a Tooltip |
 | Label | Labels | **in registry** |
-| Menubar | Menubars | |
-| Navigation Menu | Navigation menus | |
+| Menubar | Menubars | **in registry** |
+| Navigation Menu | Navigation menus | **in registry** |
 | Pagination | Pagination | |
-| Popover | Popovers | Popover.Title, Popup slot |
+| Popover | Popovers | Popover.Title, Popup slot; **in registry** |
 | Progress | Progress indicators | |
 | Radio Group | Radio groups | |
 | Scroll Area | Scroll areas | |
