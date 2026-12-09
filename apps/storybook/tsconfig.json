@@ -42,6 +42,15 @@
       "@/hooks/use-mobile": [
         "../../registry/base/use-mobile/use-mobile.ts"
       ],
+      "@/components/ui/dropdown-menu": [
+        "../../registry/wright/dropdown-menu/dropdown-menu.tsx"
+      ],
+      "@/components/ui/input-group": [
+        "../../registry/base/input-group/input-group.tsx"
+      ],
+      "@/components/ui/toggle": [
+        "../../registry/base/toggle/toggle.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],
