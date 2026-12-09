@@ -30,6 +30,18 @@
       "@/components/ui/separator": [
         "../../registry/base/separator/separator.tsx"
       ],
+      "@/components/ui/skeleton": [
+        "../../registry/wright/skeleton/skeleton.tsx"
+      ],
+      "@/components/ui/tooltip": [
+        "../../registry/base/tooltip/tooltip.tsx"
+      ],
+      "@/components/ui/sheet": [
+        "../../registry/base/sheet/sheet.tsx"
+      ],
+      "@/hooks/use-mobile": [
+        "../../registry/base/use-mobile/use-mobile.ts"
+      ],
       "@/components/ui/dropdown-menu": [
         "../../registry/wright/dropdown-menu/dropdown-menu.tsx"
       ],
