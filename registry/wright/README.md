@@ -14,4 +14,5 @@ Trading-only parts from Prometheus (market activity rows, outcome and one-tap bu
 | `select` | [`select/select.tsx`](select/select.tsx) | shadcn's Select (Base UI, vega style) in Wright's look: outline or ghost trigger, elevated popup, Paragraph/Small items. [Docs](../../docs/components/select.md) |
 | `skeleton` | [`skeleton/skeleton.tsx`](skeleton/skeleton.tsx) | shadcn's Skeleton with Figma's Shape prop: line, block and circle, in background-tertiary. [Docs](../../docs/components/skeleton.md) |
 | `spinner` | [`spinner/spinner.tsx`](spinner/spinner.tsx) | The Figma Spinner. Muted on its own; inside a Wright Button it takes the label colour and icon size. [Docs](../../docs/components/spinner.md) |
+| `switch` | [`switch/switch.tsx`](switch/switch.tsx) | The Wright Switch: classic or skeuomorphic style, circle or oval thumb, Small or X Small, default or brand theme, from the Switch tokens. [Docs](../../docs/components/switch.md) |
 | `utils` | [`lib/utils.ts`](lib/utils.ts) | `cn()` with Wright's text styles registered in tailwind-merge. Keep its list in step with the text styles in `packages/tokens/theme.css` |

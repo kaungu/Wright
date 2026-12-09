@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Skeleton, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -36,13 +36,13 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Separator | Separators | **in registry** |
 | Sidebar | Sidebars | Sidebar + MenuButton, MenuBadge, MenuSub, MenuSubButton, GroupLabel, Trigger |
 | Skeleton | Progress indicators | **in registry** |
-| Slider | Sliders | |
+| Slider | Sliders | **in registry** |
 | Spinner | Progress indicators | **in registry**; colours itself and sizes to the Button in its loading state |
-| Switch | Switches | **skeuomorphic** style, oval thumb, brand type |
-| Tabs | Tabs | |
+| Switch | Switches | **skeuomorphic** style, oval thumb, brand type; **in registry** |
+| Tabs | Tabs | **in registry** |
 | Textarea | Inputs | **in registry** |
-| Toggle | Toggles | |
-| Toggle Group | Toggle groups | |
+| Toggle | Toggles | **in registry** |
+| Toggle Group | Toggle groups | **in registry** |
 | Tooltip | Tooltips | **in registry**; Shortcut (a Kbd after the label) |
 
 _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-component-per-page rule they may each need their own page.)_

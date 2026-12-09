@@ -30,6 +30,9 @@
       "@/components/ui/separator": [
         "../../registry/base/separator/separator.tsx"
       ],
+      "@/components/ui/toggle": [
+        "../../registry/base/toggle/toggle.tsx"
+      ],
       "@/components/ui/dropdown-menu": [
         "../../registry/wright/dropdown-menu/dropdown-menu.tsx"
       ],
