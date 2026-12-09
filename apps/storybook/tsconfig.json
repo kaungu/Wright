@@ -36,6 +36,9 @@
       "@/components/ui/input-group": [
         "../../registry/base/input-group/input-group.tsx"
       ],
+      "@/components/ui/toggle": [
+        "../../registry/base/toggle/toggle.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],
