@@ -33,6 +33,9 @@
       "@/components/ui/toggle": [
         "../../registry/base/toggle/toggle.tsx"
       ],
+      "@/components/ui/dropdown-menu": [
+        "../../registry/wright/dropdown-menu/dropdown-menu.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],
