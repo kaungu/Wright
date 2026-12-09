@@ -19,6 +19,9 @@ shadcn components on Base UI, kept as close to upstream as possible. Wright chan
 | [`radio-group/`](radio-group) | shadcn's Radio Group (Base UI, vega style) in Wright's look: Skeuo inset circle with an inverse-primary dot, token focus and invalid rings. Installable as `radio-group`. [Docs](../../docs/components/radio-group.md) |
 | [`scroll-area/`](scroll-area) | shadcn's Scroll Area (Base UI, vega style) with the Wright focus ring on the viewport. Installable as `scroll-area`. [Docs](../../docs/components/scroll-area.md) |
 | [`separator/`](separator) | shadcn's Separator (Base UI, vega style), unchanged. Installable as `separator`. [Docs](../../docs/components/separator.md) |
+| [`sheet/`](sheet) | shadcn's Sheet (Base UI, vega style) with Wright text styles. Not in the Figma kit yet: it ships for the Sidebar's mobile drawer. Installable as `sheet`. [Docs](../../docs/components/sheet.md) |
+| [`sidebar/`](sidebar) | shadcn's Sidebar (Base UI, vega style) matched to Figma: sidebar, floating and inset variants, Label/Small menu buttons in three sizes, badges, sub menus and the Wright focus ring. Installable as `sidebar`. [Docs](../../docs/components/sidebar.md) |
 | [`spinner/`](spinner) | shadcn's own Spinner (Base UI build, lucide icon), untouched. Not installable: Wright's Spinner replaces it, because Figma's Spinner is `content-secondary` on its own. Kept for the weekly upstream check. |
 | [`textarea/`](textarea) | shadcn's Textarea (vega style) in Wright's Input look, 80px minimum height. Installable as `textarea`. [Docs](../../docs/components/textarea.md) |
 | [`tooltip/`](tooltip) | shadcn's Tooltip (Base UI, vega style) with Wright's text style. Installable as `tooltip`; shows a shortcut with Kbd. [Docs](../../docs/components/tooltip.md) |
+| [`use-mobile/`](use-mobile) | shadcn's useIsMobile hook (below 768px), used by the Sidebar. Installable as `use-mobile`. [Docs](../../docs/components/sidebar.md) |

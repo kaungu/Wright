@@ -1340,6 +1340,35 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "shadcn's Sidebar (Base UI, vega) matched to the Figma kit: sidebar, floating and inset variants that collapse off-canvas or to icons, Label/Small menu buttons in three sizes, badges, sub menus, group labels and the Wright focus ring. Opens as a Sheet on phones.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button",
+        "kaungu/Wright/input",
+        "kaungu/Wright/separator",
+        "kaungu/Wright/sheet",
+        "kaungu/Wright/skeleton",
+        "kaungu/Wright/tooltip",
+        "kaungu/Wright/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "registry/base/sidebar/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -1356,6 +1385,41 @@
           "path": "registry/base/tooltip/tooltip.tsx",
           "type": "registry:ui",
           "target": "components/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "shadcn's Sheet (Base UI, vega) with Wright text styles: a drawer from any edge. Not in the Figma kit yet; it ships for the Sidebar's mobile drawer.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/sheet/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use mobile",
+      "description": "shadcn's useIsMobile hook, unchanged: true below 768px. The Sidebar uses it.",
+      "files": [
+        {
+          "path": "registry/base/use-mobile/use-mobile.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-mobile.ts"
         }
       ]
     }

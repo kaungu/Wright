@@ -6,18 +6,18 @@ import tailwindcss from "@tailwindcss/vite"
 const registry = fileURLToPath(new URL("../../../registry/wright", import.meta.url))
 const root = fileURLToPath(new URL("../../../", import.meta.url))
 
-// Registry files import each other the way they do once installed ("@/components/ui/separator").
-// Point those imports at the registry file that installs to that path.
+// Registry files import each other the way they do once installed ("@/components/ui/separator",
+// "@/hooks/use-mobile"). Point those imports at the registry file that installs to that path.
 const installed = {
   name: "wright-installed-paths",
   enforce: "pre" as const,
   resolveId(id: string) {
-    const match = id.match(/^@\/components\/ui\/(.+)$/)
+    const match = id.match(/^@\/((?:components\/ui|hooks)\/.+)$/)
     if (!match) return null
     const registryJson = JSON.parse(readFileSync(root + "registry.json", "utf8"))
     const file = registryJson.items
       .flatMap((item: { files?: { path: string; target?: string }[] }) => item.files ?? [])
-      .find((f: { target?: string }) => f.target === `components/ui/${match[1]}.tsx`)
+      .find((f: { target?: string }) => f.target === `${match[1]}.tsx` || f.target === `${match[1]}.ts`)
     return file ? root + file.path : null
   },
 }
@@ -33,7 +33,7 @@ const config: StorybookConfig = {
       plugins: [installed, tailwindcss()],
       resolve: {
         // Registry files import "@/lib/utils", as they do once installed in a project.
-        alias: [{ find: /^@\/(?!components\/ui\/)/, replacement: `${registry}/` }],
+        alias: [{ find: /^@\/(?!components\/ui\/|hooks\/)/, replacement: `${registry}/` }],
         // Registry files live outside this package, so resolve their packages from here.
         dedupe: [
           "react",

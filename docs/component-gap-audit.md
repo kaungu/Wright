@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Field, Input, Input Group, Kbd, Label, Pagination, Progress, Radio Group, Scroll Area, Select, Separator, Skeleton, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Field, Input, Input Group, Kbd, Label, Pagination, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -34,7 +34,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Scroll Area | Scroll areas | **in registry** |
 | Select | Select | Select.Trigger, Item, Popup, GroupLabel, Separator; **in registry** |
 | Separator | Separators | **in registry** |
-| Sidebar | Sidebars | Sidebar + MenuButton, MenuBadge, MenuSub, MenuSubButton, GroupLabel, Trigger |
+| Sidebar | Sidebars | Sidebar + MenuButton, MenuBadge, MenuSub, MenuSubButton, GroupLabel, Trigger; **in registry** |
 | Skeleton | Progress indicators | **in registry** |
 | Slider | Sliders | |
 | Spinner | Progress indicators | **in registry**; colours itself and sizes to the Button in its loading state |
@@ -73,7 +73,7 @@ Grouped by priority for a general-purpose design system.
 | Card | Used inside PnL chart card already; needs its own page |
 | Dialog | Store and auth modals exist in products but not in the kit |
 | Alert Dialog | |
-| Sheet | |
+| Sheet | Code only, for the Sidebar's mobile drawer; no Figma design yet (Wright gap). **in registry** |
 | Drawer | Mobile counterpart of Sheet |
 | Accordion | Products already ship an accordion (Activity) |
 | Collapsible | |
