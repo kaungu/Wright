@@ -93,7 +93,7 @@ export const States: Story = {
   ),
 }
 
-/** InputGroup.Button sizes (xs, sm, icon-xs, icon-sm), a Kbd hint and a block-start addon. */
+/** InputGroup.Button sizes (xs with its 12px icon, sm, icon-xs, icon-sm), a Kbd hint and a block-start addon. */
 export const Addons: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-4">
@@ -131,6 +131,10 @@ export const Addons: Story = {
       <InputGroup>
         <InputGroupAddon align="block-start">
           <InputGroupText>script.js</InputGroupText>
+          <InputGroupButton size="xs" className="ml-auto">
+            <CopyIcon />
+            Copy
+          </InputGroupButton>
         </InputGroupAddon>
         <InputGroupTextarea placeholder="console.log('hello')" />
       </InputGroup>

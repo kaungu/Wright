@@ -11,7 +11,8 @@
 //   addon      4. Paragraph/Small in content-secondary (upstream: text-sm font-medium); a button or kbd in
 //              an inline addon keeps the full 8px inset (upstream pulls it 4px towards the edge)
 //   kbd        keeps its own radius-sm (upstream squares it to radius minus 5px)
-//   button     xs 24 · radius-xs · 3. Label/Small, sm 32 · radius-md, icon-xs 24 (12px icon), icon-sm 32
+//   button     xs 24 · radius-xs · 3. Label/Small · 12px icon, sm 32 · radius-md, icon-xs 24 (12px icon), icon-sm 32;
+//              upstream's 5px xs radius and 14px xs icon move onto the 4-step scale (Ryan, 7 Dec)
 //   text       4. Paragraph/Small in content-secondary
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -81,7 +82,7 @@ const inputGroupButtonVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-6 gap-1 rounded-xs px-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-6 gap-1 rounded-xs px-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 gap-1 rounded-md px-2.5",
         "icon-xs": "size-6 rounded-xs p-0 has-[>svg]:p-0 [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8 rounded-md p-0 has-[>svg]:p-0",
