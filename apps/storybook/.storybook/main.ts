@@ -42,6 +42,7 @@ const config: StorybookConfig = {
           "class-variance-authority",
           "clsx",
           "lucide-react",
+          "recharts",
           "tailwind-merge",
         ],
       },
