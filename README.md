@@ -17,7 +17,7 @@ Wright is one repo with one folder per part. Each folder has a README saying wha
 | Folder | What it holds | Status |
 |---|---|---|
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`ai/rules/`](ai/rules) | The rules AI coding tools follow when they build with Wright | In use |
-| [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | In use: theme, Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Field, Input, Input Group, Kbd, Label, Separator, Spinner, Textarea, Tooltip |
+| [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | In use: theme, Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Popover, Separator, Spinner, Textarea, Tooltip |
 | [`packages/tokens/`](packages/tokens) (`@wright-ui/tokens`) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | In use |
 | [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | The rules bundled as an installable package | Empty until Step 4 |
 | [`apps/storybook/`](apps/storybook) | Internal review Storybook: every component, variant, size and state, light and dark. Every pull request gets a preview link | In use: every registry component |
