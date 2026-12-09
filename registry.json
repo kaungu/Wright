@@ -1061,6 +1061,69 @@
       ]
     },
     {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "shadcn's Dropdown Menu (Base UI, vega) rebuilt to the kit's Menu parts: a solid background-elevated menu with a border and Shadow/MD, 40px items in Label/Small, checkbox and radio items with the check before the label, group labels, separators and shortcuts.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "shadcn's Menubar (Base UI, vega) in the kit's look: a bordered bar of Label/Small triggers that tint when hovered or open, with menus built from the Wright Dropdown Menu parts.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/base/menubar/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "shadcn's Hover Card (Base UI PreviewCard, vega) in the kit's look: 256 wide, 16px padding, radius-lg, background-elevated with a border and Shadow/MD.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/hover-card/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
@@ -1177,6 +1240,28 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "shadcn's Navigation Menu (Base UI, vega) in the kit's look: Label/Small triggers and links with background-tertiary hover, background-secondary for open and active, token focus rings and a background-elevated panel.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/navigation-menu/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -1194,6 +1279,26 @@
           "path": "registry/base/pagination/pagination.tsx",
           "type": "registry:ui",
           "target": "components/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "shadcn's Popover (Base UI, vega) in the kit's look: 288 wide, 16px padding and gap, background-elevated with a border and Shadow/MD, and a header with a Label/Small title and Paragraph/Small description.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
         }
       ]
     },
