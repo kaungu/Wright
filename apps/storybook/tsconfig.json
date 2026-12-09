@@ -15,6 +15,18 @@
     "allowImportingTsExtensions": true,
     "baseUrl": ".",
     "paths": {
+      "@/components/ui/button": [
+        "../../registry/wright/button/button.tsx"
+      ],
+      "@/components/ui/input": [
+        "../../registry/base/input/input.tsx"
+      ],
+      "@/components/ui/label": [
+        "../../registry/base/label/label.tsx"
+      ],
+      "@/components/ui/textarea": [
+        "../../registry/base/textarea/textarea.tsx"
+      ],
       "@/components/ui/separator": [
         "../../registry/base/separator/separator.tsx"
       ],
