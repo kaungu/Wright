@@ -33,6 +33,9 @@
       "@/components/ui/dropdown-menu": [
         "../../registry/wright/dropdown-menu/dropdown-menu.tsx"
       ],
+      "@/components/ui/input-group": [
+        "../../registry/base/input-group/input-group.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],

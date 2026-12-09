@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Popover, Separator, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Comment, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Popover, Separator, Spinner, Textarea and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -55,7 +55,7 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 | Switch skeuomorphic / oval | Switches | Ship as a Switch style prop |
 | Social button | Buttons | Ship (sign-in with Google etc.) |
 | Featured icons | Featured icons | Ship |
-| Comment, Comment input, Comment menu, Comment list | Comments | Ship as a block built on shadcn Item |
+| Comment, Comment input, Comment menu, Comment list | Comments | Ship as a block built on shadcn Item; **in registry** |
 | PnL chart card | Charts | Ship as a chart block (Card + Area chart) |
 | Title menu | Menus | Ship if generic; review |
 | Market activity (Holder / Position / Trade rows and lists) | Shared assets | **Keep private** (trading product) |
