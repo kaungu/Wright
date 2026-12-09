@@ -14,6 +14,10 @@ shadcn components on Base UI, kept as close to upstream as possible. Wright chan
 | [`input/`](input) | shadcn's Input (Base UI, vega style) in Wright's look: control-height, radius-lg, Skeuo inset, Paragraph/Small, token focus and invalid rings. Installable as `input`. [Docs](../../docs/components/input.md) |
 | [`kbd/`](kbd) | shadcn's Kbd and KbdGroup (Base UI, vega style) with Wright's text style and the Kbd tooltip token. Installable as `kbd`. [Docs](../../docs/components/kbd.md) |
 | [`label/`](label) | shadcn's Label (vega style) with Wright's Label/Small text in content-primary. Installable as `label`. [Docs](../../docs/components/label.md) |
+| [`pagination/`](pagination) | shadcn's Pagination (vega style) on the Wright Button: ghost links, outline for the current page, Label/Small numbers. Installable as `pagination`. [Docs](../../docs/components/pagination.md) |
+| [`progress/`](progress) | shadcn's Progress (Base UI, vega style) with an 8px Progress/track bar and a rounded inverse-primary indicator. Installable as `progress`. [Docs](../../docs/components/progress.md) |
+| [`radio-group/`](radio-group) | shadcn's Radio Group (Base UI, vega style) in Wright's look: Skeuo inset circle with an inverse-primary dot, token focus and invalid rings. Installable as `radio-group`. [Docs](../../docs/components/radio-group.md) |
+| [`scroll-area/`](scroll-area) | shadcn's Scroll Area (Base UI, vega style) with the Wright focus ring on the viewport. Installable as `scroll-area`. [Docs](../../docs/components/scroll-area.md) |
 | [`separator/`](separator) | shadcn's Separator (Base UI, vega style), unchanged. Installable as `separator`. [Docs](../../docs/components/separator.md) |
 | [`spinner/`](spinner) | shadcn's own Spinner (Base UI build, lucide icon), untouched. Not installable: Wright's Spinner replaces it, because Figma's Spinner is `content-secondary` on its own. Kept for the weekly upstream check. |
 | [`textarea/`](textarea) | shadcn's Textarea (vega style) in Wright's Input look, 80px minimum height. Installable as `textarea`. [Docs](../../docs/components/textarea.md) |
