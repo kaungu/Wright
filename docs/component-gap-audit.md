@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Checkbox, Dropdown Menu, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Chart, Checkbox, Dropdown Menu, Featured icon, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (34)
 
@@ -16,7 +16,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page …; **in registry** |
 | Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading and error; **in registry** |
 | Button Group | Button groups | **in registry** |
-| Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip |
+| Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip; **in registry** |
 | Checkbox | Checkboxes | **in registry** |
 | Dropdown Menu | Menus | Menu.Popup, Item, CheckboxItem, GroupLabel, Separator, Trigger (Base UI `Menu`); **in registry** |
 | Field | Inputs | Field; **in registry** |
@@ -54,7 +54,7 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 | Brand button (6 colours) | Buttons | In the registry as Button `variant="brand"`. The colour comes from `data-brand` (the "8. Brand colour" mode in Figma) |
 | Switch skeuomorphic / oval | Switches | Ship as a Switch style prop |
 | Social button | Buttons | Ship (sign-in with Google etc.) |
-| Featured icons | Featured icons | Ship |
+| Featured icons | Featured icons | Ship; **in registry** |
 | Comment, Comment input, Comment menu, Comment list | Comments | Ship as a block built on shadcn Item |
 | PnL chart card | Charts | Ship as a chart block (Card + Area chart) |
 | Title menu | Menus | Ship if generic; review |

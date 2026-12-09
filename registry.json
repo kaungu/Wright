@@ -1040,6 +1040,26 @@
       }
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "shadcn's Chart (Recharts, vega) with Wright tokens: Paragraph/X Small axis ticks, dashed border-opaque grid lines, and a tooltip with a Chart/chart-grid border, Shadow/LG, Label/X Small text and Mono Label/X Small values. Series colours come from the Chart tokens (chart-neutral, chart-positive, chart-negative, chart-1 to chart-5).",
+      "dependencies": [
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/chart/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -1102,6 +1122,45 @@
           "target": "components/ui/menubar.tsx"
         }
       ]
+    },
+    {
+      "name": "featured-icon",
+      "type": "registry:ui",
+      "title": "Featured Icon",
+      "description": "The Wright Featured icon: a glyph on a tile for empty states, feature lists and notifications. outline, subtle or solid (the skeuomorphic sheen with a hairline and bevel), four sizes (28 to 56), Brand or Neutral through data-intent.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/featured-icon/featured-icon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/featured-icon.tsx"
+        }
+      ],
+      "css": {
+        "@utility featured-icon-hairline": {
+          "position": "relative",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "0",
+            "border-radius": "inherit",
+            "padding": "1.5px",
+            "pointer-events": "none",
+            "background": "linear-gradient(to bottom, var(--featured-icon-hairline) 8.56%, transparent 85.04%)",
+            "opacity": "0.45",
+            "-webkit-mask": "linear-gradient(var(--color-black) 0 0) content-box, linear-gradient(var(--color-black) 0 0)",
+            "-webkit-mask-composite": "xor",
+            "mask": "linear-gradient(var(--color-black) 0 0) content-box, linear-gradient(var(--color-black) 0 0)",
+            "mask-composite": "exclude"
+          }
+        }
+      }
     },
     {
       "name": "hover-card",
