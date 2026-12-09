@@ -11,4 +11,5 @@ Trading-only parts from Prometheus (market activity rows, outcome and one-tap bu
 | `badge` | [`badge/badge.tsx`](badge/badge.tsx) | The Figma Badge: subtle, solid and outline, four sizes, coloured by the Intent (`data-intent`), with BadgeDot. [Docs](../../docs/components/badge.md) |
 | `button` | [`button/button.tsx`](button/button.tsx), plus the `button-*` CSS utilities in `registry.json` | The Figma Button: every variant, size, shape and state. [Docs](../../docs/components/button.md) |
 | `spinner` | [`spinner/spinner.tsx`](spinner/spinner.tsx) | The Figma Spinner. Muted on its own; inside a Wright Button it takes the label colour and icon size. [Docs](../../docs/components/spinner.md) |
+| `switch` | [`switch/switch.tsx`](switch/switch.tsx) | The Wright Switch: classic or skeuomorphic style, circle or oval thumb, Small or X Small, default or brand theme, from the Switch tokens. [Docs](../../docs/components/switch.md) |
 | `utils` | [`lib/utils.ts`](lib/utils.ts) | `cn()` with Wright's text styles registered in tailwind-merge. Keep its list in step with the text styles in `packages/tokens/theme.css` |

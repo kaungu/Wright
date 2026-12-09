@@ -1217,6 +1217,129 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "shadcn's Slider (Base UI, vega) with Wright tokens: a 6px background-tertiary track, an inverse-primary range and a 16px thumb with Shadow/SM and a 4px focus ring on hover and keyboard focus. One thumb or a range.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/slider/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "The Wright Switch from the Figma kit: classic or skeuomorphic style, circle or oval thumb, Small or X Small, and a brand theme, all from the Switch tokens. shadcn's size prop and data-slots kept.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch.tsx"
+        }
+      ],
+      "css": {
+        "@utility switch-skeuo": {
+          "--tw-shadow": "inset 0 1px 2px color-mix(in oklab, var(--effect-shadow) 14%, transparent), inset 0 -0.5px 1px var(--switch-skeuo-highlight), 0 0.5px 0 var(--switch-skeuo-lip)",
+          "background": "var(--switch-skeuo-track-off)",
+          "box-shadow": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)",
+          "&[data-checked]": {
+            "--tw-shadow": "inset 0 1px 2px color-mix(in oklab, var(--effect-shadow) 45%, transparent), inset 0 -1px 1px color-mix(in oklab, var(--color-white) 18%, transparent), 0 0.5px 0 var(--switch-skeuo-lip)",
+            "background": "linear-gradient(to bottom, color-mix(in oklab, var(--color-white) 28%, transparent), transparent 50%), radial-gradient(circle at 44% 40%, var(--switch-sheen-on-start) 15%, var(--switch-sheen-on-end))"
+          },
+          "& [data-slot=switch-thumb]": {
+            "background": "linear-gradient(to bottom, var(--switch-skeuo-thumb-top), var(--switch-skeuo-thumb-bottom))",
+            "box-shadow": "0 1px 1.5px color-mix(in oklab, var(--effect-shadow) 30%, transparent), 0 2px 4px color-mix(in oklab, var(--effect-shadow) 12%, transparent), inset 0 -1px 1px color-mix(in oklab, var(--effect-shadow) 6%, transparent), inset 0 0 0 0.5px color-mix(in oklab, var(--effect-shadow) 8%, transparent)"
+          },
+          "&[data-switch-theme=brand][data-checked] [data-slot=switch-thumb]": {
+            "background": "var(--switch-thumb-on)"
+          }
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "shadcn's Tabs (Base UI, vega) with Wright tokens: a default list with raised active tabs or a line list with a 2px indicator, Label/Small tabs and the Tabs tokens.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "shadcn's Toggle Group (Base UI, vega) on the Wright Toggle: joined (spacing 0) or spaced items, single or multiple selection.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/base/toggle-group/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "shadcn's Toggle (Base UI, vega) with Wright tokens: default or outline, three sizes (32, 36, 40), Label/Small, background-tertiary when pressed.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",

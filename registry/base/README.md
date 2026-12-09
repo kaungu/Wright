@@ -15,6 +15,10 @@ shadcn components on Base UI, kept as close to upstream as possible. Wright chan
 | [`kbd/`](kbd) | shadcn's Kbd and KbdGroup (Base UI, vega style) with Wright's text style and the Kbd tooltip token. Installable as `kbd`. [Docs](../../docs/components/kbd.md) |
 | [`label/`](label) | shadcn's Label (vega style) with Wright's Label/Small text in content-primary. Installable as `label`. [Docs](../../docs/components/label.md) |
 | [`separator/`](separator) | shadcn's Separator (Base UI, vega style), unchanged. Installable as `separator`. [Docs](../../docs/components/separator.md) |
+| [`slider/`](slider) | shadcn's Slider (Base UI, vega style) with a 6px background-tertiary track, an inverse-primary range and a 16px thumb with a 4px focus ring on hover and keyboard focus. Installable as `slider`. [Docs](../../docs/components/slider.md) |
 | [`spinner/`](spinner) | shadcn's own Spinner (Base UI build, lucide icon), untouched. Not installable: Wright's Spinner replaces it, because Figma's Spinner is `content-secondary` on its own. Kept for the weekly upstream check. |
+| [`tabs/`](tabs) | shadcn's Tabs (Base UI, vega style): a default list with raised active tabs or a line list with a 2px indicator, from the Tabs tokens. Installable as `tabs`. [Docs](../../docs/components/tabs.md) |
 | [`textarea/`](textarea) | shadcn's Textarea (vega style) in Wright's Input look, 80px minimum height. Installable as `textarea`. [Docs](../../docs/components/textarea.md) |
+| [`toggle-group/`](toggle-group) | shadcn's Toggle Group (Base UI, vega style) on the Wright Toggle: joined or spaced items, single or multiple selection. Installable as `toggle-group`. [Docs](../../docs/components/toggle-group.md) |
+| [`toggle/`](toggle) | shadcn's Toggle (Base UI, vega style): default or outline, three sizes, background-tertiary when pressed. Installable as `toggle`. [Docs](../../docs/components/toggle.md) |
 | [`tooltip/`](tooltip) | shadcn's Tooltip (Base UI, vega style) with Wright's text style. Installable as `tooltip`; shows a shortcut with Kbd. [Docs](../../docs/components/tooltip.md) |
