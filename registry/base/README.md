@@ -4,12 +4,15 @@ shadcn components on Base UI, kept as close to upstream as possible. Wright chan
 
 | Component | Status |
 |---|---|
+| [`accordion/`](accordion) | shadcn's Accordion (Base UI, vega style) in Wright's look: 48px Label/Small triggers with a content-secondary chevron, hover underline and the Wright focus ring, border-opaque lines between items. Installable as `accordion`. [Docs](../../docs/components/accordion.md) |
 | [`alert/`](alert) | shadcn's own Alert (Base UI, vega style), untouched. Not installable: Wright's Alert replaces it, because Figma's variants are outline and subtle with Intent colours. Kept for the weekly upstream check. |
 | [`breadcrumb/`](breadcrumb) | shadcn's Breadcrumb (Base UI, vega style) with Wright's Label/Small text. Installable as `breadcrumb`. [Docs](../../docs/components/breadcrumb.md) |
 | [`button-group/`](button-group) | shadcn's Button Group (Base UI, vega style) for Wright Buttons: inner corners squared, ends keep the Button radius, border-opaque divider. Installable as `button-group`. [Docs](../../docs/components/button-group.md) |
 | [`button/`](button) | shadcn's own Button (Base UI, vega style), untouched. Not installable: Wright's Button replaces it completely, because every variant in Figma is a Wright design. It stays here so the weekly upstream check can see what shadcn changed. |
+| [`card/`](card) | shadcn's Card (vega style) with Wright tokens: background-elevated, a border-opaque line drawn inside the edge, Shadow/XS, radius-xl, 24 or 16 spacing, Label/Medium title. Installable as `card`. [Docs](../../docs/components/card.md) |
 | [`chart/`](chart) | shadcn's Chart (Recharts, vega style) with Wright tokens: Paragraph/X Small ticks, a dashed border-opaque grid and the Figma tooltip, coloured by the Chart tokens. Installable as `chart`. [Docs](../../docs/components/chart.md) |
 | [`checkbox/`](checkbox) | shadcn's Checkbox (Base UI, vega style) in Wright's look: Skeuo inset box, inverse-primary when checked, minus icon when indeterminate, token focus and invalid rings. Installable as `checkbox`. [Docs](../../docs/components/checkbox.md) |
+| [`dialog/`](dialog) | shadcn's Dialog (Base UI, vega style) with Wright tokens: the background-overlay scrim with a 4px blur, a 448 background-elevated popup, Label/Small title and Wright's ghost close Button. Installable as `dialog`. [Docs](../../docs/components/dialog.md) |
 | [`field/`](field) | shadcn's Field (vega style) with Wright text styles: label, control, description and error 8px apart; invalid turns content-negative. Installable as `field`. [Docs](../../docs/components/field.md) |
 | [`hover-card/`](hover-card) | shadcn's Hover Card (Base UI PreviewCard, vega style) with Wright tokens: 256 wide, padding 16, radius-lg, Shadow/MD. Installable as `hover-card`. [Docs](../../docs/components/hover-card.md) |
 | [`input-group/`](input-group) | shadcn's Input Group (Base UI, vega style) in Wright's Input look, with Paragraph/Small addons and Figma-sized ghost buttons. Installable as `input-group`. [Docs](../../docs/components/input-group.md) |

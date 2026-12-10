@@ -8,6 +8,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ### 10 Dec 2026
 
+- **Card, Dialog and Accordion.** The three new Figma components install with `npx shadcn add kaungu/Wright/<name>`. Card has Default and Small sizes (24 or 16 spacing), an image that sits flush with the top, a Label/Medium title with a description and an action slot, and a footer. Dialog has the new background-overlay scrim (black 10%) with a 4px backdrop blur, a 448 popup that sits 16 in from the edges on phones, a Label/Small title and Wright's 36px ghost close button. Accordion has 48px Label/Small triggers with a content-secondary chevron, a hover underline, the Wright focus ring and lines between items. Card and Dialog draw their 1px border inside the edge, like Figma's inside stroke, so it takes no space. The tokens are re-exported for `background-overlay` and `overlay-blur` (Figma's background blur is halved for CSS, as for glass). Each has Storybook stories and was checked against Figma (52 checks, 0 mismatches). Matches Figma kit v0.19.1. ([#23](https://github.com/kaungu/Wright/pull/23))
 - **Chart wash keeps its colour.** The Neutral, Gain and Loss area fills now fade out in their own colour, as in Figma, instead of turning grey on the way down. The stories and docs end the gradient on the series colour at `stopOpacity={0}`: the `-fill-bottom` tokens resolve to transparent black in CSS, and an SVG gradient fades towards that black. ([#22](https://github.com/kaungu/Wright/pull/22))
 
 ### 9 Dec 2026

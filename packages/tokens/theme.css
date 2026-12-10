@@ -1,5 +1,5 @@
 /* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
-   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-08. */
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-10. */
 /* Tailwind v4 theme. Import after tailwindcss and tokens.css:
      @import "tailwindcss";
      @import "@wright-ui/tokens/tokens.css";
@@ -134,6 +134,7 @@
   --color-sheen-purple-content: var(--sheen-purple-content);
   --color-foreground-translucent: var(--foreground-translucent);
   --color-muted-foreground-translucent: var(--muted-foreground-translucent);
+  --color-background-overlay: var(--background-overlay);
   --color-intent-subtle: var(--intent-subtle);
   --color-intent-subtle-foreground: var(--intent-subtle-foreground);
   --color-intent-border: var(--intent-border);

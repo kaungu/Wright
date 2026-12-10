@@ -140,7 +140,8 @@ for (const col of T.collections) {
 const rem = (px) => `${+(px / 16).toFixed(4)}rem`
 
 function floatToCss(name, x) {
-  if (name.startsWith("Effects/glass-blur")) return `${x / 2}px` // Figma background blur = 2x CSS blur()
+  // Background blurs (glass, the dialog overlay): Figma's background blur is 2x CSS blur()
+  if (name.startsWith("Effects/glass-blur") || name === "Effects/overlay-blur") return `${x / 2}px`
   if (name.startsWith("Effects/")) return `${x}px`
   return rem(x)
 }
