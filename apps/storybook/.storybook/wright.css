@@ -75,6 +75,28 @@
 }
 
 
+/* The accordion keyframes from shadcn/tailwind.css (Base UI sets --accordion-panel-height).
+   tw-animate-css defines keyframes of the same name that don't read it, so these come after. */
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
 /* Satoshi comes from Fontshare (see preview-head.html). Geist Mono isn't loaded: no story needs it yet. */
 :root {
   --font-satoshi: "Satoshi-Variable", "Satoshi";

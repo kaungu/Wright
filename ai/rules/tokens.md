@@ -25,7 +25,7 @@
 
 - Light and dark share one layout. Dark is a colour mode, not a separate design.
 - Trailing chevrons use **content-secondary**, never content-primary.
-- **Glass uses tokens, not opacity.** A frosted panel is `background-secondary-translucent` fill + 1px `border-opaque-translucent` stroke + the `Glass/Panel` effect. A well inside it is `background-primary-translucent` + `border-opaque-translucent` + `Glass/Inset`. Never lower a fill's opacity by hand, and never use `background-overlay-dark` for glass (it is the dialog scrim). Text and icons on glass may use `content-primary-translucent` (80%) and `content-secondary-translucent` (56%, still 4.5:1 on plain surfaces) so the backdrop tints them. In code use `.glass` and `.glass-inset`.
+- **Glass uses tokens, not opacity.** A frosted panel is `background-secondary-translucent` fill + 1px `border-opaque-translucent` stroke + the `Glass/Panel` effect. A well inside it is `background-primary-translucent` + `border-opaque-translucent` + `Glass/Inset`. Never lower a fill's opacity by hand, and never use `background-overlay` or `background-overlay-dark` for glass (they are scrims: `background-overlay`, black 10% with the `overlay-blur` backdrop blur, is the Dialog's). Text and icons on glass may use `content-primary-translucent` (80%) and `content-secondary-translucent` (56%, still 4.5:1 on plain surfaces) so the backdrop tints them. In code use `.glass` and `.glass-inset`.
 
 ## Motion
 

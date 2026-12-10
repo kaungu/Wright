@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 10 Dec 2026
+
+- **Card, Dialog and Accordion.** The three new Figma components install with `npx shadcn add kaungu/Wright/<name>`. Card has Default and Small sizes (24 or 16 spacing), an image that sits flush with the top, a Label/Medium title with a description and an action slot, and a footer. Dialog has the new background-overlay scrim (black 10%) with a 4px backdrop blur, a 448 popup that sits 16 in from the edges on phones, a Label/Small title and Wright's 36px ghost close button. Accordion has 48px Label/Small triggers with a content-secondary chevron, a hover underline, the Wright focus ring and lines between items. Card and Dialog draw their 1px border inside the edge, like Figma's inside stroke, so it takes no space. The tokens are re-exported for `background-overlay` and `overlay-blur` (Figma's background blur is halved for CSS, as for glass). Each has Storybook stories and was checked against Figma (52 checks, 0 mismatches). Matches Figma kit v0.19.1. ([#PRNUM](https://github.com/kaungu/Wright/pull/PRNUM))
+
 ### 9 Dec 2026
 
 - **Input Group xs icon at 12px.** An icon in an xs Input Group button is now 12px, like icon-xs and the Figma Button X Small, instead of shadcn's 14px, so every size sits on Wright's 4-step scale (Ryan, 7 Dec). The xs radius stays radius-xs (4) and sm stays 32 high. Matches Figma kit v0.18.4. ([#21](https://github.com/kaungu/Wright/pull/21))

@@ -1,5 +1,5 @@
 /* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
-   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-08. */
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-10. */
 
 /* Wright primitives (internal). Tailwind's own colour ramps are used for the rest. */
 :root {
@@ -203,6 +203,8 @@
   --sheen-purple-content: var(--color-white, #ffffff);
   --foreground-translucent: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 80%, transparent);
   --muted-foreground-translucent: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 56%, transparent);
+  --background-overlay: color-mix(in oklab, var(--color-black, #000000) 10%, transparent);
+  --blur-xs: 4px;
   /* shadcn names, as aliases of Wright tokens */
   --popover: var(--card);
   --secondary: var(--muted);

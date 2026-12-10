@@ -138,6 +138,7 @@
           "color-sheen-purple-content": "var(--sheen-purple-content)",
           "color-foreground-translucent": "var(--foreground-translucent)",
           "color-muted-foreground-translucent": "var(--muted-foreground-translucent)",
+          "color-background-overlay": "var(--background-overlay)",
           "color-intent-subtle": "var(--intent-subtle)",
           "color-intent-subtle-foreground": "var(--intent-subtle-foreground)",
           "color-intent-border": "var(--intent-border)",
@@ -467,6 +468,8 @@
           "sheen-purple-content": "var(--color-white, #ffffff)",
           "foreground-translucent": "color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 80%, transparent)",
           "muted-foreground-translucent": "color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 56%, transparent)",
+          "background-overlay": "color-mix(in oklab, var(--color-black, #000000) 10%, transparent)",
+          "blur-xs": "4px",
           "popover": "var(--card)",
           "secondary": "var(--muted)",
           "sidebar": "var(--background-secondary)",
@@ -850,6 +853,27 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "shadcn's Accordion (Base UI, vega) in the kit's look: 48px Label/Small triggers with a content-secondary chevron, a hover underline and the Wright focus ring, border-opaque lines between items and Paragraph/Small panels.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/accordion/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -1040,6 +1064,23 @@
       }
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "shadcn's Card (vega) in the kit's look: background-elevated with a border and Shadow/XS, radius-xl, 24 spacing (16 at size sm), a Label/Medium title, a Paragraph/Small description, an action slot and a footer.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/card/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -1101,6 +1142,28 @@
           "path": "registry/wright/comment/comment.tsx",
           "type": "registry:ui",
           "target": "components/ui/comment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "shadcn's Dialog (Base UI, vega) in the kit's look: the background-overlay scrim with a 4px blur, a 448 background-elevated popup with a border, 24 padding and gap, a Label/Small title, a Paragraph/Small description and Wright's ghost close Button.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
         }
       ]
     },

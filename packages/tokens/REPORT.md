@@ -1,6 +1,6 @@
 # Token build report
 
-Generated from tokens.json (2026-12-08) by scripts/build.mjs. It lists what the build had to decide, so it can be checked in Figma.
+Generated from tokens.json (2026-12-10) by scripts/build.mjs. It lists what the build had to decide, so it can be checked in Figma.
 
 ## Values off the multiples-of-4 rule
 

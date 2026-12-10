@@ -2,22 +2,25 @@
 
 _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against the shadcn component index (66 components, Base UI variant)._
 
-**Summary:** 34 of shadcn's 66 components are already designed in Wright. 32 have no Wright design yet, and 30 of those need one; Card, Dialog and Accordion are the most urgent. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
+**Summary:** 37 of shadcn's 66 components are designed in Wright (Card, Dialog and Accordion added 9 Dec, kit v0.19.0). 29 have no Wright design yet, and 27 of those need one. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Chart, Checkbox, Comment, Dropdown Menu, Featured icon, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Comment, Dialog, Dropdown Menu, Featured icon, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
 
-## 1. In Wright Figma and in shadcn (34)
+## 1. In Wright Figma and in shadcn (37)
 
 | shadcn | Wright Figma page | Wright parts / extras |
 |---|---|---|
+| Accordion | Accordions | Accordion, Accordion.Item (Open, Divider), Accordion.Trigger (hover underline, focus ring, disabled); **in registry** |
 | Alert | Alerts | outline and subtle variants; colour from Intent; **in registry** |
 | Avatar | Avatars | Avatar, Avatar group; status badge from Intent; **in registry** |
 | Badge | Badges | colour from Intent; **in registry** |
 | Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page …; **in registry** |
 | Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading and error; **in registry** |
 | Button Group | Button groups | **in registry** |
+| Card | Cards | Card (Size Default / Small, Media None / Image), Card.Header with an Action slot, Title, Description, Content and Footer slots; **in registry** |
 | Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip; **in registry** |
 | Checkbox | Checkboxes | **in registry** |
+| Dialog | Dialogs | Dialog.Content (Desktop 448 / Mobile), Header, Title, Description, Overlay (background-overlay + 4px blur), Footer and close button; **in registry** |
 | Dropdown Menu | Menus | Menu.Popup, Item, CheckboxItem, GroupLabel, Separator, Trigger (Base UI `Menu`); **in registry** |
 | Field | Inputs | Field; **in registry** |
 | Hover Card | Hover cards | HoverCard.Popup with content slot (Base UI `PreviewCard`); **in registry** |
@@ -62,7 +65,7 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 | Outcome buttons, One-tap buy button, Result dot | Shared assets | **Keep private** (trading product) |
 | Glass effects, Prism Dark gradients | Foundations | Ship as tokens / effect styles |
 
-## 3. In shadcn, missing from Wright Figma (32)
+## 3. In shadcn, missing from Wright Figma (29)
 
 Grouped by priority for a general-purpose design system.
 
@@ -70,12 +73,9 @@ Grouped by priority for a general-purpose design system.
 
 | Component | Notes |
 |---|---|
-| Card | Used inside PnL chart card already; needs its own page |
-| Dialog | Store and auth modals exist in products but not in the kit |
 | Alert Dialog | |
 | Sheet | Code only, for the Sidebar's mobile drawer; no Figma design yet (Wright gap). **in registry** |
 | Drawer | Mobile counterpart of Sheet |
-| Accordion | Products already ship an accordion (Activity) |
 | Collapsible | |
 | Table | |
 | Toast (Sonner) | |
