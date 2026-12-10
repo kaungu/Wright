@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 10 Dec 2026
+
+- **Chart wash keeps its colour.** The Neutral, Gain and Loss area fills now fade out in their own colour, as in Figma, instead of turning grey on the way down. The stories and docs end the gradient on the series colour at `stopOpacity={0}`: the `-fill-bottom` tokens resolve to transparent black in CSS, and an SVG gradient fades towards that black. ([#22](https://github.com/kaungu/Wright/pull/22))
+
 ### 9 Dec 2026
 
 - **Input Group xs icon at 12px.** An icon in an xs Input Group button is now 12px, like icon-xs and the Figma Button X Small, instead of shadcn's 14px, so every size sits on Wright's 4-step scale (Ryan, 7 Dec). The xs radius stays radius-xs (4) and sm stays 32 high. Matches Figma kit v0.18.4. ([#21](https://github.com/kaungu/Wright/pull/21))

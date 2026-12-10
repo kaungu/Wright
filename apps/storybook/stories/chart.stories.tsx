@@ -18,21 +18,23 @@ const data = [
   { month: "Oct", pnl: 437 },
 ]
 
-// Figma's Area chart Color property, as Chart tokens: line (start to end), fill (top to bottom) and the tooltip key.
+// Figma's Area chart Color property, as Chart tokens: line (start to end), fill (the top stop, then the colour it fades
+// out in) and the tooltip key. The fade stop is the series colour at stopOpacity 0, as Figma draws it: the
+// -fill-bottom tokens resolve to transparent black in CSS, and SVG gradients mix towards that black (a grey wash).
 const colours = {
   Neutral: {
     line: ["var(--chart-neutral-start)", "var(--chart-neutral)"],
-    fill: ["var(--chart-neutral-fill-top)", "var(--chart-neutral-fill-bottom)"],
+    fill: ["var(--chart-neutral-fill-top)", "var(--chart-neutral-start)"],
     key: "var(--chart-neutral)",
   },
   Gain: {
     line: ["var(--chart-positive)", "var(--chart-positive)"],
-    fill: ["var(--chart-positive-fill-top)", "var(--chart-positive-fill-bottom)"],
+    fill: ["var(--chart-positive-fill-top)", "var(--chart-positive)"],
     key: "var(--chart-positive)",
   },
   Loss: {
     line: ["var(--chart-negative)", "var(--chart-negative)"],
-    fill: ["var(--chart-negative-fill-top)", "var(--chart-negative-fill-bottom)"],
+    fill: ["var(--chart-negative-fill-top)", "var(--chart-negative)"],
     key: "var(--chart-negative)",
   },
 } as const
@@ -50,7 +52,7 @@ function PnlArea({ colour = "Neutral", open = false }: { colour?: Colour; open?:
         <defs>
           <linearGradient id={`fill-${id}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor={c.fill[0]} />
-            <stop offset="95%" stopColor={c.fill[1]} />
+            <stop offset="95%" stopColor={c.fill[1]} stopOpacity={0} />
           </linearGradient>
           <linearGradient id={`line-${id}`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor={c.line[0]} />
