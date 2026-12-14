@@ -82,7 +82,7 @@ Grouped by priority for a general-purpose design system.
 | Empty | Designed in Figma v0.21.0 (Empty states page). **in registry** |
 | Context Menu | Reuses the Menu parts; designed in Figma v0.21.0 (Context menus page). **in registry** |
 | Combobox | Base UI has a native Combobox; designed in Figma v0.21.0 (Comboboxes page). **in registry** |
-| Command | Designed in Figma v0.20.0 (Commands page). **in registry** |
+| Command | Designed in Figma v0.20.0 (Commands page). **in registry**. Wright gap: built on cmdk, which brings a few Radix packages, because Base UI has no command palette (accepted by Ryan, 14 Dec) |
 | Item | Designed in Figma v0.21.0 (Items page); Item Group Size added v0.22.0. **in registry** |
 
 **P2: common**

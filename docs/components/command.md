@@ -43,4 +43,6 @@ Installs `dialog` and `input-group` too.
 | Command.Separator: border-opaque, edge to edge | `CommandSeparator` |
 | Command.Empty: 24 padding, 4. Paragraph/Small, centred | `CommandEmpty` |
 
-Command is the one Wright item not built on Base UI: shadcn's Base UI build uses cmdk, which brings a few Radix packages with it. Checked against Figma in Storybook: 0 mismatches.
+> **Wright gap: Command is not built on Base UI.** Base UI has no command palette, so Command uses cmdk, as shadcn's Base UI build does. cmdk brings a few Radix packages with it (`@radix-ui/react-dialog` and its helpers). This is the one place Wright allows Radix (Ryan, 14 Dec 2026); it will move to Base UI if Base UI ships a command primitive.
+
+Checked against Figma in Storybook: 0 mismatches.
