@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 37 of shadcn's 66 components are designed in Wright (Card, Dialog and Accordion added 9 Dec, kit v0.19.0). 29 have no Wright design yet, and 27 of those need one. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Comment, Dialog, Dropdown Menu, Featured icon, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Collapsible, Comment, Dialog, Dropdown Menu, Empty, Featured icon, Field, Hover Card, Input, Input Group, Item, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Tabs, Textarea, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (37)
 
@@ -69,21 +69,21 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 
 Grouped by priority for a general-purpose design system.
 
-**P1: core, most products need these**
+**P1: core, most products need these.** All eleven are designed in Figma since kit v0.21.0 (10 Dec 2026) and are moving to code in batches.
 
 | Component | Notes |
 |---|---|
-| Alert Dialog | |
-| Sheet | Code only, for the Sidebar's mobile drawer; no Figma design yet (Wright gap). **in registry** |
-| Drawer | Mobile counterpart of Sheet |
-| Collapsible | |
-| Table | |
-| Toast (Sonner) | |
-| Empty | Empty states |
-| Context Menu | Can reuse the Menu parts |
-| Combobox | Base UI has a native Combobox |
-| Command | |
-| Item | Comment is already built on it |
+| Alert Dialog | Designed in Figma v0.20.0 (Alert dialogs page). **in registry** |
+| Sheet | Designed in Figma v0.20.0 (Sheets page); the code shipped first for the Sidebar's mobile drawer. **in registry** |
+| Drawer | Mobile counterpart of Sheet. Designed in Figma v0.21.0 (Drawers page); swipe handle on touch screens only |
+| Collapsible | Designed in Figma v0.21.0 (Collapsibles page). **in registry** |
+| Table | Designed in Figma v0.20.0 (Tables page) |
+| Toast (Sonner) | shadcn's Base docs list Base UI Toast; designed in Figma v0.20.0 (Toasts page) |
+| Empty | Designed in Figma v0.21.0 (Empty states page). **in registry** |
+| Context Menu | Reuses the Menu parts; designed in Figma v0.21.0 (Context menus page) |
+| Combobox | Base UI has a native Combobox; designed in Figma v0.21.0 (Comboboxes page) |
+| Command | Designed in Figma v0.20.0 (Commands page) |
+| Item | Designed in Figma v0.21.0 (Items page); Item Group Size added v0.22.0. **in registry** |
 
 **P2: common**
 
