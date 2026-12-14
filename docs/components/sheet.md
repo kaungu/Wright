@@ -1,6 +1,6 @@
 # Sheet
 
-shadcn's Sheet: a panel that slides in from any edge. **The Figma kit has no Sheet yet (Wright gap).** It ships so the [Sidebar](sidebar.md) can open as a drawer on phones, and is upstream's vega Sheet with Wright text styles.
+shadcn's Base UI Sheet in Wright's look, from the Figma kit (Sheets page in the Alpha file: `Sheet.Content` `2453:1967`, `Sheet.Header` `2453:1829`, `Sheet.Title` `2453:1825`, `Sheet.Description` `2453:1827`). A panel that slides in from any edge, for settings, filters or details next to the page. It first shipped so the [Sidebar](sidebar.md) can open as a drawer on phones, and now matches the Figma page.
 
 ```bash
 npx shadcn add kaungu/Wright/sheet
@@ -16,16 +16,23 @@ Installs `button` too.
       <SheetTitle>Edit profile</SheetTitle>
       <SheetDescription>Make changes to your profile here.</SheetDescription>
     </SheetHeader>
+    {/* body */}
+    <SheetFooter>
+      <Button>Save changes</Button>
+      <SheetClose render={<Button variant="outline">Close</Button>} />
+    </SheetFooter>
   </SheetContent>
 </Sheet>
 ```
 
-| Part | Code |
+| Figma | Code |
 |---|---|
-| Panel: popover fill, 1px border on the open edge, Shadow/LG, Paragraph/Small | `SheetContent` (`side` top · right · bottom · left; `showCloseButton`) |
-| Title: Label/Medium, content-primary | `SheetTitle` |
-| Description: Paragraph/Small, content-secondary | `SheetDescription` |
-| Close: Wright ghost icon Button | built in, top right |
-| Backdrop: black at 10% with a small blur | built in |
+| Side Right / Left / Top / Bottom; 384 wide at the side (3/4 of the screen on phones) | `SheetContent side` |
+| Panel: background-elevated, Shadow/LG, 1px border-opaque on the open edge (inside stroke), Paragraph/Small, 16 between parts | `SheetContent` (the line is an `::after` inside the edge) |
+| Show close button: ghost icon Button, 36, 16 from the corner | `showCloseButton` (default true) |
+| Sheet.Header: 16 padding, 6 gap | `SheetHeader` |
+| Title 3. Label/Small, content-primary; Description 4. Paragraph/Small, content-secondary | `SheetTitle`, `SheetDescription` |
+| Show footer: full-width buttons, 8 apart, 16 padding | `SheetFooter` |
+| Overlay: Dialog.Overlay (background-overlay) | built in |
 
-When the kit gets a Sheet design, this item will be matched to it like the others.
+Checked against Figma in Storybook: 0 mismatches.

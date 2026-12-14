@@ -1,13 +1,16 @@
 "use client"
 
-// shadcn/ui Sheet, Base UI build, vega style. The Figma kit has no Sheet yet (Wright gap): it ships so the
-// Sidebar can open as a drawer on small screens, and is otherwise upstream's.
+// shadcn/ui Sheet, Base UI build, vega style, with Wright's tokens and text styles.
+// Figma: Wright UI Kit — Alpha, Sheets page (Sheet.Content 2453:1967, Side Right | Left | Top | Bottom;
+//   Sheet.Header 2453:1829, Sheet.Title 2453:1825, Sheet.Description 2453:1827). The overlay is
+//   Dialog.Overlay (2426:1981). It first shipped for the Sidebar's mobile drawer, before the Figma page.
 // Source: shadcn-ui/ui@c666d3c (main, 8 Dec 2026) apps/v4/registry/bases/base/ui/sheet.tsx, with
 //   the cn-* classes from apps/v4/registry/styles/style-vega.css written in.
-// Wright changes: Wright text styles in place of text-sm and font-medium (Paragraph/Small body and
-// description, Label/Medium title), an explicit border-border edge (the theme sets no default border
-// colour) and Wright's ghost icon Button for the close button.
-
+// Wright changes classes only: the background-overlay scrim (black 10%) with the overlay-blur token, as
+// Dialog; a background-elevated panel with Shadow/LG and a 1px border-opaque line on the inner edge,
+// drawn inside like Figma's inside stroke so the 16 padding is measured from the outside; Sheet.Title
+// 3. Label/Small in content-primary, description and body 4. Paragraph/Small; Wright's ghost icon-sm
+// Button (36) 16 from the corner for the close button.
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
@@ -36,7 +39,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "bg-black/10 supports-backdrop-filter:backdrop-blur-xs fixed inset-0 z-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        "bg-background-overlay supports-backdrop-filter:backdrop-blur-xs fixed inset-0 z-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
         className
       )}
       {...props}
@@ -61,7 +64,7 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "bg-popover text-popover-foreground border-border fixed z-50 flex flex-col gap-4 bg-clip-padding text-paragraph-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]",
+          "bg-popover text-popover-foreground after:border-border after:pointer-events-none after:absolute after:inset-0 fixed z-50 flex flex-col gap-4 bg-clip-padding text-paragraph-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:after:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:after:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:after:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:after:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]",
           className
         )}
         {...props}
@@ -111,7 +114,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn("text-foreground text-label-md", className)}
+      className={cn("text-foreground text-label-sm", className)}
       {...props}
     />
   )
