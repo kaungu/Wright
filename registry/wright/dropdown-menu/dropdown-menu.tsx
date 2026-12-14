@@ -11,7 +11,8 @@
 //   item        40 tall: padding 12, gap 12, radius-sm, 3. Label/Small; highlighted background-hover;
 //               destructive content-negative on Menu/destructive-highlight
 //   checkbox    Menu.CheckboxItem: 32 tall, padding 6 / 8, gap 8, 4. Paragraph/Small, the 16px check
-//   and radio   indicator BEFORE the label (shadcn puts it at the right edge). Radio items follow it.
+//   and radio   indicator BEFORE the label (shadcn puts it at the right edge). Radio items
+//               (Menu.RadioItem 2467:1871) follow it with an 8px dot in content-primary instead of a check.
 //   label       Menu.GroupLabel: 3. Label/Small in content-primary (shadcn: text-xs muted)
 //   separator   border-opaque, full item width (shadcn bleeds it 4px into the padding)
 //   shortcut    4. Paragraph/X Small in content-secondary
@@ -228,7 +229,7 @@ function DropdownMenuRadioItem({
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <MenuPrimitive.RadioItemIndicator>
-          <CheckIcon />
+          <span className="block size-2 rounded-full bg-current" />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}

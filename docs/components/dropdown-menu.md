@@ -29,7 +29,8 @@ npx shadcn add kaungu/Wright/dropdown-menu
 | Variant destructive: content-negative, highlight Menu/destructive-highlight | `variant="destructive"`, `bg-(--menu-destructive-highlight)` |
 | Shortcut: 4. Paragraph/X Small, content-secondary | `DropdownMenuShortcut` (`text-paragraph-xs text-muted-foreground`) |
 | Submenu chevron | `DropdownMenuSubTrigger` |
-| Menu.CheckboxItem: 32 tall, padding 6 / 8, gap 8, 4. Paragraph/Small, 16px indicator first | `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` |
+| Menu.CheckboxItem: 32 tall, padding 6 / 8, gap 8, 4. Paragraph/Small, 16px check first | `DropdownMenuCheckboxItem` |
+| Menu.RadioItem (`2467:1871`): as the checkbox item, with an 8px content-primary dot | `DropdownMenuRadioGroup`, `DropdownMenuRadioItem` |
 | Menu.GroupLabel: padding 6 / 8, 3. Label/Small | `DropdownMenuLabel` |
 | Menu.Separator: 1px border-opaque, 4 above and below | `DropdownMenuSeparator` |
 | State disabled: 50% | `disabled` |

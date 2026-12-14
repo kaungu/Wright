@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 37 of shadcn's 66 components are designed in Wright (Card, Dialog and Accordion added 9 Dec, kit v0.19.0). 29 have no Wright design yet, and 27 of those need one. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Collapsible, Comment, Dialog, Drawer, Dropdown Menu, Empty, Featured icon, Field, Hover Card, Input, Input Group, Item, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Collapsible, Combobox, Command, Comment, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Featured icon, Field, Hover Card, Input, Input Group, Item, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (37)
 
@@ -80,9 +80,9 @@ Grouped by priority for a general-purpose design system.
 | Table | Designed in Figma v0.20.0 (Tables page). **in registry** |
 | Toast (Sonner) | shadcn's Base docs list Base UI Toast; designed in Figma v0.20.0 (Toasts page). **in registry** |
 | Empty | Designed in Figma v0.21.0 (Empty states page). **in registry** |
-| Context Menu | Reuses the Menu parts; designed in Figma v0.21.0 (Context menus page) |
-| Combobox | Base UI has a native Combobox; designed in Figma v0.21.0 (Comboboxes page) |
-| Command | Designed in Figma v0.20.0 (Commands page) |
+| Context Menu | Reuses the Menu parts; designed in Figma v0.21.0 (Context menus page). **in registry** |
+| Combobox | Base UI has a native Combobox; designed in Figma v0.21.0 (Comboboxes page). **in registry** |
+| Command | Designed in Figma v0.20.0 (Commands page). **in registry** |
 | Item | Designed in Figma v0.21.0 (Items page); Item Group Size added v0.22.0. **in registry** |
 
 **P2: common**
