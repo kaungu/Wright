@@ -1210,6 +1210,26 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "shadcn's Drawer (Base UI, vega) in the kit's look: the background-overlay scrim, a background-elevated panel from any edge with radius-xl and a border on that edge, header, body and footer 16 apart, and a swipe handle that is on by default and only shows on touch screens.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
@@ -1784,6 +1804,24 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "shadcn's Table (vega) in the kit's look: border-opaque lines, Paragraph/Small cells, Label/Small heads, background-secondary hover and footer, background-tertiary selected rows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/table/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table.tsx"
+        }
+      ]
+    },
+    {
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
@@ -1827,6 +1865,28 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "shadcn's Toast (Base UI, vega) in the kit's look: background-elevated cards with radius-2xl, Shadow/LG and a border, Label/Small titles, Paragraph/Small descriptions, an icon per type, an outline action and a ghost close button, stacked bottom right.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -1850,7 +1910,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "shadcn's Sheet (Base UI, vega) with Wright text styles: a drawer from any edge. Not in the Figma kit yet; it ships for the Sidebar's mobile drawer.",
+      "description": "shadcn's Sheet (Base UI, vega) in the kit's look: the background-overlay scrim, a background-elevated panel from any edge with Shadow/LG and a border on its inner edge, a Label/Small title, Paragraph/Small description and Wright's ghost close Button.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
