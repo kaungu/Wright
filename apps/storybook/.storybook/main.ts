@@ -41,6 +41,7 @@ const config: StorybookConfig = {
           "@base-ui/react",
           "class-variance-authority",
           "clsx",
+          "cmdk",
           "lucide-react",
           "recharts",
           "tailwind-merge",

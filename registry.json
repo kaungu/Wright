@@ -1164,6 +1164,51 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "shadcn's Combobox (Base UI, vega) with Wright tokens: the Wright Input Group with a 24 ghost trigger, a solid background-elevated popup with a border and Shadow/MD, 32px Label/Small items, group labels, an empty state, and 24px chips for multiple selection.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/base/combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "shadcn's Command (cmdk, vega) with Wright tokens: a 32px search field on border-secondary at 30%, 32px Label/Small items with a background-tertiary selection, Label/X Small group headings, shortcuts, edge-to-edge separators, and a Command Dialog on the Wright Dialog.",
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/dialog",
+        "kaungu/Wright/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/base/command/command.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command.tsx"
+        }
+      ]
+    },
+    {
       "name": "comment",
       "type": "registry:ui",
       "title": "Comment",
@@ -1184,6 +1229,27 @@
           "path": "registry/wright/comment/comment.tsx",
           "type": "registry:ui",
           "target": "components/ui/comment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "shadcn's Context Menu (Base UI, vega) rebuilt to the kit's Menu parts, like the Dropdown Menu: a solid background-elevated menu with a border and Shadow/MD, 40px items in Label/Small, checkbox items with the check and radio items with a dot before the label, group labels, separators, shortcuts and submenus.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu.tsx"
         }
       ]
     },
@@ -1213,7 +1279,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "shadcn's Dropdown Menu (Base UI, vega) rebuilt to the kit's Menu parts: a solid background-elevated menu with a border and Shadow/MD, 40px items in Label/Small, checkbox and radio items with the check before the label, group labels, separators and shortcuts.",
+      "description": "shadcn's Dropdown Menu (Base UI, vega) rebuilt to the kit's Menu parts: a solid background-elevated menu with a border and Shadow/MD, 40px items in Label/Small, checkbox items with the check and radio items with a dot before the label, group labels, separators and shortcuts.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"

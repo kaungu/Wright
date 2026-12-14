@@ -75,7 +75,7 @@ const meta = {
     design: { type: "figma", url: figmaUrl("119:69") },
     docs: {
       description: {
-        component: `The Menu from the Figma kit (Menus page: Menu.Popup 119:69, Menu.Item 119:44, Menu.CheckboxItem 119:64, Menu.GroupLabel 119:65, Menu.Separator 119:67) as shadcn's Base UI Dropdown Menu with Wright tokens. Items are 40 tall (padding 12, gap 12, 3. Label/Small); checkbox and radio items are 32 tall with 4. Paragraph/Small, as in Figma. Install with \`npx shadcn add kaungu/Wright/dropdown-menu\`. [Open in Figma](${figmaUrl("119:69")})\n\nMenus open in a layer above the page, so check them with the Theme switch on **Light** or **Dark**. Hover an item to see the highlight.`,
+        component: `The Menu from the Figma kit (Menus page: Menu.Popup 119:69, Menu.Item 119:44, Menu.CheckboxItem 119:64, Menu.RadioItem 2467:1871, Menu.GroupLabel 119:65, Menu.Separator 119:67) as shadcn's Base UI Dropdown Menu with Wright tokens. Items are 40 tall (padding 12, gap 12, 3. Label/Small); checkbox and radio items are 32 tall with 4. Paragraph/Small, the check or the radio dot before the label, as in Figma. Install with \`npx shadcn add kaungu/Wright/dropdown-menu\`. [Open in Figma](${figmaUrl("119:69")})\n\nMenus open in a layer above the page, so check them with the Theme switch on **Light** or **Dark**. Hover an item to see the highlight.`,
       },
     },
   },
