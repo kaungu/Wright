@@ -1,0 +1,176 @@
+import { UserIcon } from "lucide-react"
+
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import AvatarOverview from "~/demos/avatar/overview"
+import AvatarTypes from "~/demos/avatar/types"
+import AvatarSizes from "~/demos/avatar/sizes"
+import AvatarGroupDemo from "~/demos/avatar/group"
+import AvatarStatus from "~/demos/avatar/status"
+
+export const metadata = { title: "Avatar", description: "A person or team, as a photo, initials or an icon." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Avatar"
+  status="Alpha"
+  description="An avatar stands for a person or a team: a photo when there is one, their initials when there isn't, and an icon when there's no name either. A badge can add their status."
+  aliases="Profile picture, user image, persona"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=102-41" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/avatar/avatar.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/avatar" },
+  ]}
+/>
+
+<Preview file="avatar/overview">
+  <AvatarOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Always something", description: "An avatar never shows a broken image. While a photo loads, or if it fails, the initials or an icon stand in." },
+    { title: "A face next to a name", description: "Avatars help people recognise each other. Pair them with the name; on their own they're a guessing game." },
+    { title: "Quiet by default", description: "Fallbacks use background-tertiary, so a list of avatars doesn't shout. The photos bring the colour." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "A circle at one of four sizes, 28 to 56." },
+    { name: "Image or fallback", description: "The photo, or initials or an icon in content-secondary on background-tertiary." },
+    { name: "Badge", description: "A status dot, bottom right, in the Intent colour with a 2px background-primary ring.", optional: true },
+  ]}
+>
+  <Pin n={1} side="left">
+    <Avatar size="lg">
+      <AvatarFallback>
+        <Pin n={2}><span>RK</span></Pin>
+      </AvatarFallback>
+      <Pin n={3} side="right" className="absolute right-0 bottom-0 z-10">
+        <AvatarBadge data-intent="success" className="static" />
+      </Pin>
+    </Avatar>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use an avatar for | Use something else for |
+|---|---|
+| People and teams: comments, assignees, account menus, presence | Companies, apps and files: use their logo or a [Featured icon](/components/featured-icon/) |
+| A stack of collaborators on a document or project | Decoration with no person behind it |
+
+<Guidelines>
+  <Do caption="Pair the avatar with the person's name.">
+    <div className="flex items-center gap-3">
+      <Avatar><AvatarImage src="/demo/mesh-3.svg" alt="" /><AvatarFallback>KM</AvatarFallback></Avatar>
+      <span className="text-label-sm">Kofi Mensah</span>
+    </div>
+  </Do>
+  <Dont caption="Don't use initials in a bright colour per person; it turns a list into confetti.">
+    <div className="flex gap-2">
+      <span className="grid size-9 place-items-center rounded-full bg-[#F43F5E] text-paragraph-sm text-white">KM</span>
+      <span className="grid size-9 place-items-center rounded-full bg-[#22C55E] text-paragraph-sm text-white">AW</span>
+      <span className="grid size-9 place-items-center rounded-full bg-[#F59E0B] text-paragraph-sm text-white">JO</span>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Types
+
+<Preview file="avatar/types">
+  <AvatarTypes />
+</Preview>
+
+<SpecTable head={["Example", "Type", "When it shows"]}>
+  <SpecRow name="Image" example={<Avatar><AvatarImage src="/demo/mesh-2.svg" alt="" /><AvatarFallback>JO</AvatarFallback></Avatar>}>
+    The person uploaded a photo. Always give a fallback too: it shows while the image loads and if it fails.
+  </SpecRow>
+  <SpecRow name="Initials" example={<Avatar><AvatarFallback>JO</AvatarFallback></Avatar>}>
+    No photo, but a name. Use one or two letters: first and last initial.
+  </SpecRow>
+  <SpecRow name="Icon" example={<Avatar><AvatarFallback><UserIcon /></AvatarFallback></Avatar>}>
+    No photo and no name, such as an invited email address or a deleted account.
+  </SpecRow>
+</SpecTable>
+
+The kit's **mesh** type is a generated placeholder artwork, like the images on this page. In code it's just an image: pass it as `AvatarImage`.
+
+## Sizes
+
+<Preview file="avatar/sizes">
+  <AvatarSizes />
+</Preview>
+
+| Size | Diameter | Initials | Badge | Use for |
+|---|---|---|---|---|
+| `xs` | 28 | Label/X Small | 8 | Dense tables, chips, inline mentions |
+| `sm` (default) | 36 | Paragraph/Small | 10 | Lists, comments, menus |
+| `md` | 48 | Paragraph/Medium | 12 | Cards and profile headers |
+| `lg` | 56 | Paragraph/Large | 14 | Profile pages and account settings |
+
+Match the avatar to the text next to it: `xs` with Label/X Small, `sm` with a one-line name, `md` with a name and a second line.
+
+## Status
+
+The badge's colour comes from Intent, as on [Badge](/components/badge/). Use it for presence, and keep the meaning the same across the product.
+
+<Preview file="avatar/status">
+  <AvatarStatus />
+</Preview>
+
+## Groups
+
+Stack avatars to show who's involved. They overlap by 8 with a 2px background-primary ring so each edge stays clear. Show up to four or five, then a count.
+
+<Preview file="avatar/group">
+  <AvatarGroupDemo />
+</Preview>
+
+## Content
+
+- Initials come from the person's name: the first letter of the first and last name, uppercase. Use one letter for a single name.
+- The image's `alt` is the person's name. If the name is already next to it, use `alt=""` so it isn't read twice.
+
+## Accessibility
+
+- Base UI shows the fallback until the image has loaded, so there's never a broken-image icon.
+- A status badge carries meaning: give it an `aria-label` (“Online”), or say the status in text next to the avatar. Don't rely on its colour alone.
+- In a group, label the count (“3 more people”) or put the full list in a [Tooltip](/components/tooltip/) or [Hover card](/components/hover-card/).
+
+## Installation
+
+<InstallCommand item="avatar" />
+
+```tsx
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+<Avatar size="md">
+  <AvatarImage src="/amani.jpg" alt="Amani Wanjiru" />
+  <AvatarFallback>AW</AvatarFallback>
+  <AvatarBadge data-intent="success" />
+</Avatar>
+```
+
+## API reference
+
+Avatar is Base UI's [Avatar](https://base-ui.com/react/components/avatar) at the kit's sizes.
+
+<PropsTable
+  rows={[
+    { prop: "size (Avatar)", type: '"xs" | "sm" | "md" | "lg"', default: '"sm"', description: "28, 36, 48 or 56. \"default\" is sm." },
+    { prop: "src, alt (AvatarImage)", type: "string", description: "The photo and its alternative text." },
+    { prop: "delay (AvatarFallback)", type: "number", description: "Wait this many ms before showing the fallback, to avoid a flash on fast loads." },
+    { prop: "data-intent (AvatarBadge)", type: '"success" | "warning" | "danger" | "neutral" | "brand"', description: "The badge colour." },
+  ]}
+/>
+
+`AvatarGroup` stacks its children; `AvatarGroupCount` is the “+3” circle and follows the group's size.
+
+## Related
+
+<Related slugs={["badge", "hover-card", "comment", "featured-icon"]} />

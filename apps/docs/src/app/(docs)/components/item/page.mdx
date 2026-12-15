@@ -1,0 +1,181 @@
+import { InboxIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
+import ItemOverview from "~/demos/item/overview"
+import ItemVariants from "~/demos/item/variants"
+import ItemSizes from "~/demos/item/sizes"
+import ItemGroupDemo from "~/demos/item/group"
+
+export const metadata = { title: "Item", description: "A row of content with media, a title and actions." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Item"
+  status="Alpha"
+  description="An item is a single row of content: optional media on the left, a title and description, and actions on the right. Stack items into lists of settings, people, files or results."
+  aliases="List item, row, cell"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2470-2049" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/item/item.tsx" },
+  ]}
+/>
+
+<Preview file="item/overview">
+  <ItemOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "One thing per row", description: "An item is about one person, file or setting. The title names it; everything else supports that name." },
+    { title: "Read left to right", description: "Media to recognise it, text to understand it, actions to do something with it. Keep that order." },
+    { title: "Lists, not layouts", description: "Items are for repeating rows. For a one-off block of content, use a Card." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "radius-md. Padding and gap 16, 12 or 12 × 8 by size; an outline or muted fill by variant." },
+    { name: "Media", description: "A 16 icon, or a 40 / 32 / 24 image with radius-sm. Drops 2 to line up with the title when there's a description.", optional: true },
+    { name: "Title", description: "Label/Small in content-primary." },
+    { name: "Description", description: "Paragraph/Small (X Small at xs) in content-secondary, 4 under the title.", optional: true },
+    { name: "Actions", description: "Buttons, a switch or a chevron, 8 apart.", optional: true },
+  ]}
+>
+  <Pin n={1} side="left">
+    <Item variant="outline" className="w-96">
+      <Pin n={2}><ItemMedia variant="icon"><InboxIcon /></ItemMedia></Pin>
+      <ItemContent>
+        <Pin n={3} className="w-fit"><ItemTitle>Weekly digest</ItemTitle></Pin>
+        <Pin n={4} side="bottom" className="w-fit"><ItemDescription>Every Monday at 9 AM.</ItemDescription></Pin>
+      </ItemContent>
+      <Pin n={5} side="right"><ItemActions><Button variant="outline" size="sm">Edit</Button></ItemActions></Pin>
+    </Item>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use an item for | Use something else for |
+|---|---|
+| Lists of settings, people, files, notifications or search results | Tabular data with columns to compare: use a [Table](/components/table/) |
+| A clickable row that leads somewhere | A self-contained block with its own header and footer: use a [Card](/components/card/) |
+| Rows inside a card, sheet or popover | Menu commands: use a [Dropdown menu](/components/dropdown-menu/) |
+
+<Guidelines>
+  <Do caption="Put one primary action on the right, or a chevron for the whole row.">
+    <Item variant="outline" size="sm" className="w-64">
+      <ItemContent><ItemTitle>Billing</ItemTitle></ItemContent>
+      <ItemActions><Button variant="outline" size="xs">Manage</Button></ItemActions>
+    </Item>
+  </Do>
+  <Dont caption="Don't crowd a row with actions; move extras into a menu.">
+    <Item variant="outline" size="sm" className="w-64">
+      <ItemContent><ItemTitle>Billing</ItemTitle></ItemContent>
+      <ItemActions><Button variant="outline" size="xs">Edit</Button><Button variant="outline" size="xs">Copy</Button><Button variant="outline" size="xs">Delete</Button></ItemActions>
+    </Item>
+  </Dont>
+</Guidelines>
+
+## Variants
+
+<Preview file="item/variants">
+  <ItemVariants />
+</Preview>
+
+| Variant | Use for |
+|---|---|
+| `default` | Rows inside something that already has an edge: a card, a sheet, a bordered list |
+| `outline` | Rows that stand alone on the page |
+| `muted` | Secondary rows, or rows grouped on a plain background |
+
+The outline is drawn inside the edge, so all three variants are the same size and can be swapped without the layout moving.
+
+## Sizes
+
+<Preview file="item/sizes">
+  <ItemSizes />
+</Preview>
+
+| Size | Padding | Gap | Image | Use for |
+|---|---|---|---|---|
+| `default` | 16 | 16 | 40 | Settings and content lists |
+| `sm` | 12 | 12 | 32 | People lists, popovers, sidebars |
+| `xs` | 12 × 8 | 8 | 24 | Dense lists and menus |
+
+Spacing follows the 4 grid (shadcn uses 14 and 10).
+
+## Groups
+
+`ItemGroup` stacks items and spaces them to match their size: 16, 12 or 8 apart. Use `ItemSeparator` between rows when they share one container.
+
+<Preview file="item/group">
+  <ItemGroupDemo />
+</Preview>
+
+## Item content
+
+- **Media.** `variant="icon"` for a 16 glyph, `variant="image"` for a thumbnail, or no variant for an [Avatar](/components/avatar/).
+- **Header and footer.** `ItemHeader` and `ItemFooter` span the full width above or below the row, for a label or a meta line.
+- **As a link.** Pass `render={<a href="…" />}` and the whole row becomes the link, with background-tertiary on hover.
+
+## Behaviour
+
+- Items fill their container's width; the content shrinks and wraps, actions keep their size.
+- Long titles wrap. If a list must stay one line per row, add `truncate` to the title and show the full text in a [Tooltip](/components/tooltip/).
+
+## Content
+
+- Titles are nouns or short statements: “Two-factor authentication”, not “Click here to set up two-factor authentication”.
+- Descriptions add one line of detail or status.
+
+## Accessibility
+
+- A list of items should be a list: render the group as `<ul>` with `role="list"` and each item as an `<li>`, via `render`.
+- A row that's a link has one accessible name, its title. Don't nest other buttons inside a link row.
+- Focus shows the Wright ring on the whole row.
+
+## Installation
+
+<InstallCommand item="item" />
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/item"
+
+<Item variant="outline">
+  <ItemMedia variant="icon"><InboxIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>Weekly digest</ItemTitle>
+    <ItemDescription>Every Monday at 9 AM.</ItemDescription>
+  </ItemContent>
+  <ItemActions><Button variant="outline" size="sm">Edit</Button></ItemActions>
+</Item>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "variant (Item)", type: '"default" | "outline" | "muted"', default: '"default"', description: "Edge or fill." },
+    { prop: "size (Item)", type: '"default" | "sm" | "xs"', default: '"default"', description: "16, 12 or 12 × 8 padding." },
+    { prop: "render (Item)", type: "ReactElement", description: "Render as a link or a list item." },
+    { prop: "variant (ItemMedia)", type: '"default" | "icon" | "image"', default: '"default"', description: "Sizes the media." },
+  ]}
+/>
+
+`ItemGroup`, `ItemSeparator`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemHeader` and `ItemFooter` take the props of their elements.
+
+## Related
+
+<Related slugs={["card", "avatar", "table", "separator"]} />

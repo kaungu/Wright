@@ -1,0 +1,175 @@
+import { Button } from "@/components/ui/button"
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import CardOverview from "~/demos/card/overview"
+import CardSizes from "~/demos/card/sizes"
+import CardMedia from "~/demos/card/media"
+import CardStat from "~/demos/card/stat"
+
+export const metadata = { title: "Card", description: "A container for one subject, with a header, content and actions." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Card"
+  status="Alpha"
+  description="A card groups everything about one subject in a raised container: a title and description, its content, and the actions that go with it."
+  aliases="Panel, tile, container, surface"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2424-2409" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/card/card.tsx" },
+  ]}
+/>
+
+<Preview file="card/overview">
+  <CardOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "One subject", description: "Everything in a card belongs together. If a card has two titles, it's two cards." },
+    { title: "Earn the border", description: "Cards add an edge and a shadow. Use them to separate things that sit side by side, not to wrap every section of a page." },
+    { title: "Actions at the end", description: "The footer holds what you can do with the card, so people read first and act second." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "background-elevated, radius-xl, Shadow/XS, a 1px border-opaque line drawn inside the edge." },
+    { name: "Title", description: "Label/Medium (Label/Small at Small), content-primary." },
+    { name: "Description", description: "Paragraph/Small, content-secondary, 4 under the title.", optional: true },
+    { name: "Action", description: "A slot at the top right of the header, such as a link or a menu.", optional: true },
+    { name: "Content", description: "Anything. Side padding matches the card's spacing." },
+    { name: "Footer", description: "Actions, 8 apart.", optional: true },
+  ]}
+>
+  <Pin n={1} side="left">
+    <Card className="w-80 overflow-visible">
+      <CardHeader>
+        <Pin n={2} className="w-fit"><CardTitle>Team plan</CardTitle></Pin>
+        <Pin n={3} side="left" className="w-fit"><CardDescription>Billed monthly</CardDescription></Pin>
+        <CardAction><Pin n={4} side="right"><Button variant="link" size="sm">Change</Button></Pin></CardAction>
+      </CardHeader>
+      <CardContent>
+        <Pin n={5} side="right" className="w-full"><div className="h-12 w-full rounded-md bg-muted" /></Pin>
+      </CardContent>
+      <CardFooter>
+        <Pin n={6} side="bottom"><Button size="sm">Upgrade</Button></Pin>
+      </CardFooter>
+    </Card>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a card for | Use something else for |
+|---|---|
+| A grid or row of things of the same kind: products, reports, metrics | A row in a list: use an [Item](/components/item/) |
+| A self-contained form or task on its own page | Separating sections of one form: use a [Field](/components/field/) set or a [Separator](/components/separator/) |
+| A summary that links to more detail | Content that interrupts: use a [Dialog](/components/dialog/) |
+
+<Guidelines>
+  <Do caption="Use cards for peers that sit side by side.">
+    <div className="grid w-60 grid-cols-2 gap-2">
+      <Card size="sm"><CardHeader><CardTitle>Basic</CardTitle><CardDescription>Free</CardDescription></CardHeader></Card>
+      <Card size="sm"><CardHeader><CardTitle>Team</CardTitle><CardDescription>$12</CardDescription></CardHeader></Card>
+    </div>
+  </Do>
+  <Dont caption="Don't nest cards; the edges stack up and nothing reads as the container.">
+    <Card size="sm" className="w-60">
+      <CardContent>
+        <Card size="sm"><CardContent><Card size="sm"><CardContent><div className="h-6" /></CardContent></Card></CardContent></Card>
+      </CardContent>
+    </Card>
+  </Dont>
+</Guidelines>
+
+## Sizes
+
+<Preview file="card/sizes">
+  <CardSizes />
+</Preview>
+
+| Size | Spacing | Title | Use for |
+|---|---|---|---|
+| `default` | 24 | Label/Medium | Forms, settings panels, content cards |
+| `sm` | 16 | Label/Small | Dashboards, metric tiles, dense grids |
+
+The spacing sets the padding at the top and bottom, the side padding of every part, and the gap between parts, so a card stays even however it's built.
+
+## Media
+
+An image as the card's first child sits flush with the top and takes the card's top corners. Use it for content cards: articles, videos, products.
+
+<Preview file="card/media">
+  <CardMedia />
+</Preview>
+
+## Metrics
+
+A small card with the label as the description, the number as the title and a trend badge in the action slot is the dashboard tile. Keep numbers in tabular figures so a row of them lines up.
+
+<Preview file="card/stat">
+  <CardStat />
+</Preview>
+
+## Behaviour
+
+- Cards size to their content. In a grid, let the grid set the width and keep the heights equal with `h-full` on each card.
+- A whole card can be a link. Make the title the link and stretch its hit area, rather than wrapping the card in `<a>`, so the actions inside stay separate.
+- The border is drawn inside the edge, like Figma's inside stroke, so it takes no space and every card is the size you set.
+
+## Content
+
+- Titles name the subject in a few words. Descriptions add one line of context.
+- Put the main action last in the footer, after a secondary one.
+
+## Accessibility
+
+- A card is a `<div>`. When cards form a list, wrap them in a `<ul>` and `<li>`s, or give the grid `role="list"`.
+- If the title is a heading in the page outline, put an `<h3>` (or the right level) inside `CardTitle`.
+
+## Installation
+
+<InstallCommand item="card" />
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+<Card>
+  <CardHeader>
+    <CardTitle>Team plan</CardTitle>
+    <CardDescription>Billed monthly</CardDescription>
+    <CardAction><Button variant="link">Change</Button></CardAction>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter><Button>Upgrade</Button></CardFooter>
+</Card>
+```
+
+## API reference
+
+Every part is a `<div>` and takes its props.
+
+<PropsTable
+  rows={[
+    { prop: "size (Card)", type: '"default" | "sm"', default: '"default"', description: "24 or 16 spacing." },
+    { prop: "CardHeader", type: "div", description: "Title, description and action, 4 apart." },
+    { prop: "CardAction", type: "div", description: "Sits top right in the header." },
+    { prop: "CardContent / CardFooter", type: "div", description: "Body and actions, padded to the card's spacing." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["item", "dialog", "separator", "aspect-ratio"]} />

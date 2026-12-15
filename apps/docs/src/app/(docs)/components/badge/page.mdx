@@ -1,0 +1,180 @@
+import { ArrowUpRightIcon, CheckIcon } from "lucide-react"
+
+import { Badge, BadgeDot } from "@/components/ui/badge"
+import BadgeOverview from "~/demos/badge/overview"
+import BadgeVariants from "~/demos/badge/variants"
+import BadgeSizes from "~/demos/badge/sizes"
+import BadgeInContext from "~/demos/badge/in-context"
+
+export const metadata = { title: "Badge", description: "A short label for a status, a count or a category." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Badge"
+  status="Alpha"
+  description="A badge is a small pill that labels something with a status, a category or a count. Its colour comes from Intent, so the same badge reads as success, warning or danger wherever it's used."
+  aliases="Tag, pill, chip, status label, lozenge"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=95-14" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/badge/badge.tsx" },
+  ]}
+/>
+
+<Preview file="badge/overview">
+  <BadgeOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Colour means something", description: "Intent colours carry status: success, warning, danger. Use them for that, and neutral for everything else." },
+    { title: "Glanceable", description: "One or two words. A badge is read in passing, in a table cell or next to a title, never studied." },
+    { title: "Not a button", description: "A badge labels. If it does something when clicked, it's a Button or a Toggle." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "A fully round pill with a 1px border, 22 to 32 tall." },
+    { name: "Dot or icon", description: "A 6 or 8 dot, or a 12 to 20 icon, before (or an icon after) the label.", optional: true },
+    { name: "Label", description: "Label/X Small to Label/Large, matching the size." },
+  ]}
+>
+  <Pin n={1} side="left">
+    <Badge size="lg" data-intent="success" className="overflow-visible">
+      <Pin n={2} side="bottom"><CheckIcon className="size-5" /></Pin>
+      <Pin n={3}><span>Approved</span></Pin>
+    </Badge>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a badge for | Use something else for |
+|---|---|
+| The status of a row or object: Paid, Pending, Live | A message about the whole page: use an [Alert](/components/alert/) |
+| A category or a short tag: Beta, Pro, Design | A removable chip in a field: use a [Combobox](/components/combobox/) with chips |
+| A count next to a label | An action: use a [Button](/components/button/) |
+
+<Guidelines>
+  <Do caption="Keep it to one or two words.">
+    <Badge data-intent="warning"><BadgeDot />Pending</Badge>
+  </Do>
+  <Dont caption="Don't write a sentence in a badge.">
+    <Badge data-intent="warning"><BadgeDot />Waiting for the finance team to approve this</Badge>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Use neutral for categories that have no status.">
+    <div className="flex gap-2"><Badge>Design</Badge><Badge>Research</Badge></div>
+  </Do>
+  <Dont caption="Don't colour categories with status colours; red reads as a problem.">
+    <div className="flex gap-2"><Badge data-intent="danger">Design</Badge><Badge data-intent="success">Research</Badge></div>
+  </Dont>
+</Guidelines>
+
+## Variants and intent
+
+The look is the variant; the colour is the Intent. Set `data-intent` on the badge, or on a parent to colour every badge inside it.
+
+<Preview file="badge/variants">
+  <BadgeVariants />
+</Preview>
+
+| Variant | Use for |
+|---|---|
+| `subtle` (default) | Most badges. A light fill that sits quietly in tables and lists |
+| `solid` | The one status that has to stand out, like “Live” or “New” |
+| `outline` | Badges on coloured or busy backgrounds, and tags in dense lists |
+
+| Intent | Means |
+|---|---|
+| `neutral` (default) | No status: categories, tags, Draft |
+| `brand` | Product labels: Beta, New, Pro. Follows the brand colour |
+| `success` | Done, paid, healthy, online |
+| `warning` | Waiting, at risk, needs attention soon |
+| `danger` | Failed, overdue, blocked |
+
+shadcn's variant names still work: `default` is solid, `secondary` is subtle and `destructive` is subtle with the danger intent.
+
+## Sizes
+
+<Preview file="badge/sizes">
+  <BadgeSizes />
+</Preview>
+
+| Size | Height | Text | Icon | Use for |
+|---|---|---|---|---|
+| `xs` (default) | 22 | Label/X Small | 12 | Table cells, lists, next to body text |
+| `sm` | 24 | Label/Small | 14 | Next to Label/Small titles |
+| `md` | 28 | Label/Medium | 16 | Card headers |
+| `lg` | 32 | Label/Large | 20 | Page headers and hero labels |
+
+## Dots and icons
+
+`BadgeDot` adds a status dot in the intent's colour; give it its own `data-intent` for a different colour, such as a red Live dot on a neutral badge. An icon before the label reinforces a status (a check for Paid); one after it shows a badge that is a link.
+
+<SpecTable head={["Example", "Content", "Use for"]}>
+  <SpecRow name="Dot" example={<Badge data-intent="success"><BadgeDot />Online</Badge>}>
+    Live states that change: online, running, syncing.
+  </SpecRow>
+  <SpecRow name="Icon start" example={<Badge data-intent="success"><CheckIcon />Paid</Badge>}>
+    A status that should read without colour, for colour-blind users.
+  </SpecRow>
+  <SpecRow name="Icon end" example={<Badge render={<a href="#dots-and-icons" />}>Changelog<ArrowUpRightIcon /></Badge>}>
+    A badge that's a link, made with `render`.
+  </SpecRow>
+</SpecTable>
+
+## In context
+
+Badges line up best in their own column, at the end of a row, so status reads straight down a list.
+
+<Preview file="badge/in-context">
+  <BadgeInContext />
+</Preview>
+
+## Content
+
+- Use sentence case and one or two words: “In review”, not “IN REVIEW”.
+- Use the same word for the same status everywhere. Pick “Paid” or “Settled”, not both.
+- Don't truncate. If the word doesn't fit, it's too long for a badge.
+
+## Accessibility
+
+- Colour alone doesn't carry meaning for everyone. The label says the status; add an icon where the colour is the main signal.
+- A badge is a `<span>` with no role. If it updates live (a count, a status), announce changes with an `aria-live` region nearby.
+
+## Installation
+
+<InstallCommand item="badge" />
+
+```tsx
+import { Badge, BadgeDot } from "@/components/ui/badge"
+
+<Badge variant="subtle" data-intent="warning">
+  <BadgeDot />
+  Pending
+</Badge>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"subtle" | "solid" | "outline"', default: '"subtle"', description: "The look. shadcn's default, secondary and destructive also work." },
+    { prop: "size", type: '"xs" | "sm" | "md" | "lg"', default: '"xs"', description: "22, 24, 28 or 32 tall." },
+    { prop: "data-intent", type: '"neutral" | "brand" | "success" | "warning" | "danger"', default: '"neutral"', description: "The colour. Can be set on a parent." },
+    { prop: "render", type: "ReactElement", description: "Render as another element, such as a link." },
+  ]}
+/>
+
+`BadgeDot` takes `<span>` props and its own `data-intent`.
+
+## Related
+
+<Related slugs={["avatar", "alert", "item", "table"]} />
