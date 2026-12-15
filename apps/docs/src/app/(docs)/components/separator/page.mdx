@@ -1,0 +1,126 @@
+import { Separator } from "@/components/ui/separator"
+import SeparatorOverview from "~/demos/separator/overview"
+import SeparatorList from "~/demos/separator/list"
+
+export const metadata = { title: "Separator", description: "A line between groups of content." }
+
+<PageHeader
+  eyebrow="Layout"
+  title="Separator"
+  status="Alpha"
+  description="Separator draws a thin line between groups of content: sections of a card, rows in a list, links in a footer. It helps people see where one group ends and the next begins when spacing alone isn't enough."
+  aliases="Divider, rule, hairline"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2154-2224" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/separator/separator.tsx" },
+  ]}
+/>
+
+<Preview file="separator/overview">
+  <SeparatorOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Space first", description: "Try spacing before a line. Add a separator when groups sit close together, or when the same layout repeats, like rows in a list." },
+    { title: "Quiet", description: "One pixel in border-opaque. It groups content without competing with it." },
+    { title: "Between, not around", description: "A separator sits between two groups. To wrap content, use a Card or a border on the container." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Line", description: "1px (border-width-sm) in border-opaque. Full width when horizontal, full height of its row when vertical." },
+    { name: "Spacing", description: "Not part of the separator. Set it on the separator (my-4) or with gap on the parent, on the 4-step scale." },
+  ]}
+>
+  <div className="flex w-72 flex-col">
+    <span className="text-label-sm text-foreground">Account</span>
+    <div className="relative">
+      <Separator className="my-4" />
+      <span className="absolute top-1/2 left-2/3 flex size-0"><Pin n={1} side="top"><span /></Pin></span>
+      <span className="absolute inset-0 bg-foreground/5" />
+      <span className="absolute top-1/2 right-0 flex size-0"><Pin n={2} side="right"><span /></Pin></span>
+    </div>
+    <span className="text-label-sm text-foreground">Billing</span>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a separator for | Use something else for |
+|---|---|
+| Rows in a list or a settings panel | Grouping a whole block of content: use a [Card](/components/card/) |
+| Sections inside a card, popover or menu | Separating two items with plenty of space between them: spacing alone |
+| Short inline items like footer links or metadata | Splitting a page into resizable regions: use [Resizable](/components/resizable/) |
+
+<Preview file="separator/list">
+  <SeparatorList />
+</Preview>
+
+<Guidelines>
+  <Do caption="Use one separator between groups, with even space either side.">
+    <div className="flex w-48 flex-col gap-3">
+      <span className="text-label-sm text-foreground">Profile</span>
+      <Separator />
+      <span className="text-label-sm text-foreground">Notifications</span>
+    </div>
+  </Do>
+  <Dont caption="Don't stack separators under every line; it turns the content into a table.">
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-label-sm text-foreground">Profile</span>
+      <Separator />
+      <span className="text-paragraph-sm text-muted-foreground">Name</span>
+      <Separator />
+      <span className="text-paragraph-sm text-muted-foreground">Email</span>
+      <Separator />
+    </div>
+  </Dont>
+</Guidelines>
+
+## Orientation
+
+| Orientation | Looks like | Use for |
+|---|---|---|
+| `horizontal` | A full-width line | Between stacked sections and list rows |
+| `vertical` | A line as tall as its row | Between items in a row: links, metadata, toolbar groups |
+
+A vertical separator stretches to its row's height (`self-stretch`), so give the row a height (`h-5`) or let its items set it.
+
+## Behaviour
+
+- **Ends.** Don't put a separator before the first group or after the last. The edge of the container already ends the content.
+- **Inside menus.** Menus have their own separator part (`DropdownMenuSeparator`, `CommandSeparator`) with the right spacing; it uses the same line.
+
+## Accessibility
+
+- Base UI renders `role="separator"` with `aria-orientation`, so screen readers announce a boundary between groups.
+- When the line is purely decorative, for example under a heading that already starts a section, pass `role="none"` so it isn't announced.
+
+## Installation
+
+<InstallCommand item="separator" />
+
+```tsx
+import { Separator } from "@/components/ui/separator"
+
+<Separator className="my-4" />
+<Separator orientation="vertical" />
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Draws a full-width line or a full-height line." },
+    { prop: "className", type: "string", description: "Spacing (my-4, mx-2) and size overrides." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["card", "item", "dropdown-menu", "resizable"]} />

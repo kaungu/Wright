@@ -1,0 +1,135 @@
+import { ScrollArea } from "@/components/ui/scroll-area"
+import ScrollAreaOverview from "~/demos/scroll-area/overview"
+import ScrollAreaHorizontal from "~/demos/scroll-area/horizontal"
+
+export const metadata = { title: "Scroll area", description: "A scrolling region with Wright scrollbars." }
+
+<PageHeader
+  eyebrow="Layout"
+  title="Scroll area"
+  status="Alpha"
+  description="Scroll area makes one region of a page scroll on its own, with thin Wright scrollbars that look the same in every browser. Use it for lists, panels and rows that are taller or wider than the space they sit in."
+  aliases="Scroll container, scroll view, overflow region"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2202-2442" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/scroll-area/scroll-area.tsx" },
+  ]}
+/>
+
+<Preview file="scroll-area/overview">
+  <ScrollAreaOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "The page scrolls first", description: "Let the page scroll whenever it can. An inner scroll region is for content that must stay inside a fixed frame." },
+    { title: "Show there's more", description: "Cut the last visible row in half, or fade the edge, so people can see the content continues." },
+    { title: "Native underneath", description: "The browser still does the scrolling. Wheel, trackpad, touch and keyboard all work as normal; only the bars are drawn by Wright." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Viewport", description: "The region that scrolls. Takes the 3px focus ring when it has keyboard focus." },
+    { name: "Scrollbar", description: "10 wide (or tall when horizontal), with 1px padding. Shown only when the content overflows." },
+    { name: "Thumb", description: "Fully rounded, border-opaque. Its length shows how much of the content is in view." },
+  ]}
+>
+  <div className="relative">
+    <ScrollArea className="h-40 w-56 rounded-md border border-border">
+      <div className="flex flex-col gap-2 p-4">
+        {Array.from({ length: 12 }, (_, i) => <span key={i} className="text-paragraph-sm text-foreground">Invoice INV-{1040 + i}</span>)}
+      </div>
+    </ScrollArea>
+    <span className="absolute top-1/2 -left-1 flex size-0"><Pin n={1} side="left"><span /></Pin></span>
+    <span className="absolute top-28 right-1 flex size-0"><Pin n={2} side="right"><span /></Pin></span>
+    <span className="absolute top-6 right-1 flex size-0"><Pin n={3} side="right"><span /></Pin></span>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a scroll area for | Use something else for |
+|---|---|
+| A list inside a fixed-height panel, popover or sidebar | A whole page: let the page scroll |
+| A row of cards or images that scrolls sideways | A set of slides people step through: use a [Carousel](/components/carousel/) |
+| Code and logs with long lines | A long table of records: page it with [Pagination](/components/pagination/) |
+
+<Guidelines>
+  <Do caption="Let a row show that it continues past the edge.">
+    <ScrollArea className="w-48 rounded-md border border-border">
+      <div className="flex w-max gap-2 p-2">{[1, 2, 3, 4].map((n) => <img key={n} src={`/demo/mesh-${n}.svg`} alt="" className="h-12 w-16 rounded-sm object-cover" />)}</div>
+    </ScrollArea>
+  </Do>
+  <Dont caption="Don't put a scroll area inside another one that scrolls the same way.">
+    <ScrollArea className="h-24 w-48 rounded-md border border-border">
+      <div className="p-2">
+        <ScrollArea className="h-16 rounded-sm border border-border"><div className="flex flex-col gap-1 p-2">{Array.from({ length: 8 }, (_, i) => <span key={i} className="text-label-xs text-muted-foreground">Row {i + 1}</span>)}</div></ScrollArea>
+        <div className="h-24" />
+      </div>
+    </ScrollArea>
+  </Dont>
+</Guidelines>
+
+## Orientation
+
+Scroll areas scroll vertically by default. For a sideways row, add a horizontal `ScrollBar` and keep the content on one line (`w-max` or `whitespace-nowrap`).
+
+<Preview file="scroll-area/horizontal">
+  <ScrollAreaHorizontal />
+</Preview>
+
+## Behaviour
+
+- **Size.** The scroll area needs a fixed height (or width when horizontal), from a class or its parent. Without one it grows with its content and never scrolls.
+- **Keyboard.** When the content overflows, the viewport joins the tab order; arrow keys, <Kbd>Page Up</Kbd>, <Kbd>Page Down</Kbd>, <Kbd>Home</Kbd> and <Kbd>End</Kbd> scroll it.
+- **Touch.** Phones scroll it with a swipe, as any native region.
+- **Edges.** Base UI sets `data-overflow-y-start` and `data-overflow-y-end` (and x) on the viewport, so you can fade an edge only when there's more to scroll.
+
+## Accessibility
+
+- The scrollbars are drawn for pointer users; screen readers read the content as normal.
+- Give the region a name with `aria-label` when it holds a whole list, so people know what they're scrolling through.
+- The thumb is below 3:1 against the background, as in shadcn. Wheel, touch and keyboard still scroll, so the thumb is never the only way.
+
+## Installation
+
+<InstallCommand item="scroll-area" />
+
+```tsx
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+
+<ScrollArea className="h-72 w-48 rounded-md border">
+  …
+</ScrollArea>
+
+<ScrollArea className="w-96 whitespace-nowrap">
+  <div className="flex w-max gap-4">…</div>
+  <ScrollBar orientation="horizontal" />
+</ScrollArea>
+```
+
+## API reference
+
+<PropsTable
+  intro="ScrollArea"
+  rows={[
+    { prop: "className", type: "string", description: "Set the height or width here; the scroll area fills it." },
+    { prop: "children", type: "ReactNode", description: "The content that scrolls." },
+  ]}
+/>
+
+<PropsTable
+  intro="ScrollBar"
+  rows={[
+    { prop: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "Which way the bar scrolls. ScrollArea adds a vertical one; add a horizontal one yourself." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["carousel", "sidebar", "resizable", "command"]} />

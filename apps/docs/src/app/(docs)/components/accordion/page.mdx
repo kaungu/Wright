@@ -1,0 +1,160 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import AccordionOverview from "~/demos/accordion/overview"
+import AccordionMultiple from "~/demos/accordion/multiple"
+
+export const metadata = { title: "Accordion", description: "Sections that open and close." }
+
+<PageHeader
+  eyebrow="Layout"
+  title="Accordion"
+  status="Alpha"
+  description="Accordion stacks sections under short headings, and each heading opens or closes its section. It lets people scan a long page by topic and open only what they need: FAQs, settings groups, order details."
+  aliases="Expandable sections, disclosure group, FAQ list"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2422-2320" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/accordion/accordion.tsx" },
+  ]}
+/>
+
+<Preview file="accordion/overview">
+  <AccordionOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Headings people can scan", description: "The triggers are the content's table of contents. Someone should find their topic from the headings alone." },
+    { title: "Secondary content only", description: "Hide detail, not the main task. If most people need a section, show it." },
+    { title: "One level", description: "Sections don't nest inside sections. Split deep content into pages instead." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Item", description: "One heading and its panel. Items are split by a 1px border-opaque line, none under the last." },
+    { name: "Trigger", description: "Label/Small in content-primary, 48 tall, underlined on hover. The whole row is the button." },
+    { name: "Chevron", description: "16px, content-secondary, at the end of the row. Points down when closed, up when open." },
+    { name: "Panel", description: "Paragraph/Small with 16 below. Opens and closes with a height animation." },
+  ]}
+>
+  <div className="w-96 pr-10">
+    <Accordion defaultValue={["a"]}>
+      <AccordionItem value="a" className="relative">
+        <span className="absolute top-0 -left-2 flex size-0"><Pin n={1} side="left"><span /></Pin></span>
+        <AccordionTrigger><Pin n={2} side="top"><span>Is Wright free to use?</span></Pin></AccordionTrigger>
+        <AccordionContent>Yes, it's open source under the MIT licence.</AccordionContent>
+        <span className="absolute top-[60px] -left-2 flex size-0"><Pin n={4} side="left"><span /></Pin></span>
+        <span className="absolute top-6 -right-1 flex size-0"><Pin n={3} side="right"><span /></Pin></span>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Do I need the Figma kit?</AccordionTrigger>
+        <AccordionContent>No.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use an accordion for | Use something else for |
+|---|---|
+| FAQs and help content with many short answers | One section that shows or hides: use a [Collapsible](/components/collapsible/) |
+| Groups of settings on a long, narrow page | Views of the same object that people switch between: use [Tabs](/components/tabs/) |
+| Details on a phone where space is tight | Content most people need: show it on the page |
+
+<Guidelines>
+  <Do caption="Write headings as questions or clear topics.">
+    <Accordion className="w-56">
+      <AccordionItem value="a"><AccordionTrigger>How do refunds work?</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem>
+      <AccordionItem value="b"><AccordionTrigger>When do payouts arrive?</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem>
+    </Accordion>
+  </Do>
+  <Dont caption="Don't hide a form's required fields behind headings.">
+    <Accordion className="w-56">
+      <AccordionItem value="a"><AccordionTrigger>Name and email *</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem>
+      <AccordionItem value="b"><AccordionTrigger>Card details *</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem>
+    </Accordion>
+  </Dont>
+</Guidelines>
+
+## Types
+
+<Preview file="accordion/multiple">
+  <AccordionMultiple />
+</Preview>
+
+| Type | Behaviour | Use for |
+|---|---|---|
+| Single (default) | Opening a section closes the open one | FAQs, where people read one answer at a time |
+| `multiple` | Any number of sections stay open | Settings and details people compare side by side |
+
+## States
+
+| State | Looks like |
+|---|---|
+| Closed | Chevron down, panel hidden |
+| Open | Chevron up, panel showing |
+| Hover | Heading underlined 4px below the text |
+| Focus | The 3px focus ring around the row |
+| Disabled | 50% opacity, can't be opened, skipped by the keyboard |
+
+## Behaviour
+
+- **Keyboard.** <Kbd>Tab</Kbd> moves between headings; <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> opens and closes the focused one. Base UI follows the updated ARIA guidance, so arrow keys don't move between headings.
+- **Open at first.** Open the section most people need with `defaultValue`, such as the first FAQ.
+- **Page search.** With `hiddenUntilFound`, the browser's find-in-page (<Kbd>⌘</Kbd> <Kbd>F</Kbd>) searches closed panels and opens the one that matches.
+- **Long panels.** When a panel is long, keep its heading in view or close the others (`single`), so people don't lose their place.
+
+## Content
+
+- Short headings, sentence case, no full stop. Questions end with a question mark.
+- Put the answer first in the panel. Links in panels are underlined.
+
+## Accessibility
+
+- Each heading is a `button` inside a heading element, with `aria-expanded` and `aria-controls`; each panel is a `region` labelled by its heading.
+- Headings render as `h3`, and Wright's `AccordionTrigger` doesn't change the level, so place an accordion under an `h2` section to keep the page outline in order.
+
+## Installation
+
+<InstallCommand item="accordion" />
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+
+<Accordion defaultValue={["refunds"]}>
+  <AccordionItem value="refunds">
+    <AccordionTrigger>How do refunds work?</AccordionTrigger>
+    <AccordionContent>Refunds go back to the original card in 5 to 10 days.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## API reference
+
+<PropsTable
+  intro="Accordion"
+  rows={[
+    { prop: "value", type: "string[]", description: "The open items, controlled." },
+    { prop: "defaultValue", type: "string[]", description: "The items open at first, uncontrolled." },
+    { prop: "onValueChange", type: "(value) => void", description: "Runs when an item opens or closes." },
+    { prop: "multiple", type: "boolean", default: "false", description: "Lets more than one item stay open." },
+    { prop: "hiddenUntilFound", type: "boolean", default: "false", description: "Lets find-in-page search and open closed panels." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Disables every item." },
+  ]}
+/>
+
+<PropsTable
+  intro="AccordionItem"
+  rows={[
+    { prop: "value", type: "string", description: "The item's id in the Accordion's value." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops this item opening or closing." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["collapsible", "tabs", "card"]} />
