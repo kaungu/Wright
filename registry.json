@@ -916,6 +916,24 @@
       ]
     },
     {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "shadcn's Aspect Ratio (Base UI), unchanged: keeps its content at a ratio (Figma's 16:9, 4:3, 1:1 and 9:16). The kit's tile look is the docs example's className.",
+      "dependencies": [],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/aspect-ratio/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/aspect-ratio.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -1359,6 +1377,26 @@
       ]
     },
     {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "shadcn's Native Select (vega) in the Input's look: the browser's select at 36 (32 at size sm), radius-lg, background-primary with the Skeuo inset, Paragraph/Small, a content-secondary chevron, and the Wright focus and invalid rings.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/native-select/native-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/native-select.tsx"
+        }
+      ]
+    },
+    {
       "name": "featured-icon",
       "type": "registry:ui",
       "title": "Featured Icon",
@@ -1437,6 +1475,42 @@
           "path": "registry/base/input-group/input-group.tsx",
           "type": "registry:ui",
           "target": "components/ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "shadcn's Input OTP (input-otp, vega) in the Input's look: 36 square slots that share borders, background-primary with the Skeuo inset, radius-lg outer corners, Paragraph/Small characters, the Wright focus ring on the active slot, the negative ring when invalid, and a minus separator between groups.",
+      "dependencies": [
+        "input-otp@^1.4.2",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-caret-blink": "caret-blink 1.25s ease-out infinite"
+        }
+      },
+      "css": {
+        "@keyframes caret-blink": {
+          "0%,70%,100%": {
+            "opacity": "1"
+          },
+          "20%,50%": {
+            "opacity": "0"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/base/input-otp/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-otp.tsx"
         }
       ]
     },
@@ -1695,6 +1769,26 @@
           "path": "registry/base/radio-group/radio-group.tsx",
           "type": "registry:ui",
           "target": "components/ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "shadcn's Resizable (react-resizable-panels v4, vega), unchanged: panel groups with a 1px border-opaque handle, an optional 4 × 24 grip and a 1px border-focus ring for keyboard resizing.",
+      "dependencies": [
+        "react-resizable-panels@^4"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/resizable/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/resizable.tsx"
         }
       ]
     },

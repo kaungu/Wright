@@ -97,6 +97,23 @@
   }
 }
 
+/* Input OTP's caret, as the input-otp registry item adds it (shadcn's new-york-v4 item does the same). */
+@theme inline {
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
 /* Satoshi comes from Fontshare (see preview-head.html). Geist Mono isn't loaded: no story needs it yet. */
 :root {
   --font-satoshi: "Satoshi-Variable", "Satoshi";
