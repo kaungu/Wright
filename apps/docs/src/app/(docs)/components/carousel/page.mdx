@@ -1,0 +1,159 @@
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+
+import { Card, CardContent } from "@/components/ui/card"
+import CarouselOverview from "~/demos/carousel/overview"
+import CarouselMultiple from "~/demos/carousel/multiple"
+import CarouselVertical from "~/demos/carousel/vertical"
+
+export const metadata = { title: "Carousel", description: "A row of slides people move through one at a time." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Carousel"
+  status="Alpha"
+  description="A carousel shows a few items at a time in a track that slides, with buttons, swipe and arrow keys to move through them. It's shadcn's Carousel, built on Embla."
+  aliases="Slider, slideshow, gallery"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2511-2886" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/carousel/carousel.tsx" },
+    { label: "Embla", href: "https://www.embla-carousel.com" },
+  ]}
+/>
+
+<Preview file="carousel/overview">
+  <CarouselOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Browsing, not hiding", description: "A carousel is for content people flick through, like photos or cards. Never put something important on slide three." },
+    { title: "People drive", description: "Slides move when someone asks: a button, a swipe, a key. No autoplay by default." },
+    { title: "Show there's more", description: "A partly visible next slide, or enabled arrows, tells people the row continues." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Viewport", description: "Clips the track. 320 for one slide, wider for several." },
+    { name: "Slide", description: "Any content, 16 apart. The kit puts a Card in each with 4 padding." },
+    { name: "Previous and Next", description: "36 outline circle buttons, 12 outside the viewport. Disabled at the ends." },
+  ]}
+>
+  <div className="flex items-center gap-3">
+    <span className="grid size-9 place-items-center rounded-full border border-input bg-background shadow-skeuo-inset opacity-50"><ChevronLeftIcon className="size-4" /></span>
+    <Pin n={1} side="bottom">
+      <div className="flex w-56 gap-4 rounded-sm outline-1 outline-offset-4 outline-dashed outline-border">
+        <Pin n={2}>
+          <Card size="sm" className="w-24 shrink-0"><CardContent className="flex h-24 items-center justify-center text-heading-sm">1</CardContent></Card>
+        </Pin>
+        <Card size="sm" className="w-24 shrink-0"><CardContent className="flex h-24 items-center justify-center text-heading-sm">2</CardContent></Card>
+      </div>
+    </Pin>
+    <Pin n={3} side="right"><span className="grid size-9 place-items-center rounded-full border border-input bg-background shadow-skeuo-inset"><ChevronRightIcon className="size-4" /></span></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a carousel for | Use something else for |
+|---|---|
+| Galleries, product images, testimonials | Content everyone must see: lay it out on the page |
+| Rows of cards on a home or browse page, where space is short | Steps in a process: use a stepper or a form |
+| Flicking through on touch screens | Switching between views: use [Tabs](/components/tabs/) |
+
+<Guidelines>
+  <Do caption="Let a slide peek in so people see the row continues.">
+    <div className="flex w-48 gap-2 overflow-hidden">
+      {[1, 2, 3].map((n) => <div key={n} className="grid h-16 w-20 shrink-0 place-items-center rounded-lg border border-border bg-background text-label-sm">{n}</div>)}
+    </div>
+  </Do>
+  <Dont caption="Don't hide key information or the main action on a later slide.">
+    <div className="grid h-16 w-48 place-items-center rounded-lg border border-border bg-background text-paragraph-xs text-muted-foreground">Slide 4 of 6: “Pricing”</div>
+  </Dont>
+</Guidelines>
+
+## Types
+
+### Single
+
+One slide at a time in a 320 viewport. Good for images and featured content.
+
+### Multiple
+
+Several slides in view: the kit shows three 112 slides in a 368 viewport. Set the slide width with `basis-*` and `opts={{ align: "start" }}`.
+
+<Preview file="carousel/multiple">
+  <CarouselMultiple />
+</Preview>
+
+### Vertical
+
+`orientation="vertical"` stacks slides and moves the buttons above and below. Give the track a height.
+
+<Preview file="carousel/vertical">
+  <CarouselVertical />
+</Preview>
+
+## Behaviour
+
+- **Navigation.** Buttons, swipe or drag, and <Kbd>←</Kbd> <Kbd>→</Kbd> when the carousel has focus. Previous is disabled on the first slide and Next on the last, unless `opts={{ loop: true }}`.
+- **No dots.** Wright has no dot indicators, like shadcn. If people need to know where they are, show “3 of 8” with the `setApi` count.
+- **Autoplay.** Add Embla's autoplay plugin only for ambient content, pause it on hover and focus, and give a pause button.
+- **Buttons outside.** The buttons sit 12 outside the viewport, so leave 48 of room on each side, or move them inside with your own classes on narrow screens.
+
+## Content
+
+- Every slide should make sense alone; people land on them in any order.
+- Keep slides the same size so the track doesn't jump.
+
+## Accessibility
+
+- The carousel has `role="region"` with `aria-roledescription="carousel"`, and each slide `role="group"` with `aria-roledescription="slide"`.
+- The buttons have screen-reader labels, “Previous slide” and “Next slide”.
+- Don't autoplay without a pause control; moving content is hard for many people to read.
+
+## Installation
+
+<InstallCommand item="carousel" />
+
+Installs Button and `embla-carousel-react` too.
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+
+<Carousel className="w-full max-w-xs">
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Direction of the track." },
+    { prop: "opts", type: "EmblaOptions", description: "Embla options: align, loop, dragFree and more." },
+    { prop: "plugins", type: "EmblaPlugin[]", description: "Embla plugins, such as autoplay." },
+    { prop: "setApi", type: "(api) => void", description: "Gets the Embla API, for a slide count or custom controls." },
+  ]}
+/>
+
+`CarouselContent` is the track, `CarouselItem` a slide (set its width with `basis-*`), and `CarouselPrevious` and `CarouselNext` are Wright Buttons.
+
+## Related
+
+<Related slugs={["card", "aspect-ratio", "tabs", "scroll-area"]} />

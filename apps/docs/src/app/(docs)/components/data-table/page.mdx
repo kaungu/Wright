@@ -1,0 +1,186 @@
+import { ChevronDownIcon, ChevronsUpDownIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import DataTableDemo from "~/demos/data-table/overview"
+import DataTableFull from "~/demos/data-table/full"
+import DataTableEmpty from "~/demos/data-table/empty"
+
+export const metadata = { title: "Data table", description: "A table people can sort, filter, select and page through." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Data table"
+  status="Alpha"
+  description="A data table is a Table with the tools to work with it: a filter, sortable columns, a column picker, row selection and pagination. It's for large sets of records that people search and act on."
+  aliases="Data grid, table view, list view"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2509-3413" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/data-table/data-table.tsx" },
+    { label: "TanStack Table", href: "https://tanstack.com/table" },
+  ]}
+/>
+
+<Preview file="data-table/overview">
+  <DataTableDemo />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Find, then act", description: "The toolbar narrows the rows, selection picks them, and actions work on the picks. Lay the tools out in that order." },
+    { title: "The table stays a table", description: "The parts are Wright's Table, Button, Dropdown menu and Select. Change those and the data table follows." },
+    { title: "Your data, your columns", description: "Wright gives the parts; you define the columns, cells and actions. No two products' tables are the same." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Toolbar", description: "16 above and below, 8 between: a filter input (up to 384) and the tools at the end." },
+    { name: "Columns menu", description: "An outline Small button with a chevron; a menu of checkboxes, one per column that can hide." },
+    { name: "Frame", description: "The Table in a 1px border-opaque frame with radius-lg." },
+    { name: "Column header", description: "A 32 ghost sort button: Label/Small with an up-down, up or down arrow. Its menu has Asc, Desc and Hide.", optional: true },
+    { name: "Pagination", description: "Simple: the selection count with Previous and Next. Full: rows per page, the page count and four 36 icon buttons." },
+  ]}
+>
+  <div className="w-120">
+    <div className="flex items-center gap-2 pb-4">
+      <Pin n={1} side="left" className="flex-1"><Input placeholder="Filter emails..." className="w-full" aria-label="Filter" /></Pin>
+      <Pin n={2}><Button variant="outline" size="sm">Columns <ChevronDownIcon /></Button></Pin>
+    </div>
+    <Pin n={3} side="left" className="w-full">
+      <div className="w-full rounded-lg border border-border [&_[data-slot=table-container]]:overflow-visible">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
+              <TableHead className="w-48"><Pin n={4} side="right"><Button variant="ghost" className="-ml-2 h-8 gap-1.5 px-2">Email <ChevronsUpDownIcon /></Button></Pin></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow><TableCell>Success</TableCell><TableCell className="text-right font-mono text-label-sm">$316.00</TableCell><TableCell>ken99@example.com</TableCell></TableRow>
+          </TableBody>
+        </Table>
+      </div>
+    </Pin>
+    <Pin n={5} side="right" className="w-full">
+      <div className="flex w-full items-center justify-between pt-4">
+        <span className="text-paragraph-sm text-muted-foreground">0 of 5 row(s) selected.</span>
+        <div className="flex gap-2"><Button variant="outline" size="sm">Previous</Button><Button variant="outline" size="sm">Next</Button></div>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a data table for | Use something else for |
+|---|---|
+| Dozens to thousands of records people search, sort and act on: payments, users, orders | A handful of rows to read: use a plain [Table](/components/table/) |
+| Bulk actions on selected rows | A list where each row is one object with a title: use an [Item](/components/item/) list |
+| Admin and back-office views | A chart's underlying numbers on a dashboard tile: use a [Card](/components/card/) |
+
+<Guidelines>
+  <Do caption="Make the column people search by filterable, and put the filter first.">
+    <div className="flex w-64 gap-2"><Input placeholder="Filter emails..." aria-label="Filter" /></div>
+  </Do>
+  <Dont caption="Don't offer a sort on every column; sort the ones people compare.">
+    <div className="flex gap-1">
+      {["Status", "ID", "Email", "Amount"].map((c) => <Button key={c} variant="ghost" size="xs">{c}<ChevronsUpDownIcon /></Button>)}
+    </div>
+  </Dont>
+</Guidelines>
+
+## Pagination
+
+`DataTablePagination` has two variants. **Simple** shows how many rows are selected, with Previous and Next. **Full** adds rows per page, the page count and first and last buttons, for long tables.
+
+<Preview file="data-table/full">
+  <DataTableFull />
+</Preview>
+
+| Variant | Use for |
+|---|---|
+| `simple` | Up to a few pages, and tables inside cards |
+| `full` | Long tables where people jump to the end or change the page size (10, 20, 25, 30, 40, 50). First and last hide below `lg` |
+
+## Empty
+
+When nothing matches, the table shows “No results.” in a 96 row, so the frame keeps its shape. For a table that has never had data, use an [Empty](/components/empty/) state instead, with a way to add the first record.
+
+<Preview file="data-table/empty">
+  <DataTableEmpty />
+</Preview>
+
+## States
+
+| Part | States |
+|---|---|
+| Row | Default, hover (background-secondary), selected (background-tertiary) |
+| Column header | Unsorted (up-down arrows), ascending (up), descending (down); hover fills background-hover |
+| Pagination buttons | Disabled at the first and last page |
+
+## Behaviour
+
+- **Features.** TanStack Table v9 only includes the features you register. Pass `dataTableFeatures` (sorting, filtering, selection, visibility and pagination) to `useTable`, and type your columns with `createColumnHelper<DataTableFeatures, TData>()`.
+- **Server data.** For large sets, sort, filter and page on the server: set TanStack's manual options and pass the row count.
+- **Cells.** Numbers are Mono Label/Small, right-aligned. A row's actions sit in a 36 ghost icon button that fills the row.
+- **Width.** The frame fills its container and scrolls sideways when columns don't fit. Fix the width of narrow columns (select, actions) so the rest share the space.
+
+## Content
+
+- Filter placeholders say what's searched: “Filter emails…”.
+- Column titles are short nouns; put units in the title, not every cell.
+- Row action menus use verbs: “Copy payment ID”, “View customer”.
+
+## Accessibility
+
+- Sort buttons say their state through their icon and their menu; add `aria-sort` to the header cell when you sort.
+- Selection checkboxes need labels: “Select all” and “Select row” (better: name the row).
+- The row action button needs an accessible name, such as “Open menu”.
+
+## Installation
+
+<InstallCommand item="data-table" />
+
+Installs Table, Button, Checkbox, Dropdown menu, Select and `@tanstack/react-table` too.
+
+```tsx
+const table = useTable({
+  features: dataTableFeatures,
+  data,
+  columns,
+  state: { sorting, columnFilters, columnVisibility, rowSelection, pagination },
+  onSortingChange: setSorting,
+  // …the other handlers
+})
+
+<DataTableToolbar>
+  <Input placeholder="Filter emails..." className="max-w-96" />
+  <DataTableViewOptions table={table} />
+</DataTableToolbar>
+<DataTable table={table} />
+<DataTablePagination table={table} variant="full" />
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "DataTable", type: "{ table, emptyMessage? }", description: "Renders the table in its frame. emptyMessage defaults to \"No results.\"" },
+    { prop: "DataTableToolbar", type: "div", description: "The row above the table: 16 above and below, 8 between." },
+    { prop: "DataTableViewOptions", type: "{ table }", description: "The Columns menu." },
+    { prop: "DataTableColumnHeader", type: "{ column, title }", description: "A sortable header with Asc, Desc and Hide." },
+    { prop: "DataTablePagination", type: '{ table, variant?: "simple" | "full", pageSizes? }', description: "Previous and Next, or the full bar." },
+    { prop: "dataTableFeatures", type: "TableFeatures", description: "The TanStack features the parts use." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["table", "pagination", "dropdown-menu", "empty"]} />

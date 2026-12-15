@@ -1,0 +1,150 @@
+import { InboxIcon, SparklesIcon } from "lucide-react"
+
+import { FeaturedIcon } from "@/components/ui/featured-icon"
+import FeaturedIconOverview from "~/demos/featured-icon/overview"
+import FeaturedIconVariants from "~/demos/featured-icon/variants"
+import FeaturedIconSizes from "~/demos/featured-icon/sizes"
+import FeaturedIconFeatureList from "~/demos/featured-icon/feature-list"
+
+export const metadata = { title: "Featured icon", description: "An icon on a tile, to mark a feature, an empty state or a notice." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Featured icon"
+  status="Alpha"
+  description="A featured icon puts a glyph on a tile so it can lead a block of content: a feature in a list, an empty state, a notification. It's Wright's own component, with no shadcn counterpart."
+  aliases="Icon tile, icon badge, feature icon"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=336-220" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/featured-icon/featured-icon.tsx" },
+  ]}
+/>
+
+<Preview file="featured-icon/overview">
+  <FeaturedIconOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "An anchor, not a message", description: "The tile draws the eye to a block of content. The words next to it say what it means." },
+    { title: "One solid per view", description: "The solid brand tile is the loudest thing Wright has after a primary button. Spend it once." },
+    { title: "Any lucide icon", description: "Pass an icon and the tile sizes it. The tile, not the glyph, carries the style." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Tile", description: "28 to 56 square, radius-md to radius-xl. Outline, subtle or solid." },
+    { name: "Icon", description: "16 to 28, in the tile's foreground colour (content-on-color on solid)." },
+    { name: "Sheen and glint", description: "Solid only: a 135° sheen, a top-left glint and a hairline edge.", optional: true },
+  ]}
+>
+  <Pin n={1} side="left">
+    <span className="relative inline-flex">
+      <FeaturedIcon data-intent="brand" variant="solid" size="lg">
+        <SparklesIcon />
+      </FeaturedIcon>
+      <span className="absolute top-1/2 left-1/2 flex size-0"><Pin n={2} side="bottom"><span className="block size-0" /></Pin></span>
+      <span className="absolute top-2 left-2 flex size-0"><Pin n={3}><span className="block size-0" /></Pin></span>
+    </span>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a featured icon for | Use something else for |
+|---|---|
+| Feature lists and marketing blocks | A person: use an [Avatar](/components/avatar/) |
+| The top of an [Empty](/components/empty/) state or an [Alert dialog](/components/alert-dialog/) | A status or a count: use a [Badge](/components/badge/) |
+| Notifications and settings sections | An icon that does something: use an icon [Button](/components/button/) |
+
+<Guidelines>
+  <Do caption="Use one style for every tile in a list.">
+    <div className="flex gap-3">
+      <FeaturedIcon variant="outline" size="sm"><InboxIcon /></FeaturedIcon>
+      <FeaturedIcon variant="outline" size="sm"><SparklesIcon /></FeaturedIcon>
+      <FeaturedIcon variant="outline" size="sm"><InboxIcon /></FeaturedIcon>
+    </div>
+  </Do>
+  <Dont caption="Don't mix styles and colours in one list; nothing reads as a set.">
+    <div className="flex gap-3">
+      <FeaturedIcon variant="solid" data-intent="brand" size="sm"><InboxIcon /></FeaturedIcon>
+      <FeaturedIcon variant="outline" size="sm"><SparklesIcon /></FeaturedIcon>
+      <FeaturedIcon variant="subtle" data-intent="brand" size="sm"><InboxIcon /></FeaturedIcon>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Variants and colour
+
+Colour comes from Intent, as on Badge and Alert: `neutral` (the default) or `brand`, which follows the brand colour.
+
+<Preview file="featured-icon/variants">
+  <FeaturedIconVariants />
+</Preview>
+
+| Variant | Use for |
+|---|---|
+| `outline` | Lists of features and settings, where several tiles sit together |
+| `subtle` (default) | Empty states and notices |
+| `solid` | The one hero moment on a page: onboarding, a success screen, a headline feature |
+
+## Sizes
+
+<Preview file="featured-icon/sizes">
+  <FeaturedIconSizes />
+</Preview>
+
+| Size | Tile | Icon | Radius | Use for |
+|---|---|---|---|---|
+| `xs` | 28 | 16 | radius-md | Inline with Label/Small text |
+| `sm` | 36 | 20 | radius-lg | Feature lists, settings |
+| `md` | 48 | 24 | radius-xl | Empty states, cards |
+| `lg` | 56 | 28 | radius-xl | Hero moments and dialogs |
+
+The sizes match the Button scale, so a tile lines up with a button beside it.
+
+## In a feature list
+
+<Preview file="featured-icon/feature-list">
+  <FeaturedIconFeatureList />
+</Preview>
+
+## Content
+
+- Pick an icon that names the idea, not a decoration: a lock for security, a bell for alerts.
+- Put the meaning in the title next to the tile.
+
+## Accessibility
+
+- The tile renders `aria-hidden`, so screen readers skip it. Its meaning must be in the text beside it.
+
+## Installation
+
+<InstallCommand item="featured-icon" />
+
+```tsx
+import { FeaturedIcon } from "@/components/ui/featured-icon"
+
+<FeaturedIcon data-intent="brand" variant="solid" size="md">
+  <SparklesIcon />
+</FeaturedIcon>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"outline" | "subtle" | "solid"', default: '"subtle"', description: "The look." },
+    { prop: "size", type: '"xs" | "sm" | "md" | "lg"', default: '"sm"', description: "28, 36, 48 or 56." },
+    { prop: "data-intent", type: '"neutral" | "brand"', default: '"neutral"', description: "The colour. Can be set on a parent." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["empty", "badge", "avatar", "alert"]} />

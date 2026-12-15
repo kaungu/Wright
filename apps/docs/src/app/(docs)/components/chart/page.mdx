@@ -1,0 +1,152 @@
+import ChartArea from "~/demos/chart/area"
+import ChartColours from "~/demos/chart/colours"
+import ChartCard from "~/demos/chart/card"
+
+export const metadata = { title: "Chart", description: "Shows how a value changes, in Wright's chart colours." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Chart"
+  status="Alpha"
+  description="Chart wraps Recharts in Wright's look: the grid, axes, cursor and tooltip are styled for you, and series take their colours from the Chart tokens. Bring any Recharts chart; the area chart is the kit's reference."
+  aliases="Graph, plot, visualisation"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=637-56" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/chart/chart.tsx" },
+    { label: "Recharts", href: "https://recharts.org" },
+  ]}
+/>
+
+<Preview file="chart/area">
+  <ChartArea />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Answer one question", description: "A chart exists to show one thing: a trend, a comparison, a share. Pick the chart that answers it and leave the rest out." },
+    { title: "Colour carries meaning", description: "Neutral by default. Gain and Loss only when up or down is the point, and never for decoration." },
+    { title: "Quiet scaffolding", description: "Dashed grid lines, small tick labels, no axis lines. The data is the darkest thing on the chart." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Line", description: "2px, a gradient from left to right in the series colour." },
+    { name: "Wash", description: "The area under the line, fading from the fill-top token to transparent in its own colour." },
+    { name: "Grid", description: "Horizontal only, border-opaque, dashed 2 4." },
+    { name: "Ticks", description: "Paragraph/X Small in content-secondary, 8 from the plot." },
+    { name: "Tooltip", description: "radius-lg, background-primary, Shadow/LG. Label/X Small label and Mono values, with a line or dot key." },
+  ]}
+>
+  <div className="relative w-96">
+    <ChartArea className="h-40 w-96" />
+    <span className="absolute top-[22%] left-[78%] flex size-0"><Pin n={1}><span className="block size-0" /></Pin></span>
+    <span className="absolute top-[70%] left-[60%] flex size-0"><Pin n={2} side="right"><span className="block size-0" /></Pin></span>
+    <span className="absolute top-[5%] left-[2%] flex size-0"><Pin n={3} side="left"><span className="block size-0" /></Pin></span>
+    <span className="absolute bottom-[4%] left-[8%] flex size-0"><Pin n={4} side="bottom"><span className="block size-0" /></Pin></span>
+  </div>
+</Anatomy>
+
+The tooltip (5) appears on hover; try it on the chart at the top of the page.
+
+## Usage
+
+| Chart | Use for |
+|---|---|
+| Area | A value over time where the size matters: balance, P&L, usage. The kit's reference chart |
+| Line | Several series over time, compared by shape |
+| Bar | Comparing amounts across categories, or a few periods |
+| None | One number. Show it big in a [Card](/components/card/), with a change [Badge](/components/badge/) |
+
+<Guidelines>
+  <Do caption="Use Neutral unless up or down is the message.">
+    <div className="w-48"><ChartArea className="h-24 w-48" /></div>
+  </Do>
+  <Dont caption="Don't colour a chart green or red just to brighten a page.">
+    <div className="w-48"><ChartArea colour="loss" className="h-24 w-48" /></div>
+  </Dont>
+</Guidelines>
+
+## Colours
+
+<Preview file="chart/colours">
+  <ChartColours />
+</Preview>
+
+| Colour | Tokens | Use for |
+|---|---|---|
+| Neutral | `chart-neutral-start` → `chart-neutral`, wash `chart-neutral-fill-top` | Results that shouldn't be judged at a glance, and most charts |
+| Gain | `chart-positive`, wash `chart-positive-fill-top` | When going up is the point, such as a positive P&L |
+| Loss | `chart-negative`, wash `chart-negative-fill-top` | When going down is the point |
+
+End the wash on the series colour at `stopOpacity={0}`, not on the `-fill-bottom` token. That token resolves to transparent black in CSS, and an SVG gradient fades towards it, so the wash turns grey on the way down.
+
+## In a card
+
+Charts usually live in a [Card](/components/card/) with the headline number above them. The number answers “how much”; the chart answers “how did we get here”.
+
+<Preview file="chart/card">
+  <ChartCard />
+</Preview>
+
+## Behaviour
+
+- **Size.** `ChartContainer` fills its width. Give it a height (`h-64`) and `aspect-auto`, or keep its default aspect ratio.
+- **Tooltip.** Follows the pointer and snaps to the nearest point. Use `indicator="line"` for one series and `indicator="dot"` for several. When the stroke is a gradient, pass `color` so the key isn't a `url(#…)`.
+- **Hover.** The cursor is a border-opaque line, and the active point an 8 dot with a 2px background-elevated ring.
+- **Theme.** Colours are CSS variables, so charts follow light, dark and the brand colour without re-rendering.
+
+## Content
+
+- Label the chart in the card title, with the period: “Profit and loss, last 6 months”.
+- Short tick labels: “May”, not “May 2026”. Put the year in the title.
+- Format values in the tooltip the way people read them: currency, units, the same decimals throughout.
+
+## Accessibility
+
+- A chart is a picture. Say what it shows in text nearby, such as the headline number and the change, and offer the data as a [Table](/components/table/) where it matters.
+- Don't rely on colour alone to tell series apart; use the legend and different line styles or labels.
+- Recharts adds `role="application"`; give the container an `aria-label` that describes the chart.
+
+## Installation
+
+<InstallCommand item="chart" />
+
+Installs `recharts` too.
+
+```tsx
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
+
+const config = { pnl: { label: "PnL", color: "var(--chart-neutral)" } } satisfies ChartConfig
+
+<ChartContainer config={config} className="aspect-auto h-64 w-full">
+  <AreaChart data={data}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
+    <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+    <Area dataKey="pnl" type="natural" stroke="var(--color-pnl)" strokeWidth={2} fill="var(--color-pnl)" fillOpacity={0.1} />
+  </AreaChart>
+</ChartContainer>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "config (ChartContainer)", type: "ChartConfig", description: "Each series' label and colour. Sets --color-<key> for use in the chart." },
+    { prop: "indicator (ChartTooltipContent)", type: '"line" | "dot" | "dashed"', default: '"dot"', description: "The key shape in the tooltip." },
+    { prop: "color (ChartTooltipContent)", type: "string", description: "The key colour, when the stroke is a gradient." },
+    { prop: "hideLabel / hideIndicator", type: "boolean", default: "false", description: "Hide the tooltip's label or key." },
+  ]}
+/>
+
+`ChartLegend` and `ChartLegendContent` style Recharts' legend the same way.
+
+## Related
+
+<Related slugs={["card", "data-table", "badge", "table"]} />

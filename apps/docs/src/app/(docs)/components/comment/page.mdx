@@ -1,0 +1,178 @@
+import { EllipsisIcon } from "lucide-react"
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import {
+  Comment,
+  CommentActions,
+  CommentAuthor,
+  CommentAvatar,
+  CommentBody,
+  CommentContent,
+  CommentHeader,
+  CommentLike,
+  CommentMeta,
+  CommentReply,
+  CommentTime,
+} from "@/components/ui/comment"
+import CommentOverview from "~/demos/comment/overview"
+
+export const metadata = { title: "Comment", description: "A thread of comments with likes, replies and an input." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Comment"
+  status="Alpha"
+  description="Comment is Wright's set for discussions: a comment with its author, time, text and actions, a list with a sort toolbar, and an input to post. It's built from Avatar, Badge, Button, Dropdown menu and Input group."
+  aliases="Discussion, thread, reply, feedback"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=349-58" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/comment/comment.tsx" },
+  ]}
+/>
+
+<Preview file="comment/overview">
+  <CommentOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "The words lead", description: "Author and time are small and secondary. The comment's text is what people came to read." },
+    { title: "Light reactions", description: "Like and Reply are quiet text actions, so a long thread doesn't turn into a wall of buttons." },
+    { title: "Safe by default", description: "Every comment has Share and Report in its menu, so moderation is never an afterthought." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Avatar", description: "An xs (28) Avatar, 12 from the body." },
+    { name: "Meta", description: "Author in Label/Small and time in Paragraph/X Small, content-secondary, 8 apart. A Badge can mark a role.", optional: true },
+    { name: "Menu", description: "An xs ghost button with Share and Report." },
+    { name: "Text", description: "Paragraph/Small." },
+    { name: "Actions", description: "Like (with a count) and Reply, 16 apart, content-secondary. A liked heart fills in content-negative." },
+  ]}
+>
+  <div className="w-96">
+    <Comment>
+      <CommentAvatar><Pin n={1} side="left"><Avatar size="xs"><AvatarFallback>HL</AvatarFallback></Avatar></Pin></CommentAvatar>
+      <CommentBody>
+        <CommentHeader>
+          <Pin n={2}><CommentMeta><CommentAuthor>harbourlight</CommentAuthor><Badge size="xs">Author</Badge><CommentTime>4h ago</CommentTime></CommentMeta></Pin>
+          <Pin n={3} side="right"><span className="grid size-7 place-items-center text-muted-foreground"><EllipsisIcon className="size-3" /></span></Pin>
+        </CommentHeader>
+        <CommentContent><Pin n={4} side="right"><p>The docs link to the settlement source.</p></Pin></CommentContent>
+        <CommentActions><Pin n={5} side="bottom"><span className="flex gap-4"><CommentLike count={3} /><CommentReply /></span></Pin></CommentActions>
+      </CommentBody>
+    </Comment>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use Comment for | Use something else for |
+|---|---|
+| Discussion under content: a market, a post, a document | One-to-one or group messaging: use the Chat components (coming) |
+| Review notes and feedback threads | System messages and alerts: use an [Alert](/components/alert/) or [Toast](/components/toast/) |
+
+<Guidelines>
+  <Do caption="Show relative times for recent comments, with the full date in the time element.">
+    <span className="text-paragraph-xs text-muted-foreground">5h ago</span>
+  </Do>
+  <Dont caption="Don't show full timestamps on every comment; they crowd the meta line.">
+    <span className="text-paragraph-xs text-muted-foreground">15/12/2026, 21:14:07 EAT</span>
+  </Dont>
+</Guidelines>
+
+## Parts
+
+| Part | What it is |
+|---|---|
+| `CommentInput` | A 48 tall Input group with radius-xl, an optional sticker button and Post. Post stays disabled until there's text |
+| `CommentList` | The list, with `CommentListToolbar` (a sort menu or filters, 12 apart) and `CommentListItems` (comments 16 apart) |
+| `Comment` | One comment: `CommentAvatar` and `CommentBody` |
+| `CommentHeader` | `CommentMeta` (author, role badge, time) and `CommentMenu` |
+| `CommentContent` | The text. Any markup, styled as Paragraph/Small |
+| `CommentActions` | `CommentLike` and `CommentReply` |
+
+## States
+
+| Part | States |
+|---|---|
+| Like | Off: outline heart in content-secondary. On (`liked`): filled heart and count in content-negative, `aria-pressed`. Hover darkens to content-primary |
+| Reply | Default and hover (content-primary) |
+| Input | Empty (Post disabled), filled, focus (border-focus with the 3px ring, like every Input group) |
+
+## Behaviour
+
+- **Posting.** `onPost` gets the text; the input clears itself. Submit with <Kbd>Enter</Kbd>.
+- **Replies.** Nest a `CommentListItems` inside a `CommentBody`, indented, for one level of replies. Avoid deeper nesting.
+- **Long threads.** Load more on scroll, or show the first few with “View more comments”.
+- **Menu.** `CommentMenu` has Share and Report. Pass your own `DropdownMenuItem`s as children to change them, such as Edit and Delete on your own comments.
+
+## Content
+
+- Use the person's display name; mark roles with a Badge (“Author”, “Moderator”).
+- Use relative times (“5h ago”) and put the full date in `dateTime` on `CommentTime`.
+
+## Accessibility
+
+- Each comment is an `<article>`; the time is a `<time>`.
+- Like is a toggle button with `aria-pressed` and a “Like” or “Unlike” label.
+- The input has an accessible name from its placeholder, and Post is a real button.
+
+## Installation
+
+<InstallCommand item="comment" />
+
+Installs Avatar, Button, Dropdown menu and Input group too.
+
+```tsx
+<CommentInput onPost={(text) => addComment(text)} />
+
+<CommentList>
+  <CommentListItems>
+    <Comment>
+      <CommentAvatar>
+        <Avatar size="xs"><AvatarFallback>QM</AvatarFallback></Avatar>
+      </CommentAvatar>
+      <CommentBody>
+        <CommentHeader>
+          <CommentMeta>
+            <CommentAuthor>quietmoon</CommentAuthor>
+            <CommentTime dateTime="2026-12-09T02:00">5h ago</CommentTime>
+          </CommentMeta>
+          <CommentMenu onShare={share} onReport={report} />
+        </CommentHeader>
+        <CommentContent><p>Which feed settles this market?</p></CommentContent>
+        <CommentActions>
+          <CommentLike liked={liked} count={likes} onClick={toggleLike} />
+          <CommentReply onClick={reply} />
+        </CommentActions>
+      </CommentBody>
+    </Comment>
+  </CommentListItems>
+</CommentList>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "onPost (CommentInput)", type: "(text: string) => void", description: "Called with the text when Post is pressed." },
+    { prop: "placeholder (CommentInput)", type: "string", default: '"Add a comment…"', description: "Also the input's accessible name." },
+    { prop: "sticker / onSticker (CommentInput)", type: "boolean / () => void", default: "true", description: "Shows the sticker button before Post." },
+    { prop: "value / defaultValue / onValueChange", type: "string", description: "Control the input's text." },
+    { prop: "liked / count (CommentLike)", type: "boolean / number", description: "The like state and count." },
+    { prop: "onShare / onReport (CommentMenu)", type: "() => void", description: "The default menu's actions. Pass children to replace them." },
+  ]}
+/>
+
+The other parts take the props of their elements.
+
+## Related
+
+<Related slugs={["avatar", "badge", "input-group", "dropdown-menu"]} />
