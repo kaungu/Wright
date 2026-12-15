@@ -1,0 +1,175 @@
+import { CheckIcon, ChevronRightIcon, PencilIcon, Trash2Icon } from "lucide-react"
+
+import DropdownMenuOverview from "~/demos/dropdown-menu/overview"
+import DropdownMenuSelection from "~/demos/dropdown-menu/selection"
+import DropdownMenuSubmenu from "~/demos/dropdown-menu/submenu"
+
+export const metadata = { title: "Dropdown menu", description: "A list of actions or options opened from a button." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Dropdown menu"
+  status="Alpha"
+  description="A dropdown menu opens a list of actions from a button: the “more” menu on a row, a profile menu, a View menu with options. It keeps secondary actions close without crowding the page."
+  aliases="Menu, overflow menu, kebab menu, action menu, more menu"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=119-69" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/dropdown-menu/dropdown-menu.tsx" },
+  ]}
+/>
+
+<Preview file="dropdown-menu/overview">
+  <DropdownMenuOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Secondary actions", description: "The main action stays on the page as a Button. The menu holds the rest: duplicate, download, delete." },
+    { title: "Scannable", description: "Short labels, grouped by kind, with icons where they help people spot an item fast." },
+    { title: "Safe at the end", description: "Destructive items go last, after a separator, in red." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "Radius-lg, 4 padding, Shadow/MD, the elevated background and a 1px border. 4 from the trigger." },
+    { name: "Item", description: "40 tall, 12 padding and gap, radius-sm, Label/Small. Highlighted on hover and arrow keys." },
+    { name: "Shortcut", description: "Paragraph/X Small in the secondary colour, at the end.", optional: true },
+    { name: "Separator", description: "A 1px line between groups.", optional: true },
+    { name: "Destructive item", description: "Red text and icon, a red tint when highlighted.", optional: true },
+  ]}
+>
+  <Pin n={1} side="left">
+    <div className="flex w-56 flex-col rounded-lg border border-border bg-popover p-1 text-left shadow-md">
+      <Pin n={2} side="top" className="flex"><div className="flex w-full items-center gap-3 rounded-sm bg-accent p-3 text-label-sm"><PencilIcon className="size-4" />Edit<span className="ml-auto text-paragraph-xs text-muted-foreground">⌘E</span></div></Pin>
+      <span className="absolute top-7 right-4 flex size-0"><Pin n={3} side="right"><span className="block size-0" /></Pin></span>
+      <div className="flex items-center gap-3 rounded-sm p-3 text-label-sm"><ChevronRightIcon className="size-4 opacity-0" />Duplicate</div>
+      <Pin n={4} side="right" className="flex"><div className="my-1 h-px w-full bg-border" /></Pin>
+      <Pin n={5} side="bottom" className="flex"><div className="flex w-full items-center gap-3 rounded-sm p-3 text-label-sm text-destructive"><Trash2Icon className="size-4" />Delete</div></Pin>
+    </div>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a dropdown menu for | Use something else for |
+|---|---|
+| Actions on a row, card or page that don't fit as buttons | Picking a value for a form field: use a [Select](/components/select/) |
+| Display options: columns, sort order, density | Searching through many items: use a [Combobox](/components/combobox/) or [Command](/components/command/) |
+| Account and profile menus | A site's main navigation: use a [Navigation menu](/components/navigation-menu/) |
+
+<Guidelines>
+  <Do caption="Group related items and put Delete last, after a separator.">
+    <div className="flex w-48 flex-col rounded-lg border border-border bg-popover p-1 text-left text-label-xs shadow-md">
+      <span className="rounded-sm px-3 py-2">Edit</span><span className="rounded-sm px-3 py-2">Duplicate</span>
+      <div className="my-1 h-px bg-border" />
+      <span className="rounded-sm px-3 py-2 text-destructive">Delete</span>
+    </div>
+  </Do>
+  <Dont caption="Don't hide the main action in a menu or bury Delete among safe actions.">
+    <div className="flex w-48 flex-col rounded-lg border border-border bg-popover p-1 text-left text-label-xs shadow-md">
+      <span className="rounded-sm px-3 py-2">Send invoice</span><span className="rounded-sm px-3 py-2 text-destructive">Delete</span><span className="rounded-sm px-3 py-2">Duplicate</span>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Item types
+
+| Type | Looks like | Use for |
+|---|---|---|
+| Item | Icon, label, optional shortcut | Actions that run when picked |
+| Checkbox item | A check before the label, 32 tall, Paragraph/Small | Options that toggle on and off, such as visible columns |
+| Radio item | A dot before the label | One choice from a few, such as sort order |
+| Label | Label/Small, not clickable | A heading for a group |
+| Sub trigger | Label with a chevron | Opens a submenu |
+
+Checkbox and radio items stay open when picked, so people can change several options at once.
+
+<Preview file="dropdown-menu/selection">
+  <DropdownMenuSelection />
+</Preview>
+
+## Submenus
+
+Use a submenu for a second level that's only sometimes needed, such as “Send to”. Keep it to one level deep.
+
+<Preview file="dropdown-menu/submenu">
+  <DropdownMenuSubmenu />
+</Preview>
+
+## Behaviour
+
+- **Opening.** A click, <Kbd>Enter</Kbd>, <Kbd>Space</Kbd> or <Kbd>↓</Kbd> on the trigger opens it and highlights the first item.
+- **Moving.** Arrow keys move the highlight; typing a letter jumps to the next item that starts with it. <Kbd>→</Kbd> opens a submenu, <Kbd>←</Kbd> closes it.
+- **Picking.** A plain item runs and closes the menu. Checkbox and radio items stay open.
+- **Closing.** Esc, a click outside or picking an item. Focus returns to the trigger.
+- **Width.** The menu sizes to its longest item. Set a `w-*` class on the content to keep related menus the same width.
+
+## Content
+
+- Start labels with a verb: Edit, Duplicate, Download PDF.
+- Add “…” when the item opens a dialog that asks for more: “Move to…”.
+- Keep a menu under about ten items. If it's longer, the page needs another way in.
+
+## Accessibility
+
+- The trigger has `aria-haspopup="menu"` and `aria-expanded`; the menu has `role="menu"` and items `role="menuitem"`, `menuitemcheckbox` or `menuitemradio`.
+- An icon-only trigger needs an `aria-label`, such as “Invoice actions”.
+- Shortcuts in the menu are hints only: wire the real keyboard shortcut separately.
+
+## Installation
+
+<InstallCommand item="dropdown-menu" />
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" size="icon-sm" aria-label="Invoice actions" />}>
+    <MoreHorizontalIcon />
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## API reference
+
+<PropsTable
+  intro="DropdownMenuContent"
+  rows={[
+    { prop: "side", type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: "Which side of the trigger it opens on." },
+    { prop: "align", type: '"start" | "center" | "end"', default: '"start"', description: "How it lines up with the trigger." },
+    { prop: "sideOffset", type: "number", default: "4", description: "Distance from the trigger." },
+  ]}
+/>
+
+<PropsTable
+  intro="DropdownMenuItem"
+  rows={[
+    { prop: "variant", type: '"default" | "destructive"', default: '"default"', description: "Red text and highlight for destructive actions." },
+    { prop: "inset", type: "boolean", description: "Indents the label to line up with items that have icons." },
+    { prop: "onClick", type: "() => void", description: "Runs when the item is picked." },
+    { prop: "disabled", type: "boolean", description: "Dims the item and skips it with the keyboard." },
+  ]}
+/>
+
+Also: `DropdownMenuCheckboxItem` (`checked`, `onCheckedChange`), `DropdownMenuRadioGroup` (`value`, `onValueChange`) with `DropdownMenuRadioItem` (`value`), `DropdownMenuLabel`, `DropdownMenuGroup`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, and `DropdownMenuSub` with `DropdownMenuSubTrigger` and `DropdownMenuSubContent`.
+
+## Related
+
+<Related slugs={["context-menu", "menubar", "select", "command"]} />

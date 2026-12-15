@@ -1,0 +1,149 @@
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import TooltipOverview from "~/demos/tooltip/overview"
+import TooltipSides from "~/demos/tooltip/sides"
+import TooltipShortcut from "~/demos/tooltip/shortcut"
+
+export const metadata = { title: "Tooltip", description: "A short hint about a control, on hover or focus." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Tooltip"
+  status="Alpha"
+  description="A tooltip is a small dark label that names a control when people hover over it or focus it. It's how icon-only buttons say what they do, and where keyboard shortcuts are taught."
+  aliases="Hint, info tip, label, title"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=177-20" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/tooltip/tooltip.tsx" },
+  ]}
+/>
+
+<Preview file="tooltip/overview">
+  <TooltipOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Names, doesn't explain", description: "A few words: what the control is or does. Anything longer belongs on the page or in a Popover." },
+    { title: "Never essential", description: "Touch screens don't hover. A tooltip can repeat or teach, but it can't be the only place information lives." },
+    { title: "Out of the way", description: "Small, quick and gone as soon as the pointer moves on." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "Inverse background (Tooltip/background), radius-md, 12 by 6 padding. 4 from the trigger." },
+    { name: "Label", description: "Label/X Small in the inverse text colour." },
+    { name: "Shortcut", description: "A Kbd or Kbd group after the label, 6 from it.", optional: true },
+  ]}
+>
+  <Pin n={1} side="left">
+    <div className="flex items-center gap-1.5 rounded-md bg-foreground py-1.5 pr-1.5 pl-3 text-label-xs text-background">
+      <Pin n={2} side="top"><span>Bold</span></Pin>
+      <Pin n={3} side="right"><KbdGroup><Kbd>⌘</Kbd><Kbd>B</Kbd></KbdGroup></Pin>
+    </div>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a tooltip for | Use something else for |
+|---|---|
+| The name of an icon-only button | Help text for a field: use the [Field](/components/field/) description |
+| A keyboard shortcut for a control | A preview of a link: use a [Hover card](/components/hover-card/) |
+| The full text of something truncated | Anything with links or buttons: use a [Popover](/components/popover/) |
+
+<Guidelines>
+  <Do caption="Name the action in two or three words.">
+    <div className="rounded-md bg-foreground px-3 py-1.5 text-label-xs text-background">Download PDF</div>
+  </Do>
+  <Dont caption="Don't write instructions or sentences in a tooltip.">
+    <div className="max-w-48 rounded-md bg-foreground px-3 py-1.5 text-left text-label-xs text-background">Click this button to download a PDF copy of this invoice to your computer.</div>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Use tooltips on icon-only buttons, where the label is hidden.">
+    <div className="flex flex-col items-center gap-1"><div className="rounded-md bg-foreground px-3 py-1.5 text-label-xs text-background">Print</div><span className="text-paragraph-xs text-muted-foreground">on a printer icon</span></div>
+  </Do>
+  <Dont caption="Don't repeat a button's visible label in a tooltip.">
+    <div className="flex flex-col items-center gap-1"><div className="rounded-md bg-foreground px-3 py-1.5 text-label-xs text-background">Save</div><span className="text-paragraph-xs text-muted-foreground">on a “Save” button</span></div>
+  </Dont>
+</Guidelines>
+
+## Sides
+
+Tooltips open above the trigger by default and flip when there's no room. Choose a side that doesn't cover what people are looking at.
+
+<Preview file="tooltip/sides">
+  <TooltipSides />
+</Preview>
+
+## With a shortcut
+
+Put a Kbd group after the label to teach the shortcut. The tooltip tightens its right padding so the keys sit neatly in the corner.
+
+<Preview file="tooltip/shortcut">
+  <TooltipShortcut />
+</Preview>
+
+## Behaviour
+
+- **Delay.** On its own a tooltip waits 600ms, so it doesn't flash as the pointer passes. Wrap a toolbar in `TooltipProvider` (Wright's opens with no delay) so its tooltips share timing: once one is open, the rest open instantly as the pointer moves along.
+- **Focus.** Keyboard focus opens the tooltip too, so keyboard users get the same label.
+- **Closing.** Moving away, Esc, or clicking the trigger closes it.
+- **Touch.** Tooltips don't open on touch. Make sure icon buttons have an `aria-label` and a recognisable icon.
+
+## Content
+
+- Sentence case, no full stop: “Download PDF”.
+- For shortcuts, use the platform's symbols: ⌘ on macOS, Ctrl elsewhere.
+
+## Accessibility
+
+- The tooltip text is linked to the trigger with `aria-describedby`. Screen readers read it after the trigger's own name.
+- An icon-only button still needs its own `aria-label`; the tooltip doesn't name it.
+- Don't put a tooltip on a disabled button: it can't be hovered or focused. Explain why it's disabled next to it instead.
+
+## Installation
+
+<InstallCommand item="tooltip" />
+
+```tsx
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label="Print" />}>
+    <PrinterIcon />
+  </TooltipTrigger>
+  <TooltipContent>Print</TooltipContent>
+</Tooltip>
+```
+
+## API reference
+
+<PropsTable
+  intro="TooltipContent"
+  rows={[
+    { prop: "side", type: '"top" | "right" | "bottom" | "left"', default: '"top"', description: "Which side of the trigger it opens on." },
+    { prop: "align", type: '"start" | "center" | "end"', default: '"center"', description: "How it lines up with the trigger." },
+    { prop: "sideOffset", type: "number", default: "4", description: "Distance from the trigger (spacing-xs)." },
+  ]}
+/>
+
+<PropsTable
+  intro="TooltipProvider"
+  rows={[
+    { prop: "delay", type: "number", default: "0", description: "Milliseconds before tooltips inside it open." },
+    { prop: "closeDelay", type: "number", description: "Milliseconds before they close." },
+  ]}
+/>
+
+`TooltipTrigger` takes `render` to use your own Button. `Tooltip` takes `open`, `defaultOpen` and `onOpenChange`.
+
+## Related
+
+<Related slugs={["kbd", "hover-card", "popover", "button"]} />

@@ -1,0 +1,137 @@
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import HoverCardOverview from "~/demos/hover-card/overview"
+import HoverCardPreview from "~/demos/hover-card/preview"
+
+export const metadata = { title: "Hover card", description: "A preview of a link that opens on hover." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Hover card"
+  status="Alpha"
+  description="A hover card shows a preview of what a link points to, such as a person or an invoice, when the pointer rests on it. People get the gist without leaving the page; a click still follows the link."
+  aliases="Preview card, link preview, profile card, hover preview"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2214-1724" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/hover-card/hover-card.tsx" },
+  ]}
+/>
+
+<Preview file="hover-card/overview">
+  <HoverCardOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "A bonus, not a path", description: "Everything in a hover card is also one click away. Touch screens never see it, so nothing can live only here." },
+    { title: "Read, don't act", description: "Hover cards show information. Buttons inside them are hard to reach before the card closes." },
+    { title: "Patient", description: "It waits before it opens and before it closes, so passing pointers don't set off a flicker of cards." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Trigger", description: "A link. Its text says what it points to." },
+    { name: "Container", description: "256 wide, 16 padding, radius-lg, Shadow/MD, the elevated background and a 1px border. 4 from the trigger." },
+    { name: "Content", description: "A summary: an avatar or image, a title, a line or two of Paragraph/Small." },
+  ]}
+>
+  <div className="flex flex-col items-start gap-1">
+    <Pin n={1} side="left"><span className="text-paragraph-sm underline underline-offset-4">Wanjiru Njoroge</span></Pin>
+    <Pin n={2} side="right">
+      <div className="flex w-64 gap-3 rounded-lg border border-border bg-popover p-4 text-left text-paragraph-sm shadow-md">
+        <Avatar><AvatarFallback>WN</AvatarFallback></Avatar>
+        <Pin n={3} side="bottom"><div className="flex flex-col gap-1"><span className="text-label-sm">Wanjiru Njoroge</span><span className="text-muted-foreground">Finance lead.</span></div></Pin>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a hover card for | Use something else for |
+|---|---|
+| Previews of people, invoices, files and other links | A short label for an icon button: use a [Tooltip](/components/tooltip/) |
+| Extra context in dense text and tables | Content people need to act on: use a [Popover](/components/popover/) |
+| | Anything people on phones need: put it on the page |
+
+<Guidelines>
+  <Do caption="Preview the thing the link points to.">
+    <div className="flex w-56 gap-3 rounded-lg border border-border bg-popover p-3 text-left shadow-md">
+      <Avatar size="sm"><AvatarFallback>WN</AvatarFallback></Avatar>
+      <div className="flex flex-col"><span className="text-label-xs">Wanjiru Njoroge</span><span className="text-paragraph-xs text-muted-foreground">Finance lead</span></div>
+    </div>
+  </Do>
+  <Dont caption="Don't put actions in a hover card; it closes when the pointer moves to them.">
+    <div className="flex w-56 flex-col gap-2 rounded-lg border border-border bg-popover p-3 text-left shadow-md">
+      <span className="text-label-xs">Wanjiru Njoroge</span>
+      <div className="flex gap-1.5"><Button size="xs">Message</Button><Button size="xs" variant="outline">Remove</Button></div>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Placement
+
+Hover cards open below the link by default and flip when there's no room. In tables and long text, `side="top"` keeps the card from covering the next lines.
+
+<Preview file="hover-card/preview">
+  <HoverCardPreview />
+</Preview>
+
+## Behaviour
+
+- **Delay.** It opens after the pointer rests on the link for 600ms and closes 300ms after it leaves, so moving across a list doesn't open every card.
+- **Into the card.** Moving the pointer from the link into the card keeps it open, so people can select text in it.
+- **Keyboard.** Focusing the link with Tab opens it too, after the same delay.
+- **Touch.** There's no hover on touch screens, so the card never opens there. Tapping follows the link.
+
+## Content
+
+- Lead with the name or number, then one or two facts people would otherwise click for.
+- Keep it short enough to read in a glance; no scrolling.
+
+## Accessibility
+
+- The card is extra: screen readers announce the link and its text, not the card. Don't put anything in the card that isn't on the destination page.
+- Keep the trigger a real link (`href`) so it works without the card.
+
+## Installation
+
+<InstallCommand item="hover-card" />
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
+
+<HoverCard>
+  <HoverCardTrigger href="/people/wanjiru">Wanjiru Njoroge</HoverCardTrigger>
+  <HoverCardContent>Finance lead. Approves payouts over KES 100,000.</HoverCardContent>
+</HoverCard>
+```
+
+## API reference
+
+<PropsTable
+  intro="HoverCardContent"
+  rows={[
+    { prop: "side", type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: "Which side of the link it opens on." },
+    { prop: "align", type: '"start" | "center" | "end"', default: '"center"', description: "How it lines up with the link." },
+    { prop: "sideOffset", type: "number", default: "4", description: "Distance from the link." },
+  ]}
+/>
+
+<PropsTable
+  intro="HoverCardTrigger"
+  rows={[
+    { prop: "href", type: "string", description: "Where the link goes. The trigger renders an <a>." },
+    { prop: "delay", type: "number", default: "600", description: "Milliseconds before it opens." },
+    { prop: "closeDelay", type: "number", default: "300", description: "Milliseconds before it closes." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["tooltip", "popover", "avatar"]} />
