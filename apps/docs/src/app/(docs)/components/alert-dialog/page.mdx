@@ -1,0 +1,201 @@
+import { Trash2Icon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import AlertDialogOverview from "~/demos/alert-dialog/overview"
+import AlertDialogDestructive from "~/demos/alert-dialog/destructive"
+import AlertDialogSmall from "~/demos/alert-dialog/small"
+
+export const metadata = { title: "Alert dialog", description: "Asks people to confirm before something important happens." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Alert dialog"
+  status="Alpha"
+  description="An alert dialog stops people before an action they can't easily undo, such as deleting a workspace or sending a batch of invoices. It asks one question and offers two answers."
+  aliases="Confirmation dialog, confirm modal, are-you-sure"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2445-1941" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/alert-dialog/alert-dialog.tsx" },
+  ]}
+/>
+
+<Preview file="alert-dialog/overview">
+  <AlertDialogOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Rare on purpose", description: "Confirm only what's costly or permanent. If everything asks “Are you sure?”, people click through without reading." },
+    { title: "Say the cost", description: "The body says exactly what will happen: which items, how many, whether it can be undone." },
+    { title: "Must answer", description: "Unlike a Dialog, a click outside doesn't close it. People pick Cancel or the action." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "512 wide from 640px up (320 at size sm), radius-xl, 24 padding and gap. Same overlay as Dialog." },
+    { name: "Media", description: "A 64 tile with a 32 icon. The destructive tile is red.", optional: true },
+    { name: "Title", description: "Label/Large. The question." },
+    { name: "Description", description: "Paragraph/Small in the secondary colour. What happens." },
+    { name: "Cancel", description: "An outline Button that closes it. Always there." },
+    { name: "Action", description: "A Button that does the thing. Destructive for deletes." },
+  ]}
+>
+  <Pin n={1} side="left">
+    <Surface className="flex w-[26rem] flex-col gap-5 rounded-xl p-6 text-left">
+      <div className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1">
+        <Pin n={2} side="bottom" className="row-span-2"><span className="grid size-16 place-items-center rounded-md bg-(--menu-destructive-highlight) text-destructive"><Trash2Icon className="size-8" /></span></Pin>
+        <Pin n={3} side="top" className="self-start"><span className="text-label-lg">Delete the workspace?</span></Pin>
+        <span className="text-paragraph-sm text-muted-foreground">This deletes 312 invoices for good.</span>
+      </div>
+      <span className="absolute top-17 right-6 flex size-0"><Pin n={4} side="right"><span className="block size-0" /></Pin></span>
+      <div className="flex justify-end gap-2">
+        <Pin n={5} side="bottom"><Button variant="outline">Cancel</Button></Pin>
+        <Pin n={6} side="right"><Button variant="destructive">Delete</Button></Pin>
+      </div>
+    </Surface>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use an alert dialog for | Use something else for |
+|---|---|
+| Deleting things that can't come back | Deletes you can undo: delete straight away and offer Undo in a [Toast](/components/toast/) |
+| Actions that reach other people: sending, publishing, inviting in bulk | A form or a task: use a [Dialog](/components/dialog/) |
+| Leaving with unsaved work | A warning people can read and ignore: use an [Alert](/components/alert/) |
+
+<Guidelines>
+  <Do caption="Ask a specific question and name the action on the button.">
+    <Surface className="flex w-64 flex-col gap-3 rounded-xl p-4 text-left">
+      <span className="text-label-sm">Delete 3 invoices?</span>
+      <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">Cancel</Button><Button variant="destructive" size="xs">Delete invoices</Button></div>
+    </Surface>
+  </Do>
+  <Dont caption="Don't ask a vague question with Yes and No; people have to read the body twice.">
+    <Surface className="flex w-64 flex-col gap-3 rounded-xl p-4 text-left">
+      <span className="text-label-sm">Are you sure?</span>
+      <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">No</Button><Button size="xs">Yes</Button></div>
+    </Surface>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Use an Undo toast when the action can be reversed; it's faster for everyone.">
+    <Surface className="flex w-64 items-center gap-3 rounded-2xl p-3 text-left">
+      <span className="flex-1 text-label-sm">Invoice archived</span><Button variant="outline" size="xs">Undo</Button>
+    </Surface>
+  </Do>
+  <Dont caption="Don't confirm everyday, reversible actions like archiving or moving.">
+    <Surface className="flex w-64 flex-col gap-3 rounded-xl p-4 text-left">
+      <span className="text-label-sm">Archive this invoice?</span>
+      <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Archive</Button></div>
+    </Surface>
+  </Dont>
+</Guidelines>
+
+## Destructive
+
+For deletes, use the destructive media tile and the destructive Button, and let the Cancel label say what staying means (“Keep workspace”).
+
+<Preview file="alert-dialog/destructive">
+  <AlertDialogDestructive />
+</Preview>
+
+## Sizes
+
+<Preview file="alert-dialog/small">
+  <AlertDialogSmall />
+</Preview>
+
+| Size | Width | Layout | Use for |
+|---|---|---|---|
+| `default` | 512 from 640px up | Media on the left, text left-aligned, buttons at the end | Most confirmations, especially with a longer description |
+| `sm` | 320 | Centred, the two buttons share a row | Short yes-or-no questions: sign out, discard draft |
+
+On phones every alert dialog uses the small layout.
+
+## Behaviour
+
+- **Focus.** Focus starts on Cancel, so a stray <Kbd>Enter</Kbd> never deletes anything.
+- **Closing.** Esc and Cancel close it. A click outside does nothing; it needs an answer.
+- **After the action.** Close the dialog, then confirm the result with a [Toast](/components/toast/). If the action takes time, show a [Spinner](/components/spinner/) in the button and keep the dialog open until it ends.
+- **Typing to confirm.** For the most destructive actions, such as deleting a workspace, ask people to type its name before the button turns on.
+
+## Content
+
+- The title is a question with the object: “Delete 3 invoices?”, “Send 14 invoices?”.
+- The description says what happens and whether it can be undone.
+- Buttons are verbs: Delete invoices, Keep workspace. Not OK, Yes or No.
+
+## Accessibility
+
+- It has `role="alertdialog"`, so screen readers announce it as urgent. The title and description are read on open.
+- Focus is trapped inside and returns to the trigger on close.
+- Don't rely on the red colour alone: the title and button say “Delete”.
+
+## Installation
+
+<InstallCommand item="alert-dialog" />
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant="outline" />}>Send all invoices</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Send 14 invoices?</AlertDialogTitle>
+      <AlertDialogDescription>You can't unsend them.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Send invoices</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## API reference
+
+<PropsTable
+  intro="AlertDialogContent"
+  rows={[
+    { prop: "size", type: '"default" | "sm"', default: '"default"', description: "512 wide with a left-aligned header, or 320 and centred." },
+  ]}
+/>
+
+<PropsTable
+  intro="AlertDialogMedia"
+  rows={[
+    { prop: "variant", type: '"default" | "destructive"', default: '"default"', description: "A grey tile, or the red destructive tile." },
+  ]}
+/>
+
+<PropsTable
+  intro="AlertDialogCancel and AlertDialogAction"
+  rows={[
+    { prop: "variant", type: "Button variant", default: '"outline" / "default"', description: "The Button look. Use destructive on the action for deletes." },
+    { prop: "size", type: "Button size", default: '"default"', description: "36 tall." },
+  ]}
+/>
+
+`AlertDialog` takes `open`, `defaultOpen` and `onOpenChange`, as Dialog does. `AlertDialogAction` is a Button and doesn't close the dialog on its own: control the dialog with `open` and `onOpenChange`, run the action, then close it, as the examples on this page do.
+
+## Related
+
+<Related slugs={["dialog", "toast", "alert", "button"]} />

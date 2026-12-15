@@ -1,0 +1,175 @@
+import { XIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import SheetOverview from "~/demos/sheet/overview"
+import SheetSides from "~/demos/sheet/sides"
+
+export const metadata = { title: "Sheet", description: "A panel that slides in from the edge of the screen." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Sheet"
+  status="Alpha"
+  description="A sheet slides a panel in from the edge of the screen, over the page. It holds details, filters or a secondary task, while people keep the page they came from in view."
+  aliases="Side panel, slide-over, flyout, off-canvas"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2453-1967" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/sheet/sheet.tsx" },
+  ]}
+/>
+
+<Preview file="sheet/overview">
+  <SheetOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Context stays", description: "The page stays visible beside the sheet, so people remember where they were and what they opened." },
+    { title: "Secondary, not separate", description: "A sheet supports the page: details of a row, filters for a list. A task that stands on its own gets a page." },
+    { title: "Room to work", description: "Taller and wider than a Dialog, a sheet suits longer content, lists and forms that scroll." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Overlay", description: "Same as Dialog: background-overlay with a 4px blur." },
+    { name: "Panel", description: "Full height, 384 wide on the sides from 640px up (75% below). Elevated background, Shadow/LG, a 1px line on the inner edge." },
+    { name: "Header", description: "16 padding. A Label/Small title and a Paragraph/Small description, 6 apart." },
+    { name: "Body", description: "The content, 16 from the edges. Scrolls when it's long." },
+    { name: "Footer", description: "Pinned to the bottom. Buttons stack full width, main action on top.", optional: true },
+    { name: "Close", description: "A ghost icon button, 16 from the top right corner." },
+  ]}
+>
+  <Screen overlay>
+    <span className="absolute top-6 left-6 flex size-0"><Pin n={1} side="left"><span className="block size-0" /></Pin></span>
+    <Surface className="absolute inset-y-0 right-0 flex w-52 flex-col rounded-r-xl text-left">
+      <span className="absolute top-1/2 left-0 flex size-0"><Pin n={2} side="left"><span className="block size-0" /></Pin></span>
+      <div className="flex flex-col gap-1 p-4">
+        <Pin n={3} side="top" className="self-start"><span className="text-label-sm">INV-0142</span></Pin>
+        <span className="text-paragraph-xs text-muted-foreground">Website redesign</span>
+      </div>
+      <div className="flex flex-col gap-2 px-4">
+        <Pin n={4} side="right" className="flex"><div className="h-2 w-full rounded-full bg-muted" /></Pin>
+        <div className="h-2 w-3/4 rounded-full bg-muted" />
+        <div className="h-2 w-5/6 rounded-full bg-muted" />
+      </div>
+      <div className="mt-auto flex flex-col gap-2 p-4">
+        <Pin n={5} side="bottom" className="flex"><Button size="xs" className="w-full">Send reminder</Button></Pin>
+      </div>
+      <span className="absolute top-3 right-3"><Pin n={6} side="top"><Button variant="ghost" size="icon-xs" aria-label="Close"><XIcon /></Button></Pin></span>
+    </Surface>
+  </Screen>
+</Anatomy>
+
+## Usage
+
+| Use a sheet for | Use something else for |
+|---|---|
+| Details of a row or a card, without leaving the list | A short focused form: use a [Dialog](/components/dialog/) |
+| Filters and settings for the page behind | A panel on phones that people swipe away: use a [Drawer](/components/drawer/) |
+| Navigation on small screens | Navigation that's always there on desktop: use a [Sidebar](/components/sidebar/) |
+
+<Guidelines>
+  <Do caption="Open details beside the list so people can compare and move on.">
+    <Screen overlay className="h-44 w-64">
+      <Surface className="absolute inset-y-0 right-0 flex w-28 flex-col gap-2 rounded-r-xl p-3 text-left">
+        <span className="text-label-xs">INV-0142</span>
+        <div className="h-1.5 w-full rounded-full bg-muted" />
+        <div className="h-1.5 w-2/3 rounded-full bg-muted" />
+      </Surface>
+    </Screen>
+  </Do>
+  <Dont caption="Don't put a whole multi-step flow in a sheet; give it a page.">
+    <Screen overlay className="h-44 w-64">
+      <Surface className="absolute inset-y-0 right-0 flex w-28 flex-col gap-2 rounded-r-xl p-3 text-left">
+        <span className="text-label-xs">Step 2 of 5</span>
+        <div className="h-5 rounded-md border border-input" />
+        <div className="h-5 rounded-md border border-input" />
+        <div className="h-5 rounded-md border border-input" />
+      </Surface>
+    </Screen>
+  </Dont>
+</Guidelines>
+
+## Sides
+
+Most sheets open from the right, where detail panels are expected. Use the left for navigation, and the top or bottom for short, full-width content like a cookie notice or a quick filter bar.
+
+<Preview file="sheet/sides">
+  <SheetSides />
+</Preview>
+
+| Side | Size | Use for |
+|---|---|---|
+| `right` (default) | Full height, 384 wide (75% on phones) | Details, filters, secondary forms |
+| `left` | Full height, 384 wide (75% on phones) | Navigation on small screens |
+| `top` | Full width, as tall as its content | Announcements, search |
+| `bottom` | Full width, as tall as its content | Quick actions; on phones prefer a [Drawer](/components/drawer/) |
+
+## Behaviour
+
+- **Opening.** The panel slides 40 in from its edge and fades in over 200ms.
+- **Closing.** Esc, the close button and a click on the overlay close it. Focus goes back to the trigger.
+- **Scrolling.** The page behind doesn't scroll. Long content scrolls inside the sheet's body, with the header and footer in place.
+- **Breakpoints.** From 640px up side sheets are 384 wide; below that they take 75% of the screen, leaving a strip of the page to tap and close.
+
+## Content
+
+- The title names the object or task: the invoice number, “Filters”, “Notification settings”.
+- Put the main action in the footer so it stays in reach while the body scrolls.
+
+## Accessibility
+
+- The sheet is a modal dialog: `role="dialog"`, labelled by its title and described by its description.
+- Focus moves into the sheet when it opens, stays there, and returns to the trigger when it closes.
+- The close button has a hidden “Close” label.
+
+## Installation
+
+<InstallCommand item="sheet" />
+
+```tsx
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+
+<Sheet>
+  <SheetTrigger render={<Button variant="outline" />}>View invoice</SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>INV-0142</SheetTitle>
+      <SheetDescription>Website redesign, phase 2.</SheetDescription>
+    </SheetHeader>
+    {/* body */}
+    <SheetFooter>
+      <Button>Send reminder</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+## API reference
+
+<PropsTable
+  intro="SheetContent"
+  rows={[
+    { prop: "side", type: '"top" | "right" | "bottom" | "left"', default: '"right"', description: "The edge it slides in from." },
+    { prop: "showCloseButton", type: "boolean", default: "true", description: "The close button in the corner." },
+  ]}
+/>
+
+`Sheet` takes `open`, `defaultOpen` and `onOpenChange`, as Dialog does. `SheetHeader`, `SheetFooter`, `SheetTitle` and `SheetDescription` take their element's props; `SheetClose` takes `render`.
+
+## Related
+
+<Related slugs={["drawer", "dialog", "sidebar", "popover"]} />

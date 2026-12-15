@@ -1,0 +1,202 @@
+import { XIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import DialogOverview from "~/demos/dialog/overview"
+import DialogScrolling from "~/demos/dialog/scrolling"
+
+export const metadata = { title: "Dialog", description: "A window over the page for a short, focused task." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Dialog"
+  status="Alpha"
+  description="A dialog opens a window over the page for a short task that needs full attention: editing a record, filling a small form, reading terms. The page behind dims and waits until the dialog closes."
+  aliases="Modal, modal window, lightbox, popup"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2426-2077" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/dialog/dialog.tsx" },
+  ]}
+/>
+
+<Preview file="dialog/overview">
+  <DialogOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Worth the interruption", description: "A dialog stops everything else. Use it only when the task needs that focus, and keep it short." },
+    { title: "One task", description: "One title, one job, one main button. If it grows tabs or steps, it wants its own page." },
+    { title: "Easy to leave", description: "Cancel, the close button, Esc and a click outside all close it, and nothing is lost by accident." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Overlay", description: "Dims the page: background-overlay (black 10%) with a 4px blur." },
+    { name: "Container", description: "448 wide from 640px up, radius-xl, 24 padding and gap, the elevated background with a 1px inside border." },
+    { name: "Header", description: "A Label/Small title and an optional Paragraph/Small description, 8 apart." },
+    { name: "Body", description: "The form or content. Scrolls inside the dialog when it's tall.", optional: true },
+    { name: "Footer", description: "Buttons at the end: Cancel, then the main action on the right.", optional: true },
+    { name: "Close", description: "A ghost icon button, 16 from the top right corner.", optional: true },
+  ]}
+>
+  <Screen overlay>
+    <span className="absolute top-6 left-6 flex size-0"><Pin n={1} side="left"><span className="block size-0" /></Pin></span>
+    <Surface className="absolute top-1/2 left-1/2 flex w-80 -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl p-5 text-left">
+      <span className="absolute -bottom-px left-1/4 flex size-0"><Pin n={2} side="bottom"><span className="block size-0" /></Pin></span>
+      <div className="flex flex-col gap-1">
+        <Pin n={3} side="left" className="self-start"><span className="text-label-sm">Edit customer</span></Pin>
+        <span className="text-paragraph-xs text-muted-foreground">Changes apply to new invoices.</span>
+      </div>
+      <Pin n={4} side="left" className="flex"><div className="h-9 w-full rounded-lg border border-input" /></Pin>
+      <div className="flex justify-end gap-2">
+        <Pin n={5} side="bottom"><span className="flex gap-2"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Save</Button></span></Pin>
+      </div>
+      <span className="absolute top-3 right-3"><Pin n={6} side="right"><Button variant="ghost" size="icon-xs" aria-label="Close"><XIcon /></Button></Pin></span>
+    </Surface>
+  </Screen>
+</Anatomy>
+
+## Usage
+
+| Use a dialog for | Use something else for |
+|---|---|
+| A short form about one thing: edit a customer, rename a file | Confirming something risky: use an [Alert dialog](/components/alert-dialog/) |
+| Content people must read before going on, like terms | Details people check while using the page: use a [Sheet](/components/sheet/) |
+| A choice that needs more room than a menu | A small setting next to its trigger: use a [Popover](/components/popover/). On phones, longer tasks fit better in a [Drawer](/components/drawer/) |
+
+<Guidelines>
+  <Do caption="Keep it to one task with a clear title and one main action.">
+    <Screen overlay className="h-44 w-64">
+      <Surface className="absolute top-1/2 left-1/2 flex w-48 -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-xl p-4 text-left">
+        <span className="text-label-sm">Rename file</span>
+        <div className="h-7 rounded-md border border-input" />
+        <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Save</Button></div>
+      </Surface>
+    </Screen>
+  </Do>
+  <Dont caption="Don't open a dialog from a dialog. Finish or close the first, or move the flow to a page.">
+    <Screen overlay className="h-44 w-64">
+      <Surface className="absolute top-6 left-6 h-28 w-44 rounded-xl" />
+      <Surface className="absolute top-14 left-16 flex w-40 flex-col gap-2 rounded-xl p-3 text-left">
+        <span className="text-label-xs">Add tax rate</span>
+        <div className="h-6 rounded-md border border-input" />
+      </Surface>
+    </Screen>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Name the main button after what it does.">
+    <div className="flex gap-2"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Save changes</Button></div>
+  </Do>
+  <Dont caption="Don't use “OK” or “Yes”; people should know what happens without reading the body.">
+    <div className="flex gap-2"><Button variant="outline" size="xs">No</Button><Button size="xs">OK</Button></div>
+  </Dont>
+</Guidelines>
+
+## Content variants
+
+A dialog always has a title. The description, body, footer and close button are optional; keep at least one way to close it that's visible.
+
+| Variant | Parts | Use for |
+|---|---|---|
+| Form | Header, fields, Cancel + main action | Editing or creating one thing |
+| Read and accept | Header, scrolling body, Close + Accept | Terms, release notes, long explanations |
+| Message | Header and a single Close button in the footer (`showCloseButton`) | Something people must see once |
+
+## Scrolling content
+
+Keep the header and footer fixed and scroll the body when the content is long. Put the body in its own scrolling box, as here, so the buttons never leave the screen.
+
+<Preview file="dialog/scrolling">
+  <DialogScrolling />
+</Preview>
+
+## Behaviour
+
+- **Opening.** The dialog fades and scales in over 100ms. Focus moves to the first field, or to the dialog if there isn't one.
+- **Closing.** Esc, the close button, Cancel and a click on the overlay close it. If closing would lose typed work, ask first.
+- **Page behind.** The page can't scroll or be clicked while the dialog is open.
+- **Width.** 448 from 640px up. Below that the dialog is 16 in from each edge and the footer stacks, main action on top.
+- **Height.** The dialog grows with its content up to the screen height; past that, scroll the body.
+
+## Content
+
+- Titles say the task with a verb: “Edit customer”, “Rename file”.
+- Descriptions explain anything surprising, in one sentence.
+- The main button repeats the title's verb: Edit customer → Save changes.
+
+## Accessibility
+
+- The dialog has `role="dialog"` and `aria-modal`; the title names it and the description describes it, so screen readers read both on open.
+- Focus stays inside the dialog while it's open and goes back to the trigger when it closes.
+- The close button has a hidden “Close” label. Keep it unless the footer already has a Cancel or Close.
+
+## Installation
+
+<InstallCommand item="dialog" />
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
+<Dialog>
+  <DialogTrigger render={<Button variant="outline" />}>Edit customer</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit customer</DialogTitle>
+      <DialogDescription>Changes apply to new invoices.</DialogDescription>
+    </DialogHeader>
+    {/* fields */}
+    <DialogFooter>
+      <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+      <Button>Save changes</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+## API reference
+
+<PropsTable
+  intro="Dialog"
+  rows={[
+    { prop: "open", type: "boolean", description: "Controls whether it's open." },
+    { prop: "defaultOpen", type: "boolean", default: "false", description: "Open on first render, uncontrolled." },
+    { prop: "onOpenChange", type: "(open: boolean) => void", description: "Runs when it opens or closes." },
+    { prop: "modal", type: "boolean | \"trap-focus\"", default: "true", description: "Whether the page behind is locked." },
+  ]}
+/>
+
+<PropsTable
+  intro="DialogContent"
+  rows={[
+    { prop: "showCloseButton", type: "boolean", default: "true", description: "The close button in the corner." },
+  ]}
+/>
+
+<PropsTable
+  intro="DialogFooter"
+  rows={[
+    { prop: "showCloseButton", type: "boolean", default: "false", description: "Adds an outline Close button." },
+  ]}
+/>
+
+`DialogTrigger` and `DialogClose` take `render` to use your own Button. `DialogHeader`, `DialogTitle` and `DialogDescription` take their element's props.
+
+## Related
+
+<Related slugs={["alert-dialog", "sheet", "drawer", "popover"]} />
