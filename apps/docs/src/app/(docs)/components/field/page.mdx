@@ -1,0 +1,154 @@
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import FieldOverview from "~/demos/field/overview"
+import FieldErrorDemo from "~/demos/field/error"
+import FieldFieldset from "~/demos/field/fieldset"
+import FieldHorizontal from "~/demos/field/horizontal"
+
+export const metadata = { title: "Field", description: "Label, control, help text and error as one unit." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Field"
+  status="Alpha"
+  description="A field wraps one form control with its label, help text and error, so every form in a product is laid out, spaced and announced the same way."
+  aliases="Form field, form item, form control"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=115-68" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/field/field.tsx" },
+  ]}
+/>
+
+<Preview file="field/overview">
+  <FieldOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Every control has a name", description: "A visible label, always. Placeholders disappear as people type; labels don't." },
+    { title: "Help before, errors after", description: "Say what's expected up front; if it goes wrong, say how to fix it right under the control." },
+    { title: "One rhythm", description: "8 inside a field, 24 between fields. Forms scan the same way across the product." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  className="items-stretch"
+  parts={[
+    { name: "Label", description: "Label/Small, content-primary. Says what the control is for." },
+    { name: "Control", description: "Input, Textarea, Select, Checkbox, Switch… any form control." },
+    { name: "Description", description: "Paragraph/Small, content-secondary. A hint, a format or a limit.", optional: true },
+    { name: "Error", description: "Replaces the description when the value can't be accepted. content-negative.", optional: true },
+  ]}
+>
+  <div className="flex w-72 flex-col gap-2">
+    <Pin n={1} className="self-start"><FieldLabel>Email</FieldLabel></Pin>
+    <Pin n={2} side="bottom" className="w-full"><Input placeholder="name@example.com" /></Pin>
+    <div className="mt-12 flex gap-16">
+      <Pin n={3} side="bottom"><FieldDescription>Work email</FieldDescription></Pin>
+      <Pin n={4} side="bottom"><span className="text-paragraph-sm text-destructive">Required</span></Pin>
+    </div>
+  </div>
+</Anatomy>
+
+## Usage
+
+Use Field for every form control that isn't inside another component (like a search box in a toolbar). It handles the label link, the spacing, the disabled look and the error state.
+
+### Errors
+
+Mark the field `data-invalid` and the control `aria-invalid`, and swap the description for a `FieldError` that says how to fix it. Show errors when people leave a field or submit, not while they're still typing.
+
+<Preview file="field/error">
+  <FieldErrorDemo />
+</Preview>
+
+<Guidelines>
+  <Do caption="Say what's wrong and how to fix it, next to the field.">
+    <Field data-invalid className="w-full max-w-60">
+      <FieldLabel>Phone</FieldLabel>
+      <Input defaultValue="0712" aria-invalid />
+      <FieldError>Enter all 10 digits, like 0712 345 678.</FieldError>
+    </Field>
+  </Do>
+  <Dont caption="Don't blame or be vague; “Invalid input” doesn't help anyone fix it.">
+    <Field data-invalid className="w-full max-w-60">
+      <FieldLabel>Phone</FieldLabel>
+      <Input defaultValue="0712" aria-invalid />
+      <FieldError>Invalid input!</FieldError>
+    </Field>
+  </Dont>
+</Guidelines>
+
+### Groups of fields
+
+`FieldSet` with a `FieldLegend` groups fields about one thing, like an address. `FieldGroup` spaces the fields inside it.
+
+<Preview file="field/fieldset" align="start">
+  <FieldFieldset />
+</Preview>
+
+### Horizontal
+
+`orientation="horizontal"` puts the control beside its label: use it for switches and checkboxes, where the label is the target. `"responsive"` stacks on small screens and goes side by side from `md`.
+
+<Preview file="field/horizontal">
+  <FieldHorizontal />
+</Preview>
+
+## Layout
+
+| Space | Value |
+|---|---|
+| Label to control, control to description | 8 (`gap-2`) |
+| Between fields in a group | 24 |
+| Legend to its description | 4 |
+| Between field sets | 32 |
+
+Keep forms in one column. Two fields share a row only when they're read together, like city and postcode, or start and end dates.
+
+## Content
+
+- **Labels** are nouns, in sentence case, without a colon: “Email”, “Company name”.
+- **Descriptions** add what the label can't: a format (“DD/MM/YYYY”), a limit, or why you're asking.
+- **Errors** say what to do: “Enter a date after today”, not “Date invalid”.
+- Mark the few optional fields “(optional)” rather than every required one with an asterisk.
+
+## Accessibility
+
+- `FieldLabel` renders a `<label>`; link it to the control with `htmlFor` and `id`.
+- `FieldDescription` and `FieldError` should be linked with `aria-describedby` on the control so they're read with it.
+- `FieldSet` renders a `<fieldset>` and `FieldLegend` a `<legend>`, so screen readers announce the group name with each field.
+
+## Installation
+
+<InstallCommand item="field" />
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+```
+
+## API reference
+
+<PropsTable
+  intro="Field renders a div with role group."
+  rows={[
+    { prop: "orientation", type: '"vertical" | "horizontal" | "responsive"', default: '"vertical"', description: "Label above the control, beside it, or above until md." },
+    { prop: "data-invalid", type: "boolean", description: "Turns the label and error red. Pair with aria-invalid on the control." },
+    { prop: "data-disabled", type: "boolean", description: "Dims the label and description. Pair with disabled on the control." },
+  ]}
+/>
+
+<PropsTable
+  intro="FieldLegend"
+  rows={[{ prop: "variant", type: '"legend" | "label"', default: '"legend"', description: "Label/Medium for a section, or Label/Small to sit like a field label." }]}
+/>
+
+Also exported: `FieldSet`, `FieldGroup`, `FieldContent`, `FieldTitle`, `FieldSeparator`, and `FieldError`, which also takes an `errors` array (as from a form library) and lists them.
+
+## Related
+
+<Related slugs={["label", "input", "checkbox", "select"]} />

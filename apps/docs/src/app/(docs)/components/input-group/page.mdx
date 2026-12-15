@@ -1,0 +1,131 @@
+import { MailIcon } from "lucide-react"
+
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import InputGroupOverview from "~/demos/input-group/overview"
+import InputGroupAddons from "~/demos/input-group/addons"
+import InputGroupWithTextarea from "~/demos/input-group/textarea"
+
+export const metadata = { title: "Input group", description: "An input with icons, text or buttons attached." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Input group"
+  status="Alpha"
+  description="An input group attaches icons, text, keyboard hints or buttons to an input or textarea, inside one border, so they read as a single control."
+  aliases="Input adornment, input with addon, affix"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2207-1964" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/input-group/input-group.tsx" },
+  ]}
+/>
+
+<Preview file="input-group/overview">
+  <InputGroupOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "One control", description: "Everything inside the border belongs to the input, and the whole group gets one focus ring." },
+    { title: "Context, not clutter", description: "Add what helps people type the right thing: a unit, a prefix, a copy button. Nothing decorative." },
+    { title: "The input stays big", description: "Addons are small and quiet, so the text people type is still the main thing." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Group", description: "The Input look: border, inset shadow, one focus and invalid ring for everything inside." },
+    { name: "Start addon", description: "An icon or text before the value, like a search icon or “https://”.", optional: true },
+    { name: "Control", description: "InputGroupInput or InputGroupTextarea, borderless inside the group." },
+    { name: "End addon", description: "Text, a Kbd or an InputGroupButton after the value.", optional: true },
+  ]}
+>
+  <Pin n={1} side="bottom" className="w-80">
+    <InputGroup>
+      <InputGroupAddon><Pin n={2}><MailIcon /></Pin></InputGroupAddon>
+      <Pin n={3} className="flex-1"><InputGroupInput placeholder="Email" /></Pin>
+      <InputGroupAddon align="inline-end"><Pin n={4}><InputGroupButton>Subscribe</InputGroupButton></Pin></InputGroupAddon>
+    </InputGroup>
+  </Pin>
+</Anatomy>
+
+## Addons
+
+Addons go at the start or end (`inline-start`, `inline-end`), or above or below a textarea (`block-start`, `block-end`).
+
+<Preview file="input-group/addons">
+  <InputGroupAddons />
+</Preview>
+
+| Addon | Use for |
+|---|---|
+| Icon | What the field is (search, email) or a status (valid, info) |
+| `InputGroupText` | Prefixes and suffixes: “https://”, “.com”, “KES”, “kg” |
+| `Kbd` | A keyboard shortcut that focuses the field |
+| `InputGroupButton` | One action on the value: copy, clear, show password, send |
+
+### With a textarea
+
+Block addons sit above or below a textarea, which suits message composers and AI prompts.
+
+<Preview file="input-group/textarea">
+  <InputGroupWithTextarea />
+</Preview>
+
+## Usage
+
+<Guidelines>
+  <Do caption="Put units and prefixes in the group, so people don't type them.">
+    <InputGroup className="w-48">
+      <InputGroupInput placeholder="0.00" />
+      <InputGroupAddon align="inline-end">KES</InputGroupAddon>
+    </InputGroup>
+  </Do>
+  <Dont caption="Don't attach a form's main action; Submit belongs below the form.">
+    <InputGroup className="w-60">
+      <InputGroupInput placeholder="Last name" />
+      <InputGroupAddon align="inline-end"><InputGroupButton>Submit form</InputGroupButton></InputGroupAddon>
+    </InputGroup>
+  </Dont>
+</Guidelines>
+
+- One button per side at most. More actions belong in a menu.
+- Buttons inside are ghost and X-Small (24) or Small (32), so they don't outweigh the input.
+
+## Accessibility
+
+- Give the control a label (`aria-label` or a linked `<label>`); icons in addons are decorative.
+- Icon-only `InputGroupButton`s need an `aria-label`.
+- Clicking an addon focuses the input, so the whole group is one target.
+
+## Installation
+
+<InstallCommand item="input-group" />
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
+```
+
+## API reference
+
+<PropsTable
+  intro="InputGroupAddon"
+  rows={[{ prop: "align", type: '"inline-start" | "inline-end" | "block-start" | "block-end"', default: '"inline-start"', description: "Where the addon sits around the control." }]}
+/>
+
+<PropsTable
+  intro="InputGroupButton is a Wright Button sized for the group."
+  rows={[
+    { prop: "size", type: '"xs" | "sm" | "icon-xs" | "icon-sm"', default: '"xs"', description: "24 or 32; icon sizes are square." },
+    { prop: "variant", type: "Button variant", default: '"ghost"', description: "Any Button variant; ghost by default." },
+  ]}
+/>
+
+`InputGroupInput` and `InputGroupTextarea` take every input and textarea attribute. `InputGroupText` is a span for prefixes and suffixes.
+
+## Related
+
+<Related slugs={["input", "textarea", "kbd", "button"]} />

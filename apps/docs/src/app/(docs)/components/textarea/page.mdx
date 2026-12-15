@@ -1,0 +1,76 @@
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import TextareaOverview from "~/demos/textarea/overview"
+import TextareaField from "~/demos/textarea/field"
+
+export const metadata = { title: "Textarea", description: "Several lines of text." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Textarea"
+  status="Alpha"
+  description="A textarea takes several lines of text, like a message, a description or feedback. It grows as people write."
+  aliases="Multi-line input, text area"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=115-43" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/textarea/textarea.tsx" },
+  ]}
+/>
+
+<Preview file="textarea/overview">
+  <TextareaOverview />
+</Preview>
+
+## Usage
+
+Use a textarea when the answer may run past one line: comments, notes, descriptions, messages. For a single line, use an [Input](/components/input/). For a chat box with send and attach buttons, put the textarea in an [Input group](/components/input-group/).
+
+It starts 80 tall (about three lines) and grows with its content, so people always see everything they've written. It shares the Input's look and states: focus, invalid, disabled.
+
+<Preview file="textarea/field">
+  <TextareaField />
+</Preview>
+
+<Guidelines>
+  <Do caption="Use a textarea when the answer could be a few sentences.">
+    <Field className="w-full max-w-60">
+      <FieldLabel>What went wrong?</FieldLabel>
+      <Textarea placeholder="The export button…" />
+    </Field>
+  </Do>
+  <Dont caption="Don't use a one-line input for an open question; it tells people to keep it short.">
+    <Field className="w-full max-w-60">
+      <FieldLabel>What went wrong?</FieldLabel>
+      <Input placeholder="The export button…" />
+    </Field>
+  </Dont>
+</Guidelines>
+
+## Content
+
+- If there's a limit, say it in the description and show a counter as people near it.
+- Use the placeholder for a short example of a good answer, not for instructions.
+
+## Accessibility
+
+- Link a visible label, as for any input. Use `aria-invalid` and a linked error when the value can't be accepted.
+- Don't trap <Kbd>Tab</Kbd>: it moves focus out of the textarea, as people expect.
+
+## Installation
+
+<InstallCommand item="textarea" />
+
+```tsx
+import { Textarea } from "@/components/ui/textarea"
+
+<Textarea placeholder="Type your message here." />
+```
+
+## API reference
+
+Textarea takes every `<textarea>` attribute. Set `rows` for a taller start, or `className="field-sizing-fixed"` to stop it growing.
+
+## Related
+
+<Related slugs={["input", "input-group", "field", "comment"]} />

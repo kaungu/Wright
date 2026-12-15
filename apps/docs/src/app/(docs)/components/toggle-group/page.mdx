@@ -1,0 +1,147 @@
+import { AlignLeftIcon, LayoutGridIcon, ListIcon } from "lucide-react"
+
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import ToggleGroupOverview from "~/demos/toggle-group/overview"
+import ToggleGroupSingle from "~/demos/toggle-group/single"
+import ToggleGroupSpacing from "~/demos/toggle-group/spacing"
+
+export const metadata = { title: "Toggle group", description: "A set of toggles where one or more can be on." }
+
+<PageHeader
+  eyebrow="Actions"
+  title="Toggle group"
+  status="Alpha"
+  description="A toggle group is a set of toggles for one setting. Either one option is on at a time, like text alignment, or several can be, like bold, italic and underline."
+  aliases="Segmented control, button toggle group"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2205-1688" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/toggle-group/toggle-group.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/toggle-group" },
+  ]}
+/>
+
+<Preview file="toggle-group/overview">
+  <ToggleGroupOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "One setting", description: "Every item changes the same thing. Different settings get different groups." },
+    { title: "Visible choices", description: "All options are on screen at once, so people compare without opening anything." },
+    { title: "Few options", description: "Two to five. Past that, a Select or a menu scans better." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Group", description: "Holds the items, joined (spacing 0) or apart (spacing 2, 8px)." },
+    { name: "Item", description: "A Toggle. First, middle and last items get their corners from their place in the group." },
+    { name: "Pressed item", description: "Filled with background-tertiary while on." },
+  ]}
+>
+  <Pin n={1} side="bottom">
+    <ToggleGroup variant="outline" spacing={0} defaultValue={["grid"]} size="lg">
+      <Pin n={2}>
+        <ToggleGroupItem value="list" aria-label="List"><ListIcon /></ToggleGroupItem>
+      </Pin>
+      <Pin n={3}>
+        <ToggleGroupItem value="grid" aria-label="Grid"><LayoutGridIcon /></ToggleGroupItem>
+      </Pin>
+    </ToggleGroup>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a toggle group for | Use something else for |
+|---|---|
+| A view or format choice that applies right away: list or grid, left or centre | Switching between whole views of a page: use [Tabs](/components/tabs/) |
+| Several independent formatting options in a toolbar | A choice in a form that's submitted later: use a [Radio group](/components/radio-group/) |
+| Filters with two to five values | Many options: use a [Select](/components/select/) |
+
+## Types
+
+### Single
+
+One item is on at a time; pressing another moves the selection. Use it for exclusive choices like alignment or view mode.
+
+<Preview file="toggle-group/single">
+  <ToggleGroupSingle />
+</Preview>
+
+### Multiple
+
+Add `multiple` and each item switches on its own, like bold, italic and underline. The overview above is a multiple group.
+
+### Spacing
+
+Joined (`spacing={0}`) reads as one control and suits icon toolbars. Apart (the default, 8px) suits text options and filters, where each item needs room.
+
+<Preview file="toggle-group/spacing">
+  <ToggleGroupSpacing />
+</Preview>
+
+<Guidelines>
+  <Do caption="Keep labels short and parallel, so the group scans as one choice.">
+    <ToggleGroup variant="outline" spacing={0} defaultValue={["week"]}>
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
+    </ToggleGroup>
+  </Do>
+  <Dont caption="Don't mix icons and words, or options from different settings.">
+    <ToggleGroup variant="outline" spacing={0} defaultValue={["a"]}>
+      <ToggleGroupItem value="a" aria-label="Left"><AlignLeftIcon /></ToggleGroupItem>
+      <ToggleGroupItem value="b">Weekly</ToggleGroupItem>
+      <ToggleGroupItem value="c">Dark</ToggleGroupItem>
+    </ToggleGroup>
+  </Dont>
+</Guidelines>
+
+## Variants and sizes
+
+The group passes `variant` (default or outline) and `size` (sm, default, lg) to every item. See [Toggle](/components/toggle/) for what each is for.
+
+## Accessibility
+
+- Arrow keys move between items; <Kbd>Tab</Kbd> enters and leaves the group as one stop.
+- <Kbd>Space</Kbd> or <Kbd>Enter</Kbd> presses the focused item.
+- Give the group an `aria-label` (“Text alignment”) and every icon-only item its own.
+
+## Installation
+
+<InstallCommand item="toggle-group" />
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+
+<ToggleGroup variant="outline" spacing={0} defaultValue={["left"]}>
+  <ToggleGroupItem value="left">Left</ToggleGroupItem>
+  <ToggleGroupItem value="right">Right</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## API reference
+
+ToggleGroup is Base UI's [Toggle Group](https://base-ui.com/react/components/toggle-group).
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"default" | "outline"', default: '"default"', description: "Passed to every item." },
+    { prop: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "Passed to every item." },
+    { prop: "spacing", type: "number", default: "2", description: "Gap in Tailwind steps. 0 joins the items." },
+    { prop: "multiple", type: "boolean", default: "false", description: "Lets several items be on at once." },
+    { prop: "value", type: "string[]", description: "Controlled list of pressed items." },
+    { prop: "defaultValue", type: "string[]", description: "Pressed items on first render." },
+    { prop: "onValueChange", type: "(value: string[]) => void", description: "Called when an item is pressed." },
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Row or column, and which arrow keys move focus." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["toggle", "tabs", "radio-group", "button-group"]} />
