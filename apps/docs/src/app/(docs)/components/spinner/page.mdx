@@ -1,0 +1,150 @@
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
+import SpinnerOverview from "~/demos/spinner/overview"
+import SpinnerSizes from "~/demos/spinner/sizes"
+import SpinnerInButton from "~/demos/spinner/in-button"
+import SpinnerInContext from "~/demos/spinner/in-context"
+
+export const metadata = { title: "Spinner", description: "Something is loading and it won't take long." }
+
+<PageHeader
+  eyebrow="Feedback"
+  title="Spinner"
+  status="Alpha"
+  description="A spinner shows that something is happening when you can't say how long it will take. It's small on purpose: it sits next to the thing that's loading, in a button, a field or a row."
+  aliases="Loader, loading indicator, activity indicator, throbber"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=123-4" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/spinner/spinner.tsx" },
+  ]}
+/>
+
+<Preview file="spinner/overview">
+  <SpinnerOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Short waits only", description: "A spinner is for a second or two. For longer work, show a Progress bar or let people carry on and report back with a Toast." },
+    { title: "Next to the cause", description: "Spin where the work is: inside the button that was pressed, in the field that's searching. Never a full-page spinner for part of a page." },
+    { title: "Quiet", description: "Muted colour and icon size, so the page around it stays readable." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Icon", description: "lucide loader-circle, 16 by default, in the secondary text colour. Turns once a second." },
+    { name: "Label", description: "Paragraph/Small or the host's label, saying what's loading.", optional: true },
+  ]}
+>
+  <div className="flex items-center gap-2 text-paragraph-sm text-muted-foreground">
+    <Pin n={1} side="bottom"><Spinner className="size-6" /></Pin>
+    <Pin n={2}><span>Loading transactions…</span></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a spinner for | Use something else for |
+|---|---|
+| A button that's sending, saving or paying | Content loading into a layout: use a [Skeleton](/components/skeleton/) |
+| A search field fetching results | Work with a known size: use a [Progress](/components/progress/) bar |
+| A short refresh of a row or a card | Long background work: use a loading [Toast](/components/toast/) |
+
+<Guidelines>
+  <Do caption="Load into the shape of the content with skeletons.">
+    <div className="flex w-56 flex-col gap-2"><Skeleton className="w-full" /><Skeleton className="w-2/3" /><Skeleton className="w-1/2" /></div>
+  </Do>
+  <Dont caption="Don't put a lone spinner where a whole list or card will appear; the layout jumps when it lands.">
+    <div className="grid h-20 w-56 place-items-center"><Spinner className="size-6" /></div>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Keep the button's label and disable it while it works.">
+    <Button disabled><Spinner />Saving</Button>
+  </Do>
+  <Dont caption="Don't swap the label for a spinner; the button shrinks and people lose track of what they pressed.">
+    <Button disabled className="w-9 px-0"><Spinner /></Button>
+  </Dont>
+</Guidelines>
+
+## Sizes
+
+The spinner is 16 by default. Size it with a `size-*` class to match the text or icon next to it.
+
+<Preview file="spinner/sizes">
+  <SpinnerSizes />
+</Preview>
+
+| Size | Class | Use next to |
+|---|---|---|
+| 12 | `size-3` | Label/X Small, X Small buttons, badges |
+| 16 (default) | `size-4` | Paragraph and Label Small, Small buttons, fields |
+| 20 | `size-5` | Medium buttons |
+| 24 | `size-6` | Large buttons, empty areas |
+
+## In a button
+
+Inside a Button the spinner takes the label colour and the button's icon size, so you don't need to size it. Disable the button while the work runs and use an “-ing” label.
+
+<Preview file="spinner/in-button">
+  <SpinnerInButton />
+</Preview>
+
+## In context
+
+In a field, put the spinner in an end addon while results load. In a badge, it shows a status that's still running.
+
+<Preview file="spinner/in-context">
+  <SpinnerInContext />
+</Preview>
+
+## Behaviour
+
+- **Delay.** Show the spinner only if the wait passes about 300ms. Quick answers then don't flash a spinner.
+- **Minimum time.** Once it shows, keep it for at least 500ms so it doesn't flicker.
+- **Motion.** The spin uses `animate-spin`. For people who ask for reduced motion, keep the label so the state still reads when the animation is slowed.
+
+## Content
+
+- Say what's loading when there's room: “Loading transactions…”, not “Please wait”.
+- In buttons, use the verb with “-ing”: Save becomes Saving, Pay becomes Paying.
+
+## Accessibility
+
+- The spinner has `role="status"` and `aria-label="Loading"`. Pass a more specific `aria-label` when it stands alone, such as “Loading customers”.
+- When it sits next to visible text that says the same thing, add `aria-hidden` to the spinner so it isn't read twice.
+- A disabled button can't be focused. If focus was on it, move focus somewhere sensible when the work ends.
+
+## Installation
+
+<InstallCommand item="spinner" />
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+
+<Button disabled>
+  <Spinner />
+  Saving
+</Button>
+```
+
+## API reference
+
+<PropsTable
+  intro="Spinner takes every <svg> prop."
+  rows={[
+    { prop: "className", type: "string", description: "Size it with size-3 to size-6; colour it with a text-* class." },
+    { prop: "aria-label", type: "string", default: '"Loading"', description: "What's loading, for screen readers." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["button", "progress", "skeleton", "toast"]} />

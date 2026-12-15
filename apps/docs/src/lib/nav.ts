@@ -115,12 +115,12 @@ export const nav: NavSection[] = [
       {
         title: "Feedback",
         items: [
-          c("Alert", "alert", "A message about the page or a task."),
-          c("Toast", "toast", "A brief message that comes and goes."),
-          c("Progress", "progress", "How far along a task is."),
-          c("Spinner", "spinner", "Something is loading."),
-          c("Skeleton", "skeleton", "A placeholder while content loads."),
-          c("Empty", "empty", "What to show when there's nothing yet."),
+          c("Alert", "alert", "A message about the page or a task.", false),
+          c("Toast", "toast", "A brief message that comes and goes.", false),
+          c("Progress", "progress", "How far along a task is.", false),
+          c("Spinner", "spinner", "Something is loading.", false),
+          c("Skeleton", "skeleton", "A placeholder while content loads.", false),
+          c("Empty", "empty", "What to show when there's nothing yet.", false),
         ],
       },
       {

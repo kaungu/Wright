@@ -1,0 +1,195 @@
+import { FolderOpenIcon, ReceiptTextIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import EmptyOverview from "~/demos/empty/overview"
+import EmptyVariants from "~/demos/empty/variants"
+import EmptyTypes from "~/demos/empty/types"
+import EmptyAvatar from "~/demos/empty/avatar"
+
+export const metadata = { title: "Empty", description: "What to show when there's nothing here yet." }
+
+<PageHeader
+  eyebrow="Feedback"
+  title="Empty"
+  status="Alpha"
+  description="An empty state fills the space where content would be: a list with no items, a search with no results, a page that couldn't load. It explains why it's empty and gives people the next step."
+  aliases="Empty state, zero state, blank slate, no results"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2461-1925" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/empty/empty.tsx" },
+  ]}
+/>
+
+<Preview file="empty/overview">
+  <EmptyOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Explain, then lead", description: "Say why there's nothing here, then offer the one action that fills it." },
+    { title: "Part of the flow", description: "An empty state is often someone's first look at a feature. Treat it as onboarding, not a dead end." },
+    { title: "Right-sized", description: "It fills the space the content would take, no more. A small table gets a small empty state." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "Centred content with 48 padding. No border, or a dashed one with the outline variant." },
+    { name: "Media", description: "A 40 icon tile (background-tertiary, radius-lg, 24 icon), an avatar group or an image.", optional: true },
+    { name: "Title", description: "Label/Large. What's missing." },
+    { name: "Description", description: "Paragraph/Small in the secondary colour. Why, and what to do.", optional: true },
+    { name: "Content", description: "Actions or links, up to 384 wide.", optional: true },
+  ]}
+>
+  <Pin n={1} side="top">
+    <Empty variant="outline" className="w-96 overflow-visible">
+      <EmptyHeader>
+        <Pin n={2} side="right"><EmptyMedia variant="icon"><FolderOpenIcon /></EmptyMedia></Pin>
+        <Pin n={3} side="right"><EmptyTitle>No files yet</EmptyTitle></Pin>
+        <EmptyDescription><Pin n={4} side="left"><span>Upload statements to get started.</span></Pin></EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Pin n={5} side="right"><Button size="xs">Upload</Button></Pin>
+      </EmptyContent>
+    </Empty>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use an empty state for | Use something else for |
+|---|---|
+| A list, table or page with no items yet | Content that's still loading: use a [Skeleton](/components/skeleton/) |
+| A search or filter with no results | A warning about data that's there: use an [Alert](/components/alert/) |
+| A section that failed to load | A short confirmation, like “All cleared”: use a [Toast](/components/toast/) |
+
+<Guidelines>
+  <Do caption="Say what's missing and give one clear next step.">
+    <Empty variant="outline" className="w-64 p-6">
+      <EmptyHeader>
+        <EmptyMedia variant="icon"><ReceiptTextIcon /></EmptyMedia>
+        <EmptyTitle>No invoices yet</EmptyTitle>
+      </EmptyHeader>
+      <EmptyContent><Button size="xs">Create invoice</Button></EmptyContent>
+    </Empty>
+  </Do>
+  <Dont caption="Don't leave a blank box or a bare “No data”.">
+    <Empty variant="outline" className="w-64 p-6">
+      <EmptyHeader>
+        <EmptyDescription>No data</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Offer one primary action, and a second as a link or an outline button if needed.">
+    <div className="flex gap-2"><Button size="xs">Add customer</Button><Button size="xs" variant="outline">Import CSV</Button></div>
+  </Do>
+  <Dont caption="Don't offer a menu of equal choices; people won't know where to start.">
+    <div className="flex gap-2"><Button size="xs">Add</Button><Button size="xs">Import</Button><Button size="xs">Sync</Button></div>
+  </Dont>
+</Guidelines>
+
+## Variants
+
+<Preview file="empty/variants">
+  <EmptyVariants />
+</Preview>
+
+| Variant | Looks like | Use for |
+|---|---|---|
+| `default` | No border | Whole pages and panels that already have their own frame |
+| `outline` | A 1px dashed border | Areas inside a page: a card, a table body, a drop zone |
+
+## Types
+
+Most empty states are one of three kinds. Each needs a different message and action.
+
+<Preview file="empty/types">
+  <EmptyTypes />
+</Preview>
+
+| Type | When | Say | Offer |
+|---|---|---|---|
+| First use | Nothing has been created yet | What will be here and why it's useful | The action that creates the first item |
+| No results | A search or filter matches nothing | What was searched for | Clear the search or the filters |
+| Error | The content couldn't load | That it's on us, not them | Try again |
+
+## Media
+
+The icon tile is the default. Use an avatar group for people-based features, such as inviting a team, or a small image for a feature's first use. Keep media small so the text stays the focus.
+
+<Preview file="empty/avatar">
+  <EmptyAvatar />
+</Preview>
+
+## Behaviour
+
+- **Size.** The empty state fills its container and centres its content. In a table, put it in the table body so the header stays.
+- **Padding.** 48 by default. Pass a smaller `p-*` class in cards and narrow panels.
+- **After the action.** When people take the action, replace the empty state with the content straight away, even if it's one item.
+
+## Content
+
+- Titles name what's missing: “No invoices yet”, “No results for ‘acne’”.
+- Use “yet” for first use; it says the space will fill.
+- In errors, don't blame people. “Couldn't load payouts” rather than “You have no payouts”.
+
+## Accessibility
+
+- The title is text, not a heading. If the empty state is the main content of a page, put a heading inside the title, such as `<EmptyTitle><h2>No invoices yet</h2></EmptyTitle>`, so it shows up in the page outline.
+- Icons are decorative. The title and description carry the message.
+- When an empty state appears after a search or filter, announce it with a live region (“No results”).
+
+## Installation
+
+<InstallCommand item="empty" />
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+
+<Empty variant="outline">
+  <EmptyHeader>
+    <EmptyMedia variant="icon"><ReceiptTextIcon /></EmptyMedia>
+    <EmptyTitle>No invoices yet</EmptyTitle>
+    <EmptyDescription>Create your first invoice and send it to a customer.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Create invoice</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"default" | "outline"', default: '"default"', description: "Empty: no border, or a dashed border." },
+  ]}
+/>
+
+<PropsTable
+  intro="EmptyMedia"
+  rows={[
+    { prop: "variant", type: '"default" | "icon"', default: '"default"', description: "icon draws the 40 tile behind an icon; default leaves the media as it is." },
+  ]}
+/>
+
+`EmptyHeader`, `EmptyTitle`, `EmptyDescription` and `EmptyContent` take `<div>` props.
+
+## Related
+
+<Related slugs={["skeleton", "alert", "button", "table"]} />

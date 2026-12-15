@@ -1,0 +1,142 @@
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
+import ProgressOverview from "~/demos/progress/overview"
+import ProgressLive from "~/demos/progress/live"
+import ProgressFormats from "~/demos/progress/formats"
+
+export const metadata = { title: "Progress", description: "How far along a task is." }
+
+<PageHeader
+  eyebrow="Feedback"
+  title="Progress"
+  status="Alpha"
+  description="A progress bar shows how much of a task is done when the total is known: an upload, an import, steps in a setup. It tells people how long to wait, so they can decide whether to stay."
+  aliases="Progress bar, meter, loading bar"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=126-169" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/progress/progress.tsx" },
+  ]}
+/>
+
+<Preview file="progress/overview">
+  <ProgressOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Only when it's measurable", description: "A bar promises an end. If you can't tell how far along the work is, use a Spinner instead." },
+    { title: "Honest movement", description: "Move the bar with the real work. A bar that jumps to 90% and waits is worse than none." },
+    { title: "Say what's happening", description: "The label names the task, so people know what they're waiting for." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Label", description: "Label/Small. The task.", optional: true },
+    { name: "Value", description: "Paragraph/Small in the secondary colour, right aligned. A percentage by default.", optional: true },
+    { name: "Track", description: "8 tall, fully round, the Progress/track token." },
+    { name: "Indicator", description: "The filled part, in the primary colour, rounded at both ends." },
+  ]}
+>
+  <div className="relative w-80">
+    <Progress value={64}>
+      <Pin n={1}><ProgressLabel>Uploading statements</ProgressLabel></Pin>
+      <Pin n={2} className="ml-auto"><ProgressValue /></Pin>
+    </Progress>
+    <span className="absolute bottom-1 left-[85%] flex size-0"><Pin n={3} side="bottom"><span className="block size-0" /></Pin></span>
+    <span className="absolute bottom-1 left-[30%] flex size-0"><Pin n={4} side="bottom"><span className="block size-0" /></Pin></span>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a progress bar for | Use something else for |
+|---|---|
+| Work with a known size: uploads, imports, exports | Work of unknown length: use a [Spinner](/components/spinner/) |
+| Steps in a setup or a profile that's partly done | Content that's loading into a layout: use a [Skeleton](/components/skeleton/) |
+| How much of a limit is used: seats, storage | A value people can change: use a [Slider](/components/slider/) |
+
+<Guidelines>
+  <Do caption="Name the task and show the number.">
+    <Progress value={40} className="w-64">
+      <ProgressLabel>Importing transactions</ProgressLabel>
+      <ProgressValue />
+    </Progress>
+  </Do>
+  <Dont caption="Don't show a bar alone when people are waiting on it; they can't tell what it's for.">
+    <Progress value={40} aria-label="Progress" className="w-64" />
+  </Dont>
+</Guidelines>
+
+## States
+
+Run the import to see the bar fill and the label change when it's done.
+
+<Preview file="progress/live">
+  <ProgressLive />
+</Preview>
+
+| State | What to show |
+|---|---|
+| Running | The task in the label and the percentage |
+| Done | Change the label to the result (“Import complete”), then move on or remove the bar |
+| Failed | Stop the bar where it is and show an [Alert](/components/alert/) with what to do next |
+
+## Formats
+
+The bar works without a label in tight spaces, with a label read by screen readers. `ProgressValue` takes a function to show the value your way, such as “7 of 10”.
+
+<Preview file="progress/formats">
+  <ProgressFormats />
+</Preview>
+
+## Behaviour
+
+- **Width.** The bar fills its container. In forms and cards that's the content width; on its own keep it between 240 and 480.
+- **Animation.** The indicator eases between values, so small, frequent updates look smooth.
+- **Unknown length.** If the total isn't known yet, show a [Spinner](/components/spinner/) until it is, then switch to the bar.
+
+## Content
+
+- Name the task with a verb: “Uploading statements”, “Importing 1,240 transactions”.
+- Show percentages as whole numbers. Use “x of y” when the units mean more than the percentage (seats, files).
+
+## Accessibility
+
+- Progress has `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax` set for you.
+- `ProgressLabel` names the bar. Without one, pass `aria-label`.
+- Screen readers don't announce every change. Announce the end (“Import complete”) with a Toast or a live region.
+
+## Installation
+
+<InstallCommand item="progress" />
+
+```tsx
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
+
+<Progress value={64}>
+  <ProgressLabel>Uploading statements</ProgressLabel>
+  <ProgressValue />
+</Progress>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "value", type: "number | null", description: "How much is done. null means it's not known." },
+    { prop: "min", type: "number", default: "0", description: "The start of the range." },
+    { prop: "max", type: "number", default: "100", description: "The end of the range." },
+    { prop: "format", type: "Intl.NumberFormatOptions", description: "How ProgressValue formats the number." },
+    { prop: "locale", type: "string", description: "The locale used to format the value." },
+  ]}
+/>
+
+`ProgressLabel` and `ProgressValue` go inside `Progress`. `ProgressValue` takes children as a function, `(formatted, value) => ReactNode`. The track and indicator are drawn for you.
+
+## Related
+
+<Related slugs={["spinner", "skeleton", "toast", "slider"]} />
