@@ -8,6 +8,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ### 16 Dec 2026
 
+- **Website: foundations.** Colour, Typography, Spacing, Radius, Elevation and Iconography pages, each with principles, guidance and live Do and Don't examples. The token tables, type scale, spacing and radius scales and effect styles are drawn from `packages/tokens/tokens.json` at build time, so they change when the tokens are re-exported, and every swatch follows light, dark and the brand colour. ([#32](https://github.com/kaungu/Wright/pull/32))
 - **The Wright website, with Button as the first page.** `apps/docs` is now the design-system site, built with Next.js and MDX and exported as a static site. It renders the real registry components, installed the way `npx shadcn add` installs them, in the Wright theme. The layout follows AlignUI: a grouped sidebar, a boxed reading column, "On this page" on the right, previous and next links, ⌘K search built from Wright's Command, light and dark, and a brand colour picker that recolours every example. Component pages follow Uber Base's depth: principles, anatomy, usage, variants, sizes, shape, icons, states, brand colour, behaviour, content, accessibility, live Do and Don't examples, then installation, examples and the API. Also adds Introduction, Installation and Principles pages; the other components and the foundations show as "Soon" until their pages land. ([#31](https://github.com/kaungu/Wright/pull/31))
 
 ### 15 Dec 2026

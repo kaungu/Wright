@@ -1,0 +1,48 @@
+export const metadata = { title: "Elevation", description: "Bevel, Skeuo and glass: how Wright shows depth." }
+
+<PageHeader
+  eyebrow="Foundations"
+  title="Elevation"
+  description="Wright uses light to explain, not to decorate. Bevels show what can be pressed, Skeuo surfaces lift the main action, and glass lets content show through floating layers."
+/>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Depth means something", description: "A raised surface can be pressed. A sunken one holds input. A floating one is temporary." },
+    { title: "Light from the top left", description: "Highlights sit top left and shade bottom right, everywhere, in light and dark." },
+    { title: "Pressed goes in", description: "Pressing flips the bevel inward, so the control feels pushed, not just recoloured." },
+  ]}
+/>
+
+## Bevel
+
+Inner light and shade on a control's own surface. Bevel is the default depth for buttons and featured icons: it adds dimension without a drop shadow, so controls stay crisp in dense layouts.
+
+<EffectGrid family="Bevel" />
+
+## Skeuo
+
+Bevel plus a soft drop shadow, for the controls that lead: the hovered brand button, the destructive button, raised secondary surfaces and the inset of inputs.
+
+<EffectGrid family="Skeuo" />
+
+<Callout title="Primary buttons have no drop shadow">
+  The default (primary) button uses Bevel only. Drop shadows are kept for brand and destructive actions, and for floating layers.
+</Callout>
+
+## Glass
+
+Translucent surfaces with a background blur, for layers that float over content: toolbars, overlays on media, sticky headers. Use `glass` for panels and `glass-inset` for surfaces inside them.
+
+<GlassDemo />
+
+## Layers
+
+| Layer | Surface | Example |
+|---|---|---|
+| Page | `background-primary` | The app canvas |
+| Raised | `background-elevated` with a 1px border | Cards, tables |
+| Floating | `background-elevated` with Shadow/LG | Popovers, menus, toasts |
+| Overlay | `background-overlay` scrim with a 4px blur | Behind dialogs and sheets |

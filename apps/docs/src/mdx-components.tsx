@@ -4,6 +4,10 @@ import Link from "next/link"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 import { Anatomy, Pin } from "~/components/docs/anatomy"
+import { ColorTable, Ramp } from "~/components/foundations/color-table"
+import { EffectGrid, GlassDemo } from "~/components/foundations/elevation"
+import { DimensionTable, RadiusScale, SpacingScale } from "~/components/foundations/scales"
+import { TypeScale } from "~/components/foundations/type-scale"
 import { Callout } from "~/components/docs/callout"
 import { CodeBlock } from "~/components/docs/code-block"
 import { Caution, Do, Dont, Guidelines } from "~/components/docs/guidelines"
@@ -105,6 +109,14 @@ const components: MDXComponents = {
   ),
   Anatomy,
   Callout,
+  ColorTable,
+  DimensionTable,
+  EffectGrid,
+  GlassDemo,
+  RadiusScale,
+  Ramp,
+  SpacingScale,
+  TypeScale,
   Caution,
   CodeBlock,
   Do,

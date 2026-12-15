@@ -1,0 +1,55 @@
+import { ArrowRightIcon, BellIcon, CalendarIcon, CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon, FileIcon, FilterIcon, HeartIcon, HomeIcon, InfoIcon, LockIcon, MailIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon, UserIcon, XIcon } from "lucide-react"
+
+export const metadata = { title: "Iconography", description: "Lucide icons at Wright sizes." }
+
+<PageHeader
+  eyebrow="Foundations"
+  title="Iconography"
+  description="Wright uses Lucide: one consistent line style, open source, with the same names in Figma and code. Icons support words; they rarely replace them."
+  links={[
+    { label: "Figma icons", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=48-2" },
+    { label: "Lucide", href: "https://lucide.dev/icons" },
+  ]}
+/>
+
+## Library
+
+Every icon is a Lucide icon, named `Icon/<lucide-name>` in Figma and `<NameIcon />` from `lucide-react` in code, so a designer and a developer say the same word.
+
+<div className="my-6 grid grid-cols-5 gap-2 sm:grid-cols-10">
+  {[ArrowRightIcon, BellIcon, CalendarIcon, CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon, FileIcon, FilterIcon, HeartIcon, HomeIcon, InfoIcon, LockIcon, MailIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon, UserIcon, XIcon].map((Icon, i) => (
+    <div key={i} className="grid aspect-square place-items-center rounded-lg border border-border text-foreground">
+      <Icon className="size-4" />
+    </div>
+  ))}
+</div>
+
+## Sizes
+
+Icons are sized by the component they sit in. You rarely set a size yourself.
+
+| Size | Where |
+|---|---|
+| 12 | X-Small buttons and badges |
+| 16 | The default: Small buttons, inputs, menus, tables |
+| 20 | Medium buttons, featured icons |
+| 24 | Large buttons, empty states |
+
+## Colour
+
+Icons take the colour of the text next to them (`currentColor`). A standalone icon uses `content-secondary`; an icon that shows status takes the Intent of its component.
+
+## Guidelines
+
+<Guidelines>
+  <Do caption="Pair an icon with a label when the meaning isn't universal.">
+    <div className="flex items-center gap-2 text-label-sm"><DownloadIcon className="size-4" />Export CSV</div>
+  </Do>
+  <Dont caption="Don't use an icon alone for an uncommon action; nobody knows what a funnel-with-a-star does.">
+    <div className="flex items-center gap-3"><FilterIcon className="size-4" /><HeartIcon className="size-4" /><LockIcon className="size-4" /></div>
+  </Dont>
+</Guidelines>
+
+- Use one icon per idea across the product: if “settings” is a gear once, it's a gear everywhere.
+- Icon-only buttons need an `aria-label`, and a Tooltip unless the icon is universal (close, search, more).
+- Missing an icon? Add it to the Figma Icons page from Lucide, then use the same name in code.

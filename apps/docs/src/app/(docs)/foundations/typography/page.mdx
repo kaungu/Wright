@@ -1,0 +1,83 @@
+export const metadata = { title: "Typography", description: "Satoshi and Geist Mono, and the Wright type scale." }
+
+<PageHeader
+  eyebrow="Foundations"
+  title="Typography"
+  description="Two typefaces and one scale. Satoshi carries the interface; Geist Mono carries numbers and code. Every piece of text uses a style from the scale, never a size set by hand."
+/>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "One weight per style", description: "Each style has a single weight. Strong labels live in their own group, so emphasis is a choice, not a tweak." },
+    { title: "Labels for UI, paragraphs for reading", description: "Labels are tight and single-line; paragraphs have room to breathe over several lines." },
+    { title: "Numbers line up", description: "Prices, counts and dates use Geist Mono so columns align and digits don't jump." },
+  ]}
+/>
+
+## Typefaces
+
+| Typeface | Used for | Code |
+|---|---|---|
+| **Satoshi Variable** | Every piece of interface text: headings, labels, paragraphs | `font-sans` (`--font-satoshi`) |
+| **Geist Mono** | Numbers in tables and charts, prices, codes, keyboard keys | `font-mono` (`--font-geist-mono`) |
+
+Satoshi's alternate “a” and “t” (stylistic sets 2 and 3) are on everywhere, as in Figma.
+
+## Display
+
+For hero moments only: landing pages, empty dashboards, big numbers. Never in dense UI.
+
+<TypeScale family="Display" sample="Wright" />
+
+## Heading
+
+Page and section titles. Use them in order (one page title, then section headings), so the outline reads for screen readers too.
+
+<TypeScale family="Heading" />
+
+## Label
+
+Short, single-line UI text: buttons, inputs, menu items, table heads, tabs. Medium weight (500).
+
+<TypeScale family="Label" sample="Save changes" />
+
+## Label Strong
+
+The same sizes at bold (700). Use sparingly: a selected tab, a total, a name that has to stand out in a row.
+
+<TypeScale family="Label Strong" sample="Save changes" />
+
+## Paragraph
+
+Running text: descriptions, help text, messages, docs. Line height is generous for reading. Keep lines under 720px (`paragraph-max-width`).
+
+<TypeScale family="Paragraph" sample="Wright decides things once, so product teams spend their time on the problem, not the pixels." />
+
+## Mono
+
+Every family has a mono twin in Geist Mono. Use it for numbers that line up or change: prices, balances, counters, timestamps.
+
+<TypeScale family="Mono Label" sample="$12,480.50" />
+
+<Guidelines>
+  <Do caption="Set numbers in mono with thousands separators, so columns align.">
+    <div className="w-40 space-y-1 text-right font-mono text-label-sm">
+      <p>1,204.00</p>
+      <p>98.50</p>
+      <p>12,480.25</p>
+    </div>
+  </Do>
+  <Dont caption="Proportional digits jump around and are hard to compare.">
+    <div className="w-40 space-y-1 text-right text-label-sm">
+      <p>1204.00</p>
+      <p>98.5</p>
+      <p>12480.25</p>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Using styles in code
+
+Each style is one Tailwind class that sets size, line height and weight together: `text-label-sm`, `text-paragraph-md`, `text-heading-lg`. Add `font-mono` for the mono twin. Don't combine a style with `font-bold` or a `leading-*` override; pick the style that already has it.

@@ -21,7 +21,7 @@ Wright is one repo with one folder per part. Each folder has a README saying wha
 | [`packages/tokens/`](packages/tokens) (`@wright-ui/tokens`) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | In use |
 | [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | The rules bundled as an installable package | Empty until Step 4 |
 | [`apps/storybook/`](apps/storybook) | Internal review Storybook: every component, variant, size and state, light and dark. Every pull request gets a preview link | In use: every registry component |
-| [`apps/docs/`](apps/docs) | The Wright website: foundations, principles and a design-system page for every component | In progress: Button |
+| [`apps/docs/`](apps/docs) | The Wright website: foundations, principles and a design-system page for every component | In progress: foundations, Button |
 | [`docs/`](docs) | Internal notes, such as the component gap audit | In use |
 
 The repo uses [pnpm](https://pnpm.io) (Node 20 or later). To work on it:
