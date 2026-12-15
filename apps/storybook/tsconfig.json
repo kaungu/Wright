@@ -63,6 +63,9 @@
       "@/components/ui/select": [
         "../../registry/wright/select/select.tsx"
       ],
+      "@/components/ui/table": [
+        "../../registry/base/table/table.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],
