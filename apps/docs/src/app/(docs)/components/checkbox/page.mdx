@@ -1,0 +1,176 @@
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+import CheckboxOverview from "~/demos/checkbox/overview"
+import CheckboxStates from "~/demos/checkbox/states"
+import CheckboxGroup from "~/demos/checkbox/group"
+import CheckboxInvalid from "~/demos/checkbox/invalid"
+
+export const metadata = { title: "Checkbox", description: "Turns an option on or off, alone or in a list." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Checkbox"
+  status="Alpha"
+  description="A checkbox marks an option as chosen. Use one on its own for a yes or no, or several in a list where people can pick any number."
+  aliases="Check box, tick box"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=109-78" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/checkbox/checkbox.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/checkbox" },
+  ]}
+/>
+
+<Preview file="checkbox/overview">
+  <CheckboxOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Chosen, not applied", description: "A checkbox records a choice that takes effect when the form is sent. For a change that happens right away, use a switch." },
+    { title: "Independent", description: "Each box stands alone. Ticking one never unticks another; that's what radios are for." },
+    { title: "The label is the target", description: "The whole label toggles the box, so the hit area is the sentence, not a 16px square." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Box", description: "16 square, radius-xs, background-primary with a border-secondary edge and the Skeuo inset." },
+    { name: "Indicator", description: "A 14px check, or a minus when mixed, in content-inverse-primary on a background-inverse-primary fill." },
+    { name: "Label", description: "Label/Small, 12 to the right. Clicking it toggles the box." },
+  ]}
+>
+  <div className="flex items-center gap-3">
+    <Pin n={1} side="bottom">
+      <Pin n={2}>
+        <Checkbox defaultChecked aria-label="Remember me" />
+      </Pin>
+    </Pin>
+    <Pin n={3}>
+      <span className="text-label-sm">Remember me</span>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a checkbox for | Use something else for |
+|---|---|
+| Agreeing to something before submitting: terms, consent | A setting that applies the moment it's flipped: use a [Switch](/components/switch/) |
+| Picking any number of options from a list | Picking exactly one option: use a [Radio group](/components/radio-group/) |
+| Selecting rows in a table for a bulk action | Formatting or view options in a toolbar: use a [Toggle](/components/toggle/) |
+
+<Guidelines>
+  <Do caption="Use checkboxes when people can pick several, or none.">
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center gap-3"><Checkbox defaultChecked aria-label="Email" /><Label>Email</Label></div>
+      <div className="flex items-center gap-3"><Checkbox defaultChecked aria-label="SMS" /><Label>SMS</Label></div>
+      <div className="flex items-center gap-3"><Checkbox aria-label="Push" /><Label>Push</Label></div>
+    </div>
+  </Do>
+  <Dont caption="Don't use checkboxes for options that rule each other out.">
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center gap-3"><Checkbox defaultChecked aria-label="Monthly" /><Label>Monthly</Label></div>
+      <div className="flex items-center gap-3"><Checkbox defaultChecked aria-label="Yearly" /><Label>Yearly</Label></div>
+    </div>
+  </Dont>
+</Guidelines>
+
+### Checkbox or switch
+
+Both turn something on or off. The difference is when it happens. A checkbox waits for the form's button; a switch acts at once and needs no button.
+
+<Guidelines>
+  <Do caption="A checkbox in a form that's saved with a button.">
+    <div className="flex items-center gap-3"><Checkbox defaultChecked aria-label="Subscribe" /><Label>Subscribe to the newsletter</Label></div>
+  </Do>
+  <Do caption="A switch for a setting that takes effect right away.">
+    <div className="flex items-center gap-3"><Switch defaultChecked aria-label="Dark mode" /><Label>Dark mode</Label></div>
+  </Do>
+</Guidelines>
+
+## States
+
+<Preview file="checkbox/states">
+  <CheckboxStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Off | background-primary box, border-secondary edge |
+| On | background-inverse-primary fill with a check |
+| Mixed | Same fill with a minus. Only for a parent whose children are partly chosen |
+| Focus | border-focus with the 3px focus ring |
+| Invalid | border-negative with the negative focus ring |
+| Disabled | Box and label at 50% |
+
+## Lists and the mixed state
+
+A parent checkbox can select a whole list. When some, but not all, of its children are ticked, it shows the mixed state. Clicking a mixed parent ticks everything.
+
+<Preview file="checkbox/group">
+  <CheckboxGroup />
+</Preview>
+
+- Stack checkboxes vertically, 12 apart, so each label reads as its own line. Run them side by side only for two or three short labels.
+- Indent children under their parent so the relationship is visible.
+- Group a list with a [Field](/components/field/) set and a legend that says what the choices are about.
+
+## Errors
+
+Mark a required checkbox invalid only after someone tries to submit. Say what to do, under the box, not just that it's wrong.
+
+<Preview file="checkbox/invalid">
+  <CheckboxInvalid />
+</Preview>
+
+## Content
+
+- Write labels as positive statements: “Send me updates”, not “Don't send me updates”. A ticked negative is a double negative.
+- Start with a capital, skip the full stop, and keep it to one line where you can.
+- Don't put links inside the label. A click there should toggle the box; put the link in a description below.
+
+## Accessibility
+
+- The box is a Base UI checkbox with `role="checkbox"` and `aria-checked` (`mixed` for the mixed state).
+- Pair it with a `<Label htmlFor>` or wrap it in a [Field](/components/field/) so the label is announced and clickable.
+- <Kbd>Space</Kbd> toggles it. <Kbd>Tab</Kbd> moves between boxes; each is its own tab stop.
+- The box is 16, so the label carries the touch target. Keep at least 8 between rows on touch layouts.
+
+## Installation
+
+<InstallCommand item="checkbox" />
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+
+<div className="flex items-center gap-3">
+  <Checkbox id="terms" />
+  <Label htmlFor="terms">Accept terms and conditions</Label>
+</div>
+```
+
+## API reference
+
+Checkbox is Base UI's [Checkbox](https://base-ui.com/react/components/checkbox) and takes all of its props.
+
+<PropsTable
+  rows={[
+    { prop: "checked", type: "boolean", description: "Controlled checked state." },
+    { prop: "defaultChecked", type: "boolean", default: "false", description: "Checked state on first render, uncontrolled." },
+    { prop: "onCheckedChange", type: "(checked: boolean) => void", description: "Called when it's toggled." },
+    { prop: "indeterminate", type: "boolean", default: "false", description: "Shows the mixed state (a minus)." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops it toggling and dims it." },
+    { prop: "aria-invalid", type: "boolean", description: "Shows the error border and ring." },
+    { prop: "name / value", type: "string", description: "Sent with the form when checked." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["radio-group", "switch", "field", "label"]} />

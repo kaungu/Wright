@@ -1,0 +1,220 @@
+import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react"
+
+import ComboboxOverview from "~/demos/combobox/overview"
+import ComboboxMultiple from "~/demos/combobox/multiple"
+import ComboboxGroups from "~/demos/combobox/groups"
+import ComboboxStates from "~/demos/combobox/states"
+
+export const metadata = { title: "Combobox", description: "A select you can type in to filter." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Combobox"
+  status="Alpha"
+  description="A combobox is a text field with a list of options under it. Typing filters the list, so people can find one option, or several, in a long list without scrolling."
+  aliases="Autocomplete, typeahead, searchable select, multi-select"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2473-1976" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/combobox/combobox.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/combobox" },
+  ]}
+/>
+
+<Preview file="combobox/overview">
+  <ComboboxOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Type to find", description: "When people know what they want, typing three letters beats scrolling a list of fifty. The combobox is built for that." },
+    { title: "Still browsable", description: "Not everyone knows the name. The full list opens on click, so the field works for scanning as well as searching." },
+    { title: "Only real values", description: "A combobox picks from the list. Free text that isn't an option is cleared, so the value is always valid." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Input", description: "The Wright Input Group: 36 tall, radius-lg, the Input look. Paragraph/Small text." },
+    { name: "Trigger", description: "A 24 ghost button with a chevron. Opens the full list without typing.", optional: true },
+    { name: "Clear", description: "A 24 ghost button with an ×, when there's a value.", optional: true },
+    { name: "Popup", description: "background-elevated, border-opaque, radius-lg, 4 padding, Shadow/MD. As wide as the field." },
+    { name: "Item", description: "32 tall, Label/Small, background-hover when highlighted, a check on the right when chosen." },
+    { name: "Empty", description: "Paragraph/Small in content-secondary, centred, when nothing matches." },
+  ]}
+>
+  <div className="flex flex-col items-start gap-3">
+    <Pin n={1} side="left">
+      <div className="flex h-9 w-64 items-center gap-1 rounded-lg border border-input bg-background pr-1.5 pl-3 shadow-skeuo-inset">
+        <span className="flex-1 text-paragraph-sm">Ken</span>
+        <Pin n={3}><span className="grid size-6 place-items-center rounded-md text-muted-foreground"><XIcon className="size-4" /></span></Pin>
+        <Pin n={2}><span className="grid size-6 place-items-center rounded-md text-muted-foreground"><ChevronDownIcon className="size-4" /></span></Pin>
+      </div>
+    </Pin>
+    <Pin n={4} side="left">
+      <div className="w-64 rounded-lg border border-border bg-popover p-1 shadow-md">
+        <Pin n={5} side="right" className="w-full">
+          <div className="flex h-8 w-full items-center justify-between rounded-sm bg-accent px-2 text-label-sm">
+            <span>Kenya</span>
+            <CheckIcon className="size-4" />
+          </div>
+        </Pin>
+      </div>
+    </Pin>
+    <Pin n={6} side="right" className="mt-6">
+      <div className="w-64 rounded-lg border border-border bg-popover p-1 shadow-md">
+        <div className="py-2 text-center text-paragraph-sm text-muted-foreground">No countries found.</div>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a combobox for | Use something else for |
+|---|---|
+| Long lists people search by name: countries, users, tags, tickers | Under about 10 familiar options: use a [Select](/components/select/) |
+| Picking several values from a list, shown as chips | Two to five options worth comparing: use a [Radio group](/components/radio-group/) or [Checkboxes](/components/checkbox/) |
+| Fields where people often know the answer already | Running commands or jumping around the app: use [Command](/components/command/) |
+
+<Guidelines>
+  <Do caption="Use a combobox when the list is long enough that people would rather type.">
+    <div className="flex h-9 w-52 items-center rounded-lg border border-input bg-background px-3 text-paragraph-sm shadow-skeuo-inset">Tan<span className="ml-px h-4 w-px animate-pulse bg-foreground" /></div>
+  </Do>
+  <Dont caption="Don't make people type to pick from three options they could just see.">
+    <div className="flex h-9 w-52 items-center rounded-lg border border-input bg-background px-3 text-paragraph-sm text-muted-foreground shadow-skeuo-inset">Search sizes (S, M, L)</div>
+  </Dont>
+</Guidelines>
+
+## Types
+
+### Single
+
+One value. The input shows the chosen option's label, and typing filters the list again.
+
+### Multiple
+
+Chosen values show as 24 chips inside the field, each with a remove button. The field grows to fit them. Use it for tags, labels and recipients.
+
+<Preview file="combobox/multiple">
+  <ComboboxMultiple />
+</Preview>
+
+### Groups
+
+Group labels and separators split a long list into sections. Groups with no matches hide while filtering.
+
+<Preview file="combobox/groups">
+  <ComboboxGroups />
+</Preview>
+
+## States
+
+<Preview file="combobox/states">
+  <ComboboxStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Placeholder | content-secondary text |
+| Focus | border-focus with the 3px focus ring |
+| Filled | The chosen label; the clear button shows when `showClear` is on |
+| Invalid | border-negative with the negative ring |
+| Disabled | 50%, no typing |
+| Item highlighted | background-hover |
+| No matches | The empty message replaces the list |
+
+## Behaviour
+
+- **Filtering.** The list filters on every keystroke by matching the label. Put the most likely match first, and keep the list order stable while filtering.
+- **Width.** The popup lines up with the field and matches its width. Size the field to fit the longest option.
+- **Highlight.** `autoHighlight` highlights the first match as people type, so <Kbd>Enter</Kbd> picks it. Use it for tag pickers; leave it off where a wrong pick is costly.
+- **Remote lists.** For lists loaded from a server, filter on the server and show a [Spinner](/components/spinner/) in the empty state while results load.
+
+## Content
+
+- Write the placeholder as a search prompt: “Search countries”, “Add label”.
+- Write a helpful empty message: “No countries found.” is better than “No results.”
+- Keep chip labels short; long ones truncate.
+
+## Accessibility
+
+- The input has `role="combobox"` with `aria-expanded` and `aria-controls`; the popup is a `listbox`.
+- <Kbd>↓</Kbd> opens the list and moves down; <Kbd>Enter</Kbd> picks; <Kbd>Esc</Kbd> closes, then clears.
+- In the multiple type, <Kbd>Backspace</Kbd> in an empty input removes the last chip.
+- Label it with a [Field](/components/field/) or `aria-label`.
+
+## Installation
+
+<InstallCommand item="combobox" />
+
+Installs [Input group](/components/input-group/) too.
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+<Combobox items={frameworks}>
+  <ComboboxInput placeholder="Select a framework" />
+  <ComboboxContent>
+    <ComboboxEmpty>No items found.</ComboboxEmpty>
+    <ComboboxList>
+      {(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+## API reference
+
+Built on Base UI's [Combobox](https://base-ui.com/react/components/combobox). Each part takes the matching Base UI part's props.
+
+### Combobox
+
+<PropsTable
+  rows={[
+    { prop: "items", type: "T[] | Group[]", description: "The options, or groups of options, to filter." },
+    { prop: "value / defaultValue", type: "T | T[]", description: "The chosen value, controlled or on first render." },
+    { prop: "onValueChange", type: "(value) => void", description: "Called when the choice changes." },
+    { prop: "multiple", type: "boolean", default: "false", description: "Allows several values, shown as chips." },
+    { prop: "autoHighlight", type: "boolean", default: "false", description: "Highlights the first match while typing." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Disables the field." },
+  ]}
+/>
+
+### ComboboxInput
+
+<PropsTable
+  rows={[
+    { prop: "showTrigger", type: "boolean", default: "true", description: "Shows the chevron button." },
+    { prop: "showClear", type: "boolean", default: "false", description: "Shows the clear button when there's a value." },
+    { prop: "placeholder", type: "string", description: "Prompt shown when empty." },
+    { prop: "aria-invalid", type: "boolean", description: "Shows the error border and ring." },
+  ]}
+/>
+
+### ComboboxChips and ComboboxChip
+
+<PropsTable
+  rows={[
+    { prop: "ref (ComboboxChips)", type: "useComboboxAnchor()", description: "Anchors the popup to the chips field. Pass the same anchor to ComboboxContent." },
+    { prop: "showRemove (ComboboxChip)", type: "boolean", default: "true", description: "Shows the chip's remove button." },
+  ]}
+/>
+
+`ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxGroup`, `ComboboxLabel`, `ComboboxCollection`, `ComboboxEmpty` and `ComboboxSeparator` take Base UI's props for those parts.
+
+## Related
+
+<Related slugs={["select", "command", "input-group", "native-select"]} />

@@ -1,0 +1,194 @@
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+import SwitchOverview from "~/demos/switch/overview"
+import SwitchStyles from "~/demos/switch/styles"
+import SwitchSizes from "~/demos/switch/sizes"
+import SwitchBrand from "~/demos/switch/brand"
+import SwitchStates from "~/demos/switch/states"
+import SwitchSettings from "~/demos/switch/settings"
+
+export const metadata = { title: "Switch", description: "Turns a setting on or off right away." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Switch"
+  status="Alpha"
+  description="A switch turns a setting on or off, and the change takes effect the moment it's flipped. No save button follows it."
+  aliases="Toggle switch, on/off switch"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=113-50" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/switch/switch.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/switch" },
+  ]}
+/>
+
+<Preview file="switch/overview">
+  <SwitchOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Immediate", description: "Flipping a switch is the action. If the change waits for a button, it's a checkbox." },
+    { title: "Like the real thing", description: "A switch borrows from a light switch: the thumb's side and the track's fill say on or off before anyone reads a word." },
+    { title: "One setting each", description: "A switch controls one thing, named by its label. Group related switches; don't make one switch do two jobs." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Track", description: "32 × 18, fully round. Switch/track-off or Switch/track-on with the Skeuo inset." },
+    { name: "Thumb", description: "Slides 14 to the right when on. Switch/thumb-off or Switch/thumb-on." },
+    { name: "Label", description: "Label/Small, 8 away. Names the setting; clicking it flips the switch." },
+  ]}
+>
+  <div className="flex items-center gap-2">
+    <Pin n={1} side="bottom">
+      <Pin n={2}>
+        <Switch size="default" defaultChecked aria-label="Wi-Fi" />
+      </Pin>
+    </Pin>
+    <Pin n={3}>
+      <span className="text-label-sm">Wi-Fi</span>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a switch for | Use something else for |
+|---|---|
+| Settings that apply right away: notifications, dark mode, a feature flag | Choices in a form that's submitted with a button: use a [Checkbox](/components/checkbox/) |
+| Turning a whole feature or section on and off | Formatting content, like bold: use a [Toggle](/components/toggle/) |
+| Lists of independent preferences | Picking one of several options: use a [Radio group](/components/radio-group/) |
+
+<Guidelines>
+  <Do caption="Use a switch when the change happens as soon as it's flipped.">
+    <div className="flex items-center gap-2"><Switch defaultChecked aria-label="Notifications" /><Label>Notifications</Label></div>
+  </Do>
+  <Dont caption="Don't put switches in a form that waits for Save; people think it's already done.">
+    <div className="flex flex-col items-start gap-3">
+      <div className="flex items-center gap-2"><Switch defaultChecked aria-label="Accept terms" /><Label>Accept terms</Label></div>
+      <Button size="sm">Save</Button>
+    </div>
+  </Dont>
+</Guidelines>
+
+### A list of settings
+
+In a settings page, put the label and description on the left and the switch on the right, so every switch lines up in one column and the eye runs straight down it.
+
+<Preview file="switch/settings">
+  <SwitchSettings />
+</Preview>
+
+## Styles
+
+The kit has two looks and two thumbs. **Classic** is flat, with the Skeuo inset on the track. **Skeuomorphic** adds a sheen to the track and a raised, gradient thumb, for product surfaces with more depth. The **oval** thumb is a wider pill (the track grows to 40) for a bolder control. Pick one combination per product and use it everywhere.
+
+<Preview file="switch/styles">
+  <SwitchStyles />
+</Preview>
+
+<SpecTable head={["Example", "Option", "Use for"]}>
+  <SpecRow name="Classic" example={<Switch defaultChecked aria-label="Classic" />}>
+    The default. Flat, quiet, fits dense settings lists and dashboards.
+  </SpecRow>
+  <SpecRow name="Skeuomorphic" example={<Switch variant="skeuomorphic" defaultChecked aria-label="Skeuomorphic" />}>
+    Surfaces with more depth, where controls carry a physical feel.
+  </SpecRow>
+  <SpecRow name="Oval thumb" example={<Switch thumb="oval" defaultChecked aria-label="Oval" />}>
+    A bolder pill; pairs with either look.
+  </SpecRow>
+</SpecTable>
+
+## Sizes
+
+<Preview file="switch/sizes">
+  <SwitchSizes />
+</Preview>
+
+| Size | Track | Thumb travel | Use for |
+|---|---|---|---|
+| `default` | 32 × 18 (oval 40 × 18) | 14 | Most switches |
+| `sm` | 24 × 14 (oval 30 × 14) | 10 | Table rows and dense panels |
+
+The Small oval track (30) and the thumb travel (14 and 10) aren't multiples of 4; they're drawn that way in Figma so the thumb sits evenly in the track.
+
+## Brand colour
+
+`theme="brand"` fills the track with the brand colour when on, from the 8. Brand colour mode, so it follows the brand picker at the top of this site. Use it for a product's headline settings; keep default for the rest.
+
+<Preview file="switch/brand">
+  <SwitchBrand />
+</Preview>
+
+## States
+
+<Preview file="switch/states">
+  <SwitchStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Off | Thumb left, Switch/track-off |
+| On | Thumb right, Switch/track-on (or brand) |
+| Focus | border-focus with the 3px focus ring |
+| Disabled | 50%. Say why nearby if it's not obvious, such as “Needs a paid plan” |
+
+## Behaviour
+
+- The switch flips at once. If the change takes time (saving to a server), flip it straight away and roll back with a [Toast](/components/toast/) if it fails, rather than making people wait.
+- If a change is destructive or hard to undo, confirm it with an [Alert dialog](/components/alert-dialog/) instead of a bare switch.
+- The label stays the same in both states. Don't show “On” and “Off” text next to it; the thumb already says it.
+
+## Content
+
+- Name the setting, not the action: “Price alerts”, not “Turn on price alerts”.
+- Use a description for the consequence: what happens when it's on.
+
+## Accessibility
+
+- The switch is a Base UI switch with `role="switch"` and `aria-checked`.
+- <Kbd>Space</Kbd> and <Kbd>Enter</Kbd> flip it.
+- Pair it with a `<Label htmlFor>` or a horizontal [Field](/components/field/). An icon-only switch needs an `aria-label`.
+- The track is 18 tall, so give the row enough padding (at least 44 tall on touch layouts) for a comfortable target.
+
+## Installation
+
+<InstallCommand item="switch" />
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+
+<div className="flex items-center gap-2">
+  <Switch id="airplane" />
+  <Label htmlFor="airplane">Airplane mode</Label>
+</div>
+```
+
+## API reference
+
+Switch is Base UI's [Switch](https://base-ui.com/react/components/switch) with the kit's properties added as props.
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"classic" | "skeuomorphic"', default: '"classic"', description: "Flat or raised look." },
+    { prop: "thumb", type: '"circle" | "oval"', default: '"circle"', description: "Round thumb or a wider pill." },
+    { prop: "size", type: '"default" | "sm"', default: '"default"', description: "32 × 18 or 24 × 14." },
+    { prop: "theme", type: '"default" | "brand"', default: '"default"', description: "Brand fills the on track with the brand colour." },
+    { prop: "checked", type: "boolean", description: "Controlled state." },
+    { prop: "defaultChecked", type: "boolean", default: "false", description: "State on first render, uncontrolled." },
+    { prop: "onCheckedChange", type: "(checked: boolean) => void", description: "Called when it's flipped." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops it flipping and dims it." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["checkbox", "toggle", "field", "label"]} />

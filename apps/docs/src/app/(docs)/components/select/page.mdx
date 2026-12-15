@@ -1,0 +1,222 @@
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import SelectOverview from "~/demos/select/overview"
+import SelectVariants from "~/demos/select/variants"
+import SelectStates from "~/demos/select/states"
+import SelectRichItems from "~/demos/select/rich-items"
+
+export const metadata = { title: "Select", description: "One choice from a list in a popup." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Select"
+  status="Alpha"
+  description="A select picks one option from a list that opens in a popup. It keeps a long list out of the way until it's needed, and shows the choice in the field once it's made."
+  aliases="Dropdown, picker, select menu"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=117-22" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/select/select.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/select" },
+  ]}
+/>
+
+<Preview file="select/overview">
+  <SelectOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Compact until opened", description: "A select takes one field's room however many options it has. Use it when showing every option would crowd the form." },
+    { title: "Familiar order", description: "People scan a popup list. Order it the way they expect: alphabetically, by size, or by how often it's picked." },
+    { title: "The choice stays visible", description: "Once picked, the field shows the value, so the form reads as a summary of what was chosen." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Trigger", description: "36 tall, radius-lg, the Input look: background-primary, border-secondary, the Skeuo inset." },
+    { name: "Value", description: "Paragraph/Small. content-secondary for the placeholder, content-primary once chosen." },
+    { name: "Chevron", description: "16px, content-primary at 50%." },
+    { name: "Popup", description: "background-elevated, border-opaque, radius-lg, 4 padding, Shadow/MD. Opens over the trigger, with the chosen item lined up on it." },
+    { name: "Item", description: "32 tall, Paragraph/Small, background-hover when highlighted, a check on the right when chosen." },
+    { name: "Group label", description: "Paragraph/X Small in content-secondary.", optional: true },
+  ]}
+>
+  <div className="flex flex-col items-start gap-3">
+    <Pin n={1} side="left">
+      <div className="flex h-9 w-56 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 shadow-skeuo-inset">
+        <Pin n={2}><span className="text-paragraph-sm">Nairobi (GMT+3)</span></Pin>
+        <Pin n={3}><ChevronDownIcon className="size-4 opacity-50" /></Pin>
+      </div>
+    </Pin>
+    <Pin n={4} side="bottom">
+      <div className="w-56 rounded-lg border border-border bg-popover p-1 shadow-md">
+        <Pin n={6} side="left" className="w-full">
+          <div className="w-full px-2 py-1.5 text-paragraph-xs text-muted-foreground">Timezones</div>
+        </Pin>
+        <Pin n={5} side="right" className="w-full">
+          <div className="flex h-8 w-full items-center justify-between rounded-sm bg-accent px-2 text-paragraph-sm">
+            <span>Nairobi (GMT+3)</span>
+            <CheckIcon className="size-4" />
+          </div>
+        </Pin>
+        <div className="flex h-8 items-center rounded-sm px-2 text-paragraph-sm">Lagos (GMT+1)</div>
+        <div className="flex h-8 items-center rounded-sm px-2 text-paragraph-sm">London (GMT+0)</div>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+The drawing shows the popup below the trigger to label its parts. In use, it opens over the trigger with the chosen item lined up on it.
+
+## Usage
+
+| Use a select for | Use something else for |
+|---|---|
+| One choice from about 5 to 15 familiar options | Two to five options worth comparing: use a [Radio group](/components/radio-group/) |
+| Settings and filters where space is tight | Long lists people search, like countries or users: use a [Combobox](/components/combobox/) |
+| Choices whose popup needs Wright styling: icons, descriptions | Phones and dense forms where the system picker is better: use a [Native select](/components/native-select/) |
+| | Actions, not values: use a [Dropdown menu](/components/dropdown-menu/) |
+
+<Callout tone="tip" title="Select or dropdown menu?">
+  A select holds a value and shows it in the field. A dropdown menu runs commands (Rename, Duplicate, Delete) and has no value. If picking an item changes what the field says, it's a select.
+</Callout>
+
+## Variants
+
+<Preview file="select/variants">
+  <SelectVariants />
+</Preview>
+
+| Variant | Use for |
+|---|---|
+| `outline` | Forms and filter bars. It matches the [Input](/components/input/), so fields line up. |
+| `ghost` | Toolbars, table headers and inline sorts, where a field box would be heavy. It fills with background-hover while open. |
+
+## Sizes
+
+| Size | Height | Use for |
+|---|---|---|
+| `default` | 36 | Most forms; matches Input and Small buttons |
+| `sm` | 32 | Dense filter bars and table toolbars |
+
+## Item content
+
+Items can carry a leading icon and a description line. Use them when the options need telling apart at a glance, such as accounts or plans. Separators split the list into groups.
+
+<Preview file="select/rich-items">
+  <SelectRichItems />
+</Preview>
+
+## States
+
+<Preview file="select/states">
+  <SelectStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Placeholder | content-secondary text. Say what to pick: “Select a fruit” |
+| Filled | The chosen label in content-primary |
+| Open and focus | border-focus with the 3px focus ring |
+| Invalid | border-negative with the negative ring |
+| Disabled | 50%, no popup |
+| Item highlighted | background-hover |
+| Item disabled | 50%, skipped by the keyboard |
+
+## Behaviour
+
+- **Position.** The popup lines up the chosen item over the trigger, like a native macOS menu, so the eye doesn't jump. With nothing chosen it opens below the trigger, 4 away.
+- **Width.** The popup is at least as wide as the trigger. Set the trigger's width to fit the longest option so the value never truncates.
+- **Long lists.** The popup scrolls inside the space available, with scroll arrows. If people would scroll a lot, switch to a [Combobox](/components/combobox/) so they can type.
+- **Typeahead.** Typing while the popup is open jumps to the first matching item.
+
+## Content
+
+- Write the placeholder as an instruction: “Select a timezone”. Don't repeat the label.
+- Keep option labels short and parallel. Put detail in a description, not the label.
+- Add a “None” or “Any” option when no choice is valid, rather than leaving people unable to clear it.
+
+## Accessibility
+
+- The trigger is a `button` with `aria-haspopup="listbox"`; the popup is a `listbox` of `option`s.
+- <Kbd>Space</Kbd>, <Kbd>Enter</Kbd> or <Kbd>↓</Kbd> open it; <Kbd>↑</Kbd> <Kbd>↓</Kbd> move; <Kbd>Enter</Kbd> picks; <Kbd>Esc</Kbd> closes.
+- Name it with a [Field](/components/field/) label or an `aria-label` on the trigger.
+
+## Installation
+
+<InstallCommand item="select" />
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+const fruits = [
+  { label: "Apple", value: "apple" },
+  { label: "Banana", value: "banana" },
+]
+
+<Select items={fruits}>
+  <SelectTrigger className="w-56">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    {fruits.map((f) => (
+      <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>
+    ))}
+  </SelectContent>
+</Select>
+```
+
+Pass `items` to `Select` so the trigger can show the chosen item's label, not its value.
+
+## API reference
+
+Built on Base UI's [Select](https://base-ui.com/react/components/select). Each part takes the matching Base UI part's props.
+
+### Select
+
+<PropsTable
+  rows={[
+    { prop: "items", type: "{ label, value }[] | Record<string, ReactNode>", description: "Maps values to labels for the trigger." },
+    { prop: "value / defaultValue", type: "string", description: "The chosen value, controlled or on first render." },
+    { prop: "onValueChange", type: "(value: string) => void", description: "Called when the choice changes." },
+    { prop: "multiple", type: "boolean", default: "false", description: "Allows several values; the value becomes an array." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Disables the whole select." },
+    { prop: "name", type: "string", description: "Sent with the form." },
+  ]}
+/>
+
+### SelectTrigger
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"outline" | "ghost"', default: '"outline"', description: "Field look or a borderless toolbar look." },
+    { prop: "size", type: '"default" | "sm"', default: '"default"', description: "36 or 32 tall." },
+    { prop: "aria-invalid", type: "boolean", description: "Shows the error border and ring." },
+  ]}
+/>
+
+### SelectContent
+
+<PropsTable
+  rows={[
+    { prop: "alignItemWithTrigger", type: "boolean", default: "true", description: "Lines the chosen item up over the trigger. Set false to always open below." },
+    { prop: "side", type: '"bottom" | "top" | …', default: '"bottom"', description: "Where it opens when not aligned to the item." },
+    { prop: "sideOffset", type: "number", default: "4", description: "Gap to the trigger." },
+  ]}
+/>
+
+`SelectGroup`, `SelectLabel`, `SelectItem` and `SelectSeparator` take Base UI's props for those parts.
+
+## Related
+
+<Related slugs={["native-select", "combobox", "radio-group", "dropdown-menu"]} />
