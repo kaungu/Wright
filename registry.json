@@ -1104,6 +1104,28 @@
       }
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "shadcn's Calendar (react-day-picker 9, vega) in the kit's look: 32 cells with radius-md, a Label/Small caption with 32 ghost nav buttons, Paragraph/X Small weekdays, Paragraph/Small days, background-tertiary today and range band (square at week edges), inverse-primary selected days, and month and year dropdowns in the Input look.",
+      "dependencies": [
+        "react-day-picker@^9.7.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/calendar/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1268,6 +1290,31 @@
           "path": "registry/wright/context-menu/context-menu.tsx",
           "type": "registry:ui",
           "target": "components/ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Wright's Date Picker: shadcn's date-picker examples as a component. A 212 field (240 for a range) in the Select trigger's outline look opens the Calendar in the Wright Popover; DatePicker picks one date, DateRangePicker a range across two months.",
+      "dependencies": [
+        "react-day-picker@^9.7.0",
+        "date-fns@^4.1.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/calendar",
+        "kaungu/Wright/popover",
+        "kaungu/Wright/select"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/date-picker/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker.tsx"
         }
       ]
     },

@@ -90,8 +90,8 @@ Grouped by priority for a general-purpose design system.
 | Component | Notes |
 |---|---|
 | Data Table | Composition of Table + Pagination; designed in Figma v0.23.0 (Data tables page), Pagination Full variant v0.24.0 |
-| Calendar | Designed in Figma v0.23.0 (Calendars page) |
-| Date Picker | Calendar + Popover; designed in Figma v0.23.0 (Date pickers page) |
+| Calendar | Designed in Figma v0.23.0 (Calendars page). **in registry** |
+| Date Picker | Calendar + Popover; designed in Figma v0.23.0 (Date pickers page); shadcn's examples packaged as `DatePicker` and `DateRangePicker`. **in registry** |
 | Input OTP | Designed in Figma v0.23.0 (Input OTP page). **in registry** |
 | Native Select | Designed in Figma v0.23.0 (Native selects page). **in registry** |
 | Carousel | Designed in Figma v0.23.0 (Carousels page) |

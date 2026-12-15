@@ -54,6 +54,15 @@
       "@/components/ui/toggle": [
         "../../registry/base/toggle/toggle.tsx"
       ],
+      "@/components/ui/calendar": [
+        "../../registry/base/calendar/calendar.tsx"
+      ],
+      "@/components/ui/popover": [
+        "../../registry/base/popover/popover.tsx"
+      ],
+      "@/components/ui/select": [
+        "../../registry/wright/select/select.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],
