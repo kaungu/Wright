@@ -1,0 +1,144 @@
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import PaginationOverview from "~/demos/pagination/overview"
+import PaginationLive from "~/demos/pagination/live"
+
+export const metadata = { title: "Pagination", description: "Moves between pages of results." }
+
+<PageHeader
+  eyebrow="Navigation"
+  title="Pagination"
+  status="Alpha"
+  description="Pagination splits a long list into pages and lets people move between them: next, previous, or straight to a page number. It keeps lists fast and gives people a sense of how much there is."
+  aliases="Pager, page numbers, paging"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2236-1344" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/pagination/pagination.tsx" },
+  ]}
+/>
+
+<Preview file="pagination/overview">
+  <PaginationOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Show where you are", description: "The current page is marked, and the first and last pages are always in reach." },
+    { title: "Predictable", description: "Previous and Next stay in the same place as the numbers change, so people can click through without aiming." },
+    { title: "Pages have addresses", description: "Every page is a link, so people can share it, reload it and come back with Back." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Previous", description: "A ghost Button with a chevron and the word “Previous” (hidden on phones)." },
+    { name: "Page link", description: "A 36 square ghost Button with the number in Label/Small." },
+    { name: "Current page", description: "The outline Button, with aria-current." },
+    { name: "Ellipsis", description: "A 36 box with a dots icon for skipped pages. Not a link." },
+    { name: "Next", description: "Like Previous, chevron after." },
+  ]}
+>
+  <div className="flex items-center gap-1">
+    <Pin n={1} side="bottom"><Button variant="ghost" className="pl-2"><ChevronLeftIcon />Previous</Button></Pin>
+    <Pin n={2}><Button variant="ghost" size="icon">1</Button></Pin>
+    <Pin n={3} side="bottom"><Button variant="outline" size="icon">2</Button></Pin>
+    <Button variant="ghost" size="icon">3</Button>
+    <Pin n={4}><span className="grid size-9 place-items-center"><MoreHorizontalIcon className="size-4" /></span></Pin>
+    <Pin n={5} side="bottom"><Button variant="ghost" className="pr-2">Next<ChevronRightIcon /></Button></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use pagination for | Use something else for |
+|---|---|
+| Tables and lists people scan, compare or come back to | Feeds people scroll through: load more as they scroll |
+| Search results where the position matters | A handful of items: show them all |
+| Large data sets where loading everything is slow | Tables with their own controls: the [Data table](/components/data-table/) pagination |
+
+<Guidelines>
+  <Do caption="Show the first, last and nearby pages, with ellipses for gaps.">
+    <div className="flex items-center gap-1 text-label-sm"><Button variant="ghost" size="icon-xs">1</Button><MoreHorizontalIcon className="size-3" /><Button variant="outline" size="icon-xs">5</Button><Button variant="ghost" size="icon-xs">6</Button><MoreHorizontalIcon className="size-3" /><Button variant="ghost" size="icon-xs">12</Button></div>
+  </Do>
+  <Dont caption="Don't list every page number.">
+    <div className="flex items-center gap-0.5">{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => <Button key={n} variant={n === 5 ? "outline" : "ghost"} size="icon-xs">{n}</Button>)}</div>
+  </Dont>
+</Guidelines>
+
+## Building the page list
+
+Keep the list the same length as people move, so the controls don't jump: first page, last page, the current page and one either side, with an ellipsis for each gap. Click through this one to see it.
+
+<Preview file="pagination/live">
+  <PaginationLive />
+</Preview>
+
+## Behaviour
+
+- **First and last.** Disable Previous on the first page and Next on the last (`aria-disabled`), rather than hiding them.
+- **Scroll.** After a page change, move the view to the top of the list, not the top of the page.
+- **Count.** Say what's showing (“21–40 of 236”) next to the pagination so people know how much there is.
+- **Phones.** Show Previous and Next with the current page number only; hide the words and the other numbers.
+
+## Content
+
+- Previous and Next are the default words. Keep them; arrows alone are harder to tap and to understand.
+- Use numbers people can match to the count: 20 rows a page means page 2 is 21–40.
+
+## Accessibility
+
+- Pagination is a `<nav>` labelled “pagination”. The current page link has `aria-current="page"`.
+- Previous and Next have labels (“Go to previous page”) for screen readers, so they make sense out of context.
+- Every link is a real `<a>` with an `href`, so it works with the keyboard and in new tabs.
+
+<Callout tone="warning" title="Known issue">
+  The links are drawn with Wright's Button, and Base UI's Button adds `role="button"` to the `<a>`, so screen readers announce page links as buttons. shadcn's Base UI Pagination does the same. A fix in the registry is tracked separately; until then, the links still work and keep their `href`.
+</Callout>
+
+## Installation
+
+<InstallCommand item="pagination" />
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious href="?page=1" /></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=1">1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationEllipsis /></PaginationItem>
+    <PaginationItem><PaginationNext href="?page=3" /></PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+## API reference
+
+<PropsTable
+  intro="PaginationLink"
+  rows={[
+    { prop: "href", type: "string", description: "The page's address." },
+    { prop: "isActive", type: "boolean", description: "Marks the current page: outline look and aria-current." },
+    { prop: "size", type: "Button size", default: '"icon"', description: "36 square by default." },
+  ]}
+/>
+
+`PaginationPrevious` and `PaginationNext` take `href`, `<a>` props and `text` to change the word (“Previous”, “Next”). `PaginationEllipsis` takes `<span>` props.
+
+## Related
+
+<Related slugs={["data-table", "table", "button"]} />

@@ -1,0 +1,142 @@
+import { ChevronDownIcon, FileTextIcon } from "lucide-react"
+
+import NavigationMenuOverview from "~/demos/navigation-menu/overview"
+
+export const metadata = { title: "Navigation menu", description: "A site's main links, with menus that open on hover." }
+
+<PageHeader
+  eyebrow="Navigation"
+  title="Navigation menu"
+  status="Alpha"
+  description="A navigation menu is the row of top-level links in a website's header, where some items open a panel of grouped links. It's for marketing sites and docs, where people browse sections rather than work in an app."
+  aliases="Mega menu, site navigation, header navigation, nav bar"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2230-1322" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/navigation-menu/navigation-menu.tsx" },
+  ]}
+/>
+
+<Preview file="navigation-menu/overview">
+  <NavigationMenuOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Show the shape of the site", description: "The top level names the main sections. The panels show what's inside each, with a line on each link." },
+    { title: "Smooth to browse", description: "Panels open on hover and slide between items, so people can scan sections without clicking." },
+    { title: "Links, not actions", description: "Everything in it goes somewhere. Actions like Sign in sit beside it, as Buttons." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Trigger", description: "36 tall, 8 by 16 padding, radius-md, Label/Small and a 12 chevron that turns when open." },
+    { name: "Panel", description: "Elevated background, radius-lg, Shadow/SM, a 1px ring. 8 padding. Resizes and slides between triggers." },
+    { name: "Link", description: "8 padding, radius-sm, Label/Small, with an optional icon and a Paragraph/Small line." },
+    { name: "Plain link", description: "A top-level item with no panel.", optional: true },
+  ]}
+>
+  <div className="flex flex-col items-start gap-1">
+    <div className="flex items-center gap-1">
+      <Pin n={1} side="left"><span className="flex h-9 items-center gap-1 rounded-md bg-background-secondary px-4 text-label-sm">Product<ChevronDownIcon className="size-3 rotate-180" /></span></Pin>
+      <span className="flex h-9 items-center gap-1 rounded-md px-4 text-label-sm">Resources<ChevronDownIcon className="size-3" /></span>
+      <Pin n={4} side="right"><span className="flex h-9 items-center rounded-md px-4 text-label-sm">Pricing</span></Pin>
+    </div>
+    <Pin n={2} side="left">
+      <div className="w-72 rounded-lg bg-popover p-2 text-left shadow-sm ring-1 ring-border">
+        <Pin n={3} side="right" className="flex"><div className="flex w-full items-start gap-3 rounded-sm bg-muted p-2"><FileTextIcon className="mt-0.5 size-4" /><div className="flex flex-col gap-1"><span className="text-label-sm">Invoices</span><span className="text-paragraph-sm text-muted-foreground">Bill customers and get paid.</span></div></div></Pin>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a navigation menu for | Use something else for |
+|---|---|
+| The header of a marketing site or docs | An app's main navigation: use a [Sidebar](/components/sidebar/) |
+| Sections with several pages each | A desktop-style File, Edit, View bar: use a [Menubar](/components/menubar/) |
+| Showing what's in a section before people click | Actions on an item: use a [Dropdown menu](/components/dropdown-menu/) |
+
+<Guidelines>
+  <Do caption="Give each link a short description so people can tell sections apart.">
+    <div className="flex w-56 items-start gap-2 rounded-lg bg-popover p-2 text-left shadow-sm ring-1 ring-border"><FileTextIcon className="mt-0.5 size-4" /><div className="flex flex-col"><span className="text-label-xs">Invoices</span><span className="text-paragraph-xs text-muted-foreground">Bill customers, get paid.</span></div></div>
+  </Do>
+  <Dont caption="Don't put more than about eight links in a panel; split it or link to a section page.">
+    <div className="grid w-56 grid-cols-2 gap-1 rounded-lg bg-popover p-2 text-left text-label-xs shadow-sm ring-1 ring-border">{["Invoices", "Payouts", "Customers", "Reports", "Tax", "Payroll", "Expenses", "Banking", "Cards", "API", "Apps", "Teams"].map((x) => <span key={x} className="px-1 py-0.5">{x}</span>)}</div>
+  </Dont>
+</Guidelines>
+
+## Behaviour
+
+- **Opening.** Hover or click a trigger to open its panel; moving to the next trigger slides the panel across and resizes it to the new content.
+- **Keyboard.** <Kbd>Tab</Kbd> moves between triggers, <Kbd>Enter</Kbd> or <Kbd>↓</Kbd> opens a panel and moves into it, <Kbd>Esc</Kbd> closes it.
+- **Active page.** Mark the link to the current page with `active` so it shows the secondary background.
+- **Phones.** The bar doesn't fit on small screens. Swap it for a menu button that opens a [Sheet](/components/sheet/) with the same links.
+
+## Content
+
+- Top-level labels are one word where possible: Product, Resources, Pricing.
+- Link descriptions are one line and start with what people can do: “Bill customers and get paid.”
+
+## Accessibility
+
+- The menu is a `<nav>`. Triggers have `aria-expanded` and control their panels.
+- Keep the plain links real `<a>` elements so they work with middle-click and new tabs.
+
+## Installation
+
+<InstallCommand item="navigation-menu" />
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/invoices">Invoices</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/pricing">Pricing</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## API reference
+
+<PropsTable
+  intro="NavigationMenu"
+  rows={[
+    { prop: "value", type: "string | null", description: "The open item, controlled." },
+    { prop: "onValueChange", type: "(value) => void", description: "Runs when an item opens or closes." },
+    { prop: "align", type: '"start" | "center" | "end"', default: '"start"', description: "How panels line up with their trigger." },
+  ]}
+/>
+
+<PropsTable
+  intro="NavigationMenuLink"
+  rows={[
+    { prop: "href", type: "string", description: "Where it goes." },
+    { prop: "active", type: "boolean", description: "Marks the current page." },
+    { prop: "render", type: "ReactElement", description: "Render as your router's link." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["sidebar", "menubar", "sheet", "breadcrumb"]} />
