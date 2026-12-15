@@ -114,7 +114,9 @@
   }
 }
 
-/* Satoshi comes from Fontshare (see preview-head.html). Geist Mono isn't loaded: no story needs it yet. */
+/* Satoshi comes from Fontshare and Geist Mono from Google Fonts (see preview-head.html). Without
+   --font-geist-mono, font-mono's var() is invalid and numbers fell back to Satoshi. */
 :root {
   --font-satoshi: "Satoshi-Variable", "Satoshi";
+  --font-geist-mono: "Geist Mono";
 }

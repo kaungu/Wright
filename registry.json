@@ -1143,6 +1143,28 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "shadcn's Carousel (Embla, vega), unchanged apart from lucide icons: 36 outline icon buttons in a circle, 12 outside the viewport, slides 16 apart, arrow-key navigation, horizontal or vertical. No dot indicators.",
+      "dependencies": [
+        "embla-carousel-react@^8",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/carousel/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -1290,6 +1312,31 @@
           "path": "registry/wright/context-menu/context-menu.tsx",
           "type": "registry:ui",
           "target": "components/ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Wright's Data Table: the parts from shadcn's Data Table guide (TanStack Table v9) as one item. DataTable (the Table in a radius-lg border-opaque frame, \"No results.\" when empty), DataTableToolbar, DataTableViewOptions (Columns menu), DataTableColumnHeader (32 ghost sort button with Asc / Desc / Hide) and DataTablePagination with a simple or full variant (rows per page, page count, first / previous / next / last), plus dataTableFeatures.",
+      "dependencies": [
+        "@tanstack/react-table@^9",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/table",
+        "kaungu/Wright/button",
+        "kaungu/Wright/dropdown-menu",
+        "kaungu/Wright/select"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/data-table/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/data-table.tsx"
         }
       ]
     },

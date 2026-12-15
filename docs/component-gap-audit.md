@@ -85,16 +85,16 @@ Grouped by priority for a general-purpose design system.
 | Command | Designed in Figma v0.20.0 (Commands page). **in registry** |
 | Item | Designed in Figma v0.21.0 (Items page); Item Group Size added v0.22.0. **in registry** |
 
-**P2: common.** All eight are designed in Figma since kit v0.23.0 (15 Dec 2026); Ryan's review answers are in v0.24.0, and they are moving to code in batches.
+**P2: common.** All eight are designed in Figma since kit v0.23.0 (15 Dec 2026); Ryan's review answers are in v0.24.0, and all eight are in the registry (PRs #28, #29, #30).
 
 | Component | Notes |
 |---|---|
-| Data Table | Composition of Table + Pagination; designed in Figma v0.23.0 (Data tables page), Pagination Full variant v0.24.0 |
+| Data Table | Composition of Table + Pagination; designed in Figma v0.23.0 (Data tables page), Pagination Full variant v0.24.0; shadcn's guide parts packaged as one item. **in registry** |
 | Calendar | Designed in Figma v0.23.0 (Calendars page). **in registry** |
 | Date Picker | Calendar + Popover; designed in Figma v0.23.0 (Date pickers page); shadcn's examples packaged as `DatePicker` and `DateRangePicker`. **in registry** |
 | Input OTP | Designed in Figma v0.23.0 (Input OTP page). **in registry** |
 | Native Select | Designed in Figma v0.23.0 (Native selects page). **in registry** |
-| Carousel | Designed in Figma v0.23.0 (Carousels page) |
+| Carousel | Designed in Figma v0.23.0 (Carousels page). **in registry** |
 | Resizable | Designed in Figma v0.23.0 (Resizables page). **in registry** |
 | Aspect Ratio | Utility, minimal design; designed in Figma v0.23.0 (Aspect ratios page). **in registry** |
 
