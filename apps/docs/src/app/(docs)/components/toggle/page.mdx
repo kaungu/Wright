@@ -1,0 +1,160 @@
+import { BoldIcon, BookmarkIcon } from "lucide-react"
+
+import { Toggle } from "@/components/ui/toggle"
+import ToggleOverview from "~/demos/toggle/overview"
+import ToggleVariants from "~/demos/toggle/variants"
+import ToggleSizes from "~/demos/toggle/sizes"
+import ToggleStates from "~/demos/toggle/states"
+
+export const metadata = { title: "Toggle", description: "A button that switches between on and off." }
+
+<PageHeader
+  eyebrow="Actions"
+  title="Toggle"
+  status="Alpha"
+  description="A toggle is a button that stays pressed. It turns one option on or off, like bold in an editor or a bookmark on a post."
+  aliases="Toggle button, icon toggle"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2203-1440" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/toggle/toggle.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/toggle" },
+  ]}
+/>
+
+<Preview file="toggle/overview">
+  <ToggleOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "State you can see", description: "On looks pressed. Nobody should have to hover or read a tooltip to know which way it's set." },
+    { title: "Instant", description: "A toggle changes something the moment it's pressed. No save button follows it." },
+    { title: "About the content", description: "Toggles change how content looks or is marked (bold, bookmarked, pinned), not app settings." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "Fills with background-tertiary when on or hovered; outline adds a border." },
+    { name: "Icon", description: "16px. Often the whole toggle, with an aria-label.", optional: true },
+    { name: "Label", description: "Label/Small. Names the option, not its state: “Bold”, not “Bold on”.", optional: true },
+  ]}
+>
+  <Pin n={1} side="bottom">
+    <Toggle variant="outline" size="lg" defaultPressed>
+      <Pin n={2}>
+        <BookmarkIcon />
+      </Pin>
+      <Pin n={3}>
+        <span>Bookmark</span>
+      </Pin>
+    </Toggle>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a toggle for | Use something else for |
+|---|---|
+| Formatting and view options that apply right away: bold, grid view, show grid lines | A setting that turns a feature on or off: use a [Switch](/components/switch/) |
+| Marking content: bookmark, pin, favourite | Picking one of several options: use a [Toggle group](/components/toggle-group/) |
+| A single option in a toolbar | Agreeing to something in a form: use a [Checkbox](/components/checkbox/) |
+
+<Guidelines>
+  <Do caption="Use a toggle for an option that changes the content in front of you.">
+    <Toggle variant="outline" defaultPressed aria-label="Bold">
+      <BoldIcon />
+    </Toggle>
+  </Do>
+  <Dont caption="Don't use a toggle for a setting; a switch reads as on/off for a feature.">
+    <div className="flex items-center gap-3 text-label-sm">
+      Email notifications
+      <Toggle variant="outline">Off</Toggle>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Variants
+
+<Preview file="toggle/variants">
+  <ToggleVariants />
+</Preview>
+
+<SpecTable head={["Example", "Variant", "Use for"]}>
+  <SpecRow name="Default" example={<Toggle defaultPressed aria-label="Bold"><BoldIcon /></Toggle>}>
+    Toolbars and dense UI, where the toggle sits among other ghost controls.
+  </SpecRow>
+  <SpecRow name="Outline" example={<Toggle variant="outline" aria-label="Bold"><BoldIcon /></Toggle>}>
+    A toggle that stands alone or needs its edge to read as a control, such as next to text.
+  </SpecRow>
+</SpecTable>
+
+## Sizes
+
+<Preview file="toggle/sizes">
+  <ToggleSizes />
+</Preview>
+
+| Size | Height | Use for |
+|---|---|---|
+| `sm` | 32 | Dense toolbars and table rows |
+| `default` | 36 | Most toggles; lines up with Small buttons |
+| `lg` | 40 | Roomier toolbars and touch layouts |
+
+## States
+
+<Preview file="toggle/states">
+  <ToggleStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Off | Transparent fill (outline keeps its border) |
+| Hover | background-tertiary fill |
+| On | background-tertiary fill that stays |
+| Focus | border-focus with the 3px focus ring |
+| Disabled | 50% opacity |
+
+## Content
+
+- Name the option, not the state: “Bold”, “Bookmark”. The pressed look already says on or off.
+- Don't change the label when the state changes. “Show”/“Hide” labels make people guess whether the word describes now or next.
+- Icon-only toggles need an `aria-label` and usually a [Tooltip](/components/tooltip/).
+
+## Accessibility
+
+- Toggle renders a `<button>` with `aria-pressed`, so screen readers announce “pressed” or “not pressed”.
+- <Kbd>Space</Kbd> and <Kbd>Enter</Kbd> switch it.
+
+## Installation
+
+<InstallCommand item="toggle" />
+
+```tsx
+import { Toggle } from "@/components/ui/toggle"
+
+<Toggle aria-label="Bold"><BoldIcon /></Toggle>
+```
+
+## API reference
+
+Toggle is Base UI's [Toggle](https://base-ui.com/react/components/toggle) and takes all of its props.
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"default" | "outline"', default: '"default"', description: "Ghost fill or a bordered toggle." },
+    { prop: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "32, 36 or 40 tall." },
+    { prop: "pressed", type: "boolean", description: "Controlled pressed state." },
+    { prop: "defaultPressed", type: "boolean", default: "false", description: "Pressed state on first render, uncontrolled." },
+    { prop: "onPressedChange", type: "(pressed: boolean) => void", description: "Called when it's switched." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops it switching and dims it." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["toggle-group", "switch", "button", "checkbox"]} />

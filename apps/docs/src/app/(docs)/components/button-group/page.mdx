@@ -1,0 +1,166 @@
+import { ChevronDownIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import ButtonGroupOverview from "~/demos/button-group/overview"
+import ButtonGroupSplit from "~/demos/button-group/split"
+import ButtonGroupOrientation from "~/demos/button-group/orientation"
+import ButtonGroupSizes from "~/demos/button-group/sizes"
+import ButtonGroupWithText from "~/demos/button-group/with-text"
+
+export const metadata = { title: "Button group", description: "Related buttons joined into one control." }
+
+<PageHeader
+  eyebrow="Actions"
+  title="Button group"
+  status="Alpha"
+  description="A button group joins related buttons into one control, so people read them as a set of choices about the same thing."
+  aliases="Segmented buttons, split button, toolbar group"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=106-57" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/button-group/button-group.tsx" },
+  ]}
+/>
+
+<Preview file="button-group/overview">
+  <ButtonGroupOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "One subject", description: "Every button in a group acts on the same thing. If they don't, they're separate buttons." },
+    { title: "Equal weight", description: "Grouped buttons share one variant and size, so none of them shouts over the others." },
+    { title: "Compact, not cramped", description: "Joining saves space in toolbars, but each button keeps its own full target." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Group", description: "Joins the buttons: inner corners go square, touching borders merge, each end keeps its radius." },
+    { name: "Button", description: "A regular Wright Button. Any variant or size, the same for every button in the group." },
+    { name: "Separator", description: "A full-height line between buttons, for split buttons and groups without borders.", optional: true },
+  ]}
+>
+  <Pin n={1} side="bottom">
+    <ButtonGroup>
+      <Pin n={2}>
+        <Button variant="secondary" size="md">Merge</Button>
+      </Pin>
+      <Pin n={3}>
+        <ButtonGroupSeparator />
+      </Pin>
+      <Button variant="secondary" size="icon-md" aria-label="More"><ChevronDownIcon /></Button>
+    </ButtonGroup>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+Use a button group for a few related actions that people use together: a toolbar's text actions, a split button with a main action and a menu of others, or previous and next.
+
+| Use a button group for | Use something else for |
+|---|---|
+| Related actions on one object: archive, report, snooze | Picking one option that stays selected: use a [Toggle group](/components/toggle-group/) or [Tabs](/components/tabs/) |
+| A main action plus a menu of alternatives (split button) | Unrelated actions: keep them as separate buttons with space between |
+| Compact toolbars | More than about five actions: use a [Dropdown menu](/components/dropdown-menu/) for the rest |
+
+<Guidelines>
+  <Do caption="Group actions that act on the same item, in one variant.">
+    <ButtonGroup>
+      <Button variant="outline">Reply</Button>
+      <Button variant="outline">Forward</Button>
+    </ButtonGroup>
+  </Do>
+  <Dont caption="Don't mix variants in a group; it stops reading as one control.">
+    <ButtonGroup>
+      <Button>Reply</Button>
+      <Button variant="outline">Forward</Button>
+    </ButtonGroup>
+  </Dont>
+</Guidelines>
+
+## Types
+
+### Split button
+
+A main action joined to an icon button that opens a menu of alternatives, such as “Merge” with “Squash and merge” and “Rebase and merge”. The separator shows they're two targets.
+
+<Preview file="button-group/split">
+  <ButtonGroupSplit />
+</Preview>
+
+### Vertical
+
+Stack buttons for vertical toolbars, such as zoom controls on a map or canvas.
+
+<Preview file="button-group/orientation">
+  <ButtonGroupOrientation />
+</Preview>
+
+### With text
+
+`ButtonGroupText` adds a label or a status to the group, like a page count between pagination buttons.
+
+<Preview file="button-group/with-text">
+  <ButtonGroupWithText />
+</Preview>
+
+## Sizes
+
+A group takes its size from its buttons. Use the same size for every button; the group's ends keep that size's radius.
+
+<Preview file="button-group/sizes">
+  <ButtonGroupSizes />
+</Preview>
+
+## Behaviour
+
+- Each button keeps its own hover, pressed, focus and disabled states. The focused button rises above its neighbours so its ring isn't clipped.
+- Borders that touch merge into one line, so outline groups never show a double border.
+- Dividers are off by default. Turn them on (with `ButtonGroupSeparator`) for ghost and secondary groups, where there's no border to separate the buttons.
+
+## Accessibility
+
+- The group renders `role="group"`. Give it an `aria-label` when its purpose isn't clear from the buttons, such as “Zoom”.
+- <Kbd>Tab</Kbd> moves between buttons, as with separate buttons.
+- Icon-only buttons in a group still need their own `aria-label`.
+
+## Installation
+
+<InstallCommand item="button-group" />
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
+
+<ButtonGroup>
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+</ButtonGroup>
+```
+
+## API reference
+
+<PropsTable
+  intro="ButtonGroup renders a div with role group."
+  rows={[
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Lays the buttons out in a row or a column." },
+  ]}
+/>
+
+<PropsTable
+  intro="ButtonGroupSeparator is a Separator sized to the group."
+  rows={[
+    { prop: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "Use horizontal inside a vertical group." },
+  ]}
+/>
+
+`ButtonGroupText` renders a div styled as Label/Small; pass `render` to make it a `<label>` or another element.
+
+## Related
+
+<Related slugs={["button", "toggle-group", "dropdown-menu", "pagination"]} />

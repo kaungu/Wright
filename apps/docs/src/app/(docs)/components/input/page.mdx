@@ -1,0 +1,131 @@
+import { SearchIcon } from "lucide-react"
+
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import InputOverview from "~/demos/input/overview"
+import InputStates from "~/demos/input/states"
+import InputTypes from "~/demos/input/types"
+
+export const metadata = { title: "Input", description: "A single line of text." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Input"
+  status="Alpha"
+  description="An input takes a single line of text: a name, an email, a number, a search. It has the Wright inset look, so it reads as a place to type."
+  aliases="Text field, text box"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=115-30" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/input/input.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/input" },
+  ]}
+/>
+
+<Preview file="input/overview">
+  <InputOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Looks like a slot", description: "The inset shadow and border say “type here” before anyone reads a word." },
+    { title: "Fits the answer", description: "Width hints at the expected length: a postcode field is short, an address is long." },
+    { title: "Forgiving", description: "Accept the formats people actually type (spaces in a phone number, a pasted email) and tidy them up yourself." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "36 tall, radius-lg, background-primary, border-secondary and the Skeuo/Inset shadow." },
+    { name: "Value or placeholder", description: "Paragraph/Small. Placeholder in content-secondary; the value in content-primary." },
+  ]}
+>
+  <Pin n={1} side="bottom" className="w-72">
+    <div className="w-full">
+      <Pin n={2} className="absolute top-1/2 left-3 -translate-y-1/2"><span className="block h-4 w-1" /></Pin>
+      <Input placeholder="name@example.com" />
+    </div>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use an input for | Use something else for |
+|---|---|
+| Short, free text: names, emails, URLs, numbers | Several lines of text: use a [Textarea](/components/textarea/) |
+| Search, with an icon (see [Input group](/components/input-group/)) | A choice from a known list: use a [Select](/components/select/) or [Combobox](/components/combobox/) |
+| Codes and IDs people paste | One-time codes: use [Input OTP](/components/input-otp/) |
+| | Dates: use a [Date picker](/components/date-picker/) |
+
+Always put an input in a [Field](/components/field/) with a visible label, unless it's a search box with an icon and an `aria-label`.
+
+## States
+
+<Preview file="input/states">
+  <InputStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Placeholder | Hint text in content-secondary |
+| Filled | Value in content-primary |
+| Focus | border-focus with the 3px focus ring |
+| Invalid | border-negative with the red ring (`aria-invalid`) |
+| Disabled | 50% opacity, not focusable |
+| Read-only | Looks filled, can be selected and copied, not edited (`readOnly`) |
+
+## Types
+
+Use the right `type` so phones show the right keyboard and browsers can autofill: `email`, `tel`, `url`, `number`, `password`, `search`.
+
+<Preview file="input/types">
+  <InputTypes />
+</Preview>
+
+<Guidelines>
+  <Do caption="Size the input to the answer and set the right type and autocomplete.">
+    <Field className="w-32">
+      <FieldLabel>Postcode</FieldLabel>
+      <Input inputMode="numeric" autoComplete="postal-code" placeholder="00100" />
+    </Field>
+  </Do>
+  <Dont caption="Don't stretch a short answer across the page; it makes people wonder what else to type.">
+    <Field className="w-full">
+      <FieldLabel>Postcode</FieldLabel>
+      <Input placeholder="00100" />
+    </Field>
+  </Dont>
+</Guidelines>
+
+## Content
+
+- Placeholders give an example (“name@example.com”), never the instructions. Put those in the field's description.
+- Don't put the label in the placeholder.
+- Keep default values real. A pre-filled value people must delete is worse than an empty field.
+
+## Accessibility
+
+- Every input needs a name: a linked `<Label>`, or `aria-label` when there's no visible label (search).
+- Use `aria-invalid` with an error linked by `aria-describedby`, so the error is read with the field.
+- Set `autoComplete` (`email`, `name`, `postal-code`…) so browsers and password managers can fill it.
+
+## Installation
+
+<InstallCommand item="input" />
+
+```tsx
+import { Input } from "@/components/ui/input"
+
+<Input type="email" placeholder="name@example.com" />
+```
+
+## API reference
+
+Input renders Base UI's [Input](https://base-ui.com/react/components/input) and takes every `<input>` attribute. Its height follows the control size (`data-control-size`) like the Button, so inputs and buttons line up in a row.
+
+## Related
+
+<Related slugs={["field", "input-group", "textarea", "select"]} />

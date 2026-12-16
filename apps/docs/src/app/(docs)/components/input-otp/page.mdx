@@ -1,0 +1,93 @@
+import InputOTPOverview from "~/demos/input-otp/overview"
+import InputOTPPatterns from "~/demos/input-otp/patterns"
+
+export const metadata = { title: "Input OTP", description: "A one-time code, one box per character." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Input OTP"
+  status="Alpha"
+  description="Input OTP takes a one-time code, one box per character. People can type it, paste it in one go, or let their phone fill it from a text message."
+  aliases="One-time password, verification code, PIN input"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2504-3246" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/input-otp/input-otp.tsx" },
+  ]}
+/>
+
+<Preview file="input-otp/overview">
+  <InputOTPOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Paste just works", description: "A pasted or autofilled code fills every box. Nobody should type six digits one by one." },
+    { title: "Shows the length", description: "The boxes say how long the code is before anyone starts." },
+    { title: "Groups aid memory", description: "A separator in the middle (3 + 3) makes a code easier to read off another screen." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Group", description: "Slots joined edge to edge; the outer corners take radius-lg." },
+    { name: "Slot", description: "36 square, the Input look. The active slot gets the focus ring and a blinking caret." },
+    { name: "Separator", description: "A 16 minus between groups.", optional: true },
+  ]}
+>
+  <InputOTPOverview />
+</Anatomy>
+
+## Patterns
+
+Group the slots to match how the code is written: 6 digits as 3 + 3, a 4-digit PIN as one group.
+
+<Preview file="input-otp/patterns">
+  <InputOTPPatterns />
+</Preview>
+
+## Usage
+
+- Use it for sign-in and verification codes sent by text or email, and short PINs.
+- Set `pattern` (`REGEXP_ONLY_DIGITS` from `input-otp`) so the wrong characters can't be typed.
+- Set `autoComplete="one-time-code"` so phones offer the code from the message.
+- Submit automatically when the last box is filled, and keep a button for people who prefer to press it.
+- If the code is wrong, mark every slot `aria-invalid`, clear the boxes and say what to do: “That code didn't work. Check the latest message, or send a new code.”
+
+## Accessibility
+
+- The slots are one real input underneath, so screen readers hear one field. Give it an `aria-label` or a linked label (“Verification code”).
+- Arrow keys and <Kbd>Backspace</Kbd> move between slots as people expect.
+
+## Installation
+
+<InstallCommand item="input-otp" />
+
+```tsx
+import { REGEXP_ONLY_DIGITS } from "input-otp"
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
+```
+
+## API reference
+
+InputOTP is built on [input-otp](https://input-otp.rodz.dev).
+
+<PropsTable
+  rows={[
+    { prop: "maxLength", type: "number", description: "How many characters the code has. Required." },
+    { prop: "pattern", type: "string", description: "A regular expression each character must match." },
+    { prop: "value", type: "string", description: "Controlled value." },
+    { prop: "onChange", type: "(value: string) => void", description: "Called on every change." },
+    { prop: "onComplete", type: "(value: string) => void", description: "Called when every slot is filled: a good moment to submit." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Dims every slot to 50%." },
+  ]}
+/>
+
+`InputOTPSlot` takes the `index` of the character it shows.
+
+## Related
+
+<Related slugs={["input", "field", "button", "kbd"]} />
