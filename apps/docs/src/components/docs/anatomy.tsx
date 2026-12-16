@@ -44,7 +44,7 @@ export function Anatomy({
   )
 }
 
-/** A numbered marker above (or below) a part of an anatomy drawing, joined to it by a line. */
+/** A numbered marker beside a part of an anatomy drawing (above by default), joined to it by a line. */
 export function Pin({
   n,
   side = "top",
@@ -52,24 +52,29 @@ export function Pin({
   className,
 }: {
   n: number
-  side?: "top" | "bottom"
+  side?: "top" | "bottom" | "left" | "right"
   children: React.ReactNode
   className?: string
 }) {
+  const vertical = side === "top" || side === "bottom"
   return (
     <span className={cn("relative inline-flex", className)}>
       {children}
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center",
-          side === "top" ? "bottom-full mb-1 flex-col" : "top-full mt-1 flex-col-reverse"
+          "pointer-events-none absolute flex items-center",
+          vertical ? "left-1/2 -translate-x-1/2" : "top-1/2 -translate-y-1/2",
+          side === "top" && "bottom-full mb-1 flex-col",
+          side === "bottom" && "top-full mt-1 flex-col-reverse",
+          side === "left" && "right-full mr-1 flex-row",
+          side === "right" && "left-full ml-1 flex-row-reverse"
         )}
       >
         <span className="grid size-6 place-items-center rounded-full bg-foreground font-mono text-label-xs text-background">
           {n}
         </span>
-        <span className="h-8 w-px bg-foreground/40" />
+        <span className={cn("bg-foreground/40", vertical ? "h-8 w-px" : "h-px w-8")} />
         <span className="size-1.5 rounded-full bg-foreground" />
       </span>
     </span>

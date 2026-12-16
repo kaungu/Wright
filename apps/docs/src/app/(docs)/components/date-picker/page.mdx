@@ -1,0 +1,181 @@
+import { CalendarIcon, ChevronDownIcon } from "lucide-react"
+
+import DatePickerOverview from "~/demos/date-picker/overview"
+import DatePickerRange from "~/demos/date-picker/range"
+import DatePickerField from "~/demos/date-picker/field"
+import DatePickerStates from "~/demos/date-picker/states"
+
+export const metadata = { title: "Date picker", description: "A field that opens a calendar." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Date picker"
+  status="Alpha"
+  description="A date picker is a form field that opens a Calendar in a popover. It shows the chosen date, or range, as text, and takes no more room than a Select."
+  aliases="Date input, date field, range picker"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2507-7970" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/date-picker/date-picker.tsx" },
+  ]}
+/>
+
+<Preview file="date-picker/overview">
+  <DatePickerOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "A field first", description: "Closed, a date picker is just a field in the form's rhythm. The calendar appears only when it's needed." },
+    { title: "Readable dates", description: "The field spells the date out, “January 11th, 2027”, so nobody has to decode 01/11 or 11/01." },
+    { title: "One system", description: "It's a Select trigger, a Popover and a Calendar. Change those and the date picker follows." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Field", description: "The Select trigger's outline look: 36 tall, radius-lg, the Skeuo inset. 212 wide for a date, 240 for a range." },
+    { name: "Value", description: "Paragraph/Small. The placeholder in content-secondary, the date in content-primary." },
+    { name: "Icon", description: "A chevron at the end for a single date; a calendar icon first for a range." },
+    { name: "Popover", description: "The Wright Popover with no padding, 4 below the field, aligned to its start. Holds the Calendar." },
+  ]}
+>
+  <div className="flex flex-col items-start gap-1">
+    <Pin n={1} side="left">
+      <div className="flex h-9 w-53 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 shadow-skeuo-inset">
+        <Pin n={2}><span className="text-paragraph-sm">January 11th, 2027</span></Pin>
+        <Pin n={3}><ChevronDownIcon className="size-4 opacity-50" /></Pin>
+      </div>
+    </Pin>
+    <Pin n={4} side="right">
+      <div className="flex h-20 w-62 items-center justify-center gap-2 rounded-lg border border-border bg-popover text-paragraph-xs text-muted-foreground shadow-md">
+        <CalendarIcon className="size-4" /> Calendar
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a date picker for | Use something else for |
+|---|---|
+| A date in a form: a due date, a settlement date, a booking | An always-visible schedule: use a [Calendar](/components/calendar/) on the page |
+| A date range in a filter bar: “Last 30 days”, a stay | Dates people know by heart, like a birthday: a typed date input (coming later), or the Calendar's dropdown caption |
+| Anywhere a field's width is all the room there is | A handful of preset ranges only: use a [Select](/components/select/) |
+
+<Guidelines>
+  <Do caption="Spell the date out in the field.">
+    <div className="flex h-9 w-53 items-center justify-between rounded-lg border border-input bg-background px-3 text-paragraph-sm shadow-skeuo-inset">
+      January 11th, 2027 <ChevronDownIcon className="size-4 opacity-50" />
+    </div>
+  </Do>
+  <Dont caption="Don't show an ambiguous numeric date that reads differently in different countries.">
+    <div className="flex h-9 w-53 items-center justify-between rounded-lg border border-input bg-background px-3 text-paragraph-sm shadow-skeuo-inset">
+      01/11/27 <ChevronDownIcon className="size-4 opacity-50" />
+    </div>
+  </Dont>
+</Guidelines>
+
+## Types
+
+### Single date
+
+`DatePicker`: 212 wide with a chevron at the end, like a Select. The popover stays open after a day is picked; people click outside or press <Kbd>Esc</Kbd> when they're done, so a wrong click is easy to fix.
+
+### Range
+
+`DateRangePicker`: 240 wide with a calendar icon first, and two months in the popover so a range can cross a month boundary. The field shows “Dec 18, 2026 - Jan 07, 2027”.
+
+<Preview file="date-picker/range">
+  <DatePickerRange />
+</Preview>
+
+## In a form
+
+Give the field a [Field](/components/field/) label and, when it helps, a description that explains the rule behind the date.
+
+<Preview file="date-picker/field">
+  <DatePickerField />
+</Preview>
+
+## States
+
+<Preview file="date-picker/states">
+  <DatePickerStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Empty | The placeholder, “Pick a date”, in content-secondary |
+| Filled | The date in content-primary |
+| Open | border-focus with the focus ring; the calendar opens below |
+| Disabled | 50%, no popover |
+
+## Behaviour
+
+- The popover aligns to the field's start edge and flips above it when there's no room below.
+- The calendar opens on the chosen date's month, or today's when empty.
+- To block days (the past, weekends), render your own Popover and Calendar with `disabled`, or pass the matcher down by wrapping `DatePicker`. The [Calendar](/components/calendar/#unavailable-days) page shows the matchers.
+
+## Content
+
+- The placeholder says what to do: “Pick a date”, or something specific like “Pick your dates”.
+- Dates use date-fns: `PPP` for a single date and `LLL dd, y` for a range, as in shadcn's examples. Pass a different format if your product writes dates another way.
+
+## Accessibility
+
+- The field is a button with `aria-haspopup="dialog"`; the popover is a dialog that holds focus while open.
+- <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> opens it, the arrow keys move through days, <Kbd>Esc</Kbd> closes and returns focus to the field.
+- Label it with a [Field](/components/field/) label (pass the same `id`) or an `aria-label`.
+
+## Installation
+
+<InstallCommand item="date-picker" />
+
+Installs Calendar, Popover and Select too.
+
+```tsx
+import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"
+
+const [date, setDate] = React.useState<Date>()
+const [range, setRange] = React.useState<DateRange>()
+
+<DatePicker value={date} onValueChange={setDate} />
+<DateRangePicker value={range} onValueChange={setRange} />
+```
+
+## API reference
+
+Both take the trigger button's props as well as these.
+
+### DatePicker
+
+<PropsTable
+  rows={[
+    { prop: "value", type: "Date", description: "The chosen date, controlled." },
+    { prop: "defaultValue", type: "Date", description: "The date on first render, uncontrolled." },
+    { prop: "onValueChange", type: "(date: Date | undefined) => void", description: "Called when a day is picked or cleared." },
+    { prop: "placeholder", type: "string", default: '"Pick a date"', description: "Shown when empty." },
+    { prop: "open / onOpenChange", type: "boolean / (open) => void", description: "Control the popover." },
+  ]}
+/>
+
+### DateRangePicker
+
+<PropsTable
+  rows={[
+    { prop: "value", type: "DateRange", description: "The chosen range ({ from, to }), controlled." },
+    { prop: "defaultValue", type: "DateRange", description: "The range on first render, uncontrolled." },
+    { prop: "onValueChange", type: "(range: DateRange | undefined) => void", description: "Called when the range changes." },
+    { prop: "numberOfMonths", type: "number", default: "2", description: "Months shown in the popover." },
+    { prop: "placeholder", type: "string", default: '"Pick a date"', description: "Shown when empty." },
+    { prop: "open / onOpenChange", type: "boolean / (open) => void", description: "Control the popover." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["calendar", "popover", "select", "field"]} />

@@ -1,0 +1,159 @@
+import { Slider } from "@/components/ui/slider"
+import SliderOverview from "~/demos/slider/overview"
+import SliderRange from "~/demos/slider/range"
+import SliderLabelled from "~/demos/slider/labelled"
+import SliderStates from "~/demos/slider/states"
+
+export const metadata = { title: "Slider", description: "Picks a value or a range by dragging." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Slider"
+  status="Alpha"
+  description="A slider picks a number, or a range between two numbers, by dragging along a track. It's for values where roughly right is good enough and the feel of the change matters."
+  aliases="Range slider, range input"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=133-312" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/slider/slider.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/slider" },
+  ]}
+/>
+
+<Preview file="slider/overview">
+  <SliderOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Approximate by design", description: "Sliders are for feel: volume, opacity, a price band. When the exact number matters, add an input or use one instead." },
+    { title: "Show the value", description: "A thumb on a track hides the number. Show it next to the label so people know what they picked." },
+    { title: "Live feedback", description: "Update what the slider controls while dragging, so people can stop when it looks right." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Track", description: "6 tall, fully round, background-tertiary." },
+    { name: "Range", description: "background-inverse-primary, from the start (or the first thumb) to the thumb." },
+    { name: "Thumb", description: "16 round, background-primary, a 1px border-inverse-primary edge and Shadow/SM. One per value." },
+  ]}
+>
+  <div className="relative w-64">
+    <Slider defaultValue={[30, 70]} aria-label="Range" />
+    <span className="absolute top-1/2 left-[12%] flex size-0"><Pin n={1}><span className="block size-0" /></Pin></span>
+    <span className="absolute top-1/2 left-[50%] flex size-0"><Pin n={2} side="bottom"><span className="block size-0" /></Pin></span>
+    <span className="absolute top-1/2 left-[70%] flex size-0"><Pin n={3}><span className="block size-0" /></Pin></span>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a slider for | Use something else for |
+|---|---|
+| Values people judge by eye: volume, brightness, zoom | Exact numbers: use an [Input](/components/input/) with `type="number"` |
+| Filtering by a range, such as price or date span | A few named steps, like Small/Medium/Large: use a [Radio group](/components/radio-group/) or [Toggle group](/components/toggle-group/) |
+| A bounded range with a known min and max | An unbounded value |
+
+<Guidelines>
+  <Do caption="Show the current value next to the label.">
+    <div className="flex w-56 flex-col gap-3">
+      <div className="flex justify-between text-label-sm"><span>Zoom</span><span className="text-muted-foreground tabular-nums">120%</span></div>
+      <Slider defaultValue={[60]} aria-label="Zoom" />
+    </div>
+  </Do>
+  <Dont caption="Don't use a slider for a precise figure people must type, like an amount to send.">
+    <div className="flex w-56 flex-col gap-3">
+      <div className="flex justify-between text-label-sm"><span>Amount</span><span className="text-muted-foreground tabular-nums">KES 3,417</span></div>
+      <Slider defaultValue={[34]} aria-label="Amount" />
+    </div>
+  </Dont>
+</Guidelines>
+
+## Types
+
+### Single value
+
+One thumb, with the range filled from the start of the track.
+
+### Range
+
+Two thumbs pick a lower and upper value. Pass two numbers to `defaultValue` or `value`. Thumbs can't pass each other.
+
+<Preview file="slider/range">
+  <SliderRange />
+</Preview>
+
+### With an input
+
+When people sometimes need the exact number, pair the slider with an input. Both control the same value.
+
+<Preview file="slider/labelled">
+  <SliderLabelled />
+</Preview>
+
+## States
+
+<Preview file="slider/states">
+  <SliderStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Default | background-primary thumb on the track |
+| Hover | A 4px border-focus-ring halo around the thumb |
+| Focus | The same halo, from the keyboard |
+| Disabled | Track and thumbs at 50%, no dragging |
+
+## Behaviour
+
+- Set a `step` that matches the precision people need: 1 for percentages, 500 for a price band. Fewer steps make the slider easier to land on.
+- The slider fills its container's width. Give it at least 160 so the steps aren't too close together, and keep it under 400 where it's one of several fields.
+- The control is 16 tall to fit the thumb, though the track is 6. Leave the same space around it as you would a 16 control.
+- A vertical slider needs `orientation="vertical"` and a container with a height; it's 160 tall by default.
+
+## Content
+
+- Label every slider. Put the current value (with its unit) at the end of the label row.
+- Format the value the way people read it: “KES 2,000”, “120%”, “3 days”.
+
+## Accessibility
+
+- Each thumb has `role="slider"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
+- <Kbd>←</Kbd> <Kbd>→</Kbd> move by one step, <Kbd>Page Up</Kbd> <Kbd>Page Down</Kbd> by ten, <Kbd>Home</Kbd> <Kbd>End</Kbd> to the ends.
+- Name it with `aria-label` or `aria-labelledby`. Use `getAriaValueText` when the number alone needs a unit to make sense.
+
+## Installation
+
+<InstallCommand item="slider" />
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+
+<Slider defaultValue={[50]} max={100} step={1} />
+<Slider defaultValue={[25, 75]} />   {/* a range: one thumb per value */}
+```
+
+## API reference
+
+Slider is Base UI's [Slider](https://base-ui.com/react/components/slider) and takes all of its props.
+
+<PropsTable
+  rows={[
+    { prop: "value", type: "number[]", description: "Controlled value. Two numbers make a range." },
+    { prop: "defaultValue", type: "number[]", description: "Value on first render, uncontrolled." },
+    { prop: "onValueChange", type: "(value: number | number[]) => void", description: "Called while dragging." },
+    { prop: "onValueCommitted", type: "(value: number | number[]) => void", description: "Called when the drag ends. Use it to save." },
+    { prop: "min / max", type: "number", default: "0 / 100", description: "The ends of the track." },
+    { prop: "step", type: "number", default: "1", description: "The size of each move." },
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Direction of the track." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops dragging and dims it." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["input", "toggle-group", "radio-group", "field"]} />

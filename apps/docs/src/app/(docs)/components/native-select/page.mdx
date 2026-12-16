@@ -1,0 +1,121 @@
+import { ChevronDownIcon } from "lucide-react"
+import NativeSelectOverview from "~/demos/native-select/overview"
+import NativeSelectStates from "~/demos/native-select/states"
+
+export const metadata = { title: "Native select", description: "The browser's own select, styled." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Native select"
+  status="Alpha"
+  description="A native select is the browser's own select element in the Input's look. The field is Wright; the list that opens is the system's, which is fast, familiar and built for touch."
+  aliases="HTML select, system select"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2502-2827" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/native-select/native-select.tsx" },
+  ]}
+/>
+
+<Preview file="native-select/overview">
+  <NativeSelectOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "The platform knows best", description: "On a phone the system picker is a wheel or a sheet people already know. A native select gets that for free." },
+    { title: "Same field, different list", description: "Closed, it matches every other Wright field. Only the open list belongs to the operating system." },
+    { title: "Plain options only", description: "The system list shows text. If an option needs an icon or a description, it's a Select." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Field", description: "36 tall (32 small), radius-lg, background-primary, border-secondary, the Skeuo inset, 12 padding." },
+    { name: "Value", description: "Paragraph/Small in content-primary." },
+    { name: "Chevron", description: "16px chevron-down in content-secondary, 12 from the right edge." },
+  ]}
+>
+  <Pin n={1} side="bottom">
+    <div className="flex h-9 w-56 items-center justify-between rounded-lg border border-input bg-background px-3 shadow-skeuo-inset">
+      <Pin n={2}><span className="text-paragraph-sm">In progress</span></Pin>
+      <Pin n={3}><ChevronDownIcon className="size-4 text-muted-foreground" /></Pin>
+    </div>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a native select for | Use a Select for |
+|---|---|
+| Mobile-first forms, where the system picker is easier to use | Popups that need Wright's look: icons, descriptions, separators |
+| Long plain lists, like years or countries, on any device | A ghost trigger in a toolbar |
+| Forms that must work before JavaScript loads | Lists that stay consistent across every browser |
+
+<Callout tone="note">
+  The open list looks different on every browser and operating system, and can't be styled. That's the trade: less control, more familiarity.
+</Callout>
+
+## Sizes and states
+
+<Preview file="native-select/states">
+  <NativeSelectStates />
+</Preview>
+
+| Size or state | What changes |
+|---|---|
+| `default` | 36 tall |
+| `sm` | 32 tall, for dense forms |
+| Focus | border-focus with the 3px focus ring |
+| Invalid | `aria-invalid`: border-negative with the negative ring |
+| Disabled | The whole field at 50% |
+
+## Behaviour
+
+- The wrapper is `w-fit` by default, so the field grows to the longest option. Set a width with `className` to line it up with other fields.
+- Use a first option with an empty value as a placeholder (“Select status”). Make it `disabled` if a choice is required.
+- Group long lists with `NativeSelectOptGroup`; the system shows the group names.
+
+## Content
+
+- Same rules as [Select](/components/select/): short, parallel options in a familiar order, and a placeholder that says what to pick.
+
+## Accessibility
+
+- It's a real `<select>`, so screen readers, keyboards and autofill all work as they do everywhere else.
+- Label it with a [Field](/components/field/) or an `aria-label`.
+
+## Installation
+
+<InstallCommand item="native-select" />
+
+```tsx
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+
+<NativeSelect>
+  <NativeSelectOption value="">Select status</NativeSelectOption>
+  <NativeSelectOption value="todo">Todo</NativeSelectOption>
+  <NativeSelectOption value="done">Done</NativeSelectOption>
+</NativeSelect>
+```
+
+## API reference
+
+`NativeSelect` takes every `<select>` prop, plus `size`. `className` goes on the wrapper. `NativeSelectOption` and `NativeSelectOptGroup` take `<option>` and `<optgroup>` props.
+
+<PropsTable
+  rows={[
+    { prop: "size", type: '"default" | "sm"', default: '"default"', description: "36 or 32 tall." },
+    { prop: "value / defaultValue", type: "string", description: "The chosen option's value." },
+    { prop: "onChange", type: "(event) => void", description: "The select's change event." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Dims the whole field." },
+    { prop: "aria-invalid", type: "boolean", description: "Shows the error border and ring." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["select", "combobox", "input", "field"]} />

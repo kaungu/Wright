@@ -1,0 +1,175 @@
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import RadioGroupOverview from "~/demos/radio-group/overview"
+import RadioGroupStates from "~/demos/radio-group/states"
+import RadioGroupDescriptions from "~/demos/radio-group/descriptions"
+import RadioGroupHorizontal from "~/demos/radio-group/horizontal"
+
+export const metadata = { title: "Radio group", description: "One choice from a short list." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Radio group"
+  status="Alpha"
+  description="A radio group asks for exactly one choice from a short list, with every option in view. Picking one clears the others."
+  aliases="Radio buttons, option buttons"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=111-81" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/radio-group/radio-group.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/radio" },
+  ]}
+/>
+
+<Preview file="radio-group/overview">
+  <RadioGroupOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "All options in view", description: "Radios show every choice at once, so people can compare before they pick. That's their advantage over a select." },
+    { title: "Exactly one", description: "One option is always the answer. If none is a valid answer, add it as an option, such as “None”." },
+    { title: "A sensible default", description: "Preselect the most common or safest choice, so the group is never empty unless you need a deliberate decision." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Group", description: "Holds the radios. 12 apart stacked, 24 apart in a row." },
+    { name: "Radio", description: "16 round, background-primary with a border-secondary edge and the Skeuo inset." },
+    { name: "Dot", description: "8px background-inverse-primary dot when chosen. The circle keeps its fill." },
+    { name: "Label", description: "Label/Small, 12 to the right. Clicking it picks the option." },
+  ]}
+>
+  <Pin n={1} side="bottom">
+    <RadioGroup defaultValue="a" aria-label="Delivery" className="w-fit">
+      <div className="flex items-center gap-3">
+        <Pin n={3}>
+          <Pin n={2} side="bottom">
+            <RadioGroupItem value="a" id="anat-a" />
+          </Pin>
+        </Pin>
+        <Pin n={4}>
+          <Label htmlFor="anat-a">Standard delivery</Label>
+        </Pin>
+      </div>
+      <div className="flex items-center gap-3">
+        <RadioGroupItem value="b" id="anat-b" />
+        <Label htmlFor="anat-b">Express delivery</Label>
+      </div>
+    </RadioGroup>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use a radio group for | Use something else for |
+|---|---|
+| Two to six options that people should compare | Seven or more options: use a [Select](/components/select/) or [Combobox](/components/combobox/) |
+| A choice with a consequence worth reading, such as a plan | Picking any number of options: use [Checkboxes](/components/checkbox/) |
+| Forms that are submitted with a button | A view switch that applies right away: use a [Toggle group](/components/toggle-group/) |
+
+<Guidelines>
+  <Do caption="Show a short list where every option is worth reading.">
+    <RadioGroup defaultValue="email" aria-label="Contact" className="w-fit">
+      <div className="flex items-center gap-3"><RadioGroupItem value="email" id="do-email" /><Label htmlFor="do-email">Email</Label></div>
+      <div className="flex items-center gap-3"><RadioGroupItem value="phone" id="do-phone" /><Label htmlFor="do-phone">Phone</Label></div>
+    </RadioGroup>
+  </Do>
+  <Dont caption="Don't use radios for a long, familiar list; a select is shorter.">
+    <RadioGroup defaultValue="ke" aria-label="Country" className="w-fit gap-1.5">
+      {["Kenya", "Uganda", "Tanzania", "Rwanda", "Ethiopia", "Ghana", "Nigeria"].map((c) => (
+        <div key={c} className="flex items-center gap-3"><RadioGroupItem value={c === "Kenya" ? "ke" : c} id={`dont-${c}`} /><Label htmlFor={`dont-${c}`}>{c}</Label></div>
+      ))}
+    </RadioGroup>
+  </Dont>
+</Guidelines>
+
+## Layout
+
+Stack radios by default: a vertical list is the fastest to scan. Put them in a row, 24 apart, only for two or three short labels.
+
+<Preview file="radio-group/horizontal">
+  <RadioGroupHorizontal />
+</Preview>
+
+When an option needs explaining, give it a description under the label. Align the radio with the first line, not the middle of the block.
+
+<Preview file="radio-group/descriptions">
+  <RadioGroupDescriptions />
+</Preview>
+
+## States
+
+<Preview file="radio-group/states">
+  <RadioGroupStates />
+</Preview>
+
+| State | What changes |
+|---|---|
+| Off | background-primary circle, border-secondary edge |
+| On | 8px background-inverse-primary dot. shadcn fills the circle; Wright follows Figma and keeps it light |
+| Focus | border-focus with the 3px focus ring |
+| Invalid | border-negative with the negative focus ring |
+| Disabled | Radio and label at 50%. Disable the whole group, or one option that isn't available |
+
+## Content
+
+- Keep labels short and parallel: all nouns, or all short phrases.
+- Order options logically: smallest to largest, most to least common, or alphabetically. Don't shuffle.
+- Give the group a question or legend so people know what they're choosing.
+
+## Accessibility
+
+- The group has `role="radiogroup"` and each radio `role="radio"` with `aria-checked`.
+- The group is a single tab stop. <Kbd>↑</Kbd> <Kbd>↓</Kbd> (or <Kbd>←</Kbd> <Kbd>→</Kbd>) move the choice.
+- Name the group with a [Field](/components/field/) legend or an `aria-label`.
+
+## Installation
+
+<InstallCommand item="radio-group" />
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+<RadioGroup defaultValue="comfortable">
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="comfortable" id="comfortable" />
+    <Label htmlFor="comfortable">Comfortable</Label>
+  </div>
+</RadioGroup>
+```
+
+## API reference
+
+RadioGroup is Base UI's [Radio Group](https://base-ui.com/react/components/radio-group) and RadioGroupItem is its [Radio](https://base-ui.com/react/components/radio).
+
+### RadioGroup
+
+<PropsTable
+  rows={[
+    { prop: "value", type: "string", description: "The chosen value, controlled." },
+    { prop: "defaultValue", type: "string", description: "The chosen value on first render, uncontrolled." },
+    { prop: "onValueChange", type: "(value: string) => void", description: "Called when the choice changes." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Disables every radio." },
+    { prop: "name", type: "string", description: "Sent with the form." },
+  ]}
+/>
+
+### RadioGroupItem
+
+<PropsTable
+  rows={[
+    { prop: "value", type: "string", description: "The value this radio stands for." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Disables this radio only." },
+    { prop: "aria-invalid", type: "boolean", description: "Shows the error border and ring." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["checkbox", "select", "toggle-group", "field"]} />

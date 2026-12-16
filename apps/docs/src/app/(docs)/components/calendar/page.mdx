@@ -1,0 +1,200 @@
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+
+import CalendarOverview from "~/demos/calendar/overview"
+import CalendarRange from "~/demos/calendar/range"
+import CalendarDropdown from "~/demos/calendar/dropdown"
+import CalendarDisabled from "~/demos/calendar/disabled"
+
+export const metadata = { title: "Calendar", description: "Picks a date or a range on a month grid." }
+
+<PageHeader
+  eyebrow="Inputs and forms"
+  title="Calendar"
+  status="Alpha"
+  description="A calendar shows a month as a grid of days for picking a date or a range. It sits on the page for scheduling views, or inside a Date picker for forms."
+  aliases="Date grid, month view, day picker"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2506-4240" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/calendar/calendar.tsx" },
+    { label: "React DayPicker", href: "https://daypicker.dev" },
+  ]}
+/>
+
+<Preview file="calendar/overview">
+  <CalendarOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Context for dates", description: "A grid shows weekdays, weekends and distance from today at a glance. Use it when that context helps the choice." },
+    { title: "Today is the anchor", description: "Today is always marked, and the calendar opens on the month that matters: today's, or the chosen date's." },
+    { title: "Only what's possible", description: "Days that can't be picked are dimmed and skipped, so people never choose a date the form will reject." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Caption", description: "Month and year in Label/Small, centred." },
+    { name: "Nav buttons", description: "32 ghost buttons, radius-md, for the previous and next month." },
+    { name: "Weekdays", description: "Paragraph/X Small in content-secondary." },
+    { name: "Day", description: "32 square, radius-md, Paragraph/Small. background-hover on hover." },
+    { name: "Today", description: "background-tertiary fill." },
+    { name: "Selected", description: "background-inverse-primary with content-inverse-primary." },
+  ]}
+>
+  <div className="w-62 rounded-lg border border-border bg-background p-3">
+    <div className="flex h-8 items-center justify-between">
+      <Pin n={2}><span className="grid size-8 place-items-center rounded-md"><ChevronLeftIcon className="size-4" /></span></Pin>
+      <Pin n={1}><span className="text-label-sm">January 2027</span></Pin>
+      <span className="grid size-8 place-items-center rounded-md"><ChevronRightIcon className="size-4" /></span>
+    </div>
+    <div className="mt-4 grid grid-cols-7">
+      {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d, i) => (
+        <span key={d} className="grid h-8 place-items-center text-paragraph-xs text-muted-foreground">
+          {i === 0 ? <Pin n={3} side="left"><span>{d}</span></Pin> : d}
+        </span>
+      ))}
+    </div>
+    <div className="mt-2 grid grid-cols-7 gap-y-2">
+      {[27, 28, 29, 30, 31, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => {
+        const outside = i < 5
+        const today = n === 5 && !outside
+        const selected = n === 8 && !outside
+        const cls = `grid size-8 place-items-center rounded-md text-paragraph-sm ${outside ? "text-muted-foreground" : ""} ${today ? "bg-muted" : ""} ${selected ? "bg-primary text-primary-foreground" : ""}`
+        const cell = <span className={cls}>{n}</span>
+        if (n === 9) return <span key={i} className="grid place-items-center"><Pin n={4} side="right">{cell}</Pin></span>
+        if (today) return <span key={i} className="grid place-items-center"><Pin n={5} side="bottom">{cell}</Pin></span>
+        if (selected) return <span key={i} className="grid place-items-center"><Pin n={6} side="bottom">{cell}</Pin></span>
+        return <span key={i} className="grid place-items-center">{cell}</span>
+      })}
+    </div>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a calendar for | Use something else for |
+|---|---|
+| Picking a date where the weekday or nearness matters: bookings, deadlines | A date in a form field: use a [Date picker](/components/date-picker/), which opens this calendar in a popover |
+| Picking a range, like a stay or a report period | Dates people know by heart, like a birthday: let them type, or use the dropdown caption |
+| Always-visible scheduling panels and sidebars | A date in the far past or future without the dropdown caption |
+
+<Guidelines>
+  <Do caption="Use the dropdown caption for dates far from today, like a date of birth.">
+    <div className="flex gap-1.5">
+      <span className="flex h-8 items-center gap-1 rounded-lg border border-input bg-background px-2 text-label-sm shadow-skeuo-inset">Jun</span>
+      <span className="flex h-8 items-center gap-1 rounded-lg border border-input bg-background px-2 text-label-sm shadow-skeuo-inset">1994</span>
+    </div>
+  </Do>
+  <Dont caption="Don't make people click back through 30 years of months.">
+    <div className="flex items-center gap-2 text-label-sm">
+      <span className="grid size-8 place-items-center rounded-md border border-border"><ChevronLeftIcon className="size-4" /></span>
+      <span>× 384</span>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Types
+
+### Single
+
+One day. Clicking a chosen day again clears it, unless `required` is set.
+
+### Range
+
+A start and an end day, with a background-tertiary band between them. Show two months side by side so a range can cross a month boundary. The band stays square at the start and end of each week, as in Figma (shadcn rounds it).
+
+<Preview file="calendar/range">
+  <CalendarRange />
+</Preview>
+
+### Dropdown caption
+
+Month and year dropdowns, in the Input look, replace the caption for jumping far. Set `startMonth` and `endMonth` to bound the years.
+
+<Preview file="calendar/dropdown">
+  <CalendarDropdown />
+</Preview>
+
+## Unavailable days
+
+Use `disabled` for days that can't be picked: the past, weekends, booked dates. They show in content-secondary at 50% and are skipped by the keyboard. If it's not obvious why, explain it under the calendar.
+
+<Preview file="calendar/disabled">
+  <CalendarDisabled />
+</Preview>
+
+## States
+
+| Day state | Look |
+|---|---|
+| Default | Paragraph/Small in content-primary |
+| Hover | background-hover |
+| Today | background-tertiary |
+| Selected, range start and end | background-inverse-primary with content-inverse-primary |
+| Range middle | background-tertiary band |
+| Outside the month | content-secondary |
+| Disabled | content-secondary at 50% |
+| Focus | The Wright focus ring |
+
+## Behaviour
+
+- The calendar is 7 × 32 wide plus 12 padding a side: 248 for one month, with 16 between months.
+- Outside days (the end of last month and start of next) show by default to keep the grid a steady six rows. Turn them off with `showOutsideDays={false}` for a cleaner look in a small panel.
+- Week numbers, booked-date styling and time inputs work in code (they're React DayPicker features) but aren't in the Figma kit yet.
+- Inside a [Popover](/components/popover/) or a [Card](/components/card/), the calendar's own background turns transparent so it takes on its container.
+
+## Content
+
+- Captions and weekday names follow the `locale` prop. Pass the user's locale so weeks start on the right day.
+- Show dates people pick in a format they read without thinking, such as “15 December 2026”.
+
+## Accessibility
+
+- The month is a `grid`; each day is a button with a full date label, such as “Tuesday, December 15th, 2026”.
+- <Kbd>←</Kbd> <Kbd>→</Kbd> move a day, <Kbd>↑</Kbd> <Kbd>↓</Kbd> a week, <Kbd>Page Up</Kbd> <Kbd>Page Down</Kbd> a month, <Kbd>Home</Kbd> <Kbd>End</Kbd> the start or end of the week.
+- Don't rely on colour alone for meaning, such as booked days. Disable them, or add a text label.
+
+## Installation
+
+<InstallCommand item="calendar" />
+
+```tsx
+import { Calendar } from "@/components/ui/calendar"
+
+const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  className="rounded-lg border border-border"
+/>
+```
+
+## API reference
+
+Calendar is React DayPicker's [DayPicker](https://daypicker.dev/api/type-aliases/DayPickerProps) in Wright's look and takes all of its props. The ones you'll use most:
+
+<PropsTable
+  rows={[
+    { prop: "mode", type: '"single" | "multiple" | "range"', description: "What can be picked." },
+    { prop: "selected", type: "Date | Date[] | DateRange", description: "The picked value." },
+    { prop: "onSelect", type: "(value) => void", description: "Called when the pick changes." },
+    { prop: "numberOfMonths", type: "number", default: "1", description: "Months shown side by side." },
+    { prop: "captionLayout", type: '"label" | "dropdown"', default: '"label"', description: "A caption, or month and year dropdowns." },
+    { prop: "defaultMonth", type: "Date", description: "The month to open on." },
+    { prop: "startMonth / endMonth", type: "Date", description: "Bounds for navigation and the dropdowns." },
+    { prop: "disabled", type: "Matcher | Matcher[]", description: "Days that can't be picked." },
+    { prop: "showOutsideDays", type: "boolean", default: "true", description: "Show days from the months around it." },
+    { prop: "buttonVariant", type: "Button variant", default: '"ghost"', description: "The nav buttons' Button variant." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["date-picker", "popover", "input", "card"]} />
