@@ -1,0 +1,189 @@
+import { CircleCheckIcon, InfoIcon, OctagonXIcon, TriangleAlertIcon } from "lucide-react"
+
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import AlertOverview from "~/demos/alert/overview"
+import AlertVariants from "~/demos/alert/variants"
+import AlertActionDemo from "~/demos/alert/action"
+import AlertTitleOnly from "~/demos/alert/title-only"
+
+export const metadata = { title: "Alert", description: "A message about the page or a task that stays until the problem is gone." }
+
+<PageHeader
+  eyebrow="Feedback"
+  title="Alert"
+  status="Alpha"
+  description="An alert is a message that sits in the page, next to what it's about. It tells people something they need to know about a page, a form or a task, and it stays until the situation changes."
+  aliases="Banner, callout, inline message, notice"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=99-16" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/alert/alert.tsx" },
+  ]}
+/>
+
+<Preview file="alert/overview">
+  <AlertOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Close to the cause", description: "Put the alert where the problem is: above the form it's about, at the top of the table it describes. Not in a corner of the screen." },
+    { title: "Stays while it's true", description: "An alert describes a state. It stays until the state changes, unlike a Toast, which reports a moment and leaves." },
+    { title: "Says what to do", description: "Every warning or error says what happened and what to do next, in that order." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "A full-width box, radius-lg, 16 by 12 padding. Outline or subtle." },
+    { name: "Icon", description: "16, in the intent's colour, aligned with the title.", optional: true },
+    { name: "Title", description: "Label/Small. One line that says what happened." },
+    { name: "Description", description: "Paragraph/Small. What it means and what to do.", optional: true },
+    { name: "Action", description: "One small button, pinned top right.", optional: true },
+  ]}
+>
+  <div className="relative w-96">
+    <Alert data-intent="warning">
+      <TriangleAlertIcon />
+      <AlertTitle>Card expires soon</AlertTitle>
+      <AlertDescription>Update it before 31 Dec.</AlertDescription>
+      <AlertAction><Pin n={5} side="right"><Button variant="outline" size="xs">Update</Button></Pin></AlertAction>
+    </Alert>
+    <span className="absolute flex size-0 top-0 left-[70%]"><Pin n={1} side="top"><span className="block size-0" /></Pin></span>
+    <span className="absolute flex size-0 top-5.5 left-6"><Pin n={2} side="left"><span className="block size-0" /></Pin></span>
+    <span className="absolute flex size-0 top-3 left-[22%]"><Pin n={3} side="top"><span className="block size-0" /></Pin></span>
+    <span className="absolute flex size-0 bottom-3 left-[30%]"><Pin n={4} side="bottom"><span className="block size-0" /></Pin></span>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use an alert for | Use something else for |
+|---|---|
+| A state that lasts: a failed payment, an expiring card, read-only mode | A result that's over in a moment, like “Saved”: use a [Toast](/components/toast/) |
+| A message about a whole form or section | An error on one field: use the [Field](/components/field/) error |
+| Something people should read before they act | A decision that blocks everything: use an [Alert dialog](/components/alert-dialog/) |
+
+<Guidelines>
+  <Do caption="Say what happened and what to do next.">
+    <Alert data-intent="danger" className="w-80">
+      <OctagonXIcon />
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>The bank declined the card. Try another card or pay by M-Pesa.</AlertDescription>
+    </Alert>
+  </Do>
+  <Dont caption="Don't leave people with a code and no way forward.">
+    <Alert data-intent="danger" className="w-80">
+      <OctagonXIcon />
+      <AlertTitle>Error 402</AlertTitle>
+      <AlertDescription>Request could not be processed.</AlertDescription>
+    </Alert>
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Show one alert per section, the most important one.">
+    <Alert data-intent="warning" className="w-80">
+      <TriangleAlertIcon />
+      <AlertTitle>2 invoices are overdue</AlertTitle>
+    </Alert>
+  </Do>
+  <Dont caption="Don't stack alerts; people stop reading them.">
+    <div className="flex w-80 flex-col gap-2">
+      <Alert data-intent="warning"><TriangleAlertIcon /><AlertTitle>2 invoices are overdue</AlertTitle></Alert>
+      <Alert data-intent="brand"><InfoIcon /><AlertTitle>Reports are here</AlertTitle></Alert>
+      <Alert data-intent="success"><CircleCheckIcon /><AlertTitle>Bank connected</AlertTitle></Alert>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Variants and intent
+
+Like Badge, the look is the variant and the colour is the Intent. Set `data-intent` on the alert or on a parent.
+
+<Preview file="alert/variants">
+  <AlertVariants />
+</Preview>
+
+| Variant | Looks like | Use for |
+|---|---|---|
+| `outline` (default) | Card background, neutral border; the icon and title take the intent colour | Most alerts. Calm enough to sit in a form or a card |
+| `subtle` | The whole box is tinted in the intent colour | Page-level alerts that must be seen first, such as an account that's on hold |
+
+| Intent | Icon | Means |
+|---|---|---|
+| `neutral` (default) | Info | Context that helps: how something works, a schedule |
+| `brand` | Sparkles | Something new in the product |
+| `success` | Circle check | Something finished and is fine now |
+| `warning` | Triangle alert | Act soon or something will go wrong |
+| `danger` | Octagon X | Something failed and needs action now |
+
+shadcn's `variant="destructive"` still works: it's the outline look with the danger intent.
+
+## Content variants
+
+An alert can be a title alone, or a title and a description. Use the title alone when one sentence says it all; leave out the icon when the alert is neutral and the title explains itself.
+
+<Preview file="alert/title-only">
+  <AlertTitleOnly />
+</Preview>
+
+## With an action
+
+`AlertAction` pins one small button to the top right. Use it for the one thing that fixes the problem. The alert makes room for it on the right.
+
+<Preview file="alert/action">
+  <AlertActionDemo />
+</Preview>
+
+## Behaviour
+
+- **Placement.** Page-level alerts go at the top of the content, under the page header. Section alerts go at the top of the section, above the form or table they describe.
+- **Width.** An alert fills its container. In a narrow column the description wraps; the title should still fit on one line.
+- **Dismissing.** Alerts don't close by default. If an alert is only informative, add a ghost icon Button in `AlertAction` to close it, and remember the choice.
+- **Breakpoints.** On small screens keep alerts full width. Move a long action into the description as a link if it crowds the title.
+
+## Content
+
+- Lead with the outcome in the title: “Payment failed”, not “There was a problem with your payment”.
+- Keep the description to one or two sentences. Link to help for anything longer.
+- Use sentence case and end the description with a full stop. Titles don't need one.
+
+## Accessibility
+
+- The alert has `role="alert"`, so screen readers announce it as soon as it appears. For alerts that are on the page from the start and aren't urgent, change it to `role="status"` or remove the role.
+- The icon is decorative; the title carries the meaning, so the alert reads the same without colour.
+- Keep the action a real button with a clear label (“Update card”, not “Click here”).
+
+## Installation
+
+<InstallCommand item="alert" />
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+
+<Alert data-intent="warning">
+  <TriangleAlertIcon />
+  <AlertTitle>Card expires soon</AlertTitle>
+  <AlertDescription>Update it before 31 Dec.</AlertDescription>
+</Alert>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "variant", type: '"outline" | "subtle" | "destructive"', default: '"outline"', description: "The look. destructive is outline with the danger intent." },
+    { prop: "data-intent", type: '"neutral" | "brand" | "success" | "warning" | "danger"', default: '"neutral"', description: "The colour. Can be set on a parent." },
+  ]}
+/>
+
+`AlertTitle`, `AlertDescription` and `AlertAction` take `<div>` props. Put an icon as the first child of `Alert` and it lines up with the title.
+
+## Related
+
+<Related slugs={["toast", "alert-dialog", "field", "badge"]} />

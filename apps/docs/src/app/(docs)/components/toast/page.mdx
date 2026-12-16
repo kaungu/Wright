@@ -1,0 +1,180 @@
+import { CircleCheckIcon, XIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Toaster } from "@/components/ui/toast"
+import ToastOverview from "~/demos/toast/overview"
+import ToastTypes from "~/demos/toast/types"
+import ToastPromise from "~/demos/toast/promise"
+import ToastStatic from "~/demos/toast/static"
+
+export const metadata = { title: "Toast", description: "A brief message about something that just happened." }
+
+<PageHeader
+  eyebrow="Feedback"
+  title="Toast"
+  status="Alpha"
+  description="A toast is a short message that slides in at the corner of the screen after someone does something, then leaves on its own. It confirms the result without taking people away from what they're doing."
+  aliases="Snackbar, notification, flash message, Sonner"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2449-1922" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/toast/toast.tsx" },
+  ]}
+/>
+
+{/* One Toaster for the page; the demos only call toast.add(), as an app would. */}
+<Toaster />
+
+<Preview file="toast/overview">
+  <ToastOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Reports a moment", description: "A toast says what just happened: sent, saved, copied. Anything that stays true belongs in an Alert." },
+    { title: "Never in the way", description: "Toasts don't block the page or take focus. People can keep working and ignore them." },
+    { title: "Nothing only lives here", description: "A toast disappears. Anything people must read or act on needs to be somewhere that stays." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "Up to 384 wide, radius-2xl, the elevated background with Shadow/LG and a 1px inside border." },
+    { name: "Icon", description: "16, set by the type. Error is red; the rest use the text colour.", optional: true },
+    { name: "Title", description: "Label/Small. What happened." },
+    { name: "Description", description: "Paragraph/Small in the secondary colour.", optional: true },
+    { name: "Action", description: "One outline Button, such as Undo or View.", optional: true },
+    { name: "Close", description: "A ghost icon Button. Toasts also swipe away." },
+  ]}
+>
+  <div className="relative flex w-96 items-center gap-3 rounded-2xl bg-popover p-4 text-left shadow-lg before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-border">
+    <Pin n={1} side="left"><span className="block size-0" /></Pin>
+    <Pin n={2} side="bottom"><CircleCheckIcon className="size-4 shrink-0" /></Pin>
+    <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <Pin n={3} side="top"><span className="text-label-sm">Invoice sent</span></Pin>
+      <Pin n={4} side="bottom"><span className="text-paragraph-sm text-muted-foreground">Acme Ltd will get it by email.</span></Pin>
+    </div>
+    <Pin n={5} side="top"><Button variant="outline">Undo</Button></Pin>
+    <Pin n={6} side="bottom"><Button variant="ghost" size="icon-sm" aria-label="Close toast" className="text-muted-foreground"><XIcon /></Button></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a toast for | Use something else for |
+|---|---|
+| Confirming an action: sent, saved, copied, deleted | A state that lasts, like a failed payment: use an [Alert](/components/alert/) |
+| A quick way back: Undo after a delete | A choice people must make: use an [Alert dialog](/components/alert-dialog/) |
+| Background work that finishes later: an export, an upload | An error on a field: show it on the [Field](/components/field/) |
+
+<Guidelines>
+  <Do caption="Confirm the result in a few words, with an Undo where it helps.">
+    <ToastStatic title="Invoice deleted" description={null} />
+  </Do>
+  <Dont caption="Don't put a form or a long story in a toast; it'll be gone before it's read.">
+    <ToastStatic title="Invoice deleted" description="We deleted INV-0142 for Acme Ltd. You can find deleted invoices in Settings → Archive for 30 days, after which they're gone for good." action={null} />
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Keep actions to one: Undo, View or Retry.">
+    <ToastStatic title="Report ready" description="Saved to Downloads." action="View" />
+  </Do>
+  <Caution caption="Avoid toasts for errors people must fix. If it needs action, show it where the problem is, too.">
+    <ToastStatic type="error" title="Couldn't save" description="Check the highlighted fields." action={null} />
+  </Caution>
+</Guidelines>
+
+## Types
+
+The type sets the icon. Use it to say how the action went; the title still has to say it in words.
+
+<Preview file="toast/types">
+  <ToastTypes />
+</Preview>
+
+| Type | Icon | Use for |
+|---|---|---|
+| default | None | Neutral confirmations: Draft saved, Link copied |
+| `success` | Circle check | A finished action with a result worth noting |
+| `info` | Info | Something people may want to know, like an update |
+| `warning` | Triangle alert | Done, but with a catch |
+| `error` | Octagon X, red | It didn't work. Offer Retry when you can |
+| `loading` | Spinning loader | Work in progress. Update the same toast when it ends |
+
+## Loading to done
+
+For work that takes a while, show a loading toast and update it when the work ends. `toast.promise()` does this for you: it shows the loading toast, then turns it into success or error.
+
+<Preview file="toast/promise">
+  <ToastPromise />
+</Preview>
+
+## Behaviour
+
+- **Placement.** Toasts stack in the bottom-right corner on large screens and along the bottom, full width with a 16 margin, on small screens.
+- **Stacking.** New toasts go on top. Older ones tuck behind, each 12 higher and a little smaller. Hover or focus the stack to spread it out.
+- **Timing.** A toast closes after 5 seconds. The timer pauses while the pointer is over the stack or it has focus. Set `timeout: 0` for one that stays until closed.
+- **Dismissing.** Swipe a toast down or sideways, press the close button, or press <Kbd>Esc</Kbd> while a toast has focus.
+- **Limit.** Up to 3 toasts are visible; older ones fade out behind them.
+
+## Content
+
+- Use past tense for what happened: “Invoice sent”, “Link copied”.
+- Keep titles to three or four words and descriptions to one line.
+- Name the thing: “INV-0142 deleted” beats “Item deleted”.
+- Action labels are verbs: Undo, View, Retry.
+
+## Accessibility
+
+- The viewport is a live region. Toasts are announced politely; set `priority: "high"` on urgent ones to announce them right away.
+- Toasts never take focus. <Kbd>F6</Kbd> moves focus to the stack so keyboard users can reach the action and close buttons.
+- Give people enough time: anything with an action should stay up at least as long as the default, and longer if the text is long.
+
+## Installation
+
+<InstallCommand item="toast" />
+
+Mount `Toaster` once near the root of your app, then call `toast.add()` from anywhere.
+
+```tsx
+// app/layout.tsx
+import { Toaster } from "@/components/ui/toast"
+
+<Toaster>{children}</Toaster>
+```
+
+```tsx
+import { toast } from "@/components/ui/toast"
+
+toast.add({
+  title: "Invoice sent",
+  description: "Acme Ltd will get it by email.",
+  type: "success",
+  actionProps: { children: "Undo", onClick: undo },
+})
+```
+
+## API reference
+
+<PropsTable
+  intro="toast.add(options) returns the toast's id."
+  rows={[
+    { prop: "title", type: "ReactNode", description: "What happened." },
+    { prop: "description", type: "ReactNode", description: "One line of detail." },
+    { prop: "type", type: '"success" | "info" | "warning" | "error" | "loading"', description: "Sets the icon. Leave it out for a neutral toast." },
+    { prop: "timeout", type: "number", default: "5000", description: "Milliseconds before it closes. 0 keeps it open." },
+    { prop: "priority", type: '"low" | "high"', default: '"low"', description: "How urgently screen readers announce it." },
+    { prop: "actionProps", type: "ButtonProps", description: "Props for the action button, such as children and onClick." },
+    { prop: "onClose", type: "() => void", description: "Runs when the toast closes." },
+  ]}
+/>
+
+Also on `toast`: `update(id, options)`, `close(id)` and `promise(promise, { loading, success, error })`. `Toaster` takes Base UI's Provider props, such as `limit` and `timeout` for every toast.
+
+## Related
+
+<Related slugs={["alert", "spinner", "progress", "button"]} />

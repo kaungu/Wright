@@ -1,0 +1,143 @@
+import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
+import SkeletonOverview from "~/demos/skeleton/overview"
+import SkeletonShapes from "~/demos/skeleton/shapes"
+import SkeletonCard from "~/demos/skeleton/card"
+
+export const metadata = { title: "Skeleton", description: "A placeholder in the shape of content that's loading." }
+
+<PageHeader
+  eyebrow="Feedback"
+  title="Skeleton"
+  status="Alpha"
+  description="A skeleton is a grey placeholder in the shape of the content that's about to load. It holds the layout in place, so the page doesn't jump when the real content arrives, and it tells people what's coming."
+  aliases="Placeholder, shimmer, loading state, ghost"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2141-1177" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/skeleton/skeleton.tsx" },
+  ]}
+/>
+
+<Preview file="skeleton/overview">
+  <SkeletonOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Match the shape", description: "Draw the content that's coming: a circle for an avatar, lines for text, a block for an image. Same sizes, same gaps." },
+    { title: "Hold the layout", description: "When content loads, nothing around it should move. If the page jumps, the skeleton is the wrong size." },
+    { title: "Simple, not exact", description: "A sketch, not a copy. Two or three lines stand in for a paragraph." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Circle", description: "36 round. An avatar or an icon tile." },
+    { name: "Line", description: "16 tall, radius-md. One line of text. Width is up to you." },
+    { name: "Block", description: "128 tall, radius-lg. An image, chart or card." },
+  ]}
+>
+  <div className="flex w-80 flex-col gap-4">
+    <div className="flex items-center gap-3">
+      <Pin n={1} side="left"><Skeleton shape="circle" /></Pin>
+      <div className="flex flex-1 flex-col gap-2">
+        <Pin n={2} className="w-2/3"><Skeleton className="w-full" /></Pin>
+        <Skeleton className="w-1/3" />
+      </div>
+    </div>
+    <Pin n={3} side="bottom" className="flex w-full"><Skeleton shape="block" className="w-full" /></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a skeleton for | Use something else for |
+|---|---|
+| The first load of a page, card, list or table | A button or field that's working: use a [Spinner](/components/spinner/) |
+| Content you know the shape of | Work with a known size: use a [Progress](/components/progress/) bar |
+| Lazy-loaded images and charts | Nothing to show after loading: use an [Empty](/components/empty/) state |
+
+<Guidelines>
+  <Do caption="Mirror the real layout: same avatar size, same number of lines.">
+    <div className="flex w-56 items-center gap-3"><Skeleton shape="circle" /><div className="flex flex-1 flex-col gap-2"><Skeleton className="w-2/3" /><Skeleton className="w-1/3" /></div></div>
+  </Do>
+  <Dont caption="Don't use one big block for everything; it says nothing about what's coming.">
+    <Skeleton shape="block" className="h-16 w-56" />
+  </Dont>
+</Guidelines>
+
+<Guidelines>
+  <Do caption="Use skeletons for content and keep the page's chrome real: titles, tabs and buttons.">
+    <div className="flex w-56 flex-col gap-3"><span className="text-label-sm">Recent payouts</span><Skeleton className="w-full" /><Skeleton className="w-full" /></div>
+  </Do>
+  <Dont caption="Don't mix spinners into skeletons; pick one loading signal per area.">
+    <div className="flex w-56 flex-col gap-3"><Skeleton className="w-full" /><div className="flex items-center gap-2"><Spinner /><Skeleton className="flex-1" /></div></div>
+  </Dont>
+</Guidelines>
+
+## Shapes
+
+`shape` sets the height and the corner. Width always comes from you, with a class such as `w-full` or `w-1/3`.
+
+<Preview file="skeleton/shapes">
+  <SkeletonShapes />
+</Preview>
+
+| Shape | Size | Radius | Stands in for |
+|---|---|---|---|
+| `line` (default) | 16 tall | radius-md | A line of text, a label, a value |
+| `block` | 128 tall | radius-lg | Images, charts, cards, media |
+| `circle` | 36 | Full | Avatars and icon tiles |
+
+Override the height for other content, such as `h-9` for a button or `h-5` for a Paragraph/Medium line.
+
+## Loading a card
+
+Build the skeleton from the same layout as the content, and swap the parts when the data arrives.
+
+<Preview file="skeleton/card">
+  <SkeletonCard />
+</Preview>
+
+## Behaviour
+
+- **Animation.** Skeletons pulse slowly. Every skeleton on the page pulses together, so the page reads as one loading state.
+- **Timing.** Show skeletons straight away on first load. On later refreshes, keep the old content and show a Spinner instead, so people don't lose their place.
+- **Text width.** Vary line widths (100%, 66%, 33%) so a block of lines reads as text.
+- **Errors.** If loading fails, replace the skeleton with an [Empty](/components/empty/) state that explains and offers Try again.
+
+## Accessibility
+
+- Skeletons are decorative. Mark the loading region with `aria-busy="true"` and give it a label like “Loading payouts”, then clear `aria-busy` when the content is in.
+- The pulse uses `animate-pulse`. Respect reduced motion in your app's CSS if the pulse is too strong for some people.
+
+## Installation
+
+<InstallCommand item="skeleton" />
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton"
+
+<div className="flex items-center gap-3">
+  <Skeleton shape="circle" />
+  <Skeleton className="w-40" />
+</div>
+```
+
+## API reference
+
+<PropsTable
+  intro="Skeleton takes every <div> prop."
+  rows={[
+    { prop: "shape", type: '"line" | "block" | "circle"', default: '"line"', description: "16 tall, 128 tall, or a 36 circle." },
+    { prop: "className", type: "string", description: "Set the width here, and override the height if you need to." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["spinner", "progress", "empty", "card"]} />
