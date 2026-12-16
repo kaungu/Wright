@@ -141,12 +141,12 @@ export const nav: NavSection[] = [
       {
         title: "Navigation",
         items: [
-          c("Breadcrumb", "breadcrumb", "Where the page sits in the hierarchy."),
-          c("Tabs", "tabs", "Switches between views of the same content."),
-          c("Pagination", "pagination", "Moves between pages of results."),
-          c("Navigation menu", "navigation-menu", "A site's main links, with menus."),
-          c("Menubar", "menubar", "A desktop-style bar of menus."),
-          c("Sidebar", "sidebar", "An app's main navigation, at the side."),
+          c("Breadcrumb", "breadcrumb", "Where the page sits in the hierarchy.", false),
+          c("Tabs", "tabs", "Switches between views of the same content.", false),
+          c("Pagination", "pagination", "Moves between pages of results.", false),
+          c("Navigation menu", "navigation-menu", "A site's main links, with menus.", false),
+          c("Menubar", "menubar", "A desktop-style bar of menus.", false),
+          c("Sidebar", "sidebar", "An app's main navigation, at the side.", false),
         ],
       },
       {

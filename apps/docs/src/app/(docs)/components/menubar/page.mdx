@@ -1,0 +1,131 @@
+import MenubarOverview from "~/demos/menubar/overview"
+
+export const metadata = { title: "Menubar", description: "A desktop-style bar of menus: File, Edit, View." }
+
+<PageHeader
+  eyebrow="Navigation"
+  title="Menubar"
+  status="Alpha"
+  description="A menubar is a row of menus across the top of a tool, like File, Edit and View in a desktop app. It gathers many commands into a familiar place for editors and other dense, tool-like products."
+  aliases="Application menu, menu bar, toolbar menus"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2233-1302" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/menubar/menubar.tsx" },
+  ]}
+/>
+
+<Preview file="menubar/overview">
+  <MenubarOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Familiar order", description: "People know where File, Edit and View live. Follow desktop conventions and they'll find things without looking." },
+    { title: "Everything, organised", description: "A menubar can hold every command in a tool, with shortcuts beside them, so it doubles as a reference." },
+    { title: "For tools, not pages", description: "It belongs in editors and builders. Most product pages need a Dropdown menu, not a bar." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Bar", description: "36 tall, 4 padding and gap, radius-md, a 1px border and Shadow/XS." },
+    { name: "Trigger", description: "28 tall, 6 by 8 padding, radius-sm, Label/Small. Tertiary background on hover and while open." },
+    { name: "Menu", description: "The Dropdown menu's container, items, checkbox and radio items, separators and shortcuts." },
+  ]}
+>
+  <div className="flex flex-col items-start gap-1">
+    <Pin n={1} side="left">
+      <div className="flex h-9 items-center gap-1 rounded-md border border-border bg-background p-1 shadow-xs">
+        <Pin n={2} side="top"><span className="rounded-sm bg-muted px-2 py-1.5 text-label-sm">File</span></Pin>
+        <span className="rounded-sm px-2 py-1.5 text-label-sm">Edit</span>
+        <span className="rounded-sm px-2 py-1.5 text-label-sm">View</span>
+      </div>
+    </Pin>
+    <Pin n={3} side="right">
+      <div className="flex w-52 flex-col rounded-lg border border-border bg-popover p-1 text-left shadow-md">
+        <span className="flex items-center rounded-sm bg-accent p-3 text-label-sm">New report<span className="ml-auto text-paragraph-xs text-muted-foreground">⌘N</span></span>
+        <span className="flex items-center rounded-sm p-3 text-label-sm">Open…<span className="ml-auto text-paragraph-xs text-muted-foreground">⌘O</span></span>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a menubar for | Use something else for |
+|---|---|
+| Editors, builders and other tools with many commands | A few actions on one item: use a [Dropdown menu](/components/dropdown-menu/) |
+| Products used on desktop by people who expect desktop habits | Site navigation: use a [Navigation menu](/components/navigation-menu/) |
+| Showing shortcuts next to every command | Running commands by search: add a [Command](/components/command/) palette too |
+
+<Guidelines>
+  <Do caption="Follow the usual order: File, Edit, View, then your own menus, then Help.">
+    <div className="flex h-8 items-center gap-1 rounded-md border border-border p-1 text-label-xs">{["File", "Edit", "View", "Report", "Help"].map((x) => <span key={x} className="px-2">{x}</span>)}</div>
+  </Do>
+  <Dont caption="Don't use the menubar as page navigation or for one-off actions.">
+    <div className="flex h-8 items-center gap-1 rounded-md border border-border p-1 text-label-xs">{["Home", "Pricing", "Blog", "Sign in"].map((x) => <span key={x} className="px-2">{x}</span>)}</div>
+  </Dont>
+</Guidelines>
+
+## Behaviour
+
+- **Opening.** Click a trigger to open its menu. While one is open, hovering another trigger switches to it, as desktop menus do.
+- **Keyboard.** <Kbd>←</Kbd> and <Kbd>→</Kbd> move between menus, <Kbd>↓</Kbd> opens one, and the arrows, letters and <Kbd>Enter</Kbd> work inside as in the [Dropdown menu](/components/dropdown-menu/).
+- **Options.** Checkbox and radio items (Show grid, Zoom) stay open when picked.
+- **Phones.** A menubar doesn't fit on small screens. Collapse it into one Dropdown menu with submenus.
+
+## Content
+
+- One-word menu names, in the order people expect.
+- Every command that has a shortcut shows it.
+- Add “…” to items that open a dialog before they do anything.
+
+## Accessibility
+
+- The bar has `role="menubar"`; each menu is a `role="menu"` with the Dropdown menu's item roles.
+- Only one trigger is in the tab order; arrow keys move along the bar.
+
+## Installation
+
+<InstallCommand item="menubar" />
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>New report <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+## API reference
+
+The menu parts take the same props as the [Dropdown menu](/components/dropdown-menu/)'s, with a `Menubar` prefix: `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubTrigger` and `MenubarSubContent`.
+
+<PropsTable
+  intro="Menubar"
+  rows={[
+    { prop: "loopFocus", type: "boolean", default: "true", description: "Whether arrow keys wrap from the last menu to the first." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Turns off the whole bar." },
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Lays the menus out in a row or a column." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["dropdown-menu", "command", "navigation-menu"]} />

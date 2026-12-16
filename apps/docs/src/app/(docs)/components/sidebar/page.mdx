@@ -1,0 +1,198 @@
+import { FileTextIcon, HomeIcon, PanelLeftIcon } from "lucide-react"
+
+import SidebarOverview from "~/demos/sidebar/overview"
+import SidebarVariants from "~/demos/sidebar/variants"
+
+export const metadata = { title: "Sidebar", description: "An app's main navigation, down the side of the screen." }
+
+<PageHeader
+  eyebrow="Navigation"
+  title="Sidebar"
+  status="Alpha"
+  description="The sidebar holds an app's main navigation down the left edge: the workspace switcher, the sections, and the account. It stays put as people move around, can shrink to icons, and becomes a sheet on phones."
+  aliases="Side navigation, side nav, nav rail, app shell"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2243-1763" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/sidebar/sidebar.tsx" },
+  ]}
+/>
+
+<Preview file="sidebar/overview">
+  <SidebarOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Always the way home", description: "The sidebar is the same on every page, so people always know how to get anywhere." },
+    { title: "Mirrors the product", description: "Its sections are the product's main areas, in order of use. If something is in the sidebar, it's important." },
+    { title: "Gives back space", description: "It collapses to icons or hides, so the page can use the full width when people need it." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Header", description: "The workspace or product switcher: a 48 tall menu button with a logo tile." },
+    { name: "Group label", description: "Label/X Small in the secondary colour, 32 tall." },
+    { name: "Menu button", description: "32 tall, 8 padding, radius-md, Label/Small and a 16 icon. Active gets the sidebar accent." },
+    { name: "Badge", description: "A count at the end of a button.", optional: true },
+    { name: "Footer", description: "The account: avatar, name and a menu.", optional: true },
+    { name: "Trigger", description: "An icon button in the page header that collapses and opens the sidebar.", optional: true },
+  ]}
+>
+  <div className="flex items-start gap-10">
+    <div className="flex h-80 w-56 flex-col justify-between rounded-lg border border-border bg-sidebar p-2 text-left">
+      <div className="flex flex-col gap-2">
+        <Pin n={1} side="left" className="flex"><div className="flex h-12 w-full items-center gap-2 rounded-md p-2"><span className="grid size-8 place-items-center rounded-lg bg-sidebar-primary text-label-xs text-sidebar-primary-foreground">AC</span><span className="text-label-sm">Acme Ltd</span></div></Pin>
+        <div className="flex flex-col">
+          <Pin n={2} side="left" className="self-start"><span className="flex h-8 items-center px-2 text-label-xs text-muted-foreground">Workspace</span></Pin>
+          <span className="flex h-8 items-center gap-2 rounded-md p-2 text-label-sm"><HomeIcon className="size-4" />Home</span>
+          <Pin n={3} side="left" className="flex"><span className="flex h-8 w-full items-center gap-2 rounded-md bg-sidebar-accent p-2 text-label-sm text-sidebar-accent-foreground"><FileTextIcon className="size-4" />Invoices<Pin n={4} side="right" className="ml-auto"><span className="px-1 text-label-xs">3</span></Pin></span></Pin>
+        </div>
+      </div>
+      <Pin n={5} side="left" className="flex"><div className="flex h-12 w-full items-center gap-2 rounded-md p-2"><span className="grid size-8 place-items-center rounded-full bg-muted text-label-xs">WN</span><span className="text-label-sm">Wanjiru Njoroge</span></div></Pin>
+    </div>
+    <Pin n={6} side="right"><span className="grid size-8 place-items-center rounded-md border border-border"><PanelLeftIcon className="size-4" /></span></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a sidebar for | Use something else for |
+|---|---|
+| An app's main sections: Home, Invoices, Payouts | A marketing site's header: use a [Navigation menu](/components/navigation-menu/) |
+| Switching workspaces or accounts | Views of one page: use [Tabs](/components/tabs/) |
+| Products with five or more main areas | A short secondary panel of details: use a [Sheet](/components/sheet/) |
+
+<Guidelines>
+  <Do caption="Group sections, put the most used first, and keep labels to one or two words.">
+    <div className="flex w-44 flex-col gap-0.5 rounded-lg border border-border bg-sidebar p-1.5 text-left text-label-xs"><span className="px-2 py-1 text-muted-foreground">Workspace</span><span className="rounded-md bg-sidebar-accent px-2 py-1.5">Invoices</span><span className="px-2 py-1.5">Payouts</span><span className="px-2 py-1.5">Customers</span></div>
+  </Do>
+  <Dont caption="Don't fill the sidebar with every page; deep pages belong inside their section.">
+    <div className="flex w-44 flex-col gap-0.5 rounded-lg border border-border bg-sidebar p-1.5 text-left text-label-xs">{["Invoices", "Open invoices", "Overdue invoices", "Invoice templates", "Invoice settings", "Payouts", "Payout history"].map((x) => <span key={x} className="px-2 py-1">{x}</span>)}</div>
+  </Dont>
+</Guidelines>
+
+## Variants
+
+Pick a variant to see it. The page beside the sidebar stays the same; only the frame around the sidebar changes.
+
+<Preview file="sidebar/variants">
+  <SidebarVariants />
+</Preview>
+
+| Variant | Looks like | Use for |
+|---|---|---|
+| `sidebar` (default) | Flush with the edge, a 1px line between it and the page | Most apps |
+| `floating` | A rounded, bordered panel with a gap around it | Apps with a lot of white space, or over a background |
+| `inset` | The page sits in a rounded card next to the sidebar | Apps where the page should feel like a document |
+
+## Collapsing
+
+| `collapsible` | What happens | Use for |
+|---|---|---|
+| `offcanvas` (default) | Slides out of view completely | Apps where people often want the full width |
+| `icon` | Shrinks to a 48 rail of icons; labels show as tooltips | Apps people use all day and switch sections often |
+| `none` | Always open | Simple apps, or settings pages with their own sidebar |
+
+## Behaviour
+
+- **Toggle.** The trigger and <Kbd>⌘</Kbd> <Kbd>B</Kbd> (<Kbd>Ctrl</Kbd> <Kbd>B</Kbd> on Windows) collapse and open it. The rail on its edge does the same when clicked.
+- **Memory.** The open or collapsed state is saved in a cookie for a week, so the app opens the way people left it.
+- **Width.** 256 open, 48 as icons. Phones get a 288 wide [Sheet](/components/sheet/) that the trigger opens.
+- **Breakpoint.** Below 768px the sidebar is a sheet; above, it's part of the layout.
+- **Active item.** Mark the current section with `isActive`. Sub-items show under their section with a line on the left.
+
+## Content
+
+- Section names are nouns people would use: Invoices, not Billing management.
+- Use icons on every top-level item, so the icon rail still makes sense.
+- Keep badges for counts that need attention, such as overdue invoices.
+
+## Accessibility
+
+- The sidebar's buttons are a list. `isActive` only styles the current section, so also set `aria-current="page"` on its link.
+- The trigger has a hidden “Toggle Sidebar” label.
+- In icon mode, every button needs a `tooltip` so its name is visible on hover and focus.
+
+## Installation
+
+<InstallCommand item="sidebar" />
+
+Sidebar brings in Sheet, Tooltip, Separator, Skeleton, Input and the `use-mobile` hook. Wrap your app in `SidebarProvider` and put the page in `SidebarInset`.
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+
+<SidebarProvider>
+  <Sidebar collapsible="icon">
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton isActive tooltip="Invoices">
+              <FileTextIcon />
+              <span>Invoices</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+    {children}
+  </SidebarInset>
+</SidebarProvider>
+```
+
+## API reference
+
+<PropsTable
+  intro="SidebarProvider"
+  rows={[
+    { prop: "defaultOpen", type: "boolean", default: "true", description: "Open at first, uncontrolled." },
+    { prop: "open", type: "boolean", description: "Open, controlled." },
+    { prop: "onOpenChange", type: "(open: boolean) => void", description: "Runs when it opens or collapses." },
+  ]}
+/>
+
+<PropsTable
+  intro="Sidebar"
+  rows={[
+    { prop: "side", type: '"left" | "right"', default: '"left"', description: "Which edge it sits on." },
+    { prop: "variant", type: '"sidebar" | "floating" | "inset"', default: '"sidebar"', description: "The frame around it." },
+    { prop: "collapsible", type: '"offcanvas" | "icon" | "none"', default: '"offcanvas"', description: "How it collapses." },
+  ]}
+/>
+
+<PropsTable
+  intro="SidebarMenuButton"
+  rows={[
+    { prop: "isActive", type: "boolean", default: "false", description: "Marks the current section." },
+    { prop: "tooltip", type: "string | TooltipContent props", description: "Shown when the sidebar is collapsed to icons." },
+    { prop: "size", type: '"default" | "sm" | "lg"', default: '"default"', description: "32, 28 or 48 tall." },
+    { prop: "render", type: "ReactElement", description: "Render as a link." },
+  ]}
+/>
+
+`useSidebar()` gives `open`, `setOpen`, `toggleSidebar`, `state` and `isMobile` anywhere inside the provider. The other parts (`SidebarHeader`, `SidebarFooter`, `SidebarGroupAction`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuSub`, `SidebarRail` and more) take their element's props.
+
+## Related
+
+<Related slugs={["navigation-menu", "sheet", "breadcrumb", "tooltip"]} />

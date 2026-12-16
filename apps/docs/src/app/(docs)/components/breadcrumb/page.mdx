@@ -1,0 +1,142 @@
+import { ChevronRightIcon } from "lucide-react"
+
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import BreadcrumbOverview from "~/demos/breadcrumb/overview"
+import BreadcrumbCollapsed from "~/demos/breadcrumb/collapsed"
+
+export const metadata = { title: "Breadcrumb", description: "Shows where the page sits and the way back up." }
+
+<PageHeader
+  eyebrow="Navigation"
+  title="Breadcrumb"
+  status="Alpha"
+  description="A breadcrumb shows the path from the top of the product to the current page, with each step a link back up. It answers “where am I?” and “how do I get back?” in one line."
+  aliases="Breadcrumbs, crumb trail, path, location"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2114-1052" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/breadcrumb/breadcrumb.tsx" },
+  ]}
+/>
+
+<Preview file="breadcrumb/overview">
+  <BreadcrumbOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Hierarchy, not history", description: "A breadcrumb shows where the page lives, not the pages people visited. Use the browser's Back for history." },
+    { title: "Secondary", description: "It sits quietly above the page title. The title, not the breadcrumb, says what the page is." },
+    { title: "Every step a way out", description: "Each item but the last links to its page, so people can jump up any number of levels." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Link", description: "Label/Small in the secondary text colour; the primary colour on hover." },
+    { name: "Separator", description: "A 14 chevron, 6 apart from the items (10 from 640px up)." },
+    { name: "Current page", description: "Label/Small in the primary text colour. Not a link." },
+  ]}
+>
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem><Pin n={1}><BreadcrumbLink href="#anatomy">Invoices</BreadcrumbLink></Pin></BreadcrumbItem>
+      <BreadcrumbSeparator><Pin n={2} side="bottom"><ChevronRightIcon /></Pin></BreadcrumbSeparator>
+      <BreadcrumbItem><Pin n={3}><BreadcrumbPage>INV-0142</BreadcrumbPage></Pin></BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</Anatomy>
+
+## Usage
+
+| Use a breadcrumb for | Use something else for |
+|---|---|
+| Pages two or more levels deep: Invoices › INV-0142 | Top-level pages: the [Sidebar](/components/sidebar/) already says where people are |
+| Products with a clear hierarchy, like folders or settings | Steps in a flow: use a stepper, since steps aren't places |
+| A way up from a detail page | Moving between views of the same page: use [Tabs](/components/tabs/) |
+
+<Guidelines>
+  <Do caption="Start from a real top level and end on the current page.">
+    <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="#usage">Invoices</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>INV-0142</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
+  </Do>
+  <Dont caption="Don't use a breadcrumb on a top-level page; one item isn't a path.">
+    <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbPage>Invoices</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
+  </Dont>
+</Guidelines>
+
+## Collapsing long paths
+
+When a path is deeper than four levels, keep the first and the last two, and put the middle in an ellipsis that opens a menu.
+
+<Preview file="breadcrumb/collapsed">
+  <BreadcrumbCollapsed />
+</Preview>
+
+## Behaviour
+
+- **Placement.** Above the page title, aligned with it, in the page header.
+- **Wrapping.** The list wraps onto a second line rather than truncating. On phones, show only the parent as a back link if the path is long.
+- **Links.** Use `render` on `BreadcrumbLink` to use your router's link.
+
+## Content
+
+- Use the page names people see in the sidebar and titles, in the same words.
+- Name records by what people recognise: the invoice number, the customer's name.
+
+## Accessibility
+
+- The breadcrumb is a `<nav>` labelled “breadcrumb”, with an ordered list inside.
+- The current page has `aria-current="page"`, and separators are hidden from screen readers.
+
+## Installation
+
+<InstallCommand item="breadcrumb" />
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/invoices">Invoices</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>INV-0142</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## API reference
+
+<PropsTable
+  intro="BreadcrumbLink"
+  rows={[
+    { prop: "href", type: "string", description: "Where the step goes." },
+    { prop: "render", type: "ReactElement", description: "Render as your router's link." },
+  ]}
+/>
+
+`BreadcrumbSeparator` takes children to swap the chevron for another icon. `BreadcrumbEllipsis` is a 20 box hidden from screen readers, so give the menu trigger around it an `aria-label` such as “Show hidden pages”. The rest take their element's props.
+
+## Related
+
+<Related slugs={["sidebar", "tabs", "navigation-menu"]} />

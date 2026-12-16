@@ -1,0 +1,161 @@
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import TabsOverview from "~/demos/tabs/overview"
+import TabsVariants from "~/demos/tabs/variants"
+import TabsVertical from "~/demos/tabs/vertical"
+
+export const metadata = { title: "Tabs", description: "Switches between views of the same content." }
+
+<PageHeader
+  eyebrow="Navigation"
+  title="Tabs"
+  status="Alpha"
+  description="Tabs split related content into views and show one at a time: a customer's overview, invoices and activity, without leaving the page. They keep a page short and let people choose what to look at."
+  aliases="Tab bar, segmented views, tab list"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=140-97" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/tabs/tabs.tsx" },
+  ]}
+/>
+
+<Preview file="tabs/overview">
+  <TabsOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Same subject, different views", description: "Every tab is about the same thing. If the tabs go to unrelated places, it's navigation, not tabs." },
+    { title: "One is always open", description: "There's always a selected tab, and its panel is showing." },
+    { title: "Few and short", description: "Two to six tabs with one- or two-word labels, so they fit on one line." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "List", description: "36 tall. Default: background-tertiary with 3 padding and radius-lg. Line: a 1px rule along the bottom." },
+    { name: "Tab", description: "Label/Small, 4 by 8 padding, radius-md. Inactive labels in Tabs/inactive-label." },
+    { name: "Active tab", description: "Default: Tabs/active-fill with a border and Shadow/SM. Line: a 2px indicator along the bottom." },
+    { name: "Panel", description: "The content of the open tab, Paragraph/Small." },
+  ]}
+>
+  <div className="flex flex-col items-start gap-3">
+    <Tabs defaultValue="overview">
+      <Pin n={1} side="left">
+        <TabsList>
+          <TabsTrigger value="overview"><Pin n={3} side="top"><span>Overview</span></Pin></TabsTrigger>
+          <TabsTrigger value="invoices"><Pin n={2} side="top"><span>Invoices</span></Pin></TabsTrigger>
+          <TabsTrigger value="activity">Activity</TabsTrigger>
+        </TabsList>
+      </Pin>
+    </Tabs>
+    <Pin n={4} side="bottom"><span className="text-paragraph-sm text-muted-foreground">Acme Ltd has paid 12 invoices this year.</span></Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use tabs for | Use something else for |
+|---|---|
+| Views of one object: Overview, Invoices, Activity | Filtering a list by a value: use a [Toggle group](/components/toggle-group/) or a [Select](/components/select/) |
+| Settings split into sections | Going to another page: use the [Sidebar](/components/sidebar/) or links |
+| Code and preview of the same example | Steps people must do in order: use a stepper |
+
+<Guidelines>
+  <Do caption="Keep labels short and parallel.">
+    <Tabs defaultValue="a"><TabsList><TabsTrigger value="a">Overview</TabsTrigger><TabsTrigger value="b">Invoices</TabsTrigger><TabsTrigger value="c">Activity</TabsTrigger></TabsList></Tabs>
+  </Do>
+  <Dont caption="Don't mix long labels and actions into the tab list.">
+    <Tabs defaultValue="a"><TabsList><TabsTrigger value="a">Overview of the account</TabsTrigger><TabsTrigger value="b">+ New</TabsTrigger></TabsList></Tabs>
+  </Dont>
+</Guidelines>
+
+## Variants
+
+<Preview file="tabs/variants">
+  <TabsVariants />
+</Preview>
+
+| Variant | Looks like | Use for |
+|---|---|---|
+| `default` | A filled track with the active tab raised | Compact switches inside cards, toolbars and previews |
+| `line` | Plain labels with an underline on the active tab | Page-level sections, under the page title |
+
+## Orientation
+
+Vertical tabs suit settings pages with many sections; the list sits on the left and the panel to its right.
+
+<Preview file="tabs/vertical">
+  <TabsVertical />
+</Preview>
+
+## States
+
+| State | Looks like |
+|---|---|
+| Inactive | Label in Tabs/inactive-label |
+| Hover | Label turns content-primary |
+| Active | Raised fill (default) or a 2px underline (line), primary label |
+| Focus | The 3px focus ring |
+| Disabled | 50% opacity, skipped by the keyboard |
+
+## Behaviour
+
+- **Keyboard.** <Kbd>Tab</Kbd> moves into the list and onto the active tab; <Kbd>←</Kbd> and <Kbd>→</Kbd> (or <Kbd>↑</Kbd> <Kbd>↓</Kbd> when vertical) move between tabs and open them.
+- **Width.** The list is as wide as its tabs. Add `w-full` to the list to stretch the tabs evenly across a card.
+- **Overflow.** If the tabs don't fit on a phone, let the list scroll sideways rather than wrap.
+- **State.** Keep the open tab in the URL (`?tab=invoices`) when people might share or reload the page.
+
+## Content
+
+- One or two words, nouns, sentence case: “Activity”, “Tax settings”.
+- Add a count in the label for lists that change: “Invoices 3”.
+
+## Accessibility
+
+- The list has `role="tablist"`, each tab `role="tab"` with `aria-selected`, and each panel `role="tabpanel"` labelled by its tab.
+- Only the active tab is in the tab order; arrow keys move between the others.
+
+## Installation
+
+<InstallCommand item="tabs" />
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+<Tabs defaultValue="overview">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="invoices">Invoices</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+  <TabsContent value="invoices">…</TabsContent>
+</Tabs>
+```
+
+## API reference
+
+<PropsTable
+  intro="Tabs"
+  rows={[
+    { prop: "value", type: "string", description: "The open tab, controlled." },
+    { prop: "defaultValue", type: "string", description: "The tab open at first, uncontrolled." },
+    { prop: "onValueChange", type: "(value) => void", description: "Runs when the open tab changes." },
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Lays the list out in a row or a column." },
+  ]}
+/>
+
+<PropsTable
+  intro="TabsList"
+  rows={[
+    { prop: "variant", type: '"default" | "line"', default: '"default"', description: "A filled track, or an underline." },
+  ]}
+/>
+
+`TabsTrigger` and `TabsContent` take `value`; triggers also take `disabled`.
+
+## Related
+
+<Related slugs={["toggle-group", "sidebar", "breadcrumb"]} />
