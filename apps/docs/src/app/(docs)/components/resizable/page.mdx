@@ -1,0 +1,165 @@
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+import ResizableOverview from "~/demos/resizable/overview"
+import ResizableVertical from "~/demos/resizable/vertical"
+import ResizableWithHandle from "~/demos/resizable/handle"
+
+export const metadata = { title: "Resizable", description: "Panels people can resize." }
+
+<PageHeader
+  eyebrow="Layout"
+  title="Resizable"
+  status="Alpha"
+  description="Resizable splits a region into panels with a handle between them that people drag to change the sizes. It suits tools where people work in two or three panes at once: a file list beside an editor, a list beside its detail."
+  aliases="Split view, split pane, panel group"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2512-1950" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/resizable/resizable.tsx" },
+  ]}
+/>
+
+<Preview file="resizable/overview">
+  <ResizableOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Sensible defaults", description: "Panels open at useful sizes. Dragging is for people who want more room, not a setup step." },
+    { title: "Limits keep content usable", description: "Set a minimum size so no panel gets too narrow to read, and a maximum so the main panel always has room." },
+    { title: "For tools, not pages", description: "Resizing belongs in work surfaces people stay in. Content pages use a fixed layout." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Panel group", description: "Lays panels in a row or a column and fills its parent. The kit draws it with a border and radius-lg." },
+    { name: "Panel", description: "One region. Its size is a share of the group, or pixels." },
+    { name: "Handle", description: "A 1px border-opaque line with a 4px hit area. A 1px border-focus ring on keyboard focus." },
+    { name: "Grip", description: "Optional (withHandle): 4 × 24 in border-opaque, radius-lg, in the middle of the handle." },
+  ]}
+>
+  <div className="relative h-40 w-80">
+    <ResizablePanelGroup orientation="horizontal" className="rounded-lg border border-border">
+      <ResizablePanel defaultSize="35%"><div className="flex h-full items-center justify-center"><Pin n={2} side="bottom"><span className="text-label-sm text-foreground">Files</span></Pin></div></ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize="65%"><div className="flex h-full items-center justify-end pr-10"><span className="text-label-sm text-foreground">Editor</span></div></ResizablePanel>
+    </ResizablePanelGroup>
+    <span className="absolute top-1/2 -left-1 flex size-0"><Pin n={1} side="left"><span /></Pin></span>
+    <span className="absolute top-0 left-[35%] flex size-0"><Pin n={3} side="top"><span /></Pin></span>
+    <span className="absolute bottom-0 left-[35%] flex size-0 translate-y-[-80px]"><Pin n={4} side="right"><span /></Pin></span>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use resizable for | Use something else for |
+|---|---|
+| Two or three panes people work in side by side | An app's main navigation: use the [Sidebar](/components/sidebar/), which collapses instead of resizing |
+| Lists beside their detail, editors beside a preview | Detail that comes and goes: use a [Sheet](/components/sheet/) |
+| Dashboards people arrange for their own screen | Content pages and forms: a fixed layout |
+
+## Orientation
+
+Panels sit in a row by default. Set `orientation="vertical"` to stack them, and nest groups to split a panel again, as in the example at the top.
+
+<Preview file="resizable/vertical">
+  <ResizableVertical />
+</Preview>
+
+## With handle
+
+Add `withHandle` to show the grip. Use it when the line alone might not look draggable, such as on a plain background. This example also sets a minimum and maximum, and lets the file list collapse.
+
+<Preview file="resizable/handle">
+  <ResizableWithHandle />
+</Preview>
+
+<Guidelines>
+  <Do caption="Give the side panel a minimum so its labels stay readable.">
+    <div className="flex h-20 w-56 overflow-hidden rounded-md border border-border">
+      <div className="flex w-20 flex-col gap-1 p-2"><span className="text-label-xs text-foreground">invoice.tsx</span><span className="text-label-xs text-muted-foreground">payout.tsx</span></div>
+      <div className="w-px bg-border" />
+      <div className="flex-1" />
+    </div>
+  </Do>
+  <Dont caption="Don't let a panel shrink until its content is cut off.">
+    <div className="flex h-20 w-56 overflow-hidden rounded-md border border-border">
+      <div className="flex w-6 flex-col gap-1 overflow-hidden p-1"><span className="text-label-xs text-foreground">invo</span><span className="text-label-xs text-muted-foreground">pay</span></div>
+      <div className="w-px bg-border" />
+      <div className="flex-1" />
+    </div>
+  </Dont>
+</Guidelines>
+
+## States
+
+| State | Looks like |
+|---|---|
+| Default | 1px line, with the grip if `withHandle` |
+| Hover | The cursor changes to a resize cursor over the 4px hit area |
+| Dragging | The panels resize as the pointer moves |
+| Focus | A 1px border-focus ring around the handle |
+| Disabled | `disabled` on the group or a panel stops resizing; the line stays |
+
+## Behaviour
+
+- **Keyboard.** <Kbd>Tab</Kbd> focuses a handle. Arrow keys resize along its direction, <Kbd>Home</Kbd> and <Kbd>End</Kbd> jump to the minimum and maximum, <Kbd>Enter</Kbd> collapses or restores a `collapsible` panel before the handle, and <Kbd>F6</Kbd> moves to the next handle.
+- **Sizes.** Numbers are pixels and strings are percentages: `minSize={200}` is 200px, `minSize="20%"` is a fifth of the group.
+- **Height.** The group fills its parent, so give the parent a height.
+- **Remember the layout.** Save `onLayoutChanged` and pass it back as `defaultLayout` to keep people's sizes between visits.
+- **Small screens.** Dragging a 4px line is hard on touch. Below the tablet breakpoint, stack the panels or switch to tabs.
+
+## Accessibility
+
+- Each handle has `role="separator"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, so screen readers announce the size.
+- Give handles an `aria-label` that names what they resize, such as “Resize file list”.
+
+## Installation
+
+<InstallCommand item="resizable" />
+
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+
+<ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
+  <ResizablePanel defaultSize="30%" minSize="20%">Files</ResizablePanel>
+  <ResizableHandle withHandle />
+  <ResizablePanel defaultSize="70%">Editor</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## API reference
+
+<PropsTable
+  intro="ResizablePanelGroup"
+  rows={[
+    { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Lays panels in a row or a column." },
+    { prop: "defaultLayout", type: "Layout", description: "Starting sizes, for example a layout saved from onLayoutChanged." },
+    { prop: "onLayoutChanged", type: "(layout) => void", description: "Runs when a resize ends." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops every handle in the group." },
+  ]}
+/>
+
+<PropsTable
+  intro="ResizablePanel"
+  rows={[
+    { prop: "defaultSize", type: "number | string", description: "Starting size: pixels, or a percentage string." },
+    { prop: "minSize / maxSize", type: "number | string", description: "The smallest and largest the panel can be." },
+    { prop: "collapsible", type: "boolean", default: "false", description: "Lets the panel collapse when dragged past its minimum." },
+    { prop: "collapsedSize", type: "number | string", description: "The size when collapsed." },
+  ]}
+/>
+
+<PropsTable
+  intro="ResizableHandle"
+  rows={[
+    { prop: "withHandle", type: "boolean", default: "false", description: "Shows the grip." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["sidebar", "scroll-area", "separator", "sheet"]} />

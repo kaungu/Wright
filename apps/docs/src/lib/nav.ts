@@ -152,11 +152,11 @@ export const nav: NavSection[] = [
       {
         title: "Layout",
         items: [
-          c("Separator", "separator", "A line between groups of content."),
-          c("Accordion", "accordion", "Sections that open and close."),
-          c("Collapsible", "collapsible", "One section that opens and closes."),
-          c("Scroll area", "scroll-area", "A scrolling region with Wright scrollbars."),
-          c("Resizable", "resizable", "Panels people can resize."),
+          c("Separator", "separator", "A line between groups of content.", false),
+          c("Accordion", "accordion", "Sections that open and close.", false),
+          c("Collapsible", "collapsible", "One section that opens and closes.", false),
+          c("Scroll area", "scroll-area", "A scrolling region with Wright scrollbars.", false),
+          c("Resizable", "resizable", "Panels people can resize.", false),
         ],
       },
     ],

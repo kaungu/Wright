@@ -1,0 +1,152 @@
+import { ChevronsUpDownIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import CollapsibleOverview from "~/demos/collapsible/overview"
+import CollapsibleMore from "~/demos/collapsible/more"
+
+export const metadata = { title: "Collapsible", description: "One section that opens and closes." }
+
+<PageHeader
+  eyebrow="Layout"
+  title="Collapsible"
+  status="Alpha"
+  description="Collapsible shows or hides one block of content behind a trigger: an order's extra details, the rest of a filter list, advanced options. It keeps the default view short while the detail stays one click away."
+  aliases="Disclosure, show more, expander"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2463-1850" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/collapsible/collapsible.tsx" },
+  ]}
+/>
+
+<Preview file="collapsible/overview">
+  <CollapsibleOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Behaviour, not looks", description: "Collapsible only opens and closes. Its look comes from the Wright parts you put in it: a Button as the trigger, rows or fields as the content." },
+    { title: "Show the summary", description: "Keep the most useful line visible when closed, so people know what's inside before they open it." },
+    { title: "Say what opens", description: "The trigger's label or accessible name says what it reveals: “Show 3 more”, “Show order details”." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Root", description: "Holds the open state. In the kit: a column with 8 between rows." },
+    { name: "Trigger", description: "Any button. The kit uses a ghost icon-sm Button with chevrons-up-down, or a link Button with a chevron." },
+    { name: "Always visible", description: "Content outside the panel stays on screen when closed: the heading and a summary row." },
+    { name: "Panel", description: "The content that opens and closes." },
+  ]}
+>
+  <Collapsible defaultOpen className="relative flex w-88 flex-col gap-2">
+    <span className="absolute top-3 -left-2 flex size-0"><Pin n={1} side="left"><span /></Pin></span>
+    <div className="flex items-center justify-between gap-4 px-4">
+      <span className="text-label-sm-strong text-foreground">Order #4189</span>
+      <Pin n={2} side="right">
+        <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
+          <ChevronsUpDownIcon />
+          <span className="sr-only">Show order details</span>
+        </CollapsibleTrigger>
+      </Pin>
+    </div>
+    <div className="relative flex items-center justify-between rounded-md border border-border px-4 py-2">
+      <span className="text-paragraph-sm text-muted-foreground">Status</span>
+      <span className="text-label-sm text-foreground">Shipped</span>
+      <span className="absolute top-1/2 -right-1 flex size-0"><Pin n={3} side="right"><span /></Pin></span>
+    </div>
+    <CollapsibleContent className="relative flex flex-col gap-2">
+      <div className="flex items-center justify-between rounded-md border border-border px-4 py-2">
+        <span className="text-paragraph-sm text-muted-foreground">Items</span>
+        <span className="text-label-sm text-foreground">2 × Studio headphones</span>
+      </div>
+      <span className="absolute top-1/2 -right-1 flex size-0"><Pin n={4} side="right"><span /></Pin></span>
+    </CollapsibleContent>
+  </Collapsible>
+</Anatomy>
+
+## Usage
+
+| Use a collapsible for | Use something else for |
+|---|---|
+| One block of extra detail | Several sections under headings: use an [Accordion](/components/accordion/) |
+| “Show more” on a long list of options | Content that floats over the page: use a [Popover](/components/popover/) |
+| Advanced settings most people skip | A side panel of detail: use a [Sheet](/components/sheet/) |
+
+## Show more
+
+A common pattern: show the first few options and put the rest in the panel, with a link Button that counts what's hidden.
+
+<Preview file="collapsible/more">
+  <CollapsibleMore />
+</Preview>
+
+<Guidelines>
+  <Do caption="Keep a summary visible and give the icon trigger a name.">
+    <div className="flex w-56 items-center justify-between rounded-md border border-border px-3 py-2">
+      <span className="text-label-sm text-foreground">Order #4189 · Shipped</span>
+      <Button variant="ghost" size="icon-sm" aria-label="Show order details"><ChevronsUpDownIcon /></Button>
+    </div>
+  </Do>
+  <Dont caption="Don't hide everything behind a bare “More”.">
+    <div className="flex w-56 items-center justify-between rounded-md border border-border px-3 py-2">
+      <span className="text-label-sm text-muted-foreground">More</span>
+      <Button variant="ghost" size="icon-sm" aria-label="More"><ChevronsUpDownIcon /></Button>
+    </div>
+  </Dont>
+</Guidelines>
+
+## States
+
+| State | Trigger | Panel |
+|---|---|---|
+| Closed | `aria-expanded="false"`, `data-panel-open` absent | Removed from the page |
+| Open | `aria-expanded="true"`, `data-panel-open` | Showing |
+| Disabled | Can't be pressed | Stays as it is |
+
+Style the trigger's open state with `data-panel-open:`, for example to turn a chevron.
+
+## Behaviour
+
+- **Keyboard.** The trigger is a button: <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> opens and closes.
+- **Focus.** Focus stays on the trigger. When the panel opens, the next <Kbd>Tab</Kbd> reaches the first control inside it.
+- **Label.** Change the trigger label with the state (“Show 3 more” → “Show fewer”), or turn its chevron.
+
+## Accessibility
+
+- The trigger gets `aria-expanded` and `aria-controls`, pointing at the panel.
+- An icon-only trigger needs an accessible name: `aria-label` or an `sr-only` span.
+
+## Installation
+
+<InstallCommand item="collapsible" />
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+
+<Collapsible>
+  <CollapsibleTrigger render={<Button variant="link" size="sm" />}>Show 3 more</CollapsibleTrigger>
+  <CollapsibleContent>…</CollapsibleContent>
+</Collapsible>
+```
+
+## API reference
+
+<PropsTable
+  intro="Collapsible"
+  rows={[
+    { prop: "open", type: "boolean", description: "Whether the panel is open, controlled." },
+    { prop: "defaultOpen", type: "boolean", default: "false", description: "Whether the panel starts open, uncontrolled." },
+    { prop: "onOpenChange", type: "(open) => void", description: "Runs when the panel opens or closes." },
+    { prop: "disabled", type: "boolean", default: "false", description: "Stops the trigger working." },
+  ]}
+/>
+
+`CollapsibleTrigger` takes `render` to become a Wright Button. `CollapsibleContent` takes `keepMounted` and `hiddenUntilFound`.
+
+## Related
+
+<Related slugs={["accordion", "popover", "button"]} />
