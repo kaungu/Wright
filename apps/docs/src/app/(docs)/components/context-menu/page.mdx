@@ -1,0 +1,137 @@
+import { CopyIcon, PencilIcon, Trash2Icon } from "lucide-react"
+
+import ContextMenuOverview from "~/demos/context-menu/overview"
+import ContextMenuFiles from "~/demos/context-menu/files"
+
+export const metadata = { title: "Context menu", description: "Actions for an item, opened with a right-click." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Context menu"
+  status="Alpha"
+  description="A context menu opens at the pointer when people right-click an item, or long-press it on touch. It's a shortcut to actions that are also available elsewhere, for people who expect desktop-app behaviour."
+  aliases="Right-click menu, shortcut menu, long-press menu"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2467-1872" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/context-menu/context-menu.tsx" },
+  ]}
+/>
+
+<Preview file="context-menu/overview">
+  <ContextMenuOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "A shortcut, never the only way", description: "Many people never right-click. Every action in a context menu also lives in a visible button or a Dropdown menu." },
+    { title: "About what's under the pointer", description: "The menu lists actions for the item that was clicked, not for the whole page." },
+    { title: "Familiar", description: "It looks and moves like the Dropdown menu, so people learn one pattern." },
+  ]}
+/>
+
+## Anatomy
+
+The parts are the Dropdown menu's: the same container, items, shortcuts, separators and destructive items. Only the trigger differs.
+
+<Anatomy
+  parts={[
+    { name: "Trigger area", description: "The item or region people right-click. It can highlight while the menu is open." },
+    { name: "Container", description: "Opens at the pointer. Radius-lg, 4 padding, Shadow/MD, a 1px border." },
+    { name: "Items", description: "40 tall, Label/Small, with an icon and an optional shortcut." },
+  ]}
+>
+  <div className="relative h-56 w-96">
+    <Pin n={1} side="left"><div className="flex w-56 items-center gap-3 rounded-lg border border-border bg-accent px-4 py-3 text-left text-label-sm">statement-dec.pdf</div></Pin>
+    <Pin n={2} side="right" className="absolute top-8 left-32">
+      <div className="flex w-48 flex-col rounded-lg border border-border bg-popover p-1 text-left shadow-md">
+        <Pin n={3} side="left" className="flex"><div className="flex w-full items-center gap-3 rounded-sm bg-accent p-3 text-label-sm"><PencilIcon className="size-4" />Rename<span className="ml-auto text-paragraph-xs text-muted-foreground">F2</span></div></Pin>
+        <div className="flex items-center gap-3 rounded-sm p-3 text-label-sm"><CopyIcon className="size-4" />Duplicate</div>
+        <div className="my-1 h-px bg-border" />
+        <div className="flex items-center gap-3 rounded-sm p-3 text-label-sm text-destructive"><Trash2Icon className="size-4" />Delete</div>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a context menu for | Use something else for |
+|---|---|
+| Files, rows and canvas objects in desktop-style tools | The only way to reach an action: add a [Dropdown menu](/components/dropdown-menu/) too |
+| Power users who work fast with the mouse | Web pages people read; right-click there should stay the browser's |
+| Actions on many similar items in a list | Actions for the whole page: put them in the page header |
+
+<Guidelines>
+  <Do caption="Repeat the item's actions, in the same order as its Dropdown menu.">
+    <div className="flex w-44 flex-col rounded-lg border border-border bg-popover p-1 text-left text-label-xs shadow-md"><span className="px-3 py-2">Rename</span><span className="px-3 py-2">Duplicate</span><div className="my-1 h-px bg-border" /><span className="px-3 py-2 text-destructive">Delete</span></div>
+  </Do>
+  <Dont caption="Don't replace the browser's menu on text and links, where people expect Copy and Open in new tab.">
+    <div className="flex flex-col items-start gap-1"><span className="text-paragraph-xs text-muted-foreground underline">Right-click on a link…</span><div className="flex w-44 flex-col rounded-lg border border-border bg-popover p-1 text-left text-label-xs shadow-md"><span className="px-3 py-2">Rename</span><span className="px-3 py-2">Archive</span></div></div>
+  </Dont>
+</Guidelines>
+
+## In a list
+
+Give each row its own context menu, and highlight the row while its menu is open so it's clear what the actions apply to.
+
+<Preview file="context-menu/files">
+  <ContextMenuFiles />
+</Preview>
+
+## Behaviour
+
+- **Opening.** Right-click, or a long press on touch screens. <Kbd>Shift</Kbd> + <Kbd>F10</Kbd> or the menu key open it from the keyboard on most systems.
+- **Position.** It opens at the pointer and flips to stay on screen.
+- **Moving and picking.** The same keys as the [Dropdown menu](/components/dropdown-menu/): arrows, letters, <Kbd>Enter</Kbd>, <Kbd>Esc</Kbd>.
+- **Selecting text.** The trigger area turns off text selection, so a long press opens the menu instead of selecting.
+
+## Content
+
+- Same labels as the item's other menus, in the same order.
+- Show shortcuts where they exist; a context menu is where people learn them.
+
+## Accessibility
+
+- Keyboard and screen reader users rarely use context menus. Make sure every action has a visible, focusable way in.
+- The menu has `role="menu"` like the Dropdown menu, and focus returns to the trigger area when it closes.
+
+## Installation
+
+<InstallCommand item="context-menu" />
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+
+<ContextMenu>
+  <ContextMenuTrigger>statement-dec.pdf</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Rename</ContextMenuItem>
+    <ContextMenuItem>Duplicate</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## API reference
+
+The items, groups, labels, checkbox and radio items, shortcuts and submenus take the same props as the [Dropdown menu](/components/dropdown-menu/)'s, with a `ContextMenu` prefix.
+
+<PropsTable
+  intro="ContextMenuTrigger"
+  rows={[
+    { prop: "className", type: "string", description: "Style the area people right-click. Use data-popup-open: to highlight it while the menu is open." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["dropdown-menu", "menubar", "command"]} />

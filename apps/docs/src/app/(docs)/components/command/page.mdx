@@ -1,0 +1,165 @@
+import { FileTextIcon, PlusIcon, SearchIcon } from "lucide-react"
+
+import CommandOverview from "~/demos/command/overview"
+import CommandDialogDemo from "~/demos/command/dialog"
+
+export const metadata = { title: "Command", description: "Search for anything and run it from the keyboard." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Command"
+  status="Alpha"
+  description="Command is a search box with a filtered list of actions and places under it. People type a few letters, move with the arrow keys and press Enter. Open as a dialog with ⌘K, it becomes a command palette for the whole app."
+  aliases="Command palette, command menu, quick search, launcher, ⌘K"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2458-2123" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/command/command.tsx" },
+  ]}
+/>
+
+<Preview file="command/overview">
+  <CommandOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Keyboard first", description: "Everything works without the mouse: type, arrows, Enter, Esc. The mouse works too." },
+    { title: "Forgiving search", description: "Matches are fuzzy and ranked, so “inv” finds New invoice and Invoices." },
+    { title: "A fast path, not the only one", description: "Every command is also reachable in the interface. The palette is for people who'd rather type." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Search field", description: "32 tall with a search icon, Paragraph/Small, a 1px line under it." },
+    { name: "Group heading", description: "Label/X Small in the secondary colour.", optional: true },
+    { name: "Item", description: "32 tall, Label/Small, a 16 icon. The selected item gets the tertiary background." },
+    { name: "Shortcut", description: "Paragraph/X Small with wide tracking, at the end.", optional: true },
+    { name: "Empty", description: "A centred line when nothing matches." },
+  ]}
+>
+  <div className="flex w-80 flex-col rounded-lg bg-popover text-left ring-1 ring-border ring-inset">
+    <Pin n={1} side="left" className="flex"><div className="flex w-full items-center gap-2 border-b border-border px-3 py-2.5 text-paragraph-sm text-muted-foreground"><SearchIcon className="size-4 opacity-50" />Type a command…</div></Pin>
+    <div className="flex flex-col p-2">
+      <Pin n={2} side="left" className="self-start"><span className="px-2 py-1.5 text-label-xs text-muted-foreground">Create</span></Pin>
+      <Pin n={3} side="left" className="flex"><div className="flex w-full items-center gap-2 rounded-sm bg-muted p-2 text-label-sm"><PlusIcon className="size-4" />New invoice<Pin n={4} side="right" className="ml-auto"><span className="text-paragraph-xs tracking-widest text-muted-foreground">⌘N</span></Pin></div></Pin>
+      <div className="flex items-center gap-2 rounded-sm p-2 text-label-sm"><FileTextIcon className="size-4" />Invoices</div>
+    </div>
+  </div>
+  <Pin n={5} side="right">
+    <div className="flex w-48 flex-col rounded-lg bg-popover text-left ring-1 ring-border ring-inset">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-2.5 text-paragraph-sm"><SearchIcon className="size-4 opacity-50" />zzz</div>
+      <span className="py-6 text-center text-paragraph-sm text-muted-foreground">No results found.</span>
+    </div>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use command for | Use something else for |
+|---|---|
+| A ⌘K palette to jump anywhere and run any action | Picking a value for a form field: use a [Combobox](/components/combobox/) |
+| Long lists of actions people search rather than browse | A handful of actions on one item: use a [Dropdown menu](/components/dropdown-menu/) |
+| Search with grouped results in a panel | Filtering a table: use the [Data table](/components/data-table/) toolbar |
+
+<Guidelines>
+  <Do caption="Group results and name groups by what they do: Create, Go to, Settings.">
+    <div className="flex w-52 flex-col gap-0.5 rounded-lg bg-popover p-2 text-left ring-1 ring-border ring-inset"><span className="px-2 text-label-xs text-muted-foreground">Create</span><span className="rounded-sm bg-muted px-2 py-1.5 text-label-xs">New invoice</span><span className="px-2 pt-1 text-label-xs text-muted-foreground">Go to</span><span className="px-2 py-1.5 text-label-xs">Customers</span></div>
+  </Do>
+  <Dont caption="Don't show one long unsorted list; people can't scan it while they type.">
+    <div className="flex w-52 flex-col gap-0.5 rounded-lg bg-popover p-2 text-left text-label-xs ring-1 ring-border ring-inset">{["Settings", "New invoice", "Customers", "Log out", "Invoices", "New customer"].map((x) => <span key={x} className="px-2 py-1">{x}</span>)}</div>
+  </Dont>
+</Guidelines>
+
+## Inline and dialog
+
+Command works inline, as part of a page or a popover, or in a dialog as an app-wide palette. `CommandDialog` puts it in the Wright Dialog with a larger shadow; bind it to <Kbd>⌘</Kbd> <Kbd>K</Kbd> (or another shortcut your app doesn't use).
+
+<Preview file="command/dialog">
+  <CommandDialogDemo />
+</Preview>
+
+| Context | Width | Use for |
+|---|---|---|
+| Inline | 384 (`max-w-sm`) | Search inside a panel, popover or page |
+| Dialog | 448 | The app-wide command palette, opened with a shortcut |
+
+## Behaviour
+
+- **Filtering.** Typing filters and ranks items as you type. Groups with no matches hide, and the empty message shows when nothing matches.
+- **Moving.** <Kbd>↑</Kbd> and <Kbd>↓</Kbd> move the selection, <Kbd>Enter</Kbd> runs the selected item. In a dialog, <Kbd>Esc</Kbd> closes it.
+- **Keywords.** Give items `keywords` so they're found by other words: “Customers” could also match “clients”.
+- **Running.** Close the palette after running a command, then show the result, such as navigating or a [Toast](/components/toast/).
+- **Height.** The list scrolls past 288; the search field stays in place.
+
+## Content
+
+- Items start with a verb for actions (“New invoice”) and a noun for places (“Customers”).
+- Write the empty message as help: “No results. Try a shorter search.”
+- Put the most used commands first in each group.
+
+## Accessibility
+
+- The field is a combobox that controls the list; items are options, and the selected one is announced as you move.
+- The dialog version has a hidden title and description (“Command Palette”) for screen readers. Change them with `title` and `description` if your palette is more specific.
+- Show the shortcut that opens the palette somewhere visible, such as a search button with a Kbd hint.
+
+## Installation
+
+<InstallCommand item="command" />
+
+```tsx
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command"
+
+<Command>
+  <CommandInput placeholder="Type a command or search…" />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Create">
+      <CommandItem onSelect={newInvoice}>New invoice</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+Command uses [cmdk](https://cmdk.paco.me), as shadcn's does; it's the one Wright component not built on Base UI.
+
+## API reference
+
+<PropsTable
+  intro="CommandItem"
+  rows={[
+    { prop: "onSelect", type: "(value: string) => void", description: "Runs when the item is picked with Enter or a click." },
+    { prop: "value", type: "string", description: "The text matched against the search. Defaults to the item's text." },
+    { prop: "keywords", type: "string[]", description: "More words the item should match." },
+    { prop: "disabled", type: "boolean", description: "Dims the item and skips it." },
+  ]}
+/>
+
+<PropsTable
+  intro="CommandDialog"
+  rows={[
+    { prop: "open", type: "boolean", description: "Controls whether it's open." },
+    { prop: "onOpenChange", type: "(open: boolean) => void", description: "Runs when it opens or closes." },
+    { prop: "title", type: "string", default: '"Command Palette"', description: "The hidden title for screen readers." },
+    { prop: "description", type: "string", default: '"Search for a command to run..."', description: "The hidden description." },
+    { prop: "showCloseButton", type: "boolean", default: "false", description: "The Dialog's close button." },
+  ]}
+/>
+
+`Command` takes cmdk's props, such as `filter`, `shouldFilter` and `loop`. `CommandGroup` takes `heading`; `CommandShortcut` and `CommandSeparator` take their element's props.
+
+## Related
+
+<Related slugs={["combobox", "dropdown-menu", "dialog", "kbd"]} />
