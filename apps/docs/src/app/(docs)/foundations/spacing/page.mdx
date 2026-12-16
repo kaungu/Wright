@@ -1,0 +1,55 @@
+export const metadata = { title: "Spacing", description: "The multiples-of-4 spacing scale and layout widths." }
+
+<PageHeader
+  eyebrow="Foundations"
+  title="Spacing"
+  description="Every gap, padding and size in Wright sits on a grid of 4. One scale keeps layouts in rhythm and makes design and code agree to the pixel."
+/>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Multiples of 4", description: "4, 8, 12, 16, 24, 32… The two exceptions (2 and 6) exist for hairline details only." },
+    { title: "Closer means related", description: "Things that belong together sit closer than things that don't. Space does the grouping before lines do." },
+    { title: "Tokens, not numbers", description: "Use the scale's steps. If no step fits, the design needs a decision, not a 13px." },
+  ]}
+/>
+
+## Scale
+
+Tailwind's spacing step is 4px, so `p-4` is 16 and `gap-6` is 24, exactly the Wright tokens.
+
+<SpacingScale />
+
+## Using space
+
+| Relationship | Typical gap | Example |
+|---|---|---|
+| Inside a control | 4–8 | Icon and label in a Button |
+| Between related items | 8–12 | Label and input in a Field; buttons in a group |
+| Between groups | 16–24 | Fields in a form; cards in a grid |
+| Between sections | 32–64 | Sections of a page or a settings screen |
+
+<Guidelines>
+  <Do caption="Tighter space inside a group than between groups, so the structure reads without lines.">
+    <div className="w-full max-w-56 space-y-6">
+      <div className="space-y-2"><p className="text-label-sm">Name</p><div className="h-9 rounded-lg border border-input bg-background" /></div>
+      <div className="space-y-2"><p className="text-label-sm">Email</p><div className="h-9 rounded-lg border border-input bg-background" /></div>
+    </div>
+  </Do>
+  <Dont caption="Even spacing everywhere makes labels float between fields.">
+    <div className="w-full max-w-56 space-y-4">
+      <p className="text-label-sm">Name</p><div className="h-9 rounded-lg border border-input bg-background" />
+      <p className="text-label-sm">Email</p><div className="h-9 rounded-lg border border-input bg-background" />
+    </div>
+  </Dont>
+</Guidelines>
+
+## Widths
+
+Content widths for dialogs, sheets, forms and page containers.
+
+<DimensionTable prefix="3 · Widths/" />
+
+Pages pad 16 on mobile and 32 on desktop, up to a 1280 container.

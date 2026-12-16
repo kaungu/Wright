@@ -1,0 +1,99 @@
+export const metadata = { title: "Colour", description: "How Wright uses colour: roles, intents and the brand colour." }
+
+<PageHeader
+  eyebrow="Foundations"
+  title="Colour"
+  description="Wright colours are named for what they do, not what they look like. Pick a role (a background, a piece of text, a border) and the token gives the right value in light, dark and every brand colour."
+  links={[{ label: "Figma variables", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=790-1042&view=variables" }]}
+/>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Roles, not hues", description: "Use content-secondary, not “grey 500”. When the palette changes, every screen follows." },
+    { title: "Neutral first", description: "Most of a screen is neutral. Colour is saved for what's interactive, branded or needs attention." },
+    { title: "Meaning is never colour alone", description: "Pair a status colour with an icon or words, so the message survives colour blindness and dark mode." },
+  ]}
+/>
+
+## How colour is organised
+
+Wright has three layers of colour, and product UI only ever touches the top one.
+
+| Layer | What it is | Use it in product UI? |
+|---|---|---|
+| **Semantic** | Roles: `background-primary`, `content-secondary`, `border-opaque`. Each has a light and a dark value | Yes, always |
+| **Intent** | Neutral, Brand, Success, Warning and Danger, set once on a component like Badge or Alert | Through the component's prop |
+| **Primitives** | The raw ramps (Neutral 50–950, Brand, Red…) the roles point at | No. They exist so roles have something to point at |
+
+<Callout tone="tip" title="Figma names and code names">
+  Figma names say what a colour is for (`background-tertiary`). Code keeps shadcn's names (`--muted`) so every shadcn component works unchanged. The tables below show both.
+</Callout>
+
+## Background
+
+Surfaces, from the page itself up to elevated cards and popovers, plus the fills behind status.
+
+<ColorTable group="Background" />
+
+## Content
+
+Text and icons. `content-primary` for what people read first, `content-secondary` for supporting text, `content-tertiary` for hints and placeholders.
+
+<ColorTable group="Content" />
+
+<Guidelines>
+  <Do caption="Use content-secondary for supporting text, so the hierarchy reads at a glance.">
+    <div className="w-full max-w-56">
+      <p className="text-label-md">Monthly report</p>
+      <p className="mt-1 text-paragraph-sm text-muted-foreground">Updated 2 hours ago</p>
+    </div>
+  </Do>
+  <Dont caption="Don't lower opacity or pick a hex to make text quieter; it breaks in dark mode.">
+    <div className="w-full max-w-56">
+      <p className="text-label-md">Monthly report</p>
+      <p className="mt-1 text-paragraph-sm" style={{ color: "#bbbbbb" }}>Updated 2 hours ago</p>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Border
+
+Lines between things. `border-opaque` divides content; `border-secondary` outlines inputs; `border-focus` and its ring show keyboard focus.
+
+<ColorTable group="Border" />
+
+## Intent
+
+Components that show status (Badge, Alert, Avatar status, Featured icon) take an **Intent** instead of colours: Neutral, Brand, Success, Warning or Danger. Each Intent sets a subtle fill, a foreground, a border and a solid fill together, so the parts always match.
+
+| Intent | Use for |
+|---|---|
+| Neutral | The default: labels and counts with no judgement |
+| Brand | Highlights tied to the product: new, featured, selected |
+| Success | Done, paid, healthy, positive change |
+| Warning | Needs attention soon, but nothing is broken |
+| Danger | Failed, overdue, destructive, negative change |
+
+## Brand colour
+
+The brand colour drives the brand Button, focus rings, links, charts and selected states. It has six modes (Blue, the default, Red, Orange, Yellow, Green and Purple), matching the Figma collection “8. Brand colour”. Set `data-brand` on any parent; try the picker in the header to see this page change.
+
+<Ramp name="Brand" />
+
+## Primitives
+
+The ramps behind the roles. They're shown here for reference: product UI should reach them only through a role.
+
+<Ramp name="Neutral" />
+<Ramp name="Red" />
+<Ramp name="Amber" />
+<Ramp name="Green" />
+
+## Accessibility
+
+- Body text (`content-primary` and `content-secondary` on `background-primary`) meets 4.5:1 in light and dark.
+- `content-tertiary` is for placeholders and hints only. Don't use it for text people need to read.
+- Focus rings meet 3:1 against the page in every brand colour.
+- Never rely on colour alone: a red number also gets a minus sign, an error also gets a message.

@@ -1,0 +1,48 @@
+export const metadata = { title: "Radius", description: "Corner radius, from xs to 2xl." }
+
+<PageHeader
+  eyebrow="Foundations"
+  title="Radius"
+  description="Corner radius follows shadcn's scale, set from one base value. Smaller things get smaller corners, so nested shapes stay concentric."
+/>
+
+## Scale
+
+The base is `--radius` (10). The scale is the one exception to the multiples-of-4 rule: it matches shadcn, so shadcn components look right out of the box.
+
+<RadiusScale />
+
+## Which radius
+
+| Radius | Use for |
+|---|---|
+| `xs` 4 | Tiny parts: checkboxes, keyboard keys, X-Small badges |
+| `sm` 6 | Small chips and tags |
+| `md` 8 | X-Small buttons, menu items, inputs inside groups |
+| `lg` 10 | Small buttons, inputs, selects: the default for controls |
+| `xl` 14 | Medium and Large buttons, cards, popovers |
+| `2xl` 18 | Dialogs, sheets, large panels |
+| `full` | Pills, avatars, switches, dots |
+
+## Nesting
+
+When a rounded shape sits inside another, the inner radius is the outer radius minus the padding between them, so the curves stay parallel.
+
+<Guidelines>
+  <Do caption="Inner radius = outer radius − padding. The curves run parallel.">
+    <div className="rounded-2xl border border-border bg-background p-2">
+      <div className="h-16 w-40 rounded-[10px] bg-muted" />
+    </div>
+  </Do>
+  <Dont caption="The same radius inside and out leaves a thick, uneven corner.">
+    <div className="rounded-2xl border border-border bg-background p-2">
+      <div className="h-16 w-40 rounded-2xl bg-muted" />
+    </div>
+  </Dont>
+</Guidelines>
+
+## Border width
+
+<DimensionTable prefix="5 · Border width/" />
+
+Borders are drawn inside the edge, as in Figma, so a border never changes a component's size.

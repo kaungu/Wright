@@ -53,12 +53,12 @@ export const nav: NavSection[] = [
       {
         title: "",
         items: [
-          { title: "Colour", href: "/foundations/colour/", description: "Roles, intents and the brand colour.", soon: true },
-          { title: "Typography", href: "/foundations/typography/", description: "Satoshi and Geist Mono, the type scale.", soon: true },
-          { title: "Spacing", href: "/foundations/spacing/", description: "The multiples-of-4 spacing scale.", soon: true },
-          { title: "Radius", href: "/foundations/radius/", description: "Corner radius, from xs to 2xl.", soon: true },
-          { title: "Elevation", href: "/foundations/elevation/", description: "Bevel, Skeuo and glass surfaces.", soon: true },
-          { title: "Iconography", href: "/foundations/iconography/", description: "Lucide icons at Wright sizes.", soon: true },
+          { title: "Colour", href: "/foundations/colour/", description: "Roles, intents and the brand colour." },
+          { title: "Typography", href: "/foundations/typography/", description: "Satoshi and Geist Mono, the type scale." },
+          { title: "Spacing", href: "/foundations/spacing/", description: "The multiples-of-4 spacing scale." },
+          { title: "Radius", href: "/foundations/radius/", description: "Corner radius, from xs to 2xl." },
+          { title: "Elevation", href: "/foundations/elevation/", description: "Bevel, Skeuo and glass surfaces." },
+          { title: "Iconography", href: "/foundations/iconography/", description: "Lucide icons at Wright sizes." },
         ],
       },
     ],
