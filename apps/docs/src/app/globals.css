@@ -1,0 +1,63 @@
+/* The same CSS a project gets from `shadcn init` + `npx shadcn add kaungu/Wright/<item>`:
+   Tailwind, shadcn's data-* variants, the Wright tokens, and the CSS each registry item adds. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../../../../packages/tokens/tokens.css";
+@import "../../../../packages/tokens/theme.css";
+@import "../../.wright/registry.css";
+
+/* .wright/ is gitignored, so Tailwind has to be told to scan it. */
+@source "../../.wright";
+@source "../";
+
+@custom-variant dark (&:is(.dark *, .dark));
+
+/* Satoshi comes from Fontshare and Geist Mono from Google Fonts (see app/layout.tsx), at view time. */
+:root {
+  --font-satoshi: "Satoshi-Variable", "Satoshi";
+  --font-geist-mono: "Geist Mono";
+  /* Site layout */
+  --header-height: 4rem;
+  --sidebar-width: 17rem;
+  --toc-width: 15rem;
+  --content-width: 46.5rem;
+}
+
+@layer base {
+  html {
+    @apply scroll-pt-24 bg-background text-foreground antialiased;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans text-paragraph-md;
+    font-feature-settings: "ss02", "ss03";
+  }
+  ::selection {
+    @apply bg-background-brand-light text-foreground;
+  }
+}
+
+/* Code, highlighted at build time by Shiki with a light and a dark theme. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki code {
+  counter-reset: line;
+  display: grid;
+}
+
+/* Thin, quiet scrollbars for the sidebar and table of contents. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}

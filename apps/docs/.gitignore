@@ -1,0 +1,6 @@
+# Written by scripts/sync-registry.mjs before every dev, build and typecheck.
+.wright/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

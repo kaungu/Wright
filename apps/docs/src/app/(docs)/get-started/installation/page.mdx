@@ -1,0 +1,58 @@
+export const metadata = {
+  title: "Installation",
+  description: "Add the Wright theme and components to a project.",
+}
+
+<PageHeader
+  eyebrow="Get started"
+  title="Installation"
+  description="Wright installs through the shadcn CLI, straight from GitHub. You get the source of each component in your project, styled by the Wright theme."
+/>
+
+## Requirements
+
+- React 19 and Tailwind CSS 4.
+- A project set up for shadcn/ui: run `npx shadcn@latest init` if `components.json` doesn't exist yet.
+
+## Add the theme
+
+The theme brings every Wright token: colours in light and dark, the six brand colours, the type scale, radius, spacing and the Bevel and Skeuo shadows.
+
+<InstallCommand item="theme" />
+
+Wright's text font is [Satoshi](https://www.fontshare.com/fonts/satoshi), with [Geist Mono](https://vercel.com/font) for numbers and code. Load both and point the theme at them:
+
+```css
+:root {
+  --font-satoshi: "Satoshi-Variable", "Satoshi";
+  --font-geist-mono: "Geist Mono";
+}
+```
+
+## Add components
+
+Add components one at a time, as you need them. Each one brings the components it depends on.
+
+<InstallCommand item="button" />
+
+Then import it from your components folder:
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return <Button variant="brand">Get started</Button>
+}
+```
+
+## Dark mode and brand colour
+
+Dark mode follows a `dark` class on a parent, as in shadcn. The brand colour follows `data-brand` on a parent: `blue` (default), `red`, `orange`, `yellow`, `green` or `purple`.
+
+```tsx
+<html className="dark" data-brand="green">
+```
+
+## Teach your AI tools
+
+Copy `AGENTS.md` and `ai/rules/` from the [Wright repo](https://github.com/kaungu/Wright) into your project. Codex, Cursor and Copilot read `AGENTS.md`; Claude Code reads `CLAUDE.md`, which imports it.

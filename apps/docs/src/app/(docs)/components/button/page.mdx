@@ -1,0 +1,424 @@
+import { ArrowRightIcon, PlusIcon, TrashIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import ButtonOverview from "~/demos/button/overview"
+import ButtonVariants from "~/demos/button/variants"
+import ButtonSizes from "~/demos/button/sizes"
+import ButtonIcons from "~/demos/button/icons"
+import ButtonShapes from "~/demos/button/shapes"
+import ButtonLoading from "~/demos/button/loading"
+import ButtonStates from "~/demos/button/states"
+import ButtonBrandColours from "~/demos/button/brand-colours"
+import ButtonDocked from "~/demos/button/docked"
+import ButtonAsLink from "~/demos/button/as-link"
+
+export const metadata = {
+  title: "Button",
+  description: "Buttons let people take an action, confirm a choice or move forward in a flow.",
+}
+
+<PageHeader
+  eyebrow="Actions"
+  title="Button"
+  status="Alpha"
+  description="Buttons let people take an action, confirm a choice or move forward in a flow."
+  aliases="Action, call to action, CTA"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=49-182" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/button/button.tsx" },
+    { label: "Base UI", href: "https://base-ui.com/react/components/button" },
+  ]}
+/>
+
+<Preview file="button/overview">
+  <ButtonOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    {
+      title: "Says what happens",
+      description: "The label names the result of pressing it, so nobody has to guess. “Save changes”, not “OK”.",
+    },
+    {
+      title: "Ranked, not equal",
+      description: "One action leads. The rest step down in weight, so the eye finds the next step first.",
+    },
+    {
+      title: "Honest about risk",
+      description: "A button that deletes looks like it deletes, and a button that's working shows it.",
+    },
+  ]}
+/>
+
+## Anatomy
+
+A button is a container with a label, and up to two icons. An icon-only button drops the label and keeps the icon.
+
+<Anatomy
+  parts={[
+    { name: "Container", description: "Holds the content and carries the variant's fill, bevel and focus ring." },
+    { name: "Leading icon", description: "Reinforces the label, such as a download arrow on “Export”.", optional: true },
+    { name: "Label", description: "One to three words, sentence case, starting with a verb." },
+    { name: "Trailing icon", description: "Says what comes next: a chevron opens a menu, an arrow moves on.", optional: true },
+  ]}
+>
+  <Pin n={1} side="bottom">
+    <Button size="lg" variant="secondary">
+      <Pin n={2}>
+        <PlusIcon />
+      </Pin>
+      <Pin n={3}>
+        <span>New project</span>
+      </Pin>
+      <Pin n={4}>
+        <ArrowRightIcon />
+      </Pin>
+    </Button>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+Use a button when pressing it **does** something: submits a form, saves, opens a dialog, starts a flow. If it only takes people somewhere, it's a link.
+
+| Use a button to | Use a link to |
+|---|---|
+| Submit, save, confirm or delete | Go to another page or screen |
+| Open a dialog, sheet or menu | Open a document or an outside site |
+| Change what's on the current screen | Point to more reading inside a sentence |
+| Label with a short verb: “Save”, “Continue” | Label with the destination: “View trip details” |
+
+A button that navigates (a “Get started” that opens sign-up) can still look like a button. Render it as a link so the browser treats it as one: see [As a link](#as-a-link).
+
+## Variants
+
+Variant sets a button's weight, from the one action that leads a screen down to quiet actions in a toolbar. Pick by importance, not by looks.
+
+<Preview file="button/variants">
+  <ButtonVariants />
+</Preview>
+
+<SpecTable head={["Example", "Variant", "Use for"]}>
+  <SpecRow name="Default" example={<Button>Continue</Button>}>
+    The main action on a screen or panel. Use one per context.
+  </SpecRow>
+  <SpecRow name="Brand" example={<Button variant="brand">Upgrade</Button>}>
+    The main action when it's a branded moment: sign-up, upgrade, checkout. Takes the page's brand colour.
+  </SpecRow>
+  <SpecRow name="Secondary" example={<Button variant="secondary">Edit</Button>}>
+    Most other actions. Supporting actions next to a default button, and actions inside lists and cards.
+  </SpecRow>
+  <SpecRow name="Outline" example={<Button variant="outline">Filter</Button>}>
+    Actions that sit on busy or tinted surfaces, and controls in toolbars and button groups.
+  </SpecRow>
+  <SpecRow name="Ghost" example={<Button variant="ghost">Skip</Button>}>
+    Low-emphasis and dismissive actions: cancel, skip, close. Icon buttons in dense toolbars.
+  </SpecRow>
+  <SpecRow name="Destructive" example={<Button variant="destructive">Delete</Button>}>
+    The final step of an action that removes data and can't be undone.
+  </SpecRow>
+  <SpecRow name="Link" example={<Button variant="link">Learn more</Button>}>
+    An action that should read like text, such as “Resend code” under a form.
+  </SpecRow>
+</SpecTable>
+
+### One action leads
+
+Give each screen, dialog or panel one default (or brand) button: the step most people take next. Everything else is secondary, outline or ghost. In tools with several panels side by side, aim for one leading action per panel.
+
+<Guidelines>
+  <Do caption="One default button leads, with a ghost button for the way out.">
+    <div className="flex gap-2">
+      <Button variant="ghost">Cancel</Button>
+      <Button>Save changes</Button>
+    </div>
+  </Do>
+  <Dont caption="Two default buttons compete, so neither reads as the next step.">
+    <div className="flex gap-2">
+      <Button>Save draft</Button>
+      <Button>Publish</Button>
+    </div>
+  </Dont>
+</Guidelines>
+
+### Destructive actions
+
+Destructive buttons are for actions that remove data for good. Step the risk up through the flow:
+
+1. Start with a secondary or ghost button (“Delete project”), so the first click isn't the final one.
+2. Confirm in an [Alert dialog](/components/alert-dialog/) that names exactly what will be removed.
+3. Make the confirm button destructive, with a specific label: “Delete project”, not “Yes”.
+
+<Guidelines>
+  <Do caption="Confirm in a dialog, with a destructive button that names what goes.">
+    <div className="w-full max-w-64 rounded-xl border border-border bg-background p-4 shadow-sm">
+      <p className="text-label-sm">Delete “Q4 report”?</p>
+      <p className="mt-1 text-paragraph-xs text-muted-foreground">This removes the file for everyone.</p>
+      <div className="mt-4 flex justify-end gap-2">
+        <Button size="xs" variant="ghost">Cancel</Button>
+        <Button size="xs" variant="destructive">Delete report</Button>
+      </div>
+    </div>
+  </Do>
+  <Dont caption="Don't use destructive for actions that lose nothing, like signing out or closing a panel.">
+    <Button variant="destructive">Sign out</Button>
+  </Dont>
+</Guidelines>
+
+### Disabled buttons
+
+Avoid disabling a button to say something is missing. A disabled button can't explain itself, is hard to spot, and can't be focused by keyboard users. Keep it enabled, and when it's pressed show what needs fixing next to the field.
+
+When a disabled button is the right call (the action really isn't available yet), say why nearby, in help text or a [Tooltip](/components/tooltip/).
+
+<Guidelines>
+  <Do caption="Keep the button enabled and show the error where it happens.">
+    <div className="w-full max-w-60 space-y-2">
+      <div className="h-9 rounded-lg border border-destructive bg-background px-3 py-2 text-paragraph-sm text-muted-foreground">name@</div>
+      <p className="text-paragraph-xs text-destructive">Enter a full email address.</p>
+      <Button className="w-full">Continue</Button>
+    </div>
+  </Do>
+  <Dont caption="Don't disable the button and leave people guessing what's wrong.">
+    <div className="w-full max-w-60 space-y-2">
+      <div className="h-9 rounded-lg border border-input bg-background px-3 py-2 text-paragraph-sm text-muted-foreground">name@</div>
+      <Button className="w-full" disabled>Continue</Button>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Sizes
+
+Five sizes. Small is the default for web apps; Medium and Large are for touch and for moments that need more presence.
+
+<Preview file="button/sizes">
+  <ButtonSizes />
+</Preview>
+
+| Size | Height | Text style | Use for |
+|---|---|---|---|
+| X-Small (`xs`) | 28 | Label/X Small | Inline actions in tables, chips and dense toolbars |
+| Small (`sm`) | 36 | Label/Small | The default on web: forms, dialogs, page headers |
+| Medium (`md`) | 48 | Label/Medium | Touch screens, and the main action on a marketing page |
+| Large (`lg`) | 56 | Label/Large | Hero calls to action and kiosk-style screens |
+| Docked (`docked`) | 56, full width | Label/Large | The one action pinned to the bottom of a mobile screen |
+
+On touch screens, keep tap targets at 48 or more: use Medium or Large, or give smaller buttons enough padding around them.
+
+## Shape
+
+Rectangle is the default and fits nearly every layout. Pill is softer: use it for floating actions, chips-like toolbars and consumer moments. Don't mix shapes in one group.
+
+<Preview file="button/shapes">
+  <ButtonShapes />
+</Preview>
+
+Icon-only buttons come in the same sizes (`icon-xs` to `icon-lg`) and are square, or circular with `shape="pill"`.
+
+## Icons
+
+An icon before the label reinforces it; an icon after says what comes next. Use one of each at most, from Lucide, at the size the button sets.
+
+<Preview file="button/icons">
+  <ButtonIcons />
+</Preview>
+
+<Guidelines>
+  <Do caption="Use a trailing chevron when the button opens a menu.">
+    <Button variant="outline">
+      Sort by
+      <ArrowRightIcon className="rotate-90" />
+    </Button>
+  </Do>
+  <Dont caption="Don't decorate every button with an icon; it dilutes the ones that help.">
+    <div className="flex gap-2">
+      <Button variant="ghost"><TrashIcon />Cancel</Button>
+      <Button><PlusIcon />Save</Button>
+    </div>
+  </Dont>
+</Guidelines>
+
+Icon-only buttons need an accessible name (`aria-label`) and, for anything less common than close or more, a [Tooltip](/components/tooltip/) that shows the same words.
+
+## States
+
+Every variant has the same set of states, in light and dark. Hover, pressed and focus come from the browser; you set disabled, loading and error.
+
+<Preview file="button/states">
+  <ButtonStates />
+</Preview>
+
+| State | What changes | How |
+|---|---|---|
+| Hover | The fill lightens or darkens a step; outline and ghost get the accent background | Automatic |
+| Pressed | The bevel flips inward, so the button looks pushed in | Automatic |
+| Focus | A 3px ring in the brand focus colour, only for keyboard focus | Automatic (`:focus-visible`) |
+| Disabled | 50% opacity, no pointer events | `disabled` |
+| Loading | A spinner before the label; the button is disabled so it can't be pressed twice | `<Spinner />` + `disabled` |
+| Error | A red focus ring, when the button is part of a field that failed | `aria-invalid` |
+
+### Loading
+
+Show a spinner when an action takes longer than about a second. Keep the label, change it to the present tense if it helps (“Saving”), and keep the width steady so the layout doesn't jump.
+
+<Preview file="button/loading">
+  <ButtonLoading />
+</Preview>
+
+## Brand colour
+
+The brand variant takes its colour from the page's brand colour: blue by default, or red, orange, yellow, green or purple. It's the same switch as the Figma kit's “8. Brand colour” mode. Set `data-brand` on the button or on any parent. Try the brand picker in the header: every brand example on this site follows it.
+
+<Preview file="button/brand-colours">
+  <ButtonBrandColours />
+</Preview>
+
+## Behaviour
+
+### Width
+
+Buttons hug their content by default. Make a button fill its container only when it's the single action in a narrow layout, such as a mobile form or a card footer. On mobile screens, pin the main action to the bottom with the Docked size.
+
+<Preview file="button/docked">
+  <ButtonDocked />
+</Preview>
+
+### Wrapping and truncation
+
+Labels stay on one line and never truncate, so keep them short. When a label gets long in translation, the button grows; check layouts with your longest language. If the space can't grow, shorten the source label rather than letting it clip.
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Enter</Kbd> | Presses the button |
+| <Kbd>Space</Kbd> | Presses the button |
+| <Kbd>Tab</Kbd> | Moves focus to the next button; disabled buttons are skipped unless `focusableWhenDisabled` is set |
+
+## Content
+
+Button labels are the shortest copy in a product, and the most read. Write them as what happens next.
+
+- **Start with a verb:** “Save changes”, “Add member”, “Export CSV”.
+- **Be specific:** “Delete project”, not “Yes”. People should be able to act from the label alone.
+- **Sentence case, no punctuation:** “Create account”, not “Create Account.” or “CREATE ACCOUNT”.
+- **One to three words.** If it needs more, the explanation belongs in the content above it.
+- **Match the pair:** when two buttons answer one question, they should read as a pair: “Keep editing” and “Discard”.
+
+<Guidelines>
+  <Do caption="Name the outcome, so the button reads on its own.">
+    <div className="flex gap-2">
+      <Button variant="ghost">Keep editing</Button>
+      <Button variant="destructive">Discard changes</Button>
+    </div>
+  </Do>
+  <Dont caption="Avoid vague replies that only make sense after reading the question.">
+    <div className="flex gap-2">
+      <Button variant="ghost">No</Button>
+      <Button variant="destructive">Yes</Button>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Accessibility
+
+- Button renders a real `<button>`, so it's focusable and presses with <Kbd>Enter</Kbd> and <Kbd>Space</Kbd> out of the box.
+- When it navigates, render it as an `<a>` with `render` and set `nativeButton={false}`, so screen readers announce a link.
+- Icon-only buttons need `aria-label`. The icon itself is hidden from screen readers.
+- Text on every variant meets 4.5:1 contrast in light and dark. The focus ring meets 3:1 against the page.
+- Prefer `focusableWhenDisabled` on buttons that are disabled for a reason, so keyboard users can reach the explanation.
+
+## Installation
+
+<Steps>
+  <Step title="Add the button">
+    The shadcn CLI installs the Button with the Wright theme and the `cn()` helper, if your project doesn't have them yet.
+    <InstallCommand item="button" />
+  </Step>
+  <Step title="Import it">
+    ```tsx
+    import { Button } from "@/components/ui/button"
+    ```
+  </Step>
+  <Step title="Use it">
+    ```tsx
+    <Button variant="brand">Get started</Button>
+    ```
+  </Step>
+</Steps>
+
+## Examples
+
+### As a link
+
+<Preview file="button/as-link">
+  <ButtonAsLink />
+</Preview>
+
+### Loading
+
+```tsx
+<Button disabled>
+  <Spinner />
+  Saving
+</Button>
+```
+
+## API reference
+
+Button is built on Base UI's [Button](https://base-ui.com/react/components/button) and takes all of its props and every `<button>` attribute.
+
+<PropsTable
+  rows={[
+    {
+      prop: "variant",
+      type: '"default" | "brand" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
+      default: '"default"',
+      description: "How much weight the button carries. See Variants.",
+    },
+    {
+      prop: "size",
+      type: '"xs" | "sm" | "md" | "lg" | "docked" | "icon-xs" | "icon-sm" | "icon-md" | "icon-lg"',
+      default: '"sm"',
+      description: "Height, padding, text style and icon size. shadcn's \"default\" and \"icon\" also work and match sm.",
+    },
+    {
+      prop: "shape",
+      type: '"rectangle" | "pill"',
+      default: '"rectangle"',
+      description: "Pill rounds the ends fully; with an icon size it makes a circle.",
+    },
+    {
+      prop: "render",
+      type: "ReactElement | (props) => ReactElement",
+      description: "Renders a different element, such as an <a> or a framework Link, with the button's look.",
+    },
+    {
+      prop: "nativeButton",
+      type: "boolean",
+      default: "true",
+      description: "Set to false when render isn't a <button>, so Base UI adds the right keyboard and ARIA behaviour.",
+    },
+    {
+      prop: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "Stops presses and dims the button to 50%.",
+    },
+    {
+      prop: "focusableWhenDisabled",
+      type: "boolean",
+      default: "false",
+      description: "Keeps a disabled button in the tab order, so its explanation can be reached.",
+    },
+  ]}
+/>
+
+`buttonVariants()` is exported too, to give another element the button's look. The button sets `data-slot="button"`, `data-variant` and `data-size` for styling from a parent.
+
+## Related
+
+<Related slugs={["button-group", "toggle", "dropdown-menu", "alert-dialog"]} />

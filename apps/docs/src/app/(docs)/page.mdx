@@ -1,0 +1,48 @@
+export const metadata = {
+  title: { absolute: "Wright: the right design system" },
+  description: "Foundations, principles and Base UI components on shadcn/ui, with a matching Figma kit and AI agent rules.",
+}
+
+<PageHeader
+  eyebrow="Get started"
+  title="Introduction"
+  description="Wright is an open-source design system for product teams: foundations, principles and components that ship together as one Figma kit, one code registry and one set of AI agent rules."
+/>
+
+## What Wright is
+
+Most kits hand you components. Wright hands you the decisions behind them: which button leads a screen, when a toast is the wrong choice, how much space sits between a label and its field. Every component page here explains **why** and **when** before it shows **how**.
+
+Wright has three parts, versioned together:
+
+| Part | What it gives you |
+|---|---|
+| **Figma kit** | Every foundation and component as variables, styles and components, with light and dark modes and six brand colours |
+| **Code registry** | The same components in React, built on [Base UI](https://base-ui.com) and installed with the [shadcn CLI](https://ui.shadcn.com/docs/cli). You own the code once it's in your project |
+| **AI agent rules** | `AGENTS.md` and `ai/rules/`, so Claude Code, Codex, Cursor and Copilot build on-system UI by default |
+
+## How it's built
+
+Wright sits on [shadcn/ui](https://ui.shadcn.com) rather than replacing it. Components keep shadcn's names and API, so shadcn examples keep working, and Wright adds what a product needs on top: the brand variant and brand colours, the Bevel and Skeuo surfaces, Intent colours for status, and sizes for touch.
+
+| Layer | What it holds |
+|---|---|
+| Tokens | Colour, spacing, radius, type and shadows as CSS variables and a Tailwind theme, exported from the Figma variables |
+| Base | shadcn components on Base UI, kept close to upstream |
+| Wright | Wright variants and Wright-only components, such as Featured icon and Comment |
+
+Figma is the source of truth. When code and Figma disagree, the code is wrong.
+
+## How to read a component page
+
+Each page follows the same order, so you always know where to look:
+
+1. **Principles:** what the component believes in.
+2. **Anatomy:** its parts, numbered.
+3. **Usage:** when to use it, and what to use instead.
+4. **Variants, sizes and states:** each one with what it's for.
+5. **Guidelines:** live Do and Don't examples.
+6. **Behaviour, content and accessibility.**
+7. **Installation, examples and API:** for building it.
+
+Start with [Button](/components/button/), or open search with <Kbd>/</Kbd>.
