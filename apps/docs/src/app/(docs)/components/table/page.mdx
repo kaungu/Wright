@@ -1,0 +1,174 @@
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import TableOverview from "~/demos/table/overview"
+import TableSelection from "~/demos/table/selection"
+
+export const metadata = { title: "Table", description: "Rows and columns of data to read and compare." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Table"
+  status="Alpha"
+  description="A table lays data out in rows and columns so people can read across a record and compare down a column. It's the plain, responsive base that Data table builds on."
+  aliases="Data grid, list view"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2447-1899" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/table/table.tsx" },
+  ]}
+/>
+
+<Preview file="table/overview">
+  <TableOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Data first", description: "Lines are thin and fills are rare, so the numbers carry the weight. Nothing in the chrome should compete with a cell." },
+    { title: "Built to compare", description: "Columns line up: numbers right-aligned in tabular figures, text left-aligned, units in the header." },
+    { title: "Plain until it needs more", description: "A table shows data. When people need to sort, filter or page through it, move up to Data table." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Header row", description: "40 tall, Label/Small, 8 side padding." },
+    { name: "Row", description: "A 1px border-opaque line below, none under the last row. background-secondary on hover." },
+    { name: "Cell", description: "8 padding, Paragraph/Small in content-primary." },
+    { name: "Footer", description: "background-secondary with a line above, Label/Small. For totals.", optional: true },
+    { name: "Caption", description: "Paragraph/Small in content-secondary, 16 below.", optional: true },
+  ]}
+>
+  <div className="w-96 [&_[data-slot=table-container]]:overflow-visible">
+    <Table>
+      <TableCaption><Pin n={5} side="bottom"><span>Closing prices, 15 Dec.</span></Pin></TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead><Pin n={1} side="left"><span>Ticker</span></Pin></TableHead>
+          <TableHead className="text-right">Price</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell><Pin n={2} side="left"><span>SCOM</span></Pin></TableCell>
+          <TableCell className="text-right tabular-nums"><Pin n={3} side="right"><span>KES 28.40</span></Pin></TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>EQTY</TableCell>
+          <TableCell className="text-right tabular-nums">KES 47.15</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell><Pin n={4} side="left"><span>Total</span></Pin></TableCell>
+          <TableCell className="text-right tabular-nums">KES 75.55</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a table for | Use something else for |
+|---|---|
+| Records with the same fields that people compare: invoices, orders, positions | Sorting, filtering, selection and paging: use a [Data table](/components/data-table/) |
+| Small, static sets of data in a page or a card | A list where each row is one thing with a title: use an [Item](/components/item/) |
+| Specs and reference values, like the tables in these docs | Layout. Never use a table to position things |
+
+<Guidelines>
+  <Do caption="Right-align numbers in tabular figures so they line up by place value.">
+    <div className="w-40 font-sans text-paragraph-sm">
+      <div className="flex justify-end tabular-nums">1,204.50</div>
+      <div className="flex justify-end tabular-nums">98.00</div>
+      <div className="flex justify-end tabular-nums">12,750.25</div>
+    </div>
+  </Do>
+  <Dont caption="Don't left-align numbers; the digits drift and can't be compared.">
+    <div className="w-40 text-paragraph-sm">
+      <div>1,204.50</div>
+      <div>98.00</div>
+      <div>12,750.25</div>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Row states
+
+<Preview file="table/selection">
+  <TableSelection />
+</Preview>
+
+| State | Look |
+|---|---|
+| Default | No fill, a border-opaque line below |
+| Hover | background-secondary |
+| Selected | background-tertiary. Set `data-state="selected"` on the row |
+
+## Behaviour
+
+- **Width.** The table fills its container. When the columns don't fit, the table scrolls sideways inside its container rather than squashing cells.
+- **Alignment.** Text and dates left, numbers and currency right, status badges left. Headers follow their column's alignment.
+- **Long text.** Let it wrap in description columns; truncate identifiers and show the full value in a [Tooltip](/components/tooltip/).
+- **Empty.** Show one full-width row with a short message, or an [Empty](/components/empty/) state, rather than a header with nothing under it.
+
+## Content
+
+- Header labels are short nouns in sentence case, with units: “Amount (KES)”.
+- Use the same format down a column: all dates as “12 Dec”, all money with the same decimals.
+- Put the identifying column first.
+
+## Accessibility
+
+- It's a real `<table>`, so screen readers announce row and column positions. Keep `TableHead` in the header so each cell is labelled by its column.
+- A caption names the table for everyone. If there's no visible caption, give the table an `aria-label`.
+- Selection checkboxes each need a label that names the row (“Select Q4 report.xlsx”).
+
+## Installation
+
+<InstallCommand item="table" />
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+
+<Table>
+  <TableCaption>A list of your recent invoices.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>INV001</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## API reference
+
+Each part renders its HTML element (`table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`, `caption`) and takes its props. `Table` is wrapped in a scroll container.
+
+<PropsTable
+  rows={[
+    { prop: "data-state (TableRow)", type: '"selected"', description: "Shows the selected fill." },
+    { prop: "colSpan (TableCell)", type: "number", description: "Spans columns, as on any td." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["data-table", "item", "badge", "empty"]} />

@@ -1,0 +1,120 @@
+import { ArrowUpIcon, CommandIcon } from "lucide-react"
+
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import KbdOverview from "~/demos/kbd/overview"
+import KbdInContext from "~/demos/kbd/in-context"
+
+export const metadata = { title: "Kbd", description: "A key or a shortcut, shown as a keycap." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Kbd"
+  status="Alpha"
+  description="Kbd shows a keyboard key, or a combination of keys, as a small keycap. Use it to teach shortcuts in tooltips, menus, search fields and help text."
+  aliases="Keyboard key, shortcut, keycap, hotkey"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2164-1619" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/kbd/kbd.tsx" },
+  ]}
+/>
+
+<Preview file="kbd/overview">
+  <KbdOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "A hint, not a lesson", description: "Shortcuts are for people who want them. Show them quietly next to the action; never make them the only way in." },
+    { title: "The key as printed", description: "Show what's on the keyboard: ⌘, Shift, Enter. People look down and match the shape." },
+    { title: "Same everywhere", description: "A shortcut shown in a tooltip, a menu and the docs should look identical, so people learn it once." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Keycap", description: "20 tall, at least 20 wide, 4 padding, radius-sm, background-tertiary." },
+    { name: "Label or icon", description: "Label/X Small in content-secondary, or a 12 icon." },
+    { name: "Group", description: "Keys for one shortcut, 4 apart.", optional: true },
+  ]}
+>
+  <Pin n={3} side="bottom">
+    <KbdGroup>
+      <Pin n={1} side="left"><Kbd><CommandIcon /></Kbd></Pin>
+      <Pin n={2}><Kbd>K</Kbd></Pin>
+    </KbdGroup>
+  </Pin>
+</Anatomy>
+
+## Usage
+
+| Use Kbd for | Use something else for |
+|---|---|
+| Shortcuts next to menu items and in tooltips | Inline code or file names: use `code` |
+| Instructions that name a key: “Press Enter to send” | Buttons that look like keys. A Kbd isn't clickable |
+| A search field's focus key, like / or ⌘K | Long lists of shortcuts with no context: make a help page with a [Table](/components/table/) |
+
+<Guidelines>
+  <Do caption="Use symbols for modifier keys on Mac.">
+    <KbdGroup><Kbd>⌘</Kbd><Kbd>⇧</Kbd><Kbd>P</Kbd></KbdGroup>
+  </Do>
+  <Dont caption="Don't spell modifiers out when the symbol is what's on the key.">
+    <KbdGroup><Kbd>Command</Kbd><Kbd>Shift</Kbd><Kbd>P</Kbd></KbdGroup>
+  </Dont>
+</Guidelines>
+
+## In context
+
+Inside a [Tooltip](/components/tooltip/), Kbd takes the tooltip's colours on its own, so the same component works on light and dark surfaces. Hover the button to see it.
+
+<Preview file="kbd/in-context">
+  <KbdInContext />
+</Preview>
+
+## Keys
+
+| Key | Show | Notes |
+|---|---|---|
+| Command | <Kbd>⌘</Kbd> | Mac. Show <Kbd>Ctrl</Kbd> on Windows and Linux |
+| Shift | <Kbd>⇧</Kbd> or <Kbd><ArrowUpIcon /></Kbd> | |
+| Option / Alt | <Kbd>⌥</Kbd> / <Kbd>Alt</Kbd> | |
+| Enter | <Kbd>Enter</Kbd> or <Kbd>↵</Kbd> | |
+| Escape | <Kbd>Esc</Kbd> | |
+| Arrows | <Kbd>↑</Kbd> <Kbd>↓</Kbd> <Kbd>←</Kbd> <Kbd>→</Kbd> | |
+| Letters | <Kbd>K</Kbd> | Uppercase, as printed on the key |
+
+## Content
+
+- Detect the platform and show ⌘ on Mac and Ctrl elsewhere.
+- Order modifiers the way the platform does: on Mac, ⌃ ⌥ ⇧ ⌘, then the key.
+- Group the keys of one shortcut with `KbdGroup`. Add a “+” between keys only where the shortcut is written in running text and the group alone is unclear.
+
+## Accessibility
+
+- Kbd renders `<kbd>`, which screen readers announce as text. Symbols like ⌘ are read as “command” by most, but add `aria-label` on the group (“Command K”) where it matters.
+- A shortcut is never the only way to do something.
+
+## Installation
+
+<InstallCommand item="kbd" />
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+
+<Kbd>⌘</Kbd>
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>B</Kbd>
+</KbdGroup>
+```
+
+## API reference
+
+`Kbd` renders `<kbd>` and `KbdGroup` a `<div>`; both take their element's props. An icon inside a Kbd is sized to 12.
+
+## Related
+
+<Related slugs={["tooltip", "command", "dropdown-menu", "input-group"]} />
