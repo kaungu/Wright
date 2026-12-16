@@ -1,0 +1,155 @@
+import { Button } from "@/components/ui/button"
+import PopoverOverview from "~/demos/popover/overview"
+import PopoverPlacement from "~/demos/popover/placement"
+
+export const metadata = { title: "Popover", description: "Rich content in a bubble, opened by a click." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Popover"
+  status="Alpha"
+  description="A popover opens a small panel next to the button that opened it. It holds a little form, a setting or a few details, and closes when people click away, without dimming the page."
+  aliases="Popup, flyout, bubble, overlay panel"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2210-1320" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/popover/popover.tsx" },
+  ]}
+/>
+
+<Preview file="popover/overview">
+  <PopoverOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Next to its cause", description: "A popover opens right beside its trigger, so it's clear what it belongs to." },
+    { title: "Light touch", description: "The page stays bright and usable. A click outside closes it; nothing is lost." },
+    { title: "Small and specific", description: "A few fields or a short note. If it needs scrolling, it's a Dialog or a Sheet." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Trigger", description: "The Button that opens it. Usually outline or ghost." },
+    { name: "Container", description: "288 wide, 16 padding and gap, radius-md, Shadow/MD and a 1px border. 4 from the trigger." },
+    { name: "Header", description: "A Label/Small title and a Paragraph/Small description, 4 apart.", optional: true },
+    { name: "Content", description: "Anything: fields, text, a list. It sits in a slot." },
+  ]}
+>
+  <div className="flex flex-col items-start gap-1">
+    <Pin n={1} side="left"><Button variant="outline" size="xs">Set reminder</Button></Pin>
+    <Pin n={2} side="right">
+      <div className="flex w-72 flex-col gap-4 rounded-md border border-border bg-popover p-4 text-left shadow-md">
+        <div className="flex flex-col gap-1">
+          <Pin n={3} side="left" className="self-start"><span className="text-label-sm">Payment reminder</span></Pin>
+          <span className="text-paragraph-sm text-muted-foreground">We'll email before the due date.</span>
+        </div>
+        <Pin n={4} side="left" className="flex"><div className="h-9 w-full rounded-lg border border-input" /></Pin>
+      </div>
+    </Pin>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a popover for | Use something else for |
+|---|---|
+| A small form or setting tied to one button | A hint about what a control does: use a [Tooltip](/components/tooltip/) |
+| Extra details people ask for with a click | A preview on hover: use a [Hover card](/components/hover-card/). A task that needs focus: use a [Dialog](/components/dialog/) |
+| Pickers: dates, colours, filters | A list of actions: use a [Dropdown menu](/components/dropdown-menu/) |
+
+<Guidelines>
+  <Do caption="Keep it small: a title and one or two fields.">
+    <div className="flex w-56 flex-col gap-3 rounded-md border border-border bg-popover p-3 text-left shadow-md">
+      <span className="text-label-xs">Rename</span>
+      <div className="h-7 rounded-md border border-input" />
+    </div>
+  </Do>
+  <Dont caption="Don't open a popover on hover; use a Hover card or a Tooltip for that.">
+    <div className="flex flex-col items-start gap-1">
+      <span className="text-paragraph-xs text-muted-foreground">On hover…</span>
+      <div className="w-48 rounded-md border border-border bg-popover p-3 text-left shadow-md">
+        <div className="h-7 rounded-md border border-input" />
+      </div>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Placement
+
+Popovers open below the trigger by default, 4 away, and flip to the other side when there isn't room. Set `side` and `align` to change where they start.
+
+<Preview file="popover/placement">
+  <PopoverPlacement />
+</Preview>
+
+| Prop | Values | Default |
+|---|---|---|
+| `side` | `top`, `right`, `bottom`, `left`, `inline-start`, `inline-end` | `bottom` |
+| `align` | `start`, `center`, `end` | `center` |
+| `sideOffset` | Pixels from the trigger | 4 |
+
+## Behaviour
+
+- **Opening.** A click or <Kbd>Enter</Kbd> on the trigger opens it with a short fade and zoom, sliding from the trigger's side.
+- **Closing.** A click outside, Esc, or the trigger again. Focus goes back to the trigger.
+- **Focus.** Focus moves into the popover when it opens, so people can type straight away.
+- **Width.** 288 by default. Set a `w-*` class on `PopoverContent` for wider content such as a calendar.
+
+## Content
+
+- Lead with a title when the content is a form; leave it out for a short note.
+- Save buttons sit at the end. Changes that apply instantly (a toggle, a colour) don't need one.
+
+## Accessibility
+
+- The trigger gets `aria-expanded` and controls the popover. The popover is labelled by `PopoverTitle` when there is one.
+- Unlike a dialog, the popover doesn't trap focus or lock the page, so keyboard users can Tab on past it.
+
+## Installation
+
+<InstallCommand item="popover" />
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>Set reminder</PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Payment reminder</PopoverTitle>
+      <PopoverDescription>We'll email before the due date.</PopoverDescription>
+    </PopoverHeader>
+    {/* fields */}
+  </PopoverContent>
+</Popover>
+```
+
+## API reference
+
+<PropsTable
+  intro="PopoverContent"
+  rows={[
+    { prop: "side", type: '"top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"', default: '"bottom"', description: "Which side of the trigger it opens on." },
+    { prop: "align", type: '"start" | "center" | "end"', default: '"center"', description: "How it lines up with the trigger." },
+    { prop: "sideOffset", type: "number", default: "4", description: "Distance from the trigger." },
+    { prop: "alignOffset", type: "number", default: "0", description: "Shift along the trigger's edge." },
+  ]}
+/>
+
+`Popover` takes `open`, `defaultOpen` and `onOpenChange`. `PopoverTrigger` takes `render`.
+
+## Related
+
+<Related slugs={["hover-card", "tooltip", "dropdown-menu", "dialog"]} />

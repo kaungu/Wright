@@ -126,11 +126,11 @@ export const nav: NavSection[] = [
       {
         title: "Overlays",
         items: [
-          c("Dialog", "dialog", "A window over the page for a focused task."),
-          c("Alert dialog", "alert-dialog", "Asks people to confirm before something important."),
-          c("Sheet", "sheet", "A panel that slides in from an edge."),
-          c("Drawer", "drawer", "A panel that slides up, made for touch."),
-          c("Popover", "popover", "Rich content in a bubble, opened on click."),
+          c("Dialog", "dialog", "A window over the page for a focused task.", false),
+          c("Alert dialog", "alert-dialog", "Asks people to confirm before something important.", false),
+          c("Sheet", "sheet", "A panel that slides in from an edge.", false),
+          c("Drawer", "drawer", "A panel that slides up, made for touch.", false),
+          c("Popover", "popover", "Rich content in a bubble, opened on click.", false),
           c("Hover card", "hover-card", "A preview that opens on hover."),
           c("Tooltip", "tooltip", "A short hint on hover or focus."),
           c("Dropdown menu", "dropdown-menu", "A list of actions opened from a button."),

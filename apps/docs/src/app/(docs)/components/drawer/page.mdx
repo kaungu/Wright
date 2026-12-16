@@ -1,0 +1,175 @@
+import { Button } from "@/components/ui/button"
+import DrawerOverview from "~/demos/drawer/overview"
+import DrawerDirections from "~/demos/drawer/directions"
+
+export const metadata = { title: "Drawer", description: "A panel that slides up from the bottom, made for touch." }
+
+<PageHeader
+  eyebrow="Overlays"
+  title="Drawer"
+  status="Alpha"
+  description="A drawer is a panel that slides in from the edge of a phone screen and can be dragged away with a finger. It's the touch-first cousin of the Sheet: the same job, with a swipe to close and a handle to show it."
+  aliases="Bottom sheet, action sheet, swipeable panel"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2472-1966" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/drawer/drawer.tsx" },
+  ]}
+/>
+
+<Preview file="drawer/overview">
+  <DrawerOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Within thumb's reach", description: "On a phone the bottom of the screen is the easiest place to reach, so choices and actions go there." },
+    { title: "Feels physical", description: "It follows the finger, springs back if let go early, and closes when flicked. It behaves like an object, not a window." },
+    { title: "Light tasks", description: "Pick an option, confirm a step, see a few details. Anything longer gets its own screen." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Overlay", description: "Same as Dialog: background-overlay with a 4px blur." },
+    { name: "Handle", description: "A 100 by 6 bar on touch screens only; hidden with a mouse or trackpad.", optional: true },
+    { name: "Panel", description: "Elevated background, radius-xl on the edge that meets the screen, a 1px line on that edge." },
+    { name: "Header", description: "A Label/Small title and a Paragraph/Small description, centred on bottom drawers.", optional: true },
+    { name: "Body", description: "The content, 16 from the header and footer." },
+    { name: "Footer", description: "Full-width buttons, main action on top.", optional: true },
+  ]}
+>
+  <div className="relative h-80 w-48 overflow-visible rounded-[1.75rem] border-4 border-foreground/80 bg-background">
+    <div aria-hidden="true" className="absolute inset-0 rounded-[1.5rem] bg-background-overlay" />
+    <span className="absolute top-8 left-4 flex size-0"><Pin n={1} side="left"><span className="block size-0" /></Pin></span>
+    <Surface className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 rounded-t-xl rounded-b-[1.5rem] px-3 pt-2 pb-4">
+      <Pin n={2} side="top"><span className="block h-1.5 w-16 rounded-full bg-muted" /></Pin>
+      <span className="absolute top-1/2 left-0 flex size-0"><Pin n={3} side="left"><span className="block size-0" /></Pin></span>
+      <span className="absolute top-9 right-0 flex size-0"><Pin n={4} side="right"><span className="block size-0" /></Pin></span>
+      <div className="flex flex-col items-center gap-0.5">
+        <span className="text-label-xs">Pick a time</span>
+        <span className="text-paragraph-xs text-muted-foreground">Today or tomorrow</span>
+      </div>
+      <Pin n={5} side="right" className="flex w-full"><div className="flex w-full flex-col gap-1.5"><div className="h-2 w-full rounded-full bg-muted" /><div className="h-2 w-2/3 rounded-full bg-muted" /></div></Pin>
+      <Pin n={6} side="right" className="flex w-full"><Button size="xs" className="w-full">Confirm</Button></Pin>
+    </Surface>
+  </div>
+</Anatomy>
+
+## Usage
+
+| Use a drawer for | Use something else for |
+|---|---|
+| Choices and short tasks on phones | The same panel on desktop: use a [Sheet](/components/sheet/) or [Dialog](/components/dialog/) |
+| Actions for an item: share, edit, delete | A small menu on desktop: use a [Dropdown menu](/components/dropdown-menu/) |
+| Details people glance at and swipe away | Long forms and multi-step flows: give them a page |
+
+<Guidelines>
+  <Do caption="Use a drawer for a quick choice on a phone.">
+    <div className="relative h-48 w-28 overflow-hidden rounded-2xl border-4 border-foreground/80 bg-background">
+      <div aria-hidden="true" className="absolute inset-0 bg-background-overlay" />
+      <Surface className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 rounded-t-xl p-2">
+        <span className="h-1 w-8 rounded-full bg-muted" />
+        <span className="text-label-xs">Sort by</span>
+        <div className="h-1.5 w-full rounded-full bg-muted" /><div className="h-1.5 w-full rounded-full bg-muted" />
+      </Surface>
+    </div>
+  </Do>
+  <Dont caption="Don't pile a long form into a drawer; people lose the top when they scroll.">
+    <div className="relative h-48 w-28 overflow-hidden rounded-2xl border-4 border-foreground/80 bg-background">
+      <div aria-hidden="true" className="absolute inset-0 bg-background-overlay" />
+      <Surface className="absolute inset-x-0 top-6 bottom-0 flex flex-col gap-1.5 rounded-t-xl p-2">
+        {[1, 2, 3, 4, 5, 6].map((n) => <div key={n} className="h-4 rounded border border-input" />)}
+      </Surface>
+    </div>
+  </Dont>
+</Guidelines>
+
+## Directions
+
+`swipeDirection` sets the edge it comes from and the way it's swiped closed. Bottom (down) is the default and the one to reach for on phones.
+
+<Preview file="drawer/directions">
+  <DrawerDirections />
+</Preview>
+
+| Direction | Comes from | Use for |
+|---|---|---|
+| `down` (default) | The bottom | Choices and actions on phones |
+| `up` | The top | Notifications and search that drop down |
+| `left` | The left | Navigation on touch screens |
+| `right` | The right | Details on tablets |
+
+## Behaviour
+
+- **Swiping.** The panel follows the finger. Drag it far enough or flick it and it closes; let go early and it springs back.
+- **Handle.** Shows on touch screens only, because only a finger can swipe. With a mouse the drawer closes with Esc, a click outside or a button. Pass `showSwipeHandle={false}` to drop it everywhere.
+- **Snap points.** `snapPoints` lets a drawer rest half open and expand on swipe, like a map's place card.
+- **Height.** A bottom drawer is as tall as its content, up to the screen. Keep the content short enough to see without scrolling.
+- **Responsive.** On desktop, show the same content in a [Dialog](/components/dialog/) or [Sheet](/components/sheet/) and switch at the `md` breakpoint.
+
+## Content
+
+- Titles are short: “Sort by”, “Pick a time”.
+- Put the main action at the top of the footer and Cancel under it.
+
+## Accessibility
+
+- The drawer is a modal dialog with a title and description, like Dialog. Focus moves in and is trapped until it closes.
+- Swiping is never the only way out: Esc, a click on the overlay and a Cancel or Close button all close it.
+- Respect reduced motion: the slide is short, but test it with the setting on.
+
+## Installation
+
+<InstallCommand item="drawer" />
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+
+<Drawer>
+  <DrawerTrigger render={<Button variant="outline" />}>Pick a time</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Pick a delivery time</DrawerTitle>
+      <DrawerDescription>We'll prepare your order for that time.</DrawerDescription>
+    </DrawerHeader>
+    {/* body */}
+    <DrawerFooter>
+      <Button>Confirm</Button>
+      <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## API reference
+
+<PropsTable
+  intro="Drawer"
+  rows={[
+    { prop: "swipeDirection", type: '"down" | "up" | "left" | "right"', default: '"down"', description: "Where it comes from and how it's swiped closed." },
+    { prop: "showSwipeHandle", type: "boolean", default: "true", description: "The handle, shown on touch screens only." },
+    { prop: "snapPoints", type: "(number | string)[]", description: "Heights it can rest at, such as [0.5, 1]." },
+    { prop: "modal", type: "boolean", default: "true", description: "Whether the page behind is locked and dimmed." },
+    { prop: "open", type: "boolean", description: "Controls whether it's open." },
+    { prop: "onOpenChange", type: "(open: boolean) => void", description: "Runs when it opens or closes." },
+  ]}
+/>
+
+`DrawerHeader`, `DrawerFooter`, `DrawerTitle` and `DrawerDescription` take their element's props; `DrawerTrigger` and `DrawerClose` take `render`.
+
+## Related
+
+<Related slugs={["sheet", "dialog", "dropdown-menu"]} />

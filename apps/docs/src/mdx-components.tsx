@@ -13,6 +13,7 @@ import { CodeBlock } from "~/components/docs/code-block"
 import { Caution, Do, Dont, Guidelines } from "~/components/docs/guidelines"
 import { InstallCommand } from "~/components/docs/install"
 import { PageHeader } from "~/components/docs/page-header"
+import { Screen, Surface } from "~/components/docs/screen"
 import { Preview } from "~/components/docs/preview"
 import { Principles } from "~/components/docs/principles"
 import { PropsTable } from "~/components/docs/props-table"
@@ -126,6 +127,8 @@ const components: MDXComponents = {
   Kbd,
   PageHeader,
   Pin,
+  Screen,
+  Surface,
   Preview,
   Principles,
   PropsTable,
