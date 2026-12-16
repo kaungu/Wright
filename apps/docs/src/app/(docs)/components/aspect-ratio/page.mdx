@@ -1,0 +1,108 @@
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+import AspectRatioOverview from "~/demos/aspect-ratio/overview"
+import AspectRatioRatios from "~/demos/aspect-ratio/ratios"
+
+export const metadata = { title: "Aspect ratio", description: "Keeps media at a set shape as it resizes." }
+
+<PageHeader
+  eyebrow="Data display"
+  title="Aspect ratio"
+  status="Alpha"
+  description="Aspect ratio holds its content at a fixed shape, such as 16:9, whatever its width. Put an image, a video or a map inside so the page doesn't jump while it loads."
+  aliases="Ratio box, media frame"
+  links={[
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2514-2475" },
+    { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/base/aspect-ratio/aspect-ratio.tsx" },
+  ]}
+/>
+
+<Preview file="aspect-ratio/overview">
+  <AspectRatioOverview />
+</Preview>
+
+## Principles
+
+<Principles
+  items={[
+    { title: "Reserve the space", description: "The box takes its full height before the media arrives, so nothing below it moves when it loads." },
+    { title: "A few shapes", description: "Use the four kit ratios. A grid of images in matching shapes reads as one set." },
+  ]}
+/>
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: "Frame", description: "Takes its container's width and sets its height from the ratio. The kit's tile is background-tertiary with radius-lg." },
+    { name: "Content", description: "An image, video, iframe or map, filling the frame with object-cover." },
+  ]}
+>
+  <Pin n={1} side="left">
+    <div className="w-64">
+      <AspectRatio ratio={16 / 9} className="rounded-lg bg-muted">
+        <Pin n={2} side="bottom" className="size-full"><img src="/demo/mesh-3.svg" alt="" className="size-full rounded-lg object-cover" /></Pin>
+      </AspectRatio>
+    </div>
+  </Pin>
+</Anatomy>
+
+## Ratios
+
+<Preview file="aspect-ratio/ratios">
+  <AspectRatioRatios />
+</Preview>
+
+| Ratio | Use for |
+|---|---|
+| 16:9 | Video, hero images, article covers |
+| 4:3 | Photos and product shots |
+| 1:1 | Thumbnails, avatars of things, grid tiles |
+| 9:16 | Stories and phone screenshots |
+
+## Usage
+
+| Use aspect ratio for | Use something else for |
+|---|---|
+| Images and video whose size isn't known until they load | Images with fixed width and height: set them on the `img` |
+| Embedded maps and iframes | Text content, which should set its own height |
+
+<Guidelines>
+  <Do caption="Crop with object-cover so every tile in a grid has the same shape.">
+    <div className="grid w-48 grid-cols-3 gap-2">
+      {[1, 2, 3].map((n) => <AspectRatio key={n} ratio={1} className="rounded-md bg-muted"><img src={`/demo/mesh-${n}.svg`} alt="" className="size-full rounded-md object-cover" /></AspectRatio>)}
+    </div>
+  </Do>
+  <Dont caption="Don't stretch media to fit a ratio it wasn't shot in.">
+    <div className="grid w-48 grid-cols-3 items-end gap-2">
+      <div className="h-8 rounded-md bg-muted" /><div className="h-16 rounded-md bg-muted" /><div className="h-12 rounded-md bg-muted" />
+    </div>
+  </Dont>
+</Guidelines>
+
+## Accessibility
+
+- The frame adds nothing for assistive tech. Give images real `alt` text, or `alt=""` when they're decorative.
+
+## Installation
+
+<InstallCommand item="aspect-ratio" />
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+
+<AspectRatio ratio={16 / 9} className="rounded-lg bg-muted">
+  <img src="…" alt="Photo" className="size-full rounded-lg object-cover" />
+</AspectRatio>
+```
+
+## API reference
+
+<PropsTable
+  rows={[
+    { prop: "ratio", type: "number", description: "Required. Width divided by height: 16 / 9, 4 / 3, 1, 9 / 16." },
+  ]}
+/>
+
+## Related
+
+<Related slugs={["card", "carousel", "avatar", "skeleton"]} />
