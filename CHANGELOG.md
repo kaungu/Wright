@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 17 Dec 2026
+
+- **Website: deploys on Vercel.** `apps/docs/vercel.json` now serves the static export in `out` as plain files (`framework: null`). With `framework: nextjs` and `outputDirectory: out`, Vercel's Next.js builder looked for its build manifest in `out` and stopped after building every page (`NEXT_NO_ROUTES_MANIFEST`). `trailingSlash` matches the site's `trailingSlash: true`, so `/components/button` redirects to `/components/button/`. ([#42](https://github.com/kaungu/Wright/pull/42))
+
 ### 16 Dec 2026
 
 - **Website: Separator, Accordion, Collapsible, Scroll Area and Resizable.** The Layout pages, which complete the site: every component in the registry now has its own page and nothing in the sidebar is marked "Soon". Separator says when spacing alone is enough, Accordion compares single and multiple, Collapsible shows a "Show 3 more" filter list, Scroll Area covers vertical and sideways rows, and Resizable has a file list with a minimum, a maximum, collapse and the full keyboard. ([#41](https://github.com/kaungu/Wright/pull/41))
