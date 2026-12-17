@@ -26,7 +26,6 @@ for (const col of T.collections) for (const v of col.variables) all.set(v.name, 
 const COLOR = "1. Color modes"
 const DIM = "2. Dimensions"
 const SIZE = "3. Size"
-const TYPE = "4. Typography"
 const INTENT = "5. Intent"
 const SWITCH = "7. Switch"
 const BRAND = "8. Brand colour"
