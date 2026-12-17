@@ -13,7 +13,6 @@ export default function AspectRatioRatios() {
       {ratios.map((r) => (
         <div key={r.label} className="flex flex-col gap-2">
           <AspectRatio ratio={r.value} className="rounded-lg bg-muted">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={r.src} alt="" className="size-full rounded-lg object-cover" />
           </AspectRatio>
           <span className="text-center text-label-xs text-muted-foreground">{r.label}</span>

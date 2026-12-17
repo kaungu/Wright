@@ -5,7 +5,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 export default function CardMedia() {
   return (
     <Card className="w-full max-w-xs">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/demo/mesh-2.svg" alt="" className="aspect-video w-full object-cover" />
       <CardHeader>
         <CardTitle>Design tokens 101</CardTitle>

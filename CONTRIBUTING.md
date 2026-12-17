@@ -23,6 +23,17 @@ pnpm install
 pnpm registry:build   # checks registry.json
 ```
 
+Before you open a pull request, run the same checks CI runs:
+
+```bash
+pnpm lint             # ESLint: correctness, React hooks and accessibility
+pnpm typecheck        # Storybook and the website
+pnpm registry:check   # every item's files, dependencies and stories line up
+pnpm tokens:check     # packages/tokens wasn't edited by hand
+```
+
+CI runs these, then builds Storybook and the website, on every pull request. The **CI** check has to pass before a pull request can merge.
+
 ## Pull requests
 
 - One change per pull request, with a title that says what changes in plain words.
