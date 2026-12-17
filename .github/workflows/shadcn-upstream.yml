@@ -6,8 +6,8 @@ name: shadcn upstream
 
 on:
   schedule:
-    # Mondays 04:00 UTC = 7 AM Nairobi.
-    - cron: "0 4 * * 1"
+    # Wednesdays 07:00 UTC = 10 AM Nairobi.
+    - cron: "0 7 * * 3"
   workflow_dispatch:
 
 permissions:

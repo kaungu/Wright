@@ -40,7 +40,7 @@ Wright's components start as copies of shadcn's Base UI (Vega) components. Every
 //   cn-select-* classes from apps/v4/registry/styles/style-vega.css written in.
 ```
 
-Every Monday the **shadcn upstream** workflow compares those files (and the component's block of `style-vega.css`) with shadcn's `main` and keeps one open issue, labelled `Upstream`, listing what changed and any new shadcn components. To take a change: port what applies into the Wright file, keep Wright's own changes, and update the header's commit in the same pull request. The next run stops listing it. Run the check yourself with `node scripts/shadcn-upstream.mjs`.
+Every Wednesday at 10 AM Nairobi time the **shadcn upstream** workflow compares those files (and the component's block of `style-vega.css`) with shadcn's `main` and keeps one open issue, labelled `Upstream`, listing what changed and any new shadcn components. To take a change: port what applies into the Wright file, keep Wright's own changes, and update the header's commit in the same pull request. The next run stops listing it. Run the check yourself with `node scripts/shadcn-upstream.mjs`.
 
 ## Keeping the repo page current
 
