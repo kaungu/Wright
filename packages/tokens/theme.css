@@ -39,14 +39,14 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-border-tertiary: var(--border-tertiary);
+  --color-border-translucent: var(--border-translucent);
+  --color-input-translucent: var(--input-translucent);
+  --color-border-inverse-translucent: var(--border-inverse-translucent);
+  --color-border-transparent: var(--border-transparent);
   --color-ring: var(--ring);
   --color-border-focus-ring: var(--border-focus-ring);
   --color-border-negative-focus-ring: var(--border-negative-focus-ring);
   --color-border-positive-focus-ring: var(--border-positive-focus-ring);
-  --color-border-inverse-translucent: var(--border-inverse-translucent);
-  --color-border-transparent: var(--border-transparent);
-  --color-border-translucent: var(--border-translucent);
-  --color-input-translucent: var(--input-translucent);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
