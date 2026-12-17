@@ -1,0 +1,55 @@
+# Deletes branches whose pull request was merged and that got no new commits after the merge.
+# Run it by hand from the Actions tab. New merges clean up after themselves once
+# Settings → General → "Automatically delete head branches" is on; this tidies what's left from before.
+# A deleted branch can be restored from its pull request page.
+name: Delete merged branches
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the branches, don't delete them"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  delete:
+    name: Delete merged branches
+    runs-on: ubuntu-latest
+    if: github.repository == 'kaungu/Wright'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Delete branches of merged pull requests
+        run: |
+          set -euo pipefail
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          deleted=0; kept=0
+          for page in 1 2 3 4 5; do
+            branches=$(gh api "repos/$REPO/branches?per_page=100&page=$page" --jq '.[] | "\(.name) \(.commit.sha)"')
+            [ -z "$branches" ] && break
+            while read -r name sha; do
+              [ "$name" = "$default" ] && continue
+              # Keep any branch with an open pull request.
+              open=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$name" --jq 'length')
+              if [ "$open" != "0" ]; then echo "keep  $name (open pull request)"; kept=$((kept+1)); continue; fi
+              # Delete only if a merged pull request had exactly this commit as its head.
+              merged=$(gh api "repos/$REPO/pulls?state=closed&head=${REPO%%/*}:$name&per_page=100" \
+                --jq "[.[] | select(.merged_at != null and .head.sha == \"$sha\")] | length")
+              if [ "$merged" = "0" ]; then echo "keep  $name (not merged, or new commits since)"; kept=$((kept+1)); continue; fi
+              if [ "$DRY_RUN" = "true" ]; then
+                echo "would delete  $name"
+              else
+                gh api -X DELETE "repos/$REPO/git/refs/heads/$name" >/dev/null
+                echo "deleted  $name"
+              fi
+              deleted=$((deleted+1))
+            done <<< "$branches"
+          done
+          echo "::notice::$deleted merged branch(es) $([ "$DRY_RUN" = "true" ] && echo "to delete" || echo "deleted"), $kept kept"
