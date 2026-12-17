@@ -1,0 +1,66 @@
+# Weekly shadcn check: compares the shadcn files Wright is built on (named in each registry file's
+# "Source: shadcn-ui/ui@<commit>" header) with shadcn's main branch, and keeps one open issue,
+# labelled Upstream, listing what changed and any new shadcn Base UI components.
+# Porting a change means updating the Wright file and its header's commit; the next run drops it.
+name: shadcn upstream
+
+on:
+  schedule:
+    # Wednesdays 07:00 UTC = 10 AM Nairobi.
+    - cron: "0 7 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: shadcn-upstream
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Compare with shadcn
+    runs-on: ubuntu-latest
+    if: github.repository == 'kaungu/Wright'
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Compare
+        id: compare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/shadcn-upstream.mjs --out report.md
+
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CHANGES: ${{ steps.compare.outputs.changes }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="shadcn changes Wright is built on"
+          number=$(gh api "repos/$REPO/issues?state=open&labels=Upstream&per_page=100" \
+            --jq "[.[] | select(.title == \"$title\" and .pull_request == null)][0].number // empty")
+          if [ "${CHANGES:-0}" = "0" ]; then
+            echo "Nothing changed upstream."
+            [ -n "$number" ] && echo "Issue #$number stays open until its items are ported or it's closed."
+            exit 0
+          fi
+          { cat report.md; echo; echo "_Updated $(date -u +'%-d %b %Y') by the [shadcn upstream workflow]($RUN_URL)._"; } > body.md
+          if [ -z "$number" ]; then
+            gh api "repos/$REPO/issues" -f title="$title" -F body=@body.md -f "labels[]=Upstream" -f "assignees[]=kaungu" --jq .html_url
+          else
+            old=$(gh api "repos/$REPO/issues/$number" --jq .body | sed '$d')
+            new=$(sed '$d' body.md)
+            gh api -X PATCH "repos/$REPO/issues/$number" -F body=@body.md --jq .html_url
+            # A comment notifies; only add one when the list itself changed.
+            if [ "$old" != "$new" ]; then
+              gh api "repos/$REPO/issues/$number/comments" -f body="The list changed this week. See the updated description." >/dev/null
+            fi
+          fi
