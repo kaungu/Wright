@@ -83,4 +83,6 @@ Figma's variables API needs an Enterprise plan, so the export runs inside the Fi
 
 4. Open a pull request. The `tokens.json` diff is the list of what changed in Figma; check `REPORT.md` for new flags.
 
+**Order.** Tokens are written folder by folder, the way Figma's Variables panel shows them (Figma's own list is in creation order, which scattered folders through `tokens.css`). Inside a folder the Figma order is kept, so to reorder tokens, drag them in the Variables panel; the plugin API can't reorder variables. The alpha primitives (`Colors/Alpha/*`) are the exception: they are sorted by colour, step and opacity.
+
 To change which tokens are exported, edit the lists at the top of `figma-export.js` and `excluded` in `tokens.json` together.
