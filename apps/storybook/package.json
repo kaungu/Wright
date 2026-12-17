@@ -9,7 +9,8 @@
     "registry-css": "node scripts/registry-css.mjs",
     "dev": "pnpm registry-css && storybook dev -p 6006",
     "build": "pnpm registry-css && storybook build -o storybook-static",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:chromatic": "pnpm registry-css && storybook build -o storybook-static --stats-json"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
