@@ -1,0 +1,59 @@
+# CI: every pull request and every push to main is linted, type-checked, checked against the
+# registry and token rules, and built (Storybook and the website). Require the "CI" check on main
+# (Settings → Rules → Rulesets) and a broken component can't be merged.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      STORYBOOK_DISABLE_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@v7
+      - run: corepack enable
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Fails if package.json and pnpm-lock.yaml disagree.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      # registry.json is valid for the shadcn CLI, and every item's files, dependencies and stories line up.
+      - name: Registry
+        run: |
+          pnpm registry:build
+          pnpm registry:check
+
+      # packages/tokens is generated from tokens.json: rebuilding must change nothing.
+      - name: Tokens not edited by hand
+        run: pnpm tokens:check
+
+      - name: Build Storybook
+        run: pnpm storybook:build
+
+      - name: Build website
+        run: pnpm docs:build
