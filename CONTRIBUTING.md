@@ -42,6 +42,10 @@ CI runs these, then builds Storybook and the website, on every pull request. The
 - Add the matching label (sentence case: `Tokens`, `AI rules`, `Figma`, `Repo setup`).
 - Check every interaction state in light and dark before asking for review (see [`ai/rules/qa.md`](ai/rules/qa.md)).
 
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com) opens dependency pull requests once a week, on Wednesday from 10 AM Nairobi time, labelled `Dependencies`, with related packages grouped: Base UI, React, Tailwind, Storybook, Next.js and MDX, TanStack, the UI libraries the components import, and tooling. A release has to be 3 days old before it's proposed. Versions stay exact, a lockfile refresh comes on the first of each month, and nothing merges on its own: CI and Chromatic run on each one, then a maintainer merges. The **Dependency updates** issue lists everything pending. Settings live in [`renovate.json`](renovate.json).
+
 ## Keeping the repo page current
 
 When Wright's scope changes (a new layer, a new kind of component, a package published), update the repo's About description and topics on GitHub in the same release, so the repo page always says what Wright is today.
