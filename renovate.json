@@ -1,0 +1,91 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Dependency updates for Wright: grouped, once a week, exact versions, nothing merges on its own. See CONTRIBUTING.md → Dependency updates.",
+  "extends": ["config:recommended"],
+  "timezone": "Africa/Nairobi",
+  "schedule": ["before 9am on monday"],
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "labels": ["Dependencies"],
+  "assignees": ["kaungu"],
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Dependency updates",
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 10,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 9am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "GitHub Actions used by the workflows",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "The component primitives every Wright component is built on",
+      "matchPackageNames": ["@base-ui/react"],
+      "groupName": "Base UI"
+    },
+    {
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "groupName": "React"
+    },
+    {
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/**", "tailwind-merge", "tw-animate-css"],
+      "groupName": "Tailwind"
+    },
+    {
+      "matchPackageNames": ["storybook", "@storybook/**", "storybook-addon-pseudo-states", "eslint-plugin-storybook", "chromatic"],
+      "groupName": "Storybook"
+    },
+    {
+      "matchPackageNames": ["next", "@next/**", "@mdx-js/**", "@types/mdx", "remark-gfm", "rehype-slug", "shiki"],
+      "groupName": "Next.js and MDX"
+    },
+    {
+      "matchPackageNames": ["@tanstack/**"],
+      "groupName": "TanStack"
+    },
+    {
+      "description": "Libraries the registry components import",
+      "matchPackageNames": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "cmdk",
+        "date-fns",
+        "embla-carousel-react",
+        "input-otp",
+        "react-day-picker",
+        "react-resizable-panels",
+        "recharts"
+      ],
+      "groupName": "UI libraries"
+    },
+    {
+      "matchPackageNames": [
+        "typescript",
+        "eslint",
+        "@eslint/**",
+        "typescript-eslint",
+        "eslint-plugin-react",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-jsx-a11y",
+        "globals",
+        "shadcn",
+        "vite",
+        "@vitejs/**",
+        "@types/node",
+        "pnpm"
+      ],
+      "groupName": "Tooling"
+    },
+    {
+      "description": "Node's own type definitions follow the Node version CI runs (22), not the newest Node",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "22.x"
+    }
+  ]
+}
