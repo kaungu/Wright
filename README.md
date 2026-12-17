@@ -1,9 +1,10 @@
+<div align="center">
+
 # Wright
 
 **Wright, the right design system.**
 
-Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in sync, built on [shadcn/ui](https://ui.shadcn.com).
-
+Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in sync, built on [shadcn/ui](https://ui.shadcn.com).<br>
 `npx shadcn add` to install. [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
 [![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=0a0a0a)](https://www.npmjs.com/package/@wright-ui/tokens)
@@ -12,28 +13,37 @@ Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in syn
 
 **[Docs](https://docs-alpha-bay.vercel.app)** · [Install](https://docs-alpha-bay.vercel.app/get-started/installation) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-> **Alpha.** Everything below works today. Releases stay on 0.x until v1.0.
+</div>
+
+> [!NOTE]
+> **Alpha.** Everything here works today. Releases stay on 0.x until v1.0.
 
 ## Quick start
 
-In a project set up for shadcn/ui, add the theme, then any component:
+In a project set up for shadcn/ui, add the theme, then the components you need:
 
 ```bash
 npx shadcn@latest add kaungu/Wright/theme
 npx shadcn@latest add kaungu/Wright/button
 ```
 
-The full guide, with fonts, dark mode and brand colours, is on the [installation page](https://docs-alpha-bay.vercel.app/get-started/installation).
+```tsx
+import { Button } from "@/components/ui/button"
+
+<Button variant="brand">Get started</Button>
+```
+
+Fonts, dark mode and brand colours are covered on the [installation page](https://docs-alpha-bay.vercel.app/get-started/installation).
 
 ## What's inside
 
 | Part | What it is |
 |---|---|
 | **Components** · [`registry/`](registry) | 58 components on Base UI, installed with the shadcn CLI |
-| **Tokens** · [`packages/tokens/`](packages/tokens) | The Figma variables as CSS variables and a Tailwind theme, light and dark. On npm as `@wright-ui/tokens` |
-| **AI rules** · [`AGENTS.md`](AGENTS.md), [`ai/rules/`](ai/rules) | What Claude Code, Codex, Cursor and Copilot follow to build on-system UI. On npm as `@wright-ui/ai-rules` |
+| **Tokens** · [`packages/tokens/`](packages/tokens) | The Figma variables as CSS variables and a Tailwind theme, light and dark |
+| **AI rules** · [`AGENTS.md`](AGENTS.md), [`ai/rules/`](ai/rules) | What coding agents follow to build on-system UI |
 | **Docs site** · [`apps/docs/`](apps/docs) | Foundations, principles and a page for every component, [live here](https://docs-alpha-bay.vercel.app) |
-| **Storybook** · [`apps/storybook/`](apps/storybook) | Internal review: every variant and state, light and dark, with a preview link and Chromatic visual tests on every pull request |
+| **Storybook** · [`apps/storybook/`](apps/storybook) | Internal review of every variant and state, light and dark, with Chromatic visual tests on every pull request |
 
 <details>
 <summary><b>All 58 components</b></summary>
@@ -44,32 +54,48 @@ Accordion · Alert · Alert Dialog · Aspect Ratio · Avatar · Badge · Breadcr
 
 </details>
 
-## How it's layered
+## Use it with AI agents
+
+Agents that read `AGENTS.md` (Codex, Cursor, Copilot and others) pick up the rules on their own. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`.
+
+In your own project, install the rules so updates arrive with each release:
+
+```bash
+npm install --save-dev @wright-ui/ai-rules
+```
+
+Then add this line to your `CLAUDE.md`:
+
+```md
+@node_modules/@wright-ui/ai-rules/AGENTS.md
+```
+
+Setup for other agents is in the [package README](packages/ai-rules).
+
+## How it's built
+
+Wright has three layers, each with its own reason to change.
 
 | Layer | What it holds | Changes when |
 |---|---|---|
-| Tokens | Colours, spacing, radius, type and motion as CSS variables + a Tailwind theme, exported from the Figma kit | Wright Figma variables change |
-| Base | shadcn components on Base UI, kept close to upstream | shadcn ships an update |
-| Wright | Wright variants (Button `brand` and brand colours, the Bevel and Skeuo shadows, Intent colours) and Wright-only components | Wright design changes |
+| **Tokens** | Colour, spacing, radius, type and motion, exported from the Figma kit | The Figma variables change |
+| **Base** | shadcn components on Base UI, kept close to upstream | shadcn ships an update |
+| **Wright** | Wright variants (brand colours, Bevel and Skeuo shadows, Intent colours) and Wright-only components | Wright's design changes |
 
 ## Roadmap
 
 - [x] **Rules:** `AGENTS.md` and `ai/rules/`
-- [x] **Tokens:** Figma variables to CSS variables and a Tailwind theme, light and dark
+- [x] **Tokens:** Figma variables to CSS variables and a Tailwind theme
 - [x] **Registry:** every component installable with the shadcn CLI, with Storybook and visual tests
-- [x] **Automation:** weekly upstream shadcn check, Renovate, versioned releases, npm packages
+- [x] **Automation:** weekly shadcn upstream check, Renovate, versioned npm releases
 - [x] **Docs site** and contributing guide
 - [ ] **Launch:** v1.0.0
 
-See [docs/component-gap-audit.md](docs/component-gap-audit.md) for what exists in Figma, in shadcn, and in both.
-
-## Using the AI rules
-
-Agents that read `AGENTS.md` (Codex, Cursor, Copilot and others) pick up the rules automatically. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. To get updates without copying files, install [`@wright-ui/ai-rules`](packages/ai-rules) and import it from your `CLAUDE.md` or `AGENTS.md`.
+[docs/component-gap-audit.md](docs/component-gap-audit.md) compares what's in Figma, in shadcn, and in both.
 
 ## Working on the repo
 
-Wright is one pnpm repo (Node 20 or later), and each folder's README says what belongs in it.
+Wright is one pnpm repo (Node 20 or later). Each folder's README says what belongs in it.
 
 ```bash
 pnpm install
@@ -79,7 +105,7 @@ pnpm storybook        # the review Storybook on http://localhost:6006
 pnpm docs             # the website on http://localhost:3000
 ```
 
-npm packages are published under the `@wright-ui` scope (`@wright` on npm belongs to someone else), with versions and changelogs from [Changesets](.changeset/README.md). Components install through the shadcn CLI, not npm.
+npm packages use the `@wright-ui` scope (`@wright` on npm belongs to someone else), with versions and changelogs from [Changesets](.changeset/README.md). Components install through the shadcn CLI, not npm.
 
 ## Contributing
 
