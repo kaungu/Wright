@@ -26,4 +26,4 @@ pnpm docs:build  # static site in apps/docs/out
 
 ## Hosting
 
-`vercel.json` builds it on Vercel with the project's Root Directory set to `apps/docs`.
+`vercel.json` builds it on Vercel with the project's Root Directory set to `apps/docs`. It serves `out` as plain static files (`framework: null`): with the Next.js framework preset, Vercel looks for Next's build manifest in the output directory and fails on a static export.
