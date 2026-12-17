@@ -29,6 +29,7 @@ The repo uses [pnpm](https://pnpm.io) (Node 20 or later). To work on it:
 ```bash
 pnpm install
 pnpm registry:build   # checks registry.json
+pnpm lint             # also: typecheck, registry:check, tokens:check (CI runs all of them)
 pnpm storybook        # the review Storybook on http://localhost:6006
 pnpm docs             # the website on http://localhost:3000
 ```

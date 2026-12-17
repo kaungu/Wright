@@ -23,6 +23,17 @@ pnpm install
 pnpm registry:build   # checks registry.json
 ```
 
+Before you open a pull request, run the same checks CI runs:
+
+```bash
+pnpm lint             # ESLint: correctness, React hooks and accessibility
+pnpm typecheck        # Storybook and the website
+pnpm registry:check   # every item's files, dependencies and stories line up
+pnpm tokens:check     # packages/tokens wasn't edited by hand
+```
+
+CI runs these, then builds Storybook and the website, on every pull request. The **CI** check has to pass before a pull request can merge.
+
 ## Pull requests
 
 - One change per pull request, with a title that says what changes in plain words.
@@ -41,6 +52,10 @@ Wright's components start as copies of shadcn's Base UI (Vega) components. Every
 ```
 
 Every Wednesday at 10 AM Nairobi time the **shadcn upstream** workflow compares those files (and the component's block of `style-vega.css`) with shadcn's `main` and keeps one open issue, labelled `Upstream`, listing what changed and any new shadcn components. To take a change: port what applies into the Wright file, keep Wright's own changes, and update the header's commit in the same pull request. The next run stops listing it. Run the check yourself with `node scripts/shadcn-upstream.mjs`.
+
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com) opens dependency pull requests once a week, on Wednesday from 10 AM Nairobi time, labelled `Dependencies`, with related packages grouped: Base UI, React, Tailwind, Storybook, Next.js and MDX, TanStack, the UI libraries the components import, and tooling. A release has to be 3 days old before it's proposed. Versions stay exact, a lockfile refresh comes on the first of each month, and nothing merges on its own: CI and Chromatic run on each one, then a maintainer merges. The **Dependency updates** issue lists everything pending. Settings live in [`renovate.json`](renovate.json).
 
 ## Keeping the repo page current
 

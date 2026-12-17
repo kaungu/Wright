@@ -10,7 +10,6 @@ export default function ItemSizes() {
       ] as const).map(([size, label]) => (
         <Item key={size} variant="outline" size={size}>
           <ItemMedia variant="image">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/demo/mesh-4.svg" alt="" />
           </ItemMedia>
           <ItemContent>
