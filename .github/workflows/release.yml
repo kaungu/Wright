@@ -1,0 +1,84 @@
+# Releases the @wright-ui npm packages with Changesets.
+# - Changesets on main → keeps one "Version packages" pull request open that raises the versions and
+#   writes each package's CHANGELOG.md.
+# - That pull request merged → publishes the new versions to npm (npm trusted publishing, no token)
+#   and creates a GitHub release per package. Merging it is the publish button.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mode:
+    name: Version or publish?
+    runs-on: ubuntu-latest
+    if: github.repository == 'kaungu/Wright'
+    outputs:
+      mode: ${{ steps.select.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: corepack enable
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: select
+        uses: changesets/action/select-mode@v2
+
+  version:
+    name: Version packages
+    needs: mode
+    if: needs.mode.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: corepack enable
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action/version@v2
+        env:
+          # @changesets/changelog-github reads it to link each change to its pull request.
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          pr-title: "Version packages"
+          commit-message: "Version packages"
+
+  publish:
+    name: Publish to npm
+    needs: mode
+    if: needs.mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      # npm trusted publishing signs in with the workflow's OIDC token.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: corepack enable
+      - uses: actions/setup-node@v7
+        with:
+          # Node 24 ships npm 11, which supports trusted publishing.
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action/publish@v2
+        with:
+          script: node scripts/publish.mjs
+          create-github-releases: true
