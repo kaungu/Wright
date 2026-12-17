@@ -6,15 +6,29 @@
   },
   "scripts": {
     "registry:build": "shadcn build registry.json --output dist/r",
+    "registry:check": "node scripts/check-registry.mjs",
     "storybook": "pnpm --filter @wright-ui/storybook dev",
     "storybook:build": "pnpm --filter @wright-ui/storybook build",
     "docs": "pnpm --filter @wright-ui/docs dev",
     "docs:build": "pnpm --filter @wright-ui/docs build",
+    "lint": "eslint .",
+    "typecheck": "pnpm --filter @wright-ui/storybook --filter @wright-ui/docs typecheck",
+    "tokens:check": "pnpm --filter @wright-ui/tokens build && git diff --exit-code -- packages/tokens/tokens.css packages/tokens/theme.css packages/tokens/REPORT.md registry.json",
     "changeset": "changeset"
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
-    "shadcn": "4.24.1"
+    "@eslint/js": "9.39.5",
+    "@next/eslint-plugin-next": "16.5.3",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-storybook": "11.0.7",
+    "globals": "17.15.0",
+    "shadcn": "4.24.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
   }
 }
