@@ -7,9 +7,12 @@
 Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in sync, built on [shadcn/ui](https://ui.shadcn.com).<br>
 `npx shadcn add` to install. [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
-[![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=0a0a0a)](https://www.npmjs.com/package/@wright-ui/tokens)
-[![@wright-ui/ai-rules](https://img.shields.io/npm/v/@wright-ui/ai-rules?label=%40wright-ui%2Fai-rules&color=0a0a0a)](https://www.npmjs.com/package/@wright-ui/ai-rules)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-0a0a0a)](LICENSE)
+[![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=brightgreen)](https://www.npmjs.com/package/@wright-ui/tokens)
+[![@wright-ui/ai-rules](https://img.shields.io/npm/v/@wright-ui/ai-rules?label=%40wright-ui%2Fai-rules&color=brightgreen)](https://www.npmjs.com/package/@wright-ui/ai-rules)
+[![components](https://img.shields.io/badge/components-58-007ec6?logo=shadcnui&logoColor=white)](https://docs-alpha-bay.vercel.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/kaungu/Wright/ci.yml?branch=main&label=CI)](https://github.com/kaungu/Wright/actions/workflows/ci.yml)
+[![visual testing](https://img.shields.io/badge/visual%20testing-chromatic-FC521F?logo=chromatic&logoColor=white)](https://github.com/kaungu/Wright/actions/workflows/chromatic.yml)
+[![licence](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
 
 **[Docs](https://docs-alpha-bay.vercel.app)** · [Install](https://docs-alpha-bay.vercel.app/get-started/installation) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
