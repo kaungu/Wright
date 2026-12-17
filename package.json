@@ -9,9 +9,12 @@
     "storybook": "pnpm --filter @wright-ui/storybook dev",
     "storybook:build": "pnpm --filter @wright-ui/storybook build",
     "docs": "pnpm --filter @wright-ui/docs dev",
-    "docs:build": "pnpm --filter @wright-ui/docs build"
+    "docs:build": "pnpm --filter @wright-ui/docs build",
+    "changeset": "changeset"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0",
     "shadcn": "4.24.1"
   }
 }

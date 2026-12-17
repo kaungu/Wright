@@ -19,7 +19,7 @@ Wright is one repo with one folder per part. Each folder has a README saying wha
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`ai/rules/`](ai/rules) | The rules AI coding tools follow when they build with Wright | In use |
 | [`registry/`](registry) and [`registry.json`](registry.json) | Component source code (`base/`, `wright/`, `ai/`) and the index the shadcn CLI installs from | In use: theme, Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Comment, Context Menu, Data Table, Date Picker, Dialog, Drawer, Dropdown Menu, Empty, Featured Icon, Field, Hover Card, Input, Input Group, Input OTP, Item, Kbd, Label, Menubar, Native Select, Navigation Menu, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | [`packages/tokens/`](packages/tokens) (`@wright-ui/tokens`) | The Figma variables exported as CSS variables and a Tailwind theme, light and dark | In use |
-| [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | The rules bundled as an installable package | Empty until Step 4 |
+| [`packages/ai-rules/`](packages/ai-rules) (`@wright-ui/ai-rules`) | `AGENTS.md` and `ai/rules/` as an installable package | Ready for its first release (0.1.0) |
 | [`apps/storybook/`](apps/storybook) | Internal review Storybook: every component, variant, size and state, light and dark. Every pull request gets a preview link and Chromatic visual tests | In use: every registry component |
 | [`apps/docs/`](apps/docs) | The Wright website: foundations, principles and a design-system page for every component | In progress: foundations, Button |
 | [`docs/`](docs) | Internal notes, such as the component gap audit | In use |
@@ -33,7 +33,7 @@ pnpm storybook        # the review Storybook on http://localhost:6006
 pnpm docs             # the website on http://localhost:3000
 ```
 
-npm packages will be published under the `@wright-ui` scope (`@wright` on npm belongs to someone else). Components install through the shadcn CLI, not npm.
+npm packages are published under the `@wright-ui` scope (`@wright` on npm belongs to someone else), with versions and changelogs from [Changesets](.changeset/README.md). Components install through the shadcn CLI, not npm.
 
 ## How it's layered
 
@@ -55,7 +55,7 @@ See [docs/component-gap-audit.md](docs/component-gap-audit.md) for what exists i
 
 ## Using the AI rules
 
-Agents that read `AGENTS.md` (Codex, Cursor, Copilot and others) pick up the rules automatically. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. An npm package that installs these files into your project is planned.
+Agents that read `AGENTS.md` (Codex, Cursor, Copilot and others) pick up the rules automatically. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. To get updates without copying files, install [`@wright-ui/ai-rules`](packages/ai-rules) and import it from your `CLAUDE.md` or `AGENTS.md`.
 
 ## Contributing
 

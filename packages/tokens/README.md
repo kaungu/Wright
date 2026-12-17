@@ -10,7 +10,7 @@ Wright's design tokens, exported from the Figma kit as code, in light and dark. 
 | `REPORT.md` | What the build had to decide, and any value that breaks the multiples-of-4 rule. Read it after every export |
 | `registry.json` item `theme` (repo root) | The same tokens as a shadcn theme, for `npx shadcn add` |
 
-Not published to npm yet (`"private": true` until launch).
+Published to npm as `@wright-ui/tokens` from 0.1.0 (`npm install @wright-ui/tokens`). Each release is listed in this package's `CHANGELOG.md`; Wright stays 0.x until v1.0.
 
 ## Using the tokens in a project
 
