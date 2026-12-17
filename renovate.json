@@ -3,7 +3,7 @@
   "description": "Dependency updates for Wright: grouped, once a week, exact versions, nothing merges on its own. See CONTRIBUTING.md → Dependency updates.",
   "extends": ["config:recommended"],
   "timezone": "Africa/Nairobi",
-  "schedule": ["before 9am on monday"],
+  "schedule": ["after 10am and before 2pm on wednesday"],
   "rangeStrategy": "pin",
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
@@ -15,7 +15,7 @@
   "prConcurrentLimit": 10,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 9am on the first day of the month"]
+    "schedule": ["after 10am and before 2pm on the first day of the month"]
   },
   "packageRules": [
     {
