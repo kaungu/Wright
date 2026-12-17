@@ -2,11 +2,9 @@
 
 **Wright, the right design system.**
 
-Wright is an open-source design system for product teams: a Figma kit, a code registry and a set of AI agent rules that ship together under one version.
+Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in sync, built on [shadcn/ui](https://ui.shadcn.com).
 
-- **Built on shadcn, not forked from it.** Wright is a [shadcn registry](https://ui.shadcn.com/docs/registry). You install Wright components with the shadcn CLI, and stock shadcn usage keeps working.
-- **Base UI primitives.** Behaviour and accessibility come from [Base UI](https://base-ui.com). Wright does not use Radix.
-- **Design rules your agents follow.** `AGENTS.md` and `ai/rules/` teach Claude Code, Codex, Cursor and Copilot how to use Wright tokens and components, so developers without design training still ship on-system UI.
+`npx shadcn add` to install. [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
 > Status: **Alpha.** The repo is being set up. Follow the roadmap below.
 
