@@ -86,10 +86,11 @@ Wright has three layers, each with its own reason to change.
 
 - [x] **Rules:** `AGENTS.md` and `ai/rules/`
 - [x] **Tokens:** Figma variables to CSS variables and a Tailwind theme
-- [x] **Registry:** every component installable with the shadcn CLI, with Storybook and visual tests
-- [x] **Automation:** weekly shadcn upstream check, Renovate, versioned npm releases
-- [x] **Docs site** and contributing guide
-- [ ] **Launch:** v1.0.0
+- [x] **Registry:** components installable with the shadcn CLI, with Storybook and Chromatic visual tests
+- [x] **Automation:** CI, weekly shadcn upstream check, Renovate, Changesets releases, 0.1.0 on npm
+- [x] **Docs site:** live at [docs-alpha-bay.vercel.app](https://docs-alpha-bay.vercel.app), plus a contributing guide
+- [ ] **Chat:** the last kit component, in Figma and the registry
+- [ ] **Launch:** v1.0.0 on 11 January 2027
 
 [docs/component-gap-audit.md](docs/component-gap-audit.md) compares what's in Figma, in shadcn, and in both.
 
