@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 17 Dec 2026
+
+- **Visual tests with Chromatic.** Every Storybook story is now screenshotted in light and dark on each push that touches the components, tokens or Storybook, and compared with its approved baseline. A pull request that changes how a component looks gets a **UI Tests** check listing each changed story with before and after pictures, to accept or deny in Chromatic; merges to `main` become the new baselines. TurboSnap snapshots only the stories a change can reach, to stay within Chromatic's free plan. How it works is in `apps/storybook/README.md`. ([#PR](https://github.com/kaungu/Wright/pull/PR))
+
 ### 16 Dec 2026
 
 - **Website: Separator, Accordion, Collapsible, Scroll Area and Resizable.** The Layout pages, which complete the site: every component in the registry now has its own page and nothing in the sidebar is marked "Soon". Separator says when spacing alone is enough, Accordion compares single and multiple, Collapsible shows a "Show 3 more" filter list, Scroll Area covers vertical and sideways rows, and Resizable has a file list with a minimum, a maximum, collapse and the full keyboard. ([#41](https://github.com/kaungu/Wright/pull/41))

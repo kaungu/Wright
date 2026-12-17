@@ -19,6 +19,19 @@ The Vercel project builds Storybook for every pull request and comments the prev
 - Root Directory `./`: the root [`vercel.json`](../../vercel.json) runs `pnpm storybook:build` and serves `apps/storybook/storybook-static`.
 - Root Directory `apps/storybook`: [`vercel.json`](vercel.json) in this folder runs `pnpm build` and serves `storybook-static`.
 
+## Visual tests (Chromatic)
+
+[Chromatic](https://www.chromatic.com) takes a screenshot of every story, once in light and once in dark, and compares it with the approved baseline. It catches changes nobody looked for: a token edit that shifts every button, or a fix in one component that moves another.
+
+- **When it runs:** on every push that touches `registry/`, `registry.json`, `packages/tokens/`, `apps/storybook/` or the lockfile ([`.github/workflows/chromatic.yml`](../../.github/workflows/chromatic.yml)).
+- **On a pull request:** the **UI Tests** check lists the stories whose picture changed. Open it to see each one before and after, then **Accept** or **Deny** in Chromatic. The check turns green once every change is accepted.
+- **Baselines:** accepted pictures become the new baseline for that branch; after a merge they're the baseline on `main`. Merges to `main` are accepted automatically.
+- **TurboSnap** only snapshots the stories a change can reach (it follows the imports from the files the commit changed), which keeps the run inside Chromatic's free plan. Tokens, `.storybook/` and the lockfile reach every story, so changing them snapshots everything. One thing it can't follow: a registry item's `css` in `registry.json` (Button, Featured icon, Input OTP, Switch). After changing only that, run the workflow by hand from the Actions tab with **Snapshot every story** ticked.
+- **Modes:** light and dark are set in [`.storybook/preview.tsx`](.storybook/preview.tsx) (`parameters.chromatic.modes`). Brand colours are covered by the stories that show them.
+- **Setup:** the workflow reads the project token from the `CHROMATIC_PROJECT_TOKEN` repository secret. Runs from forks skip it, because forks can't read secrets.
+
+To check a story locally without Chromatic, run `pnpm storybook` and switch the Theme toolbar between Light and Dark.
+
 ## How it's wired
 
 | Piece | Where |

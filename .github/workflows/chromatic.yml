@@ -1,0 +1,61 @@
+# Visual tests: Chromatic takes a screenshot of every Storybook story, in light and dark, and compares it
+# with the approved baseline. Changes show on the pull request as the "UI Tests" check; Ryan accepts or
+# denies them in Chromatic. See apps/storybook/README.md → Visual tests.
+name: Chromatic
+
+on:
+  # Chromatic recommends push over pull_request: TurboSnap and baselines follow the real branch commits.
+  push:
+    paths:
+      - "registry/**"
+      - "registry.json"
+      - "packages/tokens/**"
+      - "apps/storybook/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/chromatic.yml"
+  # Run by hand from the Actions tab. "full" snapshots every story, for changes TurboSnap can't trace
+  # (a registry item's `css` in registry.json).
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Snapshot every story (turn TurboSnap off)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: chromatic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromatic:
+    name: Visual tests
+    runs-on: ubuntu-latest
+    # Forks can't read the project token.
+    if: github.repository == 'kaungu/Wright'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # TurboSnap needs the full Git history to find the baseline build and what changed.
+          fetch-depth: 0
+      - run: corepack enable
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # --stats-json writes preview-stats.json, which TurboSnap reads to snapshot only the stories a
+      # change can reach.
+      - run: pnpm --filter @wright-ui/storybook build:chromatic
+      - uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: apps/storybook/storybook-static
+          storybookBaseDir: apps/storybook
+          storybookConfigDir: apps/storybook/.storybook
+          onlyChanged: ${{ inputs.full != true }}
+          # Changes don't fail the job: the "UI Tests" check stays pending until they're accepted in Chromatic.
+          exitZeroOnChanges: true
+          exitOnceUploaded: true
+          # Squash merges make new commits on main; accept them there so main's baselines stay clean.
+          autoAcceptChanges: main
+          skip: "dependabot/**"

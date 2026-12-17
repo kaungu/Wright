@@ -42,6 +42,15 @@ const preview: Preview = {
     layout: "fullscreen",
     controls: { expanded: true, sort: "requiredFirst" },
     options: { storySort: { order: ["Overview", "Components"] } },
+    // Visual tests (Chromatic): every story is snapshotted once in light and once in dark, so popups,
+    // which open on <body>, are checked in both themes too. Brand colours are covered by the stories
+    // that show them.
+    chromatic: {
+      modes: {
+        light: { theme: "light" },
+        dark: { theme: "dark" },
+      },
+    },
   },
   globalTypes: {
     theme: {
