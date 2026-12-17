@@ -14,7 +14,6 @@ export default function ScrollAreaHorizontal() {
       <div className="flex w-max gap-4 p-4">
         {works.map((work, i) => (
           <figure key={i} className="shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={work.src} alt={`${work.title}, abstract artwork`} className="h-40 w-32 rounded-md object-cover" />
             <figcaption className="pt-2 text-label-xs text-muted-foreground">
               <span className="text-foreground">{work.title}</span> · {work.by}

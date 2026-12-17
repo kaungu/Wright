@@ -49,7 +49,6 @@ function deriveCode(name) {
 const collections = await figma.variables.getLocalVariableCollectionsAsync()
 const all = await figma.variables.getLocalVariablesAsync()
 const byId = new Map(all.map((v) => [v.id, v]))
-const colById = new Map(collections.map((c) => [c.id, c]))
 
 function value(v) {
   if (v && typeof v === "object" && v.type === "VARIABLE_ALIAS") {
