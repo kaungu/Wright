@@ -31,6 +31,17 @@ pnpm registry:build   # checks registry.json
 - Add the matching label (sentence case: `Tokens`, `AI rules`, `Figma`, `Repo setup`).
 - Check every interaction state in light and dark before asking for review (see [`ai/rules/qa.md`](ai/rules/qa.md)).
 
+## shadcn changes
+
+Wright's components start as copies of shadcn's Base UI (Vega) components. Every copied file says where it came from in its header:
+
+```ts
+// Source: shadcn-ui/ui@c666d3c (main, 8 Dec 2026) apps/v4/registry/bases/base/ui/select.tsx, with the
+//   cn-select-* classes from apps/v4/registry/styles/style-vega.css written in.
+```
+
+Every Monday the **shadcn upstream** workflow compares those files (and the component's block of `style-vega.css`) with shadcn's `main` and keeps one open issue, labelled `Upstream`, listing what changed and any new shadcn components. To take a change: port what applies into the Wright file, keep Wright's own changes, and update the header's commit in the same pull request. The next run stops listing it. Run the check yourself with `node scripts/shadcn-upstream.mjs`.
+
 ## Keeping the repo page current
 
 When Wright's scope changes (a new layer, a new kind of component, a package published), update the repo's About description and topics on GitHub in the same release, so the repo page always says what Wright is today.
