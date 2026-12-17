@@ -67,6 +67,47 @@ for (const s of effectStyles)
     if (!e.color.code) throw new Error(`${s.name}: ${e.color.token} has no code syntax`)
     if (e.blurToken && !names.has(e.blurToken)) throw new Error(`${s.name}: blur ${e.blurToken} was not exported`)
   }
+// Variables are written folder by folder, the way Figma's Variables panel shows them. Figma's own
+// list (variableIds) is in creation order across folders, so without this a folder's tokens end up
+// scattered through tokens.css. Inside a folder the Figma order is kept (drag rows in Figma to change
+// it). The one exception is Colors/Alpha: its 190 primitives are sorted by colour, step and opacity,
+// because nobody reorders them by hand and code only sees them inlined.
+const ALPHA_RAMPS = "black white neutral brand red orange amber yellow lime green emerald teal cyan sky blue indigo violet purple fuchsia pink rose slate gray zinc stone bitcoin ethereum solana tether".split(" ")
+const alphaKey = (name) => {
+  const leaf = name.split("/").at(-1)
+  const m = leaf.match(/^(?:(\d+)-)?(\d+)$/)
+  return m ? [0, Number(m[1] ?? 0), Number(m[2]), ""] : [1, 0, Number(leaf.match(/(\d+)$/)?.[1] ?? 0), leaf.replace(/-\d+$/, "")]
+}
+const byAlpha = (a, b) => {
+  const [x, y] = [alphaKey(a.name), alphaKey(b.name)]
+  return x[0] - y[0] || x[3].localeCompare(y[3]) || x[1] - y[1] || x[2] - y[2]
+}
+function panelOrder(vars) {
+  const root = { folders: new Map(), vars: [] }
+  for (const v of vars) {
+    let node = root
+    for (const part of v.name.split("/").slice(0, -1)) {
+      if (!node.folders.has(part)) node.folders.set(part, { folders: new Map(), vars: [] })
+      node = node.folders.get(part)
+    }
+    node.vars.push(v)
+  }
+  const out = []
+  const emit = (node, path) => {
+    const inAlpha = path[0] === "Colors" && path[1] === "Alpha"
+    out.push(...(inAlpha ? [...node.vars].sort(byAlpha) : node.vars))
+    let folders = [...node.folders]
+    if (inAlpha && path.length === 2) {
+      const rank = (n) => (ALPHA_RAMPS.indexOf(n.toLowerCase()) + 1) || ALPHA_RAMPS.length + 1
+      folders = folders.sort(([a], [b]) => rank(a) - rank(b))
+    }
+    for (const [name, child] of folders) emit(child, [...path, name])
+  }
+  emit(root, [])
+  if (out.length !== vars.length) throw new Error("panelOrder lost a variable")
+  return out
+}
+
 const out = {
   $description: old.$description,
   source: { ...old.source, exported: new Date().toISOString().slice(0, 10) },
@@ -80,7 +121,7 @@ const out = {
       name: n,
       modes: c.modes,
       hidden: c.hidden,
-      variables: rows.filter((r) => r.c === n).map(({ c: _c, id, ...rest }) => ({ id: id.replace(/^VariableID:/, ""), ...rest })),
+      variables: panelOrder(rows.filter((r) => r.c === n)).map(({ c: _c, id, ...rest }) => ({ id: id.replace(/^VariableID:/, ""), ...rest })),
     }
   }),
 }
