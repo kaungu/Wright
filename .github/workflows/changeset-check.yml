@@ -1,0 +1,38 @@
+# Pull requests that change what an npm package ships need a changeset, so the change gets a
+# version and a changelog line. Add one with `pnpm changeset`, or add the "No release" label when
+# the change shouldn't be released (a comment-only edit, say). See .changeset/README.md.
+name: Changeset
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Changeset
+    runs-on: ubuntu-latest
+    # The "Version packages" pull request is the one that uses the changesets up.
+    if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          NO_RELEASE: ${{ contains(github.event.pull_request.labels.*.name, 'No release') }}
+        run: |
+          set -euo pipefail
+          files=$(git diff --name-only "$BASE"...HEAD)
+          shipped=$(echo "$files" | grep -E '^(AGENTS\.md|ai/rules/|packages/tokens/(tokens\.css|theme\.css|tokens\.json)$|packages/(tokens|ai-rules)/package\.json$)' || true)
+          if [ -z "$shipped" ]; then echo "No npm package changes."; exit 0; fi
+          added=$(git diff --name-only --diff-filter=AM "$BASE"...HEAD -- '.changeset/*.md' | grep -v '^\.changeset/README\.md$' || true)
+          if [ -n "$added" ]; then echo "Changeset found: $added"; exit 0; fi
+          if [ "$NO_RELEASE" = "true" ]; then echo "Labelled \"No release\": no changeset needed."; exit 0; fi
+          echo "These files change what an npm package ships:"
+          echo "$shipped" | sed 's/^/  /'
+          echo "::error::Add a changeset (run \`pnpm changeset\` and commit the file), or add the \"No release\" label if this shouldn't be released."
+          exit 1
