@@ -1,6 +1,6 @@
 # Token build report
 
-Generated from tokens.json (2026-12-10) by scripts/build.mjs. It lists what the build had to decide, so it can be checked in Figma.
+Generated from tokens.json (2026-12-17) by scripts/build.mjs. It lists what the build had to decide, so it can be checked in Figma.
 
 ## Values off the multiples-of-4 rule
 
@@ -12,13 +12,13 @@ Spacing 2 and 6, border widths 1 and 2 and every radius are allowed. Everything 
 
 Ryan kept these on 7 Dec 2026 because changing them now is too costly. They may move onto the 4 scale later; don't copy them to other components.
 
+- 1 · Spacing/spacing-md-lg: 10px
 - 8 · Badge/badge-height-xs: 22px
 - 8 · Badge/badge-padding-x-sm: 10px
 - 8 · Badge/badge-padding-x-lg: 14px
 - 8 · Badge/badge-icon-sm: 14px
 - 8 · Badge/badge-dot-xs: 6px via {1 · Spacing/spacing-sm}
 - 8 · Badge/badge-dot-sm: 6px via {1 · Spacing/spacing-sm}
-- 1 · Spacing/spacing-md-lg: 10px
 - Control/control-padding-icon (Small): 10px
 - Control/control-padding-icon (Medium): 14px
 
@@ -30,13 +30,13 @@ These tokens share a code syntax with another token but hold a different value i
 
 ## Tokens that share one CSS variable (same value)
 
-- `--background`: `Colors/Background/background-primary`, `Colors/Core/primary-b`, `Colors/Components/Tooltip/content`
+- `--background`: `Colors/Background/background-primary`, `Colors/Components/Tooltip/content`, `Colors/Core/primary-b`
 - `--primary`: `Colors/Background/background-inverse-primary (900)`, `Colors/Border/border-selected (900)`
-- `--foreground`: `Colors/Content/content-primary (950)`, `Colors/Core/primary-a`, `Colors/Components/Tooltip/background`
+- `--background-brand`: `Colors/Background/background-brand (600)`, `Colors/Core/brand`
+- `--background-warning`: `Colors/Background/background-warning (400)`, `Colors/Core/warning`
+- `--background-positive`: `Colors/Background/background-positive (700)`, `Colors/Core/positive`
+- `--foreground`: `Colors/Content/content-primary (950)`, `Colors/Components/Tooltip/background`, `Colors/Core/primary-a`
 - `--destructive`: `Colors/Content/content-negative (600)`, `Colors/Border/border-negative (600)`
-- `--background-brand`: `Colors/Core/brand`, `Colors/Background/background-brand (600)`
-- `--background-warning`: `Colors/Core/warning`, `Colors/Background/background-warning (400)`
-- `--background-positive`: `Colors/Core/positive`, `Colors/Background/background-positive (700)`
 
 ## Shadows from effect styles
 
