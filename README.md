@@ -5,7 +5,7 @@
   <img src=".github/assets/wright-hero-light.png" width="200" alt="Wright">
 </picture>
 
-The right design system.<br>
+The right design system, from Figma to code: tokens, Base UI components and agent rules on shadcn/ui.<br>
 [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
 [![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=8b5cf6)](https://www.npmjs.com/package/@wright-ui/tokens)
