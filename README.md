@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src=".github/assets/wright-hero-light.png#gh-light-mode-only" width="184" alt="Wright">
-<img src=".github/assets/wright-hero-dark.png#gh-dark-mode-only" width="184" alt="Wright">
+<img src=".github/assets/wright-hero-light.png#gh-light-mode-only" width="168" alt="Wright">
+<img src=".github/assets/wright-hero-dark.png#gh-dark-mode-only" width="168" alt="Wright">
 
 The Wright design system, from Figma to code: tokens, Base UI components and agent rules on shadcn/ui.<br>
 [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
