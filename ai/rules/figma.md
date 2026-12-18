@@ -21,6 +21,13 @@ These apply to agents editing the Wright Figma library.
 - Structural changes are soft-deprecated: ship the new component beside the old one, mark the old one Deprecated, hide it with a "." prefix, delete after 3 months and log the removal.
 - Update the showcase preview for every new or changed component.
 - Agents never publish the library. Ask the design owner to publish.
+- Every publish request comes with a ready-to-paste **description of changes** for Figma's publish dialog, every time: plain text, the kit version first (the span when several versions wait, e.g. `v0.24.0–v0.24.2`), then one short line per change since the last publish. Put it in the message that asks for the publish, and on any review item that tracks it. For example:
+
+  ```
+  v0.24.2
+  Renamed border-inverse-transparent to border-inverse-translucent
+  Dev Mode now shows the CSS variable for 23 colour tokens
+  ```
 
 **Plugin API notes**
 - Batch work into few calls; keep reusable scripts in the repo.
