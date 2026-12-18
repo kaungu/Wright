@@ -8,7 +8,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ### 18 Dec 2026
 
-- **README: new hero and a table of contents.** The README opens with the Wright logo (the blue glass tile with the Blade W, exported from the Figma ❖ Logo page with a blue drop shadow that reads on GitHub's dark and light themes), then the name and tagline without the heading rule under them; the divider now sits after the hero. The components badge is gone and the `@wright-ui/ai-rules` badge is Wright blue, so the npm badges aren't two greens. Quick start is now **Using Wright**: add the theme or the npm tokens, use the tokens as Tailwind classes, then add components, with a table of contents like Vanilla Framework's. ([#PRNUM](https://github.com/kaungu/Wright/pull/PRNUM))
+- **README: new hero and a table of contents.** The README opens with the Wright logo (the blue glass tile with the Blade W, exported from the Figma ❖ Logo page with a blue drop shadow that reads on GitHub's dark and light themes), then the name and tagline without the heading rule under them; the divider now sits after the hero. The components badge is gone and the `@wright-ui/ai-rules` badge is Wright blue, so the npm badges aren't two greens. Quick start is now **Using Wright**: add the theme or the npm tokens, use the tokens as Tailwind classes, then add components, with a table of contents like Vanilla Framework's. ([#57](https://github.com/kaungu/Wright/pull/57))
 
 ### 17 Dec 2026
 
