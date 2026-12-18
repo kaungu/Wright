@@ -1,15 +1,16 @@
 <div align="center">
 
-# Wright
+<img src=".github/assets/wright-logo.png" width="172" alt="Wright logo: a white W on a blue glass tile">
 
-**Wright, the right design system.**
+<h3>Wright</h3>
+
+<p>The right design system.</p>
 
 Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in sync, built on [shadcn/ui](https://ui.shadcn.com).<br>
 `npx shadcn add` to install. [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
 [![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=brightgreen)](https://www.npmjs.com/package/@wright-ui/tokens)
-[![@wright-ui/ai-rules](https://img.shields.io/npm/v/@wright-ui/ai-rules?label=%40wright-ui%2Fai-rules&color=brightgreen)](https://www.npmjs.com/package/@wright-ui/ai-rules)
-[![components](https://img.shields.io/badge/components-58-007ec6?logo=shadcnui&logoColor=white)](https://docs-alpha-bay.vercel.app)
+[![@wright-ui/ai-rules](https://img.shields.io/npm/v/@wright-ui/ai-rules?label=%40wright-ui%2Fai-rules&color=225cf4)](https://www.npmjs.com/package/@wright-ui/ai-rules)
 [![CI](https://img.shields.io/github/actions/workflow/status/kaungu/Wright/ci.yml?branch=main&label=CI)](https://github.com/kaungu/Wright/actions/workflows/ci.yml)
 [![visual testing](https://img.shields.io/badge/visual%20testing-chromatic-FC521F?logo=chromatic&logoColor=white)](https://github.com/kaungu/Wright/actions/workflows/chromatic.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
@@ -18,25 +19,70 @@ Figma kit, tokens and [Base UI](https://base-ui.com) components that stay in syn
 
 </div>
 
+---
+
 > [!NOTE]
 > **Alpha.** Everything here works today. Releases stay on 0.x until v1.0.
 
-## Quick start
+## Table of contents
 
-In a project set up for shadcn/ui, add the theme, then the components you need:
+- [Using Wright](#using-wright)
+  - [Add the theme with the shadcn CLI](#add-the-theme-with-the-shadcn-cli)
+  - [Or install the tokens from npm](#or-install-the-tokens-from-npm)
+  - [Use the tokens](#use-the-tokens)
+  - [Add components](#add-components)
+- [What's inside](#whats-inside)
+- [Use it with AI agents](#use-it-with-ai-agents)
+- [How it's built](#how-its-built)
+- [Roadmap](#roadmap)
+- [Working on the repo](#working-on-the-repo)
+- [Contributing](#contributing)
+- [Licence](#licence)
+
+## Using Wright
+
+Wright starts with its tokens: colour, spacing, radius, type and shadows from the Figma kit, in light and dark. Add them one of two ways.
+
+### Add the theme with the shadcn CLI
+
+In a project already set up for shadcn/ui and Tailwind v4:
 
 ```bash
 npx shadcn@latest add kaungu/Wright/theme
-npx shadcn@latest add kaungu/Wright/button
 ```
 
-```tsx
-import { Button } from "@/components/ui/button"
+This writes the light and dark variables and the Tailwind theme into your global CSS.
 
-<Button variant="brand">Get started</Button>
+### Or install the tokens from npm
+
+```bash
+npm install @wright-ui/tokens
 ```
 
-Fonts, dark mode and brand colours are covered on the [installation page](https://docs-alpha-bay.vercel.app/get-started/installation).
+Then import them after Tailwind, in this order:
+
+```css
+@import "tailwindcss";
+@import "@wright-ui/tokens/tokens.css";
+@import "@wright-ui/tokens/theme.css";
+```
+
+### Use the tokens
+
+Every token is a Tailwind class, so a page picks up the kit's values with no extra setup. Add `dark` to switch a page, or any section of it, to dark:
+
+```html
+<section class="dark rounded-xl border border-border bg-card p-6 text-card-foreground">
+  <p class="text-label-sm text-content-brand">Wright</p>
+  <p class="text-paragraph-md">Figma's variables, as Tailwind classes.</p>
+</section>
+```
+
+Fonts, brand colours and the other modes are covered on the [installation page](https://docs-alpha-bay.vercel.app/get-started/installation) and in the [tokens README](packages/tokens).
+
+### Add components
+
+With the theme in place, add any component by name, for example `npx shadcn@latest add kaungu/Wright/dialog`. Each one copies its source into your project, ready to edit. The [docs](https://docs-alpha-bay.vercel.app) have a page for every component.
 
 ## What's inside
 

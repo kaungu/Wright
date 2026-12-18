@@ -12,7 +12,7 @@ Thanks for helping. Wright is a design system with three parts that ship togethe
 
 ## Where things go
 
-See the [repo layout](README.md#repo-layout) in the README. Each folder has its own README saying what belongs in it.
+See the [repo layout](README.md#working-on-the-repo) in the README. Each folder has its own README saying what belongs in it.
 
 ## Setup
 

@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 18 Dec 2026
+
+- **README: new hero and a table of contents.** The README opens with the Wright logo (the blue glass tile with the Blade W, exported from the Figma ❖ Logo page with a blue drop shadow that reads on GitHub's dark and light themes), then the name and tagline without the heading rule under them; the divider now sits after the hero. The components badge is gone and the `@wright-ui/ai-rules` badge is Wright blue, so the npm badges aren't two greens. Quick start is now **Using Wright**: add the theme or the npm tokens, use the tokens as Tailwind classes, then add components, with a table of contents like Vanilla Framework's. ([#PRNUM](https://github.com/kaungu/Wright/pull/PRNUM))
+
 ### 17 Dec 2026
 
 - **Tokens: Border colours in the new order.** The 13 border colours now sit in Figma's Variables panel in the order agreed in the variables tidy (plain borders, selected, the translucent ones, transparent, then focus and state rings), and the export follows it, so `tokens.css` lists `--border-translucent`, `--input-translucent`, `--border-inverse-translucent` and `--border-transparent` next to the other borders instead of after the focus rings. Order only: every token, text style and effect style was compared with Figma and with `main`, and no value changed. ([#51](https://github.com/kaungu/Wright/pull/51))
