@@ -1,8 +1,7 @@
 <div align="center">
 
 <img src=".github/assets/wright-logo.png" width="172" alt="Wright logo: a white W on a blue glass tile">
-
-<h3>Wright</h3>
+<h2>Wright</h2>
 
 <p>The right design system.</p>
 
