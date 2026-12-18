@@ -2,9 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wright-hero-dark.png">
-  <img src=".github/assets/wright-hero-light.png" width="200" alt="Wright, the right design system">
+  <img src=".github/assets/wright-hero-light.png" width="200" alt="Wright">
 </picture>
 
+The right design system.<br>
 [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
 [![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=8b5cf6)](https://www.npmjs.com/package/@wright-ui/tokens)
