@@ -1,17 +1,16 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wright-hero-dark.png">
-  <img src=".github/assets/wright-hero-light.png" width="200" alt="Wright">
-</picture>
+<img src=".github/assets/wright-logo.png" width="160" alt="Wright logo: a white W on a blue glass tile">
 
-The right design system, from Figma to code: tokens, Base UI components and agent rules on shadcn/ui.<br>
+<h3>Wright</h3>
+
+The Wright design system, from Figma to code: tokens, Base UI components and agent rules on shadcn/ui.<br>
 [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
 
-[![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=8b5cf6)](https://www.npmjs.com/package/@wright-ui/tokens)
-[![@wright-ui/ai-rules](https://img.shields.io/npm/v/@wright-ui/ai-rules?label=%40wright-ui%2Fai-rules&color=225cf4)](https://www.npmjs.com/package/@wright-ui/ai-rules)
-[![CI](https://img.shields.io/github/actions/workflow/status/kaungu/Wright/ci.yml?branch=main&label=CI)](https://github.com/kaungu/Wright/actions/workflows/ci.yml)
-[![visual testing](https://img.shields.io/badge/visual%20testing-chromatic-FC521F?logo=chromatic&logoColor=white)](https://github.com/kaungu/Wright/actions/workflows/chromatic.yml)
+[![@wright-ui/tokens](https://img.shields.io/npm/v/@wright-ui/tokens?label=%40wright-ui%2Ftokens&color=8b5cf6)](https://www.npmjs.com/package/@wright-ui/tokens)&nbsp;
+[![@wright-ui/ai-rules](https://img.shields.io/npm/v/@wright-ui/ai-rules?label=%40wright-ui%2Fai-rules&color=225cf4)](https://www.npmjs.com/package/@wright-ui/ai-rules)&nbsp;
+[![CI](https://img.shields.io/github/actions/workflow/status/kaungu/Wright/ci.yml?branch=main&label=CI)](https://github.com/kaungu/Wright/actions/workflows/ci.yml)&nbsp;
+[![visual testing](https://img.shields.io/badge/visual%20testing-chromatic-FC521F?logo=chromatic&logoColor=white)](https://github.com/kaungu/Wright/actions/workflows/chromatic.yml)&nbsp;
 [![licence](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
 
 **[Docs](https://docs-alpha-bay.vercel.app)** · [Install](https://docs-alpha-bay.vercel.app/get-started/installation) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
