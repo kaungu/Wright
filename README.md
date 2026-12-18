@@ -2,7 +2,7 @@
 
 <img src=".github/assets/wright-logo.png" width="160" alt="Wright logo: a white W on a blue glass tile">
 
-<h1>Wright</h1>
+<h3>Wright</h3>
 
 The Wright design system, from Figma to code: tokens, Base UI components and agent rules on shadcn/ui.<br>
 [`AGENTS.md`](AGENTS.md) so Claude Code, Codex, Cursor and Copilot build on-system, not off-brand.
