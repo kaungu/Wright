@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 19 Dec 2026
+
+- **README: smaller wordmark.** The "Wright" name under the logo is 12% smaller in both the light and dark hero images, at Ryan's ask. The logo, its glow and the 28 px gap above the name are unchanged, and each image is 10 px shorter at 2x so the space under the name stays the same. ([#66](https://github.com/kaungu/Wright/pull/66))
+
 ### 18 Dec 2026
 
 - **Agent rules: a description of changes with every publish request.** When an agent asks the design owner to publish the Figma library, it now also gives a ready-to-paste description of changes for Figma's publish dialog: the kit version first, then one short line per change since the last publish. Added to `ai/rules/figma.md` (next to "Agents never publish the library", which stays) and to the QA checklist in `ai/rules/qa.md`. The rule was agreed on 17 Dec and lived only in the Figma working notes until now. ([#64](https://github.com/kaungu/Wright/pull/64))
