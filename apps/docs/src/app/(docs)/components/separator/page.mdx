@@ -1,6 +1,7 @@
 import { Separator } from "@/components/ui/separator"
 import SeparatorOverview from "~/demos/separator/overview"
 import SeparatorList from "~/demos/separator/list"
+import SeparatorLabel from "~/demos/separator/label"
 
 export const metadata = { title: "Separator", description: "A line between groups of content." }
 
@@ -91,6 +92,16 @@ export const metadata = { title: "Separator", description: "A line between group
 
 A vertical separator stretches to its row's height (`self-stretch`), so give the row a height (`h-5`) or let its items set it.
 
+## With a label
+
+Pass `label` to put a short word between two lines, like the "or" between two ways to sign in. It's Figma's **Show label** and **Label** on the Separator (kit v0.26.0), horizontal only. The two lines and the label sit in a row 12 apart (`gap-3`, spacing-lg), and the label is Label/X Small in content-secondary.
+
+<Preview file="separator/label">
+  <SeparatorLabel />
+</Preview>
+
+Keep the label to one or two lower-case words. If a group needs a name, use a heading instead.
+
 ## Behaviour
 
 - **Ends.** Don't put a separator before the first group or after the last. The edge of the container already ends the content.
@@ -99,6 +110,7 @@ A vertical separator stretches to its row's height (`self-stretch`), so give the
 ## Accessibility
 
 - Base UI renders `role="separator"` with `aria-orientation`, so screen readers announce a boundary between groups.
+- With a `label`, the label is read as plain text between the two lines, so keep it short enough to make sense on its own ("or").
 - When the line is purely decorative, for example under a heading that already starts a section, pass `role="none"` so it isn't announced.
 
 ## Installation
@@ -110,6 +122,7 @@ import { Separator } from "@/components/ui/separator"
 
 <Separator className="my-4" />
 <Separator orientation="vertical" />
+<Separator label="or" />
 ```
 
 ## API reference
@@ -117,6 +130,7 @@ import { Separator } from "@/components/ui/separator"
 <PropsTable
   rows={[
     { prop: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Draws a full-width line or a full-height line." },
+    { prop: "label", type: "ReactNode", description: "Text between two lines, like \"or\". Horizontal only; leave it out for a plain line." },
     { prop: "className", type: "string", description: "Spacing (my-4, mx-2) and size overrides." },
   ]}
 />
