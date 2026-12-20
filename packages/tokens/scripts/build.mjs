@@ -318,7 +318,7 @@ const famCss = (tokenName) => all.get(all.get(tokenName).v.values[0].slice(1, -1
 theme.push(["font-sans", `${famCss("font-family/sans")}, ui-sans-serif, system-ui, sans-serif`])
 theme.push(["font-heading", "var(--font-sans)"])
 theme.push(["font-mono", `${famCss("font-family/mono")}, ui-monospace, monospace`])
-const WEIGHT = { Regular: 400, Medium: 500, Bold: 700 }
+const WEIGHT = { Regular: 400, Medium: 500, Semibold: 600, Bold: 700 }
 // A text style's real weight: the variable-font axis value when Figma sets one (Paragraph renders
 // Regular at 440), otherwise the named style.
 const styleWeight = (s) => s.fontWeightValue ?? WEIGHT[s.fontWeight]
