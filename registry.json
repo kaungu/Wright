@@ -1932,7 +1932,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "shadcn's Separator (Base UI, vega), unchanged: a 1px border-opaque line, horizontal or vertical.",
+      "description": "shadcn's Separator (Base UI, vega): a 1px border-opaque line, horizontal or vertical, plus Figma's labelled divider (label prop: a Label/X Small word between two lines, 12 apart).",
       "dependencies": [
         "@base-ui/react"
       ],
