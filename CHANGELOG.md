@@ -8,7 +8,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ### 20 Dec 2026
 
-- **Separator: a label option for the "or" divider.** `<Separator label="or" />` draws two lines with a short word between them, the divider between a social sign-in button and the email form. It matches Figma's new **Show label** and **Label** on the Separator (kit v0.26.0, published 20 Dec): a `flex items-center gap-3` row (spacing-lg, 12), with the label in Label/X Small and content-secondary (`text-label-xs text-muted-foreground`). Horizontal only; without `label`, Separator is shadcn's upstream line as before, so existing separators don't change. shadcn has no labelled separator, so this is a Wright addition. New Storybook stories (Show label, Sign-in) and a "With a label" section on the website. ([#PRNUM](https://github.com/kaungu/Wright/pull/PRNUM))
+- **Separator: a label option for the "or" divider.** `<Separator label="or" />` draws two lines with a short word between them, the divider between a social sign-in button and the email form. It matches Figma's new **Show label** and **Label** on the Separator (kit v0.26.0, published 20 Dec): a `flex items-center gap-3` row (spacing-lg, 12), with the label in Label/X Small and content-secondary (`text-label-xs text-muted-foreground`). Horizontal only; without `label`, Separator is shadcn's upstream line as before, so existing separators don't change. shadcn has no labelled separator, so this is a Wright addition. New Storybook stories (Show label, Sign-in) and a "With a label" section on the website. ([#68](https://github.com/kaungu/Wright/pull/68))
 
 ### 19 Dec 2026
 
