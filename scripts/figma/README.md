@@ -1,0 +1,8 @@
+# Figma scripts
+
+Snippets an agent pastes into a Figma plugin-API call (the Figma connector's `use_figma`) when it edits the Wright kit. They are not modules and are not linted.
+
+- `doc-page-builder.js` clones the doc-kit chrome from the Dialogs page so a new page gets the standard ten frames (Cover, Changelog, Components, Overview, Configuration, Color, Structure, Accessibility, Guidelines, Explorations) and its parts: sections, spec tables, stages, light/dark and do/don't pairs, code blocks, anatomy markers and changelog entries. It also carries `gridKit`, the Buttons-style labelled variant grid in a dashed frame.
+- `relabel-variant-grid.js` relabels and frames an existing component set the same way.
+
+See `ai/rules/figma.md` for the page-structure rule these scripts follow.

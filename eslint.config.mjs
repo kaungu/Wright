@@ -19,6 +19,8 @@ export default tseslint.config(
       "apps/docs/out/**",
       "apps/docs/.wright/**",
       "**/next-env.d.ts",
+      // Snippets pasted into Figma plugin-API calls (use_figma), not modules.
+      "scripts/figma/**",
     ],
   },
   js.configs.recommended,

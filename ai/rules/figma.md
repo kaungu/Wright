@@ -6,6 +6,13 @@ These apply to agents editing the Wright Figma library.
 - Re-read the nodes you will touch. Designers edit the file too; don't undo their work.
 - Design first: changes land in Figma before code.
 
+**Page structure** (every component page, and any foundation page that ships a component, such as Logo)
+- Every page uses the same ten frames, cloned from the doc kit, never hand-built or laid out as loose rows: Cover, Changelog, Components, Overview, Configuration, Color, Structure, Accessibility, Guidelines, Explorations. They sit in one row at y 960: Cover x −3200, Changelog x −1760, then Components at x 0 and every 1760 after it.
+- Each frame is a `.Doc header` plus a Body of sections (Section label, description, then a stage, spec table, code block, light/dark pair or do/don't pair from the doc kit). Clone the parts from an existing page with the builder script (`scripts/figma/doc-page-builder.js` in the Wright repo) rather than drawing them.
+- Components holds each component set in its labelled grid; Overview has What it is, Anatomy (numbered markers + table) and Light & dark; Configuration has the Properties table and Code; Guidelines has When to use, Writing and Do & don't.
+- Explorations and rounds go in the Explorations frame: a Decision log table (date, round, what was tried, outcome), snapshots of the rounds and Open questions. Never leave rounds as loose "Round 2", "tray only" rows on a page. Editable source frames that are no longer needed move to an archive page.
+- The page Changelog frame holds that page's entries; the kit's Changelog page holds the kit entry for the same change.
+
 **Library hygiene**
 - One component per page. Close sub-parts stay with their parent (Kbd.Group lives on the Kbd page).
 - Keep shadcn/Base UI names so Figma and code match.
@@ -16,7 +23,7 @@ These apply to agents editing the Wright Figma library.
 - Leave nothing stray on the canvas; remove shimmer placeholders.
 
 **Changes and releases**
-- Log every library change on the Changelog page: date, time, author, type (Added / Changed / Fixed / Deprecated / Removed), version, and what changed. The entry title links to the changed node.
+- Log every library change on the Changelog page: date, time, author, type (Added / Changed / Fixed / Deprecated / Removed / Shipped), version, and what changed. The entry title links to the changed node and names what changed. Shipped (purple) is for code merged into this repo; Added is for new design in Figma.
 - Bump the version on every change: patch = fix or foundation addition (token, style, icon); minor = new variant or property; major = structural change.
 - Structural changes are soft-deprecated: ship the new component beside the old one, mark the old one Deprecated, hide it with a "." prefix, delete after 3 months and log the removal.
 - Update the showcase preview for every new or changed component.

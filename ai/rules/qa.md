@@ -10,5 +10,6 @@ Design-system verification is a required part of QA. Run this before calling UI 
 - [ ] All interaction states work: default, hover, focus-visible, active, disabled, loading, error.
 - [ ] Light and dark both exist and both read well.
 - [ ] Frames, layers and components are named.
+- [ ] Figma page follows the kit structure: the ten doc frames (Cover → Explorations) from the doc kit, labelled variant grids in dashed frames, and explorations inside the Explorations frame, not loose rows.
 - [ ] Wright gaps and Wright-vs-project conflicts are listed for the design owner.
 - [ ] Figma library change? Changelog entry, version bumped, design owner asked to publish, with a ready-to-paste description of changes (kit version first, then one short line per change).
