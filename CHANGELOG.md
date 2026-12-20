@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 20 Dec 2026
+
+- **Agent rules: the Figma page structure.** Every component page in the Figma kit, and any foundation page that ships a component (the new Logo page, kit v0.25.0), uses the same ten frames from the doc kit: Cover, Changelog, Components, Overview, Configuration, Color, Structure, Accessibility, Guidelines and Explorations. Explorations and design rounds go in the Explorations frame (a decision log, snapshots and open questions), never as loose rows. The layout was only in a builder script until now, so the Logo page was first built differently. Added to `ai/rules/figma.md` with a QA check in `ai/rules/qa.md`; the changelog types now list Shipped. The builder scripts live in `scripts/figma/` (not linted: they are pasted into Figma plugin-API calls). ([#67](https://github.com/kaungu/Wright/pull/67))
+
 ### 19 Dec 2026
 
 - **README: smaller wordmark.** The "Wright" name under the logo is 12% smaller in both the light and dark hero images, at Ryan's ask. The logo, its glow and the 28 px gap above the name are unchanged, and each image is 10 px shorter at 2x so the space under the name stays the same. ([#66](https://github.com/kaungu/Wright/pull/66))
