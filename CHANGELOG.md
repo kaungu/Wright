@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 21 Dec 2026
+
+- **Tokens: Satoshi Bold stays 700 in code.** Figma draws Satoshi Bold at exactly 700 as Black, because the font file names its Black master "Bold". The kit's 14 Bold text styles (Display, Heading, Label Strong) now use 701, which draws as real Bold (kit v0.26.3). The Figma export turns 701 back into 700, so no token value changes. The rule is in `ai/rules/typography.md`, and `scripts/figma/redraw-bold-text.js` refreshes text that Figma keeps drawing at the old weight. ([#70](https://github.com/kaungu/Wright/pull/70))
+
 ### 20 Dec 2026
 
 - **Separator: a label option for the "or" divider.** `<Separator label="or" />` draws two lines with a short word between them, the divider between a social sign-in button and the email form. It matches Figma's new **Show label** and **Label** on the Separator (kit v0.26.0, published 20 Dec): a `flex items-center gap-3` row (spacing-lg, 12), with the label in Label/X Small and content-secondary (`text-label-xs text-muted-foreground`). Horizontal only; without `label`, Separator is shadcn's upstream line as before, so existing separators don't change. shadcn has no labelled separator, so this is a Wright addition. New Storybook stories (Show label, Sign-in) and a "With a label" section on the website. ([#68](https://github.com/kaungu/Wright/pull/68))

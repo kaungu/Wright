@@ -165,7 +165,9 @@ if (PAGE === "styles") {
       fontFamily: s.fontName.family,
       fontWeight: s.fontName.style,
       // Variable fonts can render a named style at another weight (Paragraph: Regular at 440).
-      fontWeightValue: s.fontName.variationSettings && s.fontName.variationSettings.wght != null ? num(s.fontName.variationSettings.wght) : null,
+      // The kit sets Satoshi Bold to 701 because Figma draws exactly 700 as Black (the font file names
+      // its Black master "Bold"). 701 is a Figma workaround, so code gets the real value, 700.
+      fontWeightValue: s.fontName.variationSettings && s.fontName.variationSettings.wght != null ? (s.fontName.style === "Bold" && s.fontName.variationSettings.wght === 701 ? 700 : num(s.fontName.variationSettings.wght)) : null,
       fontSize: num(s.fontSize),
       lineHeight: s.lineHeight.unit === "PIXELS" ? num(s.lineHeight.value) : s.lineHeight.unit === "PERCENT" ? `${num(s.lineHeight.value)}%` : "auto",
       letterSpacingPercent: s.letterSpacing.unit === "PERCENT" ? num(s.letterSpacing.value) : null,
