@@ -2,6 +2,7 @@
 
 - Every text element uses a Wright text style, labels and annotations included. Never raw font settings.
 - Font: **Satoshi Variable**. Don't substitute another font.
+- **Satoshi Bold is 701 in Figma and 700 in code.** Figma draws Satoshi Bold at exactly 700 as Black, because the font file names its Black master "Bold". The Bold text styles use 701, which draws as real Bold. Never set Bold text in Figma to exactly 700, and never copy 701 into code: browsers draw 700 correctly.
 - **Strong styles sparingly.** Default to the regular Label and Paragraph styles. Keep `Label Strong` for the rare figure that must stand out. Don't bold prices, table values or toggles.
 - **Numbers shown as data use the Mono Label styles:** prices, quantities, totals, volumes.
 - **Thousands separators always:** `$10,000`, not `$10000`.
