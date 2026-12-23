@@ -45,7 +45,7 @@ The timings are shadcn's, so a component moves the same whether it uses the toke
 | `--motion-slide` | 8px | 0 | How far a popup slides from its trigger | `slide-in-from-top-[length:var(--motion-slide)]` |
 | `--motion-zoom` | 0.95 | 1 | The size a popup or dialog grows from | `zoom-in-[var(--motion-zoom)]` |
 
-- **Use the tokens in anything new.** Wright's own components still carry shadcn's classes (`duration-100`, `zoom-in-95`), which are the same values but don't follow reduced motion. Don't slow them down or add travel.
+- **Use the tokens in anything new.** Wright's own components still carry shadcn's classes (`duration-100`, `zoom-in-95`), which are the same values but don't follow reduced motion (Skeleton does, with its own rule). Don't slow them down or add travel.
 - **Reduced motion is already handled.** `tokens.css` switches the values under `prefers-reduced-motion: reduce`, so a popup built from the tokens fades in place. Anything that crosses the screen (a drawer, a sheet, a toast) needs its own `motion-reduce:` rule to stop the travel, because its distance is its own size.
 - **Some numbers belong to one component** and are not tokens: Toast's 500ms and 250ms, the navigation menu chevron's 300ms, the sheet's 40px slide, the sidebar's linear curve. Don't copy them to other components.
 - No bounce, no springs, and nothing moves while idle except loading states.
