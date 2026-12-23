@@ -22,12 +22,14 @@ npx shadcn add kaungu/Wright/select
 </Select>
 
 <SelectTrigger variant="ghost">…</SelectTrigger>
+<SelectTrigger size="xs">…</SelectTrigger>
 ```
 
 | Figma | Code |
 |---|---|
 | Variant outline: 36 tall, padding 12, gap 8, radius-lg, background-primary, border-secondary, Skeuo/Inset, 4. Paragraph/Small | `variant="outline"` (default) |
 | Variant ghost: no fill or border; popup-open background-hover | `variant="ghost"` |
+| Size mode X Small: 28 tall, gap 4, 12px chevron; padding, radius and text as the default | `size="xs"` (Wright addition, not in shadcn) |
 | Placeholder content-secondary · Value content-primary | `SelectValue placeholder` |
 | Chevron content-primary at 50% | built in |
 | State popup-open (outline): border-focus + 3px border-focus-ring | open, and keyboard focus |
@@ -39,6 +41,6 @@ npx shadcn add kaungu/Wright/select
 | Select.GroupLabel: padding 6 / 8, 4. Paragraph/X Small, content-secondary | `SelectLabel` |
 | Select.Separator: 1px border-opaque, 4 above and below | `SelectSeparator` |
 
-It lives in `registry/wright` because of the ghost variant. The item keeps shadcn's layout (32px right padding with the check placed in it), which measures the same as Figma's check in the row. Checked against Figma: 0 mismatches.
+It lives in `registry/wright` because of the ghost variant and the xs size. `size="sm"` (32) comes from shadcn and has no Size mode in Figma. The item keeps shadcn's layout (32px right padding with the check placed in it), which measures the same as Figma's check in the row. Checked against Figma: 0 mismatches.
 
 Flag: shadcn's vega popup is translucent and blurred; Figma's Select.Popup is the solid elevated popup, and code follows Figma.
