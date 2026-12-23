@@ -23,7 +23,7 @@ Available in every MDX page without importing: `PageHeader`, `Preview`, `Princip
 
 ```bash
 pnpm install
-pnpm docs        # http://localhost:3000, reloads as you edit
+pnpm run docs    # http://localhost:3000, reloads as you edit (`pnpm docs` alone is a pnpm command)
 pnpm docs:build  # static site in apps/docs/out
 ```
 
