@@ -1,14 +1,13 @@
-import { Logo } from "~/components/site/logo"
 import { SidebarNav } from "~/components/site/sidebar-nav"
 
-/** The fixed left column on large screens. Small screens get the same nav in a sheet (SiteHeader). */
+/**
+ * The docs' left column on large screens. It sits inside the page box, next to the text, and stays put
+ * while the page scrolls. Small screens get the same nav in a sheet (SiteHeader).
+ */
 export function SiteSidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-width) flex-col border-r border-border bg-background lg:flex">
-      <div className="flex h-(--header-height) shrink-0 items-center px-5">
-        <Logo />
-      </div>
-      <div className="scrollbar-thin flex-1 overflow-y-auto px-3 pb-8">
+    <aside className="border-r border-border max-lg:hidden">
+      <div className="scrollbar-thin sticky top-(--header-height) max-h-[calc(100svh-var(--header-height))] overflow-y-auto px-3 pt-4 pb-12">
         <SidebarNav />
       </div>
     </aside>

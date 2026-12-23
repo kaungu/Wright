@@ -49,8 +49,8 @@ export function Toc() {
   if (!headings.length) return <div className="hidden xl:block" />
 
   return (
-    <aside className="hidden xl:block">
-      <div className="scrollbar-thin sticky top-[calc(var(--header-height)+2.5rem)] max-h-[calc(100svh-var(--header-height)-5rem)] overflow-y-auto">
+    <aside className="hidden pr-6 xl:block">
+      <div className="scrollbar-thin sticky top-(--header-height) max-h-[calc(100svh-var(--header-height))] overflow-y-auto pt-10 pb-12">
         <p className="mb-3 flex items-center gap-2 font-mono text-label-xs tracking-wide text-content-tertiary uppercase">
           <TextAlignStartIcon className="size-3" />
           On this page

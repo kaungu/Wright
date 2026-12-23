@@ -44,7 +44,7 @@ export function PreviewTabs({
       {tab === "preview" ? (
         <div
           className={cn(
-            "flex min-h-64 flex-wrap gap-4 rounded-2xl border border-border bg-background p-8",
+            "scrollbar-thin flex min-h-64 flex-wrap gap-4 overflow-x-auto rounded-2xl border border-border bg-background p-8",
             "bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px]",
             align === "center" ? "items-center justify-center" : "items-start justify-start",
             className
