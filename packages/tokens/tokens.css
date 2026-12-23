@@ -1,5 +1,5 @@
 /* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
-   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-17. */
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-23. */
 
 /* Wright primitives (internal). Tailwind's own colour ramps are used for the rest. */
 :root {
@@ -27,6 +27,9 @@
   --color-neutral-bevel-ambient: #7785a4;
   --color-neutral-bevel-shade: #1c1d22;
   --color-neutral-bevel-rim: #464853;
+  --color-yellow-sheen-start: #f0a800;
+  --color-yellow-sheen-end: #a35a00;
+  --color-purple-sheen-start: #b75cff;
 }
 
 /* Light (1. Color modes → Light) and the default of every mode set */
@@ -138,23 +141,23 @@
   --sheen-orange-rim-pressed: color-mix(in oklab, var(--color-orange-100, #ffedd4) 25%, transparent);
   --sheen-orange-glow: color-mix(in oklab, var(--color-orange-300, #ffb86a) 40%, transparent);
   --sheen-orange-content: var(--color-white, #ffffff);
-  --sheen-yellow-start: var(--color-yellow-400, #fdc700);
-  --sheen-yellow-end: var(--color-yellow-600, #d08700);
-  --sheen-yellow-rim: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 40%, transparent);
-  --sheen-yellow-rim-pressed: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 25%, transparent);
+  --sheen-yellow-start: var(--color-yellow-sheen-start);
+  --sheen-yellow-end: var(--color-yellow-sheen-end);
+  --sheen-yellow-rim: color-mix(in oklab, var(--color-yellow-200, #fff085) 72%, transparent);
+  --sheen-yellow-rim-pressed: color-mix(in oklab, var(--color-yellow-200, #fff085) 44%, transparent);
   --sheen-yellow-glow: color-mix(in oklab, var(--color-yellow-300, #ffdf20) 40%, transparent);
-  --sheen-yellow-content: var(--color-neutral-950, #0a0a0a);
+  --sheen-yellow-content: var(--color-white, #ffffff);
   --sheen-green-start: var(--color-green-600, #00a63e);
   --sheen-green-end: var(--color-green-800, #016630);
   --sheen-green-rim: color-mix(in oklab, var(--color-green-100, #dcfce7) 40%, transparent);
   --sheen-green-rim-pressed: color-mix(in oklab, var(--color-green-100, #dcfce7) 25%, transparent);
   --sheen-green-glow: color-mix(in oklab, var(--color-green-300, #7bf1a8) 40%, transparent);
   --sheen-green-content: var(--color-white, #ffffff);
-  --sheen-purple-start: var(--color-purple-500, #ad46ff);
-  --sheen-purple-end: var(--color-purple-700, #8200db);
-  --sheen-purple-rim: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 40%, transparent);
-  --sheen-purple-rim-pressed: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 25%, transparent);
-  --sheen-purple-glow: color-mix(in oklab, var(--color-purple-300, #dab2ff) 40%, transparent);
+  --sheen-purple-start: var(--color-purple-sheen-start);
+  --sheen-purple-end: var(--color-violet-700, #7008e7);
+  --sheen-purple-rim: color-mix(in oklab, var(--color-violet-100, #ede9fe) 60%, transparent);
+  --sheen-purple-rim-pressed: color-mix(in oklab, var(--color-violet-100, #ede9fe) 36%, transparent);
+  --sheen-purple-glow: color-mix(in oklab, var(--color-violet-300, #c4b4ff) 40%, transparent);
   --sheen-purple-content: var(--color-white, #ffffff);
   --progress-track: color-mix(in oklab, var(--color-neutral-900, #171717) 20%, transparent);
   --menu-destructive-highlight: color-mix(in oklab, var(--color-red-600, #e7000b) 10%, transparent);
@@ -245,6 +248,8 @@
   --brand-shade: color-mix(in oklab, var(--color-brand-sheen-shade) 10%, transparent);
   --brand-shade-pressed: color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent);
   --brand-content: var(--content-on-color);
+  --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
   /* 3. Size → Small */
   --control-height: calc(var(--spacing) * 9);
   --control-padding-x: calc(var(--spacing) * 4);
@@ -337,15 +342,15 @@
   --sheen-orange-rim: color-mix(in oklab, var(--color-orange-100, #ffedd4) 18%, transparent);
   --sheen-orange-rim-pressed: color-mix(in oklab, var(--color-orange-100, #ffedd4) 11%, transparent);
   --sheen-orange-glow: color-mix(in oklab, var(--color-orange-800, #9f2d00) 24%, transparent);
-  --sheen-yellow-rim: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 18%, transparent);
-  --sheen-yellow-rim-pressed: color-mix(in oklab, var(--color-yellow-100, #fef9c2) 11%, transparent);
+  --sheen-yellow-rim: color-mix(in oklab, var(--color-yellow-200, #fff085) 32%, transparent);
+  --sheen-yellow-rim-pressed: color-mix(in oklab, var(--color-yellow-200, #fff085) 20%, transparent);
   --sheen-yellow-glow: color-mix(in oklab, var(--color-yellow-600, #d08700) 24%, transparent);
   --sheen-green-rim: color-mix(in oklab, var(--color-green-100, #dcfce7) 18%, transparent);
   --sheen-green-rim-pressed: color-mix(in oklab, var(--color-green-100, #dcfce7) 11%, transparent);
   --sheen-green-glow: color-mix(in oklab, var(--color-green-800, #016630) 24%, transparent);
-  --sheen-purple-rim: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 18%, transparent);
-  --sheen-purple-rim-pressed: color-mix(in oklab, var(--color-purple-100, #f3e8ff) 11%, transparent);
-  --sheen-purple-glow: color-mix(in oklab, var(--color-purple-700, #8200db) 24%, transparent);
+  --sheen-purple-rim: color-mix(in oklab, var(--color-violet-100, #ede9fe) 28%, transparent);
+  --sheen-purple-rim-pressed: color-mix(in oklab, var(--color-violet-100, #ede9fe) 16%, transparent);
+  --sheen-purple-glow: color-mix(in oklab, var(--color-violet-700, #7008e7) 24%, transparent);
   --progress-track: color-mix(in oklab, var(--color-neutral-200, #e5e5e5) 20%, transparent);
   --menu-destructive-highlight: color-mix(in oklab, var(--color-red-600, #e7000b) 20%, transparent);
   --overlay-hover: color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent);
@@ -496,6 +501,8 @@
   --brand-shade: color-mix(in oklab, var(--color-brand-sheen-shade) 10%, transparent);
   --brand-shade-pressed: color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent);
   --brand-content: var(--content-on-color);
+  --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
 }
 
 /* 8. Brand colour → Red */
@@ -508,6 +515,8 @@
   --brand-shade: color-mix(in oklab, var(--color-red-800, #9f0712) 10%, transparent);
   --brand-shade-pressed: color-mix(in oklab, var(--color-red-800, #9f0712) 35%, transparent);
   --brand-content: var(--sheen-red-content);
+  --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
 }
 
 /* 8. Brand colour → Orange */
@@ -520,6 +529,8 @@
   --brand-shade: color-mix(in oklab, var(--color-orange-900, #7e2a0c) 10%, transparent);
   --brand-shade-pressed: color-mix(in oklab, var(--color-orange-900, #7e2a0c) 35%, transparent);
   --brand-content: var(--sheen-orange-content);
+  --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
 }
 
 /* 8. Brand colour → Yellow */
@@ -529,9 +540,11 @@
   --brand-rim: var(--sheen-yellow-rim);
   --brand-rim-pressed: var(--sheen-yellow-rim-pressed);
   --brand-glow: var(--sheen-yellow-glow);
-  --brand-shade: color-mix(in oklab, var(--color-yellow-700, #a65f00) 10%, transparent);
-  --brand-shade-pressed: color-mix(in oklab, var(--color-yellow-700, #a65f00) 35%, transparent);
+  --brand-shade: color-mix(in oklab, var(--color-yellow-900, #733e0a) 20%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-yellow-900, #733e0a) 36%, transparent);
   --brand-content: var(--sheen-yellow-content);
+  --brand-highlight: color-mix(in oklab, var(--color-yellow-400, #fdc700) 30%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-yellow-400, #fdc700) 0%, transparent);
 }
 
 /* 8. Brand colour → Green */
@@ -544,6 +557,8 @@
   --brand-shade: color-mix(in oklab, var(--color-green-900, #0d542b) 10%, transparent);
   --brand-shade-pressed: color-mix(in oklab, var(--color-green-900, #0d542b) 35%, transparent);
   --brand-content: var(--sheen-green-content);
+  --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
 }
 
 /* 8. Brand colour → Purple */
@@ -553,9 +568,11 @@
   --brand-rim: var(--sheen-purple-rim);
   --brand-rim-pressed: var(--sheen-purple-rim-pressed);
   --brand-glow: var(--sheen-purple-glow);
-  --brand-shade: color-mix(in oklab, var(--color-purple-800, #6e11b0) 10%, transparent);
-  --brand-shade-pressed: color-mix(in oklab, var(--color-purple-800, #6e11b0) 35%, transparent);
+  --brand-shade: color-mix(in oklab, var(--color-violet-900, #4d179a) 24%, transparent);
+  --brand-shade-pressed: color-mix(in oklab, var(--color-violet-900, #4d179a) 36%, transparent);
   --brand-content: var(--sheen-purple-content);
+  --brand-highlight: color-mix(in oklab, var(--color-violet-400, #a684ff) 80%, transparent);
+  --brand-highlight-end: color-mix(in oklab, var(--color-violet-400, #a684ff) 0%, transparent);
 }
 
 /* 3. Size → Small (default) */

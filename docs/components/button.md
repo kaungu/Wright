@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button"
 | State: loading | `disabled` plus the Wright [Spinner](spinner.md) before the label. Inside the Button the spinner takes the label colour and the button's icon size, as in Figma |
 | State: error | `aria-invalid` on the button (for example when its field fails validation): a 3px `border-negative-focus-ring` ring over the rest look |
 | Link hover underline | Built in: the label underlines on hover, 4px below the text (`underline-offset-4`) |
-| Brand colour mode (8. Brand colour) | `data-brand="blue"` (default), `red`, `orange`, `yellow`, `green`, `purple` on the button or any parent |
+| Brand colour mode (8. Brand colour) | `data-brand="blue"` (default), `red`, `orange`, `yellow`, `green`, `purple` on the button or any parent. The label is white in every colour. The light on the button's face comes from `--brand-highlight` and `--brand-highlight-end`, so yellow and purple can tint it |
 
 shadcn's own size names still work: `size="default"` is Small and `size="icon"` is Small Square.
 
@@ -64,8 +64,12 @@ Every variant and state was rendered in Chrome with the Wright tokens and compar
 
 ![Figma and code side by side](button/figma-vs-code.png)
 
-Dark mode, sizes, shapes and brand colours (code):
+Dark mode, sizes and shapes (code):
 
 ![Dark mode](button/code-dark.png)
 
-![Sizes, shapes and brand colours in light mode](button/code-sizes-light.png)
+![Sizes and shapes in light mode](button/code-sizes-light.png)
+
+Brand colours, light and dark, with the yellow and purple from kit v0.27.1 (Figma). The code was rendered in Chrome in every state, light and dark, and the contrast behind each yellow and purple label is within 0.05 of Figma's:
+
+![The six brand colours in light and dark](button/figma-brand-colours.png)
