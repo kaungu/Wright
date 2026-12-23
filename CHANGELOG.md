@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 23 Dec 2026
+
+- **Agent rules: the full set of Figma kit rules.** Rules agreed while building the kit, many of them kept only in one product's notes until now, are in `ai/rules/`, so every project on Wright gets the same ones. `ai/rules/figma.md` now covers changelog entries and release groups, versioning, labelled variant grids, the dashed component frame, designer-first descriptions, exposed nested instances, slots, showcase cards and where things are in the kit. A new `ai/rules/figma-plugin-api.md` holds what we learned from scripting Figma. The brand colour mode, inputs on glass and text style renaming are filled in under components, tokens and typography, and the QA checklist has matching checks. ([#71](https://github.com/kaungu/Wright/pull/71))
+
 ### 21 Dec 2026
 
 - **Tokens: Satoshi Bold stays 700 in code.** Figma draws Satoshi Bold at exactly 700 as Black, because the font file names its Black master "Bold". The kit's 14 Bold text styles (Display, Heading, Label Strong) now use 701, which draws as real Bold (kit v0.26.3). The Figma export turns 701 back into 700, so no token value changes. The rule is in `ai/rules/typography.md`, and `scripts/figma/redraw-bold-text.js` refreshes text that Figma keeps drawing at the old weight. ([#70](https://github.com/kaungu/Wright/pull/70))

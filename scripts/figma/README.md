@@ -6,4 +6,4 @@ Snippets an agent pastes into a Figma plugin-API call (the Figma connector's `us
 - `relabel-variant-grid.js` relabels and frames an existing component set the same way.
 - `redraw-bold-text.js` refreshes Satoshi Bold text inside component instances after a text style changes weight, because Figma keeps the old drawing until the text is touched. Content and overrides stay the same.
 
-See `ai/rules/figma.md` for the page-structure rule these scripts follow.
+See `ai/rules/figma.md` for the page and grid rules these scripts follow, and `ai/rules/figma-plugin-api.md` for what to watch for when writing new ones.
