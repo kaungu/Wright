@@ -32,7 +32,7 @@ This writes the light and dark variables and the Tailwind theme into your global
 
 ### Fonts
 
-Wright uses Satoshi Variable for text and Geist Mono for numbers. The tokens point at `--font-satoshi` and `--font-geist-mono`, so the project loads the fonts and sets those two variables (for example with `next/font`). Until then, text falls back to the system font.
+Wright uses Satoshi Variable for text and Geist Mono for numbers. The tokens point at `--font-satoshi` and `--font-geist-mono`, so the project loads the fonts and sets those two variables (for example with `next/font`). Load them with `font-display: swap`: text then shows straight away in the system font (`system-ui`, then `sans-serif`) and changes to Satoshi once it arrives. Numbers do the same with the system's monospace font.
 
 ### Light and dark
 

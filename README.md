@@ -69,7 +69,7 @@ Use this project's package manager. Ask me before you overwrite a file or styles
 2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
 3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
    It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. Use font-display: swap, so text shows in the system font while they load. If you can't download Satoshi, ask me to and leave --font-satoshi unset; text uses the system font until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this line to CLAUDE.md in the project root (create the file if it doesn't exist):
    @node_modules/@wright-ui/ai-rules/AGENTS.md
@@ -101,7 +101,7 @@ Use this project's package manager. Ask me before you overwrite a file or styles
 2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
 3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
    It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. Use font-display: swap, so text shows in the system font while they load. If you can't download Satoshi, ask me to and leave --font-satoshi unset; text uses the system font until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this to AGENTS.md in the project root (create the file if it doesn't exist):
    ## Wright design system
@@ -133,7 +133,7 @@ Use this project's package manager. Ask me before you overwrite a file or styles
 2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
 3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
    It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. Use font-display: swap, so text shows in the system font while they load. If you can't download Satoshi, ask me to and leave --font-satoshi unset; text uses the system font until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then create .cursor/rules/wright.mdc with this content:
    ---
@@ -169,7 +169,7 @@ Use this project's package manager. Ask me before you overwrite a file or styles
 2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
 3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
    It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. Use font-display: swap, so text shows in the system font while they load. If you can't download Satoshi, ask me to and leave --font-satoshi unset; text uses the system font until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this to .github/copilot-instructions.md (create the file if it doesn't exist):
    ## Wright design system
@@ -201,7 +201,7 @@ Use this project's package manager. Ask me before you overwrite a file or styles
 2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
 3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
    It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. Use font-display: swap, so text shows in the system font while they load. If you can't download Satoshi, ask me to and leave --font-satoshi unset; text uses the system font until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this to the file you read for project instructions, such as AGENTS.md or GEMINI.md (create it if it doesn't exist):
    ## Wright design system
