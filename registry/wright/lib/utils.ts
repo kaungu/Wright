@@ -4,8 +4,9 @@ import { extendTailwindMerge } from "tailwind-merge"
 // Wright's text styles (text-display-*, text-heading-*, text-label-*, text-paragraph-*) are font sizes.
 // Stock tailwind-merge reads them as text colours, so `cn("text-label-sm", "text-foreground")` would drop
 // one of the two. Wright's Bevel and Skeuo shadows (shadow-skeuo-inset …) are unknown to it as well, so
-// `cn("shadow-skeuo-inset", "shadow-none")` would keep both. Keep both lists in step with the text styles
-// and shadows in packages/tokens/theme.css.
+// `cn("shadow-skeuo-inset", "shadow-none")` would keep both, and so are the motion tokens (duration-quick,
+// ease-glide …). Keep the lists in step with the text styles, shadows, durations and eases in
+// packages/tokens/theme.css.
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
@@ -17,8 +18,10 @@ const twMerge = extendTailwindMerge({
         "skeuo-destructive-pressed", "skeuo-inset", "skeuo-outline", "skeuo-outline-pressed",
         "skeuo-primary", "skeuo-primary-pressed", "skeuo-secondary", "skeuo-secondary-pressed",
       ],
+      ease: ["popup", "glide", "fade"],
     },
     classGroups: {
+      duration: [{ duration: ["quick", "fast", "base", "slow", "slower"] }],
       "font-size": [
         {
           text: [

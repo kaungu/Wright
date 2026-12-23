@@ -258,6 +258,17 @@
   --control-icon-size: calc(var(--spacing) * 4);
   --control-font-size: 0.875rem;
   --control-line-height: 1.25rem;
+  /* 9. Motion → Default */
+  --motion-duration-quick: 100ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 350ms;
+  --motion-duration-slower: 450ms;
+  --motion-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-popup: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --motion-slide: 0.5rem;
+  --motion-zoom: 0.95;
 }
 
 /* Dark (1. Color modes → Dark) */
@@ -617,4 +628,16 @@
   --control-icon-size: calc(var(--spacing) * 6);
   --control-font-size: 1.125rem;
   --control-line-height: 1.75rem;
+}
+
+/* 9. Motion → Reduced, for people whose device asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-base: 150ms;
+    --motion-duration-slow: 150ms;
+    --motion-duration-slower: 150ms;
+    --motion-ease-glide: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-slide: 0rem;
+    --motion-zoom: 1;
+  }
 }

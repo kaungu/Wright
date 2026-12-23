@@ -5,8 +5,8 @@ Wright's design tokens, exported from the Figma kit as code, in light and dark. 
 | File | What it is |
 |---|---|
 | `tokens.json` | The raw export from Figma, one token per line, so every change shows up clearly in a pull request |
-| `tokens.css` | The tokens as CSS variables: light in `:root`, dark in `.dark`, plus the mode switches below |
-| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `rounded-xl`, `text-label-sm` and `shadow-bevel-primary` give the Wright value |
+| `tokens.css` | The tokens as CSS variables: light in `:root`, dark in `.dark`, plus the mode switches and the reduced motion values below |
+| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `rounded-xl`, `text-label-sm`, `shadow-bevel-primary` and `duration-quick` give the Wright value |
 | `REPORT.md` | What the build had to decide, and any value that breaks the multiples-of-4 rule. Read it after every export |
 | `registry.json` item `theme` (repo root) | The same tokens as a shadcn theme, for `npx shadcn add` |
 
@@ -50,6 +50,18 @@ Some Figma collections have modes. In code, each mode is an attribute you put on
 | 3. Size | `data-control-size` | `small`, `medium`, `x-small`, `large` |
 
 Example: `<div data-brand="green">` turns every brand button inside it green.
+
+### Motion
+
+Durations, curves and distances from Figma's **9. Motion**, with shadcn's timings.
+
+| Variables | Tailwind |
+|---|---|
+| `--motion-duration-quick` 100ms, `-fast` 150ms, `-base` 200ms, `-slow` 350ms, `-slower` 450ms | `duration-quick` … `duration-slower` |
+| `--motion-ease-popup`, `--motion-ease-glide`, `--motion-ease-fade` | `ease-popup`, `ease-glide`, `ease-fade` |
+| `--motion-slide` 0.5rem, `--motion-zoom` 0.95 | with `tw-animate-css`: `slide-in-from-top-[length:var(--motion-slide)]`, `zoom-in-[var(--motion-zoom)]` |
+
+When someone's device asks for less motion, the longer durations drop to 150ms and the slide and zoom go away. There is no attribute to set: it follows `prefers-reduced-motion`. What to use where is in `ai/rules/tokens.md`.
 
 ### Shadows
 

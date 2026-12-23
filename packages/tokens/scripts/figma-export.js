@@ -59,10 +59,19 @@ function value(v) {
     const a = "a" in v ? v.a : 1
     return "#" + hex2(v.r) + hex2(v.g) + hex2(v.b) + (a < 1 ? hex2(a) : "")
   }
+  // Easing variables (9. Motion) become a CSS curve. The other easing kinds Figma has (springs,
+  // presets) have no plain CSS value, so the kit draws every curve as a custom bezier.
+  if (v && typeof v === "object" && "type" in v) {
+    const b = v.easingFunctionCubicBezier
+    if (v.type !== "CUSTOM_CUBIC_BEZIER" || !b) throw new Error(`Easing ${v.type} has no CSS value: use a custom bezier in Figma`)
+    return `cubic-bezier(${[b.x1, b.y1, b.x2, b.y2].map(num).join(", ")})`
+  }
   if (typeof v === "number") return num(v)
   return v
 }
-const type = (v) => ({ COLOR: "color", FLOAT: "number", STRING: "string", BOOLEAN: "boolean" })[v.resolvedType]
+const type = (v) => ({ COLOR: "color", FLOAT: "number", STRING: "string", BOOLEAN: "boolean", TIMING: "duration", EASING: "easing" })[v.resolvedType]
+// Figma stores durations in seconds; code uses milliseconds
+const modeValue = (v, x) => (v.resolvedType === "TIMING" && typeof x === "number" ? `${Math.round(x * 1000)}ms` : value(x))
 
 // 1. Public collections, minus skipped collections and trading-only tokens.
 const pub = collections.filter((c) => !isPrimitives(c) && !SKIP_COLLECTIONS.includes(c.name))
@@ -120,7 +129,7 @@ if (prim) {
 const rows = out.map(({ v, c }) => {
   const e = { c: c.name, id: v.id, name: v.name, type: type(v), code: (v.codeSyntax && v.codeSyntax.WEB) || (c === prim ? deriveCode(v.name) : "") }
   if (c !== prim && v.hiddenFromPublishing) e.hidden = true
-  e.values = c.modes.map((m) => value(v.valuesByMode[m.modeId]))
+  e.values = c.modes.map((m) => modeValue(v, v.valuesByMode[m.modeId]))
   return JSON.stringify(e)
 })
 
