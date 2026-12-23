@@ -342,11 +342,15 @@ for (const v of colOf(DIM).variables) {
 const bw = all.get("5 · Border width/border-width-lg").v
 theme.push(["border-width-lg", bw.code])
 
-// fonts. Projects load Satoshi and Geist Mono and set --font-satoshi / --font-geist-mono (next/font does)
+// fonts. Projects load Satoshi and Geist Mono and set --font-satoshi / --font-geist-mono (next/font does).
+// Until they do, the fallback has to sit inside the var() as well: a font list with an unset variable in it
+// is invalid as a whole, and the browser then draws its default serif (Times). The fallback is the system font
+// and nothing that has to be downloaded, so text is readable while Satoshi loads (Ryan, 23 Dec 2026).
 const famCss = (tokenName) => all.get(all.get(tokenName).v.values[0].slice(1, -1)).v.code
-theme.push(["font-sans", `${famCss("font-family/sans")}, ui-sans-serif, system-ui, sans-serif`])
+const fontStack = (tokenName, fallbacks) => [famCss(tokenName).replace(/\)$/, `, ${fallbacks[0]})`), ...fallbacks].join(", ")
+theme.push(["font-sans", fontStack("font-family/sans", ["system-ui", "sans-serif"])])
 theme.push(["font-heading", "var(--font-sans)"])
-theme.push(["font-mono", `${famCss("font-family/mono")}, ui-monospace, monospace`])
+theme.push(["font-mono", fontStack("font-family/mono", ["ui-monospace", "monospace"])])
 const WEIGHT = { Regular: 400, Medium: 500, Bold: 700 }
 // A text style's real weight: the variable-font axis value when Figma sets one (Paragraph renders
 // Regular at 440), otherwise the named style.
