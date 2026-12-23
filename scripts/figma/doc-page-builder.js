@@ -21,7 +21,14 @@ async function docKit() {
     const cv = (await N('2422:3685')).clone(); page.appendChild(cv); cv.x = -3200; cv.y = 960;
     const cp = cv.componentProperties; const set = {};
     for (const k of Object.keys(cp)) { if (k.startsWith('Title#')) set[k] = cover.title; if (k.startsWith('Source#')) set[k] = cover.source; if (k.startsWith('Subtitle#')) set[k] = 'Component spec'; }
+    // cover.docs / cover.shadcn: page URLs. The clone carries Dialog's links, so they are always set or cleared here.
+    for (const k of Object.keys(cp)) if (k.startsWith('Show docs link#')) set[k] = !!cover.docs;
     await loadNodeFonts(cv); cv.setProperties(set); frames.Cover = cv;
+    const url = v => (v ? { type: 'URL', value: v } : null); const layer = n => cv.findOne(x => x.type === 'TEXT' && x.name === n);
+    const view = layer('View'); if (cover.docs && view) view.hyperlink = url(cover.docs);
+    const source = layer('Source'); source.hyperlink = url(cover.shadcn); source.textDecoration = 'NONE';
+    const at = source.characters.indexOf('shadcn/ui');
+    if (cover.shadcn && at >= 0) source.setRangeTextDecoration(at, at + 9, 'UNDERLINE');
     const cl = (await N('2422:3697')).clone(); page.appendChild(cl); cl.x = -1760; cl.y = 960; await loadNodeFonts(cl);
     for (const c of [...cl.children[1].children]) c.remove(); frames.Changelog = cl;
     const hp = cl.children[0]; const hk = Object.keys(hp.componentProperties).find(k => k.startsWith('Tag#')); hp.setProperties({ [hk]: tag });
