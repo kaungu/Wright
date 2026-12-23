@@ -1,5 +1,15 @@
 # @wright-ui/ai-rules
 
+## 0.2.1
+
+### Patch Changes
+
+- [#84](https://github.com/kaungu/Wright/pull/84) [`d2be522`](https://github.com/kaungu/Wright/commit/d2be5223289fc2e03c42afcda8ac3cfa4cbfdd6c) Thanks [@kaungu](https://github.com/kaungu)! - Figma rule: master components sit in a dashed purple frame (Figma's own component purple, #9747FF) instead of the grey border token.
+
+- [#85](https://github.com/kaungu/Wright/pull/85) [`0b1d067`](https://github.com/kaungu/Wright/commit/0b1d067e6f7a08533fd535c455c26ed3fa0faf30) Thanks [@kaungu](https://github.com/kaungu)! - The brand button, chart and effect colours are now hidden from the published Figma library (kit v0.27.6) and marked `hidden` in `tokens.json`. They stay public in code: every CSS variable and Tailwind colour, such as `bg-chart-1`, is the same. `ai/rules/figma.md` says which colours stay out of the library.
+
+- [#82](https://github.com/kaungu/Wright/pull/82) [`305c615`](https://github.com/kaungu/Wright/commit/305c615b6542642d94369c5fe836c84c177d5736) Thanks [@kaungu](https://github.com/kaungu)! - Every brand colour carries a white label, yellow included, and a new brand colour mode sets all ten brand tokens, including the new `highlight` and `highlight-end`. Added to `ai/rules/figma.md` and `ai/rules/components.md`.
+
 ## 0.2.0
 
 ### Minor Changes
