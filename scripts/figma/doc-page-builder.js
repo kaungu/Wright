@@ -129,7 +129,7 @@ async function docKit() {
 
 // Buttons-style labelled variant grid (relabel v2, from relabel-variant-grid.js)
 async function gridKit(T, gv, solid) {
-  async function dashed(n) { n.fills = [await solid('33:2')]; n.strokes = [await solid('33:21')]; n.strokeWeight = 1; n.strokeAlign = 'INSIDE'; n.dashPattern = [6, 4]; for (const k of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) n.setBoundVariable(k, await gv('33:93')); }
+  async function dashed(n) { n.fills = [await solid('33:2')]; n.strokes = [{ type: 'SOLID', color: { r: 151 / 255, g: 71 / 255, b: 1 } }]; n.strokeWeight = 1; n.strokeAlign = 'INSIDE'; n.dashPattern = [10, 5]; for (const k of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) n.setBoundVariable(k, await gv('33:93')); }
   async function lbl(grid, t, st, c, x, y, w) { const n = figma.createText(); await n.setTextStyleIdAsync(T[st].id); n.characters = t; n.fills = [await solid(c)]; n.name = 'Label · ' + t; grid.appendChild(n); if (w) { n.textAutoResize = 'HEIGHT'; n.resize(w, n.height); n.textAlignHorizontal = 'RIGHT'; } n.x = x; n.y = y; return n; }
   async function relabel(set, colProp, rowProps, groupProp, maxW = 1440) {
     const grid = set.parent; const vs = set.children.map(v => ({ v, p: v.variantProperties })); const uniq = a => [...new Set(a)];
