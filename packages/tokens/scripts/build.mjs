@@ -282,13 +282,17 @@ for (const { col, attr } of modeSets) {
 // ---------------------------------------------------------------------------------------------
 // Tailwind theme
 
+// Kept out of the Figma library picker to keep it short, but still public in code, so they keep their
+// Tailwind colours (bg-chart-1, from-sheen-brand-start).
+const CODE_PUBLIC = /^Colors\/(Chart|Effects|Sheen)\//
+
 const theme = [] // [name, value, comment?]
 const themeColors = []
 for (const col of [COLOR, INTENT]) {
   for (const v of colOf(col).variables) {
     const n = cssName.get(v.name)
     if (!n || v.type !== "color") continue
-    if (v.hidden && col !== INTENT) continue
+    if (v.hidden && col !== INTENT && !CODE_PUBLIC.test(v.name)) continue
     if (themeColors.includes(n)) continue
     themeColors.push(n)
   }
