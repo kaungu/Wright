@@ -302,7 +302,7 @@ Wright has three layers, each with its own reason to change.
 
 | Layer | What it holds | Changes when |
 |---|---|---|
-| **Tokens** | Colour, spacing, radius, type and shadows, exported from the Figma kit | The Figma variables change |
+| **Tokens** | Colour, spacing, radius, type, shadows and motion, exported from the Figma kit | The Figma variables change |
 | **Base** | shadcn components on Base UI, kept close to upstream | shadcn ships an update |
 | **Wright** | Wright variants (brand colours, Bevel and Skeuo shadows, Intent colours) and Wright-only components | Wright's design changes |
 

@@ -1,8 +1,10 @@
 // Builds the Wright token files from tokens.json (the Figma export).
 //
 //   tokens.json  ->  tokens.css   CSS variables: light (:root), dark (.dark) and the mode sets
-//                                 (data-intent, data-brand, data-control-size, data-switch-theme)
-//                ->  theme.css    Tailwind v4 theme: colour, radius, font, text and shadow utilities, glass
+//                                 (data-intent, data-brand, data-control-size, data-switch-theme),
+//                                 and motion, with its reduced values under prefers-reduced-motion
+//                ->  theme.css    Tailwind v4 theme: colour, radius, font, text, shadow, duration and ease
+//                                 utilities, glass
 //                ->  registry.json (repo root), item "theme": the same tokens as a shadcn install
 //                ->  REPORT.md    what the build had to decide, and values off the multiples-of-4 rule
 //
@@ -29,6 +31,7 @@ const SIZE = "3. Size"
 const INTENT = "5. Intent"
 const SWITCH = "7. Switch"
 const BRAND = "8. Brand colour"
+const MOTION = "9. Motion"
 const PRIM = "Primitives"
 
 const isAlias = (x) => typeof x === "string" && x.startsWith("{") && x.endsWith("}")
@@ -63,7 +66,7 @@ function deep(name, ctx = {}) {
 // ---------------------------------------------------------------------------------------------
 // Which CSS variable each token becomes
 
-const EMIT = [COLOR, INTENT, SIZE, SWITCH, BRAND] // collections that become CSS variables in tokens.css
+const EMIT = [COLOR, INTENT, SIZE, SWITCH, BRAND, MOTION] // collections that become CSS variables in tokens.css
 const report = { shared: [], conflicts: [], offGrid: [], allowedForNow: [], notes: [] }
 
 // signature = the token's literal value in every light/dark x own-mode combination
@@ -142,6 +145,8 @@ function floatToCss(name, x) {
   // Background blurs (glass, the dialog overlay): Figma's background blur is 2x CSS blur()
   if (name.startsWith("Effects/glass-blur") || name === "Effects/overlay-blur") return `${x / 2}px`
   if (name.startsWith("Effects/")) return `${x}px`
+  // Figma's scale is a percentage (95), CSS scale() takes a number (0.95)
+  if (name === "Distance/motion-zoom") return String(x / 100)
   return rem(x)
 }
 
@@ -183,9 +188,9 @@ function expr(name, mi) {
 // ---------------------------------------------------------------------------------------------
 // Blocks of declarations per selector
 
-const blocks = [] // { selector, comment, decls: [[name, value, comment?]] }
-const block = (selector, comment) => {
-  const b = { selector, comment, decls: [] }
+const blocks = [] // { selector, comment, decls: [[name, value, comment?]], media? }
+const block = (selector, comment, media) => {
+  const b = { selector, comment, decls: [], media }
   blocks.push(b)
   return b
 }
@@ -278,6 +283,16 @@ for (const { col, attr } of modeSets) {
     block(sel, `${col} → ${mode}${mi === 0 ? " (default)" : ""}`).decls.push(...decls)
   })
 }
+
+// Motion: Default is the :root value. Reduced isn't an attribute: it follows the device setting, so
+// it is one media query, with only the tokens whose value changes. It has to come after :root.
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)"
+const motion = colOf(MOTION)
+if (motion.modes.join() !== "Default,Reduced") throw new Error(`${MOTION} should have the modes Default and Reduced, got ${motion.modes.join(", ")}`)
+const motionDecls = (mi) => motion.variables.map((v) => [cssName.get(v.name), expr(v.name, mi)])
+light.decls.push(...motionDecls(0).map(([n, val], i) => [n, val, i === 0 ? `${MOTION} → Default` : undefined]))
+const reduced = block(":root", `${MOTION} → Reduced, for people whose device asks for less motion`, REDUCED_MOTION)
+reduced.decls.push(...motionDecls(1).filter(([, val], i) => val !== motionDecls(0)[i][1]))
 
 // ---------------------------------------------------------------------------------------------
 // Tailwind theme
@@ -390,6 +405,14 @@ for (const st of T.effectStyles ?? []) {
 }
 theme.push(...shadows.map(([n, v]) => [n, v]))
 
+// motion: duration-quick … duration-slower and ease-popup, ease-glide, ease-fade. Tailwind has no
+// theme key for the slide and zoom distances; use the variables for those.
+for (const v of motion.variables) {
+  const n = cssName.get(v.name)
+  if (v.type === "duration") theme.push([n.replace("motion-duration-", "transition-duration-"), `var(--${n})`])
+  if (v.type === "easing") theme.push([n.replace("motion-ease-", "ease-"), `var(--${n})`])
+}
+
 const glass = {
   "@utility glass": {
     "background-color": "var(--background-secondary-translucent)",
@@ -432,12 +455,17 @@ const HEADER = `/* Generated from tokens.json by scripts/build.mjs. Do not edit 
 const declLines = (decls) =>
   decls.map(([n, val, c]) => `${c ? `  /* ${c} */\n` : ""}  --${n}: ${val};`).join("\n")
 
+const indent = (s) => s.replace(/^(?=.)/gm, "  ")
+const rule = (b) => {
+  const css = `${b.selector} {\n${declLines(b.decls)}\n}`
+  return b.media ? `${b.media} {\n${indent(css)}\n}` : css
+}
 const tokensCss =
   HEADER +
   "\n" +
   blocks
     .filter((b) => b.decls.length)
-    .map((b) => `/* ${b.comment} */\n${b.selector} {\n${declLines(b.decls)}\n}`)
+    .map((b) => `/* ${b.comment} */\n${rule(b)}`)
     .join("\n\n") +
   "\n"
 writeFileSync(join(pkg, "tokens.css"), tokensCss)
@@ -465,7 +493,7 @@ const item = {
   type: "registry:theme",
   title: "Wright theme",
   description:
-    "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, and glass.",
+    "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, motion with its reduced version, and glass.",
   cssVars: {
     theme: obj([...theme, ...brandRamp]),
     light: obj([...prim.decls, ...light.decls]),
@@ -473,6 +501,8 @@ const item = {
   },
   css: {
     "@layer base": Object.fromEntries(modeBlocks.map((b) => [b.selector, obj(b.decls.map(([n, v]) => [`--${n}`, v]))])),
+    // Outside the layer: the CLI writes :root unlayered, and unlayered CSS beats anything in a layer
+    [REDUCED_MOTION]: { [reduced.selector]: obj(reduced.decls.map(([n, v]) => [`--${n}`, v])) },
     ...glass,
   },
 }
@@ -517,7 +547,8 @@ if (mi > 0) {
     for (const v of col.variables) {
       const n = cssName.get(v.name)
       if (!n) continue
-      const modes = col.name === COLOR ? [] : col.modes.map(slug)
+      // colour follows .dark and motion follows the device setting, so neither has mode attributes
+      const modes = col.name === COLOR || col.name === MOTION ? [] : col.modes.map(slug)
       tokens.push({ name: v.name, collection: col.name, type: v.type, css: n, modes })
     }
   }

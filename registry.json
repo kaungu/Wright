@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Wright theme",
-      "description": "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, and glass.",
+      "description": "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, motion with its reduced version, and glass.",
       "cssVars": {
         "theme": {
           "color-background": "var(--background)",
@@ -270,6 +270,14 @@
           "shadow-bevel-destructive-pressed": "inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent)",
           "shadow-bevel-neutral": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim)",
           "shadow-bevel-brand-featured": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim)",
+          "transition-duration-quick": "var(--motion-duration-quick)",
+          "transition-duration-fast": "var(--motion-duration-fast)",
+          "transition-duration-base": "var(--motion-duration-base)",
+          "transition-duration-slow": "var(--motion-duration-slow)",
+          "transition-duration-slower": "var(--motion-duration-slower)",
+          "ease-glide": "var(--motion-ease-glide)",
+          "ease-fade": "var(--motion-ease-fade)",
+          "ease-popup": "var(--motion-ease-popup)",
           "color-brand-50": "#f3f7ff",
           "color-brand-100": "#e4eeff",
           "color-brand-200": "#c9ddff",
@@ -528,7 +536,17 @@
           "control-gap": "calc(var(--spacing) * 2)",
           "control-icon-size": "calc(var(--spacing) * 4)",
           "control-font-size": "0.875rem",
-          "control-line-height": "1.25rem"
+          "control-line-height": "1.25rem",
+          "motion-duration-quick": "100ms",
+          "motion-duration-fast": "150ms",
+          "motion-duration-base": "200ms",
+          "motion-duration-slow": "350ms",
+          "motion-duration-slower": "450ms",
+          "motion-ease-glide": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "motion-ease-fade": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "motion-ease-popup": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+          "motion-slide": "0.5rem",
+          "motion-zoom": "0.95"
         },
         "dark": {
           "background": "var(--color-neutral-950, #0a0a0a)",
@@ -853,6 +871,16 @@
             "--control-line-height": "1.75rem"
           }
         },
+        "@media (prefers-reduced-motion: reduce)": {
+          ":root": {
+            "--motion-duration-base": "150ms",
+            "--motion-duration-slow": "150ms",
+            "--motion-duration-slower": "150ms",
+            "--motion-ease-glide": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "--motion-slide": "0rem",
+            "--motion-zoom": "1"
+          }
+        },
         "@utility glass": {
           "background-color": "var(--background-secondary-translucent)",
           "backdrop-filter": "blur(var(--glass-blur))"
@@ -867,7 +895,7 @@
       "name": "utils",
       "type": "registry:lib",
       "title": "Wright utils",
-      "description": "The cn() helper, set up so tailwind-merge treats Wright's text styles (text-label-sm …) as font sizes, not colours.",
+      "description": "The cn() helper, set up so tailwind-merge treats Wright's text styles (text-label-sm …) as font sizes, not colours, and knows the Wright shadow, duration and ease classes.",
       "dependencies": [
         "clsx",
         "tailwind-merge"

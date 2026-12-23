@@ -17,7 +17,7 @@ const dir = process.argv[2]
 if (!dir) throw new Error("Usage: node scripts/import-figma.mjs <folder with the export .json files>")
 
 // Order of the collections in tokens.json (Figma lists them in creation order).
-const ORDER = ["1. Color modes", "2. Dimensions", "3. Size", "4. Typography", "5. Intent", "7. Switch", "8. Brand colour", "Primitives"]
+const ORDER = ["1. Color modes", "2. Dimensions", "3. Size", "4. Typography", "5. Intent", "7. Switch", "8. Brand colour", "9. Motion", "Primitives"]
 
 const files = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")))
 const pages = files.filter((f) => "rows" in f).sort((a, b) => a.page - b.page)

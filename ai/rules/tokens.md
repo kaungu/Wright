@@ -30,4 +30,24 @@
 
 ## Motion
 
-Motion tokens are being added (roadmap phase 2). Until then, use the project's interim `--motion-*` variables and flag any new duration or easing.
+The timings are shadcn's, so a component moves the same whether it uses the token or shadcn's own class. The tokens add one thing: they follow the person's reduced motion setting.
+
+| Token | Default | Reduced | Use it for | In Tailwind |
+|---|---|---|---|---|
+| `--motion-duration-quick` | 100ms | 100ms | Menus, popovers, selects, hover cards and dialogs, opening and closing | `duration-quick` |
+| `--motion-duration-fast` | 150ms | 150ms | Hover, press and focus, tooltips, the overlay behind a sheet | `duration-fast` |
+| `--motion-duration-base` | 200ms | 150ms | Sheets, accordions, collapsibles, the sidebar | `duration-base` |
+| `--motion-duration-slow` | 350ms | 150ms | The navigation menu panel | `duration-slow` |
+| `--motion-duration-slower` | 450ms | 150ms | Drawers | `duration-slower` |
+| `--motion-ease-popup` | (0.25, 0.1, 0.25, 1) | the same | Menus, popovers, tooltips and dialogs | `ease-popup` |
+| `--motion-ease-glide` | (0.22, 1, 0.36, 1) | the fade curve | Things that travel far: navigation menu, drawer, toast | `ease-glide` |
+| `--motion-ease-fade` | (0.4, 0, 0.2, 1) | the same | Hover, press and colour changes, sheets | `ease-fade` |
+| `--motion-slide` | 8px | 0 | How far a popup slides from its trigger | `slide-in-from-top-[length:var(--motion-slide)]` |
+| `--motion-zoom` | 0.95 | 1 | The size a popup or dialog grows from | `zoom-in-[var(--motion-zoom)]` |
+
+- **Use the tokens in anything new.** Wright's own components still carry shadcn's classes (`duration-100`, `zoom-in-95`), which are the same values but don't follow reduced motion (Skeleton does, with its own rule). Don't slow them down or add travel.
+- **Reduced motion is already handled.** `tokens.css` switches the values under `prefers-reduced-motion: reduce`, so a popup built from the tokens fades in place. Anything that crosses the screen (a drawer, a sheet, a toast) needs its own `motion-reduce:` rule to stop the travel, because its distance is its own size.
+- **Some numbers belong to one component** and are not tokens: Toast's 500ms and 250ms, the navigation menu chevron's 300ms, the sheet's 40px slide, the sidebar's linear curve. Don't copy them to other components.
+- No bounce, no springs, and nothing moves while idle except loading states.
+- In Figma the same tokens are variables in **9. Motion**, with the modes Default and Reduced. `motion-zoom` is a percentage there (95).
+- If no token fits, use the nearest one and flag the gap.

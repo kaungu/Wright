@@ -266,6 +266,14 @@
   --shadow-bevel-destructive-pressed: inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent);
   --shadow-bevel-neutral: inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim);
   --shadow-bevel-brand-featured: inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim);
+  --transition-duration-quick: var(--motion-duration-quick);
+  --transition-duration-fast: var(--motion-duration-fast);
+  --transition-duration-base: var(--motion-duration-base);
+  --transition-duration-slow: var(--motion-duration-slow);
+  --transition-duration-slower: var(--motion-duration-slower);
+  --ease-glide: var(--motion-ease-glide);
+  --ease-fade: var(--motion-ease-fade);
+  --ease-popup: var(--motion-ease-popup);
 }
 
 /* The brand ramp. Not inline, so bg-brand-500 reads var(--color-brand-500) and an override still works. */
