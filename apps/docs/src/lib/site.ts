@@ -34,7 +34,8 @@ export type SetupPrompt = { tool: string; prompt: string }
 
 /** The setup prompts from the README, one per AI tool, so the site and the README always match. */
 export function setupPrompts(): SetupPrompt[] {
-  const readme = readFileSync(join(root, "README.md"), "utf8")
+  // Git on Windows checks files out with CRLF line endings.
+  const readme = readFileSync(join(root, "README.md"), "utf8").replaceAll("\r\n", "\n")
   const found = [...readme.matchAll(/<summary><b>(.+?)<\/b><\/summary>\s*```text\n([\s\S]*?)```/g)]
   if (!found.length) throw new Error("No setup prompts found in README.md (Using Wright → With AI)")
   return found.map(([, tool, prompt]) => ({ tool, prompt: prompt.trimEnd() }))
