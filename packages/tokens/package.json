@@ -1,6 +1,6 @@
 {
   "name": "@wright-ui/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Wright design tokens exported from the Figma kit: CSS variables and a Tailwind theme, light and dark.",
   "license": "MIT",
   "homepage": "https://docs-alpha-bay.vercel.app",
