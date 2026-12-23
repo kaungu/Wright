@@ -1,5 +1,17 @@
 # @wright-ui/ai-rules
 
+## 0.3.0
+
+### Minor Changes
+
+- [#89](https://github.com/kaungu/Wright/pull/89) [`5941638`](https://github.com/kaungu/Wright/commit/594163840473bee1c9a08bf3b61e382d05f14b49) Thanks [@kaungu](https://github.com/kaungu)! - `ai/rules/tokens.md` now says which motion token to use where, how reduced motion works, and which timings belong to a single component. It replaces the note about interim `--motion-*` variables.
+
+### Patch Changes
+
+- [#87](https://github.com/kaungu/Wright/pull/87) [`a8c7d46`](https://github.com/kaungu/Wright/commit/a8c7d46a74ef234ead82ebdcbe29619aa85e43d6) Thanks [@kaungu](https://github.com/kaungu)! - Figma rule: page covers link to the Wright docs site (View docs) and to the component's shadcn page (shadcn/ui in the Source line).
+
+- [#86](https://github.com/kaungu/Wright/pull/86) [`183a01f`](https://github.com/kaungu/Wright/commit/183a01f1def57be9a8cac77f9aa5757c25f5fec7) Thanks [@kaungu](https://github.com/kaungu)! - `ai/rules/components.md` lists what Wright adds to shadcn's components (Popover `anchor`, Select `size="xs"`, Separator `label`), and `ai/rules/tokens.md` says when to use the brand ramp instead of a role.
+
 ## 0.2.1
 
 ### Patch Changes

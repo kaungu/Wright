@@ -1,5 +1,17 @@
 # @wright-ui/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- [#86](https://github.com/kaungu/Wright/pull/86) [`183a01f`](https://github.com/kaungu/Wright/commit/183a01f1def57be9a8cac77f9aa5757c25f5fec7) Thanks [@kaungu](https://github.com/kaungu)! - The brand ramp is now part of the Tailwind theme: `bg-brand-50` to `bg-brand-950`, and the same for text, borders and gradients. Projects that registered `--color-brand-*` in their own `@theme` can delete those lines.
+
+- [#89](https://github.com/kaungu/Wright/pull/89) [`5941638`](https://github.com/kaungu/Wright/commit/594163840473bee1c9a08bf3b61e382d05f14b49) Thanks [@kaungu](https://github.com/kaungu)! - Motion tokens: five durations (`--motion-duration-quick` 100ms to `--motion-duration-slower` 450ms), three curves (`--motion-ease-popup`, `-glide`, `-fade`), and `--motion-slide` and `--motion-zoom`. The values are shadcn's timings. In Tailwind they are `duration-quick` to `duration-slower` and `ease-popup`, `ease-glide`, `ease-fade`. Under `prefers-reduced-motion` the longer durations drop to 150ms and the slide and zoom go away. Existing variables don't change.
+
+### Patch Changes
+
+- [#88](https://github.com/kaungu/Wright/pull/88) [`f157fc4`](https://github.com/kaungu/Wright/commit/f157fc476049f11c9850103a6fb43b106f09567c) Thanks [@kaungu](https://github.com/kaungu)! - Text falls back to the system font (`system-ui`, then `sans-serif`) when Satoshi isn't loaded, and numbers fall back to the system's monospace font. Before, both dropped to the browser's default serif (Times).
+
 ## 0.2.0
 
 ### Minor Changes
