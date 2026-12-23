@@ -5,8 +5,8 @@ const TS={}; for(const s of await figma.getLocalTextStylesAsync()) TS[s.name.rep
 await figma.loadFontAsync(TS['3. Label/Medium'].fontName); await figma.loadFontAsync(TS['7. Mono Label/X Small'].fontName);
 const VV={}; const gv=async id=>(VV[id]||(VV[id]=await figma.variables.getVariableByIdAsync('VariableID:'+id)));
 const solid=async cid=>figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',await gv(cid));
-// Buttons-page container: background-primary, 1px dashed border-opaque (6/4) inside, radius-xl
-async function dashed(n){n.fills=[await solid('33:2')]; n.strokes=[await solid('33:21')]; n.strokeWeight=1; n.strokeAlign='INSIDE'; n.dashPattern=[6,4]; for(const k of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) n.setBoundVariable(k,await gv('33:93'));}
+// Buttons-page container: background-primary, 1px dashed Figma component purple #9747FF (10/5) inside, a raw value on purpose, radius-xl
+async function dashed(n){n.fills=[await solid('33:2')]; n.strokes=[{type:'SOLID',color:{r:151/255,g:71/255,b:1}}]; n.strokeWeight=1; n.strokeAlign='INSIDE'; n.dashPattern=[10,5]; for(const k of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) n.setBoundVariable(k,await gv('33:93'));}
 async function lbl(grid,t,st,c,x,y,w){const n=figma.createText(); await n.setTextStyleIdAsync(TS[st].id); n.characters=t; n.fills=[await solid(c)]; n.name='Label · '+t; grid.appendChild(n); if(w){n.textAutoResize='HEIGHT'; n.resize(w,n.height); n.textAlignHorizontal='RIGHT';} n.x=x; n.y=y; return n;}
 // relabel v2: Buttons-style labelled grid inside a dashed component-set frame
 async function relabel(setId,colProp,rowProps,groupProp,maxW=1440){
