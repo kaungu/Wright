@@ -1,3 +1,4 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { Button } from "@/button/button"
@@ -50,6 +51,33 @@ export const Playground: Story = {
   render: (args) => (
     <div className="flex min-h-72 items-start justify-center pt-8">
       <Example open={args.open || undefined} />
+    </div>
+  ),
+}
+
+function AnchoredExample() {
+  const bar = React.useRef<HTMLDivElement>(null)
+  return (
+    <div ref={bar} className="flex w-96 items-center justify-between rounded-lg border border-border bg-background p-2 pl-4">
+      <span className="text-label-sm">Invoices</span>
+      <Popover open>
+        <PopoverTrigger render={<Button variant="outline" size="xs" />}>View totals</PopoverTrigger>
+        <PopoverContent anchor={bar} align="start" sideOffset={8}>
+          <PopoverHeader>
+            <PopoverTitle>This month</PopoverTitle>
+            <PopoverDescription>Lined up with the bar, not with the button.</PopoverDescription>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+    </div>
+  )
+}
+
+/** Wright addition, not in shadcn: `anchor` places the popup against another element, here the whole bar. The button still opens it. */
+export const AnchoredToAnotherElement: Story = {
+  render: () => (
+    <div className="flex min-h-72 items-start justify-center pt-8">
+      <AnchoredExample />
     </div>
   ),
 }

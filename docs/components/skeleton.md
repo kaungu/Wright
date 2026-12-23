@@ -19,4 +19,9 @@ npx shadcn add kaungu/Wright/skeleton
 | Shape circle: 36, fully round | `shape="circle"` |
 | Fill background-tertiary | `bg-muted`, with shadcn's `animate-pulse` |
 
+Two things are built in that shadcn's Skeleton doesn't do, both from the Figma page's Accessibility frame:
+
+- **Hidden from screen readers** (`aria-hidden="true"`). A skeleton is decorative. Put `aria-busy="true"` and a label on the loading region instead.
+- **No pulse under reduced motion** (`motion-reduce:animate-none`).
+
 Width comes from `className`, and any size can be overridden there (`<Skeleton className="h-12 w-12 rounded-full" />` still works as in shadcn). It lives in `registry/wright` because of the `shape` prop. Checked against Figma: 0 mismatches.
