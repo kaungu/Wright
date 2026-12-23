@@ -8,6 +8,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ### 23 Dec 2026
 
+- **Button: new yellow and purple brand colours.** Yellow is a deep gold with a white label, so all six brand colours now match. Purple is a true purple: the white light on the button's face was turning it pink. That light is now two tokens, `--brand-highlight` and `--brand-highlight-end`, which yellow and purple tint; blue, red, orange and green look the same as before. Matches kit v0.27.1. The tokens are a fresh Figma export, and nothing else in it changed. The website's Button page now gives the label contrast of each brand colour instead of saying every variant meets 4.5:1. ([#82](https://github.com/kaungu/Wright/pull/82))
 - **Agent rules: the full set of Figma kit rules.** Rules agreed while building the kit, many of them kept only in one product's notes until now, are in `ai/rules/`, so every project on Wright gets the same ones. `ai/rules/figma.md` now covers changelog entries and release groups, versioning, labelled variant grids, the dashed component frame, designer-first descriptions, exposed nested instances, slots, showcase cards and where things are in the kit. A new `ai/rules/figma-plugin-api.md` holds what we learned from scripting Figma. The brand colour mode, inputs on glass and text style renaming are filled in under components, tokens and typography, and the QA checklist has matching checks. ([#71](https://github.com/kaungu/Wright/pull/71))
 
 ### 21 Dec 2026

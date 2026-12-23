@@ -272,6 +272,8 @@ Show a spinner when an action takes longer than about a second. Keep the label, 
 
 The brand variant takes its colour from the page's brand colour: blue by default, or red, orange, yellow, green or purple. It's the same switch as the Figma kit's “8. Brand colour” mode. Set `data-brand` on the button or on any parent. Try the brand picker in the header: every brand example on this site follows it.
 
+The label is white in all six colours, so you never have to change it when the colour changes.
+
 <Preview file="button/brand-colours">
   <ButtonBrandColours />
 </Preview>
@@ -328,7 +330,9 @@ Button labels are the shortest copy in a product, and the most read. Write them 
 - Button renders a real `<button>`, so it's focusable and presses with <Kbd>Enter</Kbd> and <Kbd>Space</Kbd> out of the box.
 - When it navigates, render it as an `<a>` with `render` and set `nativeButton={false}`, so screen readers announce a link.
 - Icon-only buttons need `aria-label`. The icon itself is hidden from screen readers.
-- Text on every variant meets 4.5:1 contrast in light and dark. The focus ring meets 3:1 against the page.
+- Labels on the default, secondary, outline, ghost and link variants are well above 4.5:1 contrast in light and dark. The focus ring meets 3:1 against the page.
+- White on destructive is about 4.6:1, and 4.3:1 on hover.
+- White on a brand colour varies: about 4.7:1 on purple, 4.5:1 on red, 3.9:1 on orange, 3.7:1 on blue, 2.8:1 on green and 2.7:1 on yellow. Where text has to meet 4.5:1, use the default variant for the main action.
 - Prefer `focusableWhenDisabled` on buttons that are disabled for a reason, so keyboard users can reach the explanation.
 
 ## Installation

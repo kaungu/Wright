@@ -11,6 +11,7 @@ These apply to agents editing the Wright Figma library. The rules under **Before
 - If Wright has no component for something, say so (a "Wright gap") instead of quietly drawing one.
 - Light and dark frames share one layout. Set a dark frame's **1. Color modes** to Dark; don't recolour it.
 - **Product colour is a mode, not a variant.** Set **8. Brand colour** (Blue by default, Red, Orange, Yellow, Green, Purple) once on a product's top frame, or on one instance. A new product colour is a new mode. See `components.md`.
+- **Every brand colour carries a white label**, yellow included. A mode sets all ten **8. Brand colour** tokens, including `highlight` and `highlight-end` (the light on the button's face and the colour it fades to). White works for most colours. Tint both when white shifts the hue (it turns purple pink) or washes out the label (yellow), and keep them the same colour, because Figma greys a fade that ends in a different one.
 
 **Naming and tidiness**
 - Name every frame and layer for what it is. No "Frame 137", "Group 4" or "Rectangle". Frame names use em-dashes: `Home — Activity — Dark`.
