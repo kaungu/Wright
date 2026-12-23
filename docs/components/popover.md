@@ -27,4 +27,21 @@ npx shadcn add kaungu/Wright/popover
 | Popover.Description: 4. Paragraph/Small, content-secondary | `PopoverDescription` |
 | Side and offset | `side` (bottom), `sideOffset` (4) |
 
+## Wright addition: `anchor`
+
+shadcn's `PopoverContent` can only sit next to its trigger. Wright's also takes `anchor`, which places it against another element. It is Base UI's own Positioner prop, passed through, so it takes a ref, an element, a function or a virtual element. The trigger still opens the popover and gets focus back.
+
+```tsx
+const bar = React.useRef<HTMLDivElement>(null)
+
+<div ref={bar}>
+  <Popover>
+    <PopoverTrigger>Volume</PopoverTrigger>
+    <PopoverContent anchor={bar} align="start" sideOffset={8}>…</PopoverContent>
+  </Popover>
+</div>
+```
+
+It isn't in shadcn's docs, and a Popover installed from shadcn doesn't have it. Keep it when porting an upstream change.
+
 Checked against Figma: 0 mismatches.

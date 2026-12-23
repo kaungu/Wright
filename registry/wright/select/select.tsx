@@ -11,7 +11,8 @@
 //              4. Paragraph/Small, placeholder content-secondary, chevron content-primary at 50%.
 //              Open and focus: border-focus + the 3px border-focus-ring; invalid: border-negative + the
 //              border-negative-focus-ring. Ghost: no fill, border or shadow; open background-hover; invalid
-//              a border-negative edge only. size sm (32) kept from upstream
+//              a border-negative edge only. size default (36) | sm (32, kept from upstream) | xs (28, Wright
+//              addition: Figma's X Small Size mode, gap 4 and a 12px chevron, same text, padding and radius)
 //   popup      background-elevated, border-opaque, radius-lg, padding 4, Shadow/MD (upstream: a translucent
 //              blurred popup with a ring)
 //   item       32 tall, padding 6 / 8, gap 8, radius-sm, 4. Paragraph/Small, highlight background-hover,
@@ -49,7 +50,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 }
 
 const selectTriggerVariants = cva(
-  "data-placeholder:text-muted-foreground text-foreground gap-2 rounded-lg px-3 text-paragraph-sm transition-[color,box-shadow] data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:gap-2 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "data-placeholder:text-muted-foreground text-foreground gap-2 rounded-lg px-3 text-paragraph-sm transition-[color,box-shadow] data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=xs]:h-7 data-[size=xs]:gap-1 *:data-[slot=select-value]:gap-2 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -71,7 +72,8 @@ function SelectTrigger({
   ...props
 }: SelectPrimitive.Trigger.Props &
   VariantProps<typeof selectTriggerVariants> & {
-    size?: "sm" | "default"
+    /** 36, 32 or 28 tall. `xs` is a Wright addition, not in shadcn. */
+    size?: "xs" | "sm" | "default"
   }) {
   return (
     <SelectPrimitive.Trigger
@@ -84,7 +86,12 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <ChevronDownIcon className="text-foreground size-4 opacity-50 pointer-events-none" />
+          <ChevronDownIcon
+            className={cn(
+              "text-foreground opacity-50 pointer-events-none",
+              size === "xs" ? "size-3" : "size-4"
+            )}
+          />
         }
       />
     </SelectPrimitive.Trigger>

@@ -5,7 +5,10 @@
 //   Popover.Title 2210:1311, Popover.Description 2210:1313).
 // Source: shadcn-ui/ui@c666d3c (main, 8 Dec 2026) apps/v4/registry/bases/base/ui/popover.tsx, with the
 //   cn-popover-* classes from apps/v4/registry/styles/style-vega.css written in.
-// Wright changes classes only: 288 wide, padding 16, gap 16, radius-md, background-elevated, a 1px
+// Wright addition, not in shadcn: PopoverContent takes `anchor`, to place the popup against another element
+//   than the trigger. It is Base UI's own Positioner prop, passed through (shadcn's PopoverContent leaves it
+//   out). Keep it when porting an upstream change.
+// Everything else changes classes only: 288 wide, padding 16, gap 16, radius-md, background-elevated, a 1px
 // border-opaque border (shadcn: ring-foreground/10), Shadow/MD. Header gap 4; title 3. Label/Small in
 // content-primary, description 4. Paragraph/Small in content-secondary.
 import * as React from "react"
@@ -22,6 +25,7 @@ function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
 
 function PopoverContent({
   className,
+  anchor,
   align = "center",
   alignOffset = 0,
   side = "bottom",
@@ -31,10 +35,17 @@ function PopoverContent({
   Pick<
     PopoverPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    /**
+     * Wright addition, not in shadcn. The element the popup is placed against, usually a ref. The trigger
+     * still opens it and gets focus back when it closes. Default: the trigger.
+     */
+    anchor?: PopoverPrimitive.Positioner.Props["anchor"]
+  }) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
+        anchor={anchor}
         align={align}
         alignOffset={alignOffset}
         side={side}

@@ -276,6 +276,21 @@
   --ease-popup: var(--motion-ease-popup);
 }
 
+/* The brand ramp. Not inline, so bg-brand-500 reads var(--color-brand-500) and an override still works. */
+@theme {
+  --color-brand-50: #f3f7ff;
+  --color-brand-100: #e4eeff;
+  --color-brand-200: #c9ddff;
+  --color-brand-300: #a0c2ff;
+  --color-brand-400: #6c9dff;
+  --color-brand-500: #3f79ff;
+  --color-brand-600: #225cf4;
+  --color-brand-700: #184ad2;
+  --color-brand-800: #143ca5;
+  --color-brand-900: #13317e;
+  --color-brand-950: #0b1e4e;
+}
+
 @utility glass {
   background-color: var(--background-secondary-translucent);
   backdrop-filter: blur(var(--glass-blur));

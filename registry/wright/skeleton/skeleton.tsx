@@ -5,12 +5,14 @@
 //   line    16 tall, radius-md (8): a line of text. Upstream's look (rounded-md) at the kit's height
 //   block   128 tall, radius-lg (10): an image, card or chart
 //   circle  36, fully round: an avatar
+// Also added to upstream, as the Figma page's Accessibility frame asks: aria-hidden, because a skeleton is
+// decorative and the loading region announces itself, and no pulse when people ask for reduced motion.
 // Fill background-tertiary (bg-muted) and upstream's pulse. Width (and any other size) comes from className.
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-const skeletonVariants = cva("bg-muted animate-pulse", {
+const skeletonVariants = cva("bg-muted animate-pulse motion-reduce:animate-none", {
   variants: {
     shape: {
       line: "h-4 rounded-md",
@@ -30,6 +32,7 @@ function Skeleton({
     <div
       data-slot="skeleton"
       data-shape={shape}
+      aria-hidden="true"
       className={cn(skeletonVariants({ shape }), className)}
       {...props}
     />

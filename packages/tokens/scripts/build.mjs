@@ -319,6 +319,16 @@ for (const n of themeColors) {
   theme.push([`color-${n}`, `var(--${n})`])
 }
 
+// The brand ramp (50 to 950). Tailwind has no brand ramp of its own, so its classes (bg-brand-500,
+// text-brand-300 …) have to come from here. They carry the values, not var(--color-brand-*): these theme
+// variables have the same names as the ones in tokens.css, so they would point at themselves.
+const BRAND_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+const brandRamp = BRAND_STEPS.map((step) => {
+  const t = all.get(`Colors/Brand/${step}`)
+  if (!t || t.v.code !== `var(--color-brand-${step})`) throw new Error(`Colors/Brand/${step} is missing or its code syntax changed`)
+  return [`color-brand-${step}`, t.v.values[0]]
+})
+
 // radius: shadcn's scale, built on --radius like shadcn does
 const base = deep("4 · Radius/radius-lg")
 for (const v of colOf(DIM).variables) {
@@ -463,6 +473,8 @@ const themeCss =
      @import "@wright-ui/tokens/tokens.css";
      @import "@wright-ui/tokens/theme.css"; */\n\n` +
   `@theme inline {\n${theme.map(([n, v]) => `  --${n}: ${v};`).join("\n")}\n}\n\n` +
+  `/* The brand ramp. Not inline, so bg-brand-500 reads var(--color-brand-500) and an override still works. */\n` +
+  `@theme {\n${declLines(brandRamp)}\n}\n\n` +
   Object.entries(glass)
     .map(([k, d]) => `${k} {\n${Object.entries(d).map(([p, v]) => `  ${p}: ${v};`).join("\n")}\n}`)
     .join("\n\n") +
@@ -479,7 +491,7 @@ const item = {
   description:
     "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, motion with its reduced version, and glass.",
   cssVars: {
-    theme: obj(theme),
+    theme: obj([...theme, ...brandRamp]),
     light: obj([...prim.decls, ...light.decls]),
     dark: obj(dark.decls),
   },

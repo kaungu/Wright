@@ -105,15 +105,16 @@ Build the skeleton from the same layout as the content, and swap the parts when 
 
 ## Behaviour
 
-- **Animation.** Skeletons pulse slowly. Every skeleton on the page pulses together, so the page reads as one loading state.
+- **Animation.** Skeletons pulse slowly, or stay still under reduced motion. Every skeleton on the page pulses together, so the page reads as one loading state.
 - **Timing.** Show skeletons straight away on first load. On later refreshes, keep the old content and show a Spinner instead, so people don't lose their place.
 - **Text width.** Vary line widths (100%, 66%, 33%) so a block of lines reads as text.
 - **Errors.** If loading fails, replace the skeleton with an [Empty](/components/empty/) state that explains and offers Try again.
 
 ## Accessibility
 
-- Skeletons are decorative. Mark the loading region with `aria-busy="true"` and give it a label like “Loading payouts”, then clear `aria-busy` when the content is in.
-- The pulse uses `animate-pulse`. Respect reduced motion in your app's CSS if the pulse is too strong for some people.
+- Skeletons are decorative, so each one is hidden from screen readers with `aria-hidden`. That means the loading region has to speak for itself: mark it with `aria-busy="true"` and give it a label like “Loading payouts”, then clear `aria-busy` when the content is in.
+- The pulse stops for people who ask their system for reduced motion. The shapes stay, so the layout still holds.
+- Both are built in, and both are Wright additions: shadcn's Skeleton does neither.
 
 ## Installation
 

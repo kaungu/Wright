@@ -24,6 +24,7 @@
 ## Colour
 
 - Light and dark share one layout. Dark is a colour mode, not a separate design.
+- **Roles before the ramp.** In code, `brand-50` to `brand-950` are Tailwind classes from the Wright theme (`bg-brand-500`). Don't redefine them in a project. They don't change with dark mode or the brand colour, so use a role (`bg-background-brand`, `text-content-brand`) unless none fits.
 - Trailing chevrons use **content-secondary**, never content-primary.
 - **Glass uses tokens, not opacity.** A frosted panel is `background-secondary-translucent` fill + 1px `border-opaque-translucent` stroke + the `Glass/Panel` effect. A well inside it is `background-primary-translucent` + `border-opaque-translucent` + `Glass/Inset`; dividers inside the panel use `border-opaque-translucent` too, and inputs on glass use `border-secondary-translucent`. Never lower a fill's opacity by hand, and never use `background-overlay` or `background-overlay-dark` for glass (they are scrims: `background-overlay`, black 10% with the `overlay-blur` backdrop blur, is the Dialog's). Text and icons on glass may use `content-primary-translucent` (80%) and `content-secondary-translucent` (56%, still 4.5:1 on plain surfaces) so the backdrop tints them. In code use `.glass` and `.glass-inset`.
 
