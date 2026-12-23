@@ -66,15 +66,16 @@ Set up Wright in this project. Wright is an open-source design system: React com
 Use this project's package manager. Ask me before you overwrite a file or styles that already exist.
 
 1. Check the project. Wright needs React 19 and Tailwind CSS 4. If either is missing, stop and tell me my options. If the folder is empty, offer to create a new app first.
-2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base
-3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme
-   It writes colours, text styles, radius and shadows, in light and dark, into the global CSS.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them.
+2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
+3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
+   It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this line to CLAUDE.md in the project root (create the file if it doesn't exist):
    @node_modules/@wright-ui/ai-rules/AGENTS.md
    If the project already has an AGENTS.md but no CLAUDE.md, also add the line @AGENTS.md, so you keep reading both.
-6. Add the Button: npx shadcn@latest add kaungu/Wright/button
+6. Add the Button: npx shadcn@latest add kaungu/Wright/button --yes --overwrite
+   This also replaces lib/utils.ts with Wright's version. If I already have my own button or changes in lib/utils.ts, ask me first.
    Show me one brand button in light and one in dark, so I can see that it works.
 7. Run the project's type check and build, and fix anything the setup broke.
 
@@ -97,15 +98,16 @@ Set up Wright in this project. Wright is an open-source design system: React com
 Use this project's package manager. Ask me before you overwrite a file or styles that already exist.
 
 1. Check the project. Wright needs React 19 and Tailwind CSS 4. If either is missing, stop and tell me my options. If the folder is empty, offer to create a new app first.
-2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base
-3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme
-   It writes colours, text styles, radius and shadows, in light and dark, into the global CSS.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them.
+2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
+3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
+   It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this to AGENTS.md in the project root (create the file if it doesn't exist):
    ## Wright design system
    Before you write or change any UI, read node_modules/@wright-ui/ai-rules/AGENTS.md and follow it. The detailed rules it links to are in node_modules/@wright-ui/ai-rules/ai/rules/.
-6. Add the Button: npx shadcn@latest add kaungu/Wright/button
+6. Add the Button: npx shadcn@latest add kaungu/Wright/button --yes --overwrite
+   This also replaces lib/utils.ts with Wright's version. If I already have my own button or changes in lib/utils.ts, ask me first.
    Show me one brand button in light and one in dark, so I can see that it works.
 7. Run the project's type check and build, and fix anything the setup broke.
 
@@ -128,10 +130,10 @@ Set up Wright in this project. Wright is an open-source design system: React com
 Use this project's package manager. Ask me before you overwrite a file or styles that already exist.
 
 1. Check the project. Wright needs React 19 and Tailwind CSS 4. If either is missing, stop and tell me my options. If the folder is empty, offer to create a new app first.
-2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base
-3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme
-   It writes colours, text styles, radius and shadows, in light and dark, into the global CSS.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them.
+2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
+3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
+   It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then create .cursor/rules/wright.mdc with this content:
    ---
@@ -140,7 +142,8 @@ Use this project's package manager. Ask me before you overwrite a file or styles
    ---
    ## Wright design system
    Before you write or change any UI, read node_modules/@wright-ui/ai-rules/AGENTS.md and follow it. The detailed rules it links to are in node_modules/@wright-ui/ai-rules/ai/rules/.
-6. Add the Button: npx shadcn@latest add kaungu/Wright/button
+6. Add the Button: npx shadcn@latest add kaungu/Wright/button --yes --overwrite
+   This also replaces lib/utils.ts with Wright's version. If I already have my own button or changes in lib/utils.ts, ask me first.
    Show me one brand button in light and one in dark, so I can see that it works.
 7. Run the project's type check and build, and fix anything the setup broke.
 
@@ -163,15 +166,16 @@ Set up Wright in this project. Wright is an open-source design system: React com
 Use this project's package manager. Ask me before you overwrite a file or styles that already exist.
 
 1. Check the project. Wright needs React 19 and Tailwind CSS 4. If either is missing, stop and tell me my options. If the folder is empty, offer to create a new app first.
-2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base
-3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme
-   It writes colours, text styles, radius and shadows, in light and dark, into the global CSS.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them.
+2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
+3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
+   It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this to .github/copilot-instructions.md (create the file if it doesn't exist):
    ## Wright design system
    Before you write or change any UI, read node_modules/@wright-ui/ai-rules/AGENTS.md and follow it. The detailed rules it links to are in node_modules/@wright-ui/ai-rules/ai/rules/.
-6. Add the Button: npx shadcn@latest add kaungu/Wright/button
+6. Add the Button: npx shadcn@latest add kaungu/Wright/button --yes --overwrite
+   This also replaces lib/utils.ts with Wright's version. If I already have my own button or changes in lib/utils.ts, ask me first.
    Show me one brand button in light and one in dark, so I can see that it works.
 7. Run the project's type check and build, and fix anything the setup broke.
 
@@ -194,15 +198,16 @@ Set up Wright in this project. Wright is an open-source design system: React com
 Use this project's package manager. Ask me before you overwrite a file or styles that already exist.
 
 1. Check the project. Wright needs React 19 and Tailwind CSS 4. If either is missing, stop and tell me my options. If the folder is empty, offer to create a new app first.
-2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base
-3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme
-   It writes colours, text styles, radius and shadows, in light and dark, into the global CSS.
-4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them.
+2. If there is no components.json, set up shadcn/ui with Base UI: npx shadcn@latest init --base base --preset vega
+3. Add the Wright theme: npx shadcn@latest add kaungu/Wright/theme --yes
+   It replaces the colour, type, radius and shadow variables in the global CSS, in light and dark. If this project already has its own theme, ask me before you run it.
+4. Load the fonts: Satoshi (https://www.fontshare.com/fonts/satoshi) for text and Geist Mono for numbers and code. Point the CSS variables --font-satoshi and --font-geist-mono at them. If you can't download Satoshi, ask me to, and set --font-satoshi to system-ui until then.
 5. Install the Wright rules: npm install --save-dev @wright-ui/ai-rules
    Then add this to the file you read for project instructions, such as AGENTS.md or GEMINI.md (create it if it doesn't exist):
    ## Wright design system
    Before you write or change any UI, read node_modules/@wright-ui/ai-rules/AGENTS.md and follow it. The detailed rules it links to are in node_modules/@wright-ui/ai-rules/ai/rules/.
-6. Add the Button: npx shadcn@latest add kaungu/Wright/button
+6. Add the Button: npx shadcn@latest add kaungu/Wright/button --yes --overwrite
+   This also replaces lib/utils.ts with Wright's version. If I already have my own button or changes in lib/utils.ts, ask me first.
    Show me one brand button in light and one in dark, so I can see that it works.
 7. Run the project's type check and build, and fix anything the setup broke.
 
@@ -252,6 +257,8 @@ Then import them after Tailwind, in this order:
 ```bash
 npx shadcn@latest add kaungu/Wright/button
 ```
+
+In a new project, say yes when the CLI asks to overwrite the CSS variables and `utils.ts`: Wright needs its own versions.
 
 **3. Use the tokens.** Every token is a Tailwind class. Add `dark` to switch a page, or any section of it, to dark:
 
