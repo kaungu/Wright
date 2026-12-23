@@ -70,6 +70,6 @@ Dark mode, sizes and shapes (code):
 
 ![Sizes and shapes in light mode](button/code-sizes-light.png)
 
-Brand colours, light and dark, with the yellow and purple from kit v0.27.1 (Figma). The code was rendered in Chrome in every state, light and dark, and the contrast behind each yellow and purple label is within 0.05 of Figma's:
+Brand colours, light and dark, with the yellow and purple from kit v0.27.1 (Figma). The code was rendered in Chrome in every state, light and dark, and the median contrast behind each yellow and purple label is within 0.05 of Figma's:
 
 ![The six brand colours in light and dark](button/figma-brand-colours.png)
