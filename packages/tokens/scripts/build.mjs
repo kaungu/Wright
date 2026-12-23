@@ -304,6 +304,16 @@ for (const n of themeColors) {
   theme.push([`color-${n}`, `var(--${n})`])
 }
 
+// The brand ramp (50 to 950). Tailwind has no brand ramp of its own, so its classes (bg-brand-500,
+// text-brand-300 …) have to come from here. They carry the values, not var(--color-brand-*): these theme
+// variables have the same names as the ones in tokens.css, so they would point at themselves.
+const BRAND_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+const brandRamp = BRAND_STEPS.map((step) => {
+  const t = all.get(`Colors/Brand/${step}`)
+  if (!t || t.v.code !== `var(--color-brand-${step})`) throw new Error(`Colors/Brand/${step} is missing or its code syntax changed`)
+  return [`color-brand-${step}`, t.v.values[0]]
+})
+
 // radius: shadcn's scale, built on --radius like shadcn does
 const base = deep("4 · Radius/radius-lg")
 for (const v of colOf(DIM).variables) {
@@ -317,11 +327,15 @@ for (const v of colOf(DIM).variables) {
 const bw = all.get("5 · Border width/border-width-lg").v
 theme.push(["border-width-lg", bw.code])
 
-// fonts. Projects load Satoshi and Geist Mono and set --font-satoshi / --font-geist-mono (next/font does)
+// fonts. Projects load Satoshi and Geist Mono and set --font-satoshi / --font-geist-mono (next/font does).
+// Until they do, the fallback has to sit inside the var() as well: a font list with an unset variable in it
+// is invalid as a whole, and the browser then draws its default serif (Times). The fallback is the system font
+// and nothing that has to be downloaded, so text is readable while Satoshi loads (Ryan, 23 Dec 2026).
 const famCss = (tokenName) => all.get(all.get(tokenName).v.values[0].slice(1, -1)).v.code
-theme.push(["font-sans", `${famCss("font-family/sans")}, ui-sans-serif, system-ui, sans-serif`])
+const fontStack = (tokenName, fallbacks) => [famCss(tokenName).replace(/\)$/, `, ${fallbacks[0]})`), ...fallbacks].join(", ")
+theme.push(["font-sans", fontStack("font-family/sans", ["system-ui", "sans-serif"])])
 theme.push(["font-heading", "var(--font-sans)"])
-theme.push(["font-mono", `${famCss("font-family/mono")}, ui-monospace, monospace`])
+theme.push(["font-mono", fontStack("font-family/mono", ["ui-monospace", "monospace"])])
 const WEIGHT = { Regular: 400, Medium: 500, Bold: 700 }
 // A text style's real weight: the variable-font axis value when Figma sets one (Paragraph renders
 // Regular at 440), otherwise the named style.
@@ -435,6 +449,8 @@ const themeCss =
      @import "@wright-ui/tokens/tokens.css";
      @import "@wright-ui/tokens/theme.css"; */\n\n` +
   `@theme inline {\n${theme.map(([n, v]) => `  --${n}: ${v};`).join("\n")}\n}\n\n` +
+  `/* The brand ramp. Not inline, so bg-brand-500 reads var(--color-brand-500) and an override still works. */\n` +
+  `@theme {\n${declLines(brandRamp)}\n}\n\n` +
   Object.entries(glass)
     .map(([k, d]) => `${k} {\n${Object.entries(d).map(([p, v]) => `  ${p}: ${v};`).join("\n")}\n}`)
     .join("\n\n") +
@@ -451,7 +467,7 @@ const item = {
   description:
     "Wright design tokens from the Figma kit: colour roles in light and dark, radius, type, the Bevel and Skeuo shadows, the brand colour, intent, switch and control-size modes, and glass.",
   cssVars: {
-    theme: obj(theme),
+    theme: obj([...theme, ...brandRamp]),
     light: obj([...prim.decls, ...light.decls]),
     dark: obj(dark.decls),
   },

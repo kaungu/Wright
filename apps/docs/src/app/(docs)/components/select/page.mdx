@@ -1,6 +1,7 @@
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import SelectOverview from "~/demos/select/overview"
 import SelectVariants from "~/demos/select/variants"
+import SelectSizes from "~/demos/select/sizes"
 import SelectStates from "~/demos/select/states"
 import SelectRichItems from "~/demos/select/rich-items"
 
@@ -98,10 +99,17 @@ The drawing shows the popup below the trigger to label its parts. In use, it ope
 
 ## Sizes
 
+<Preview file="select/sizes">
+  <SelectSizes />
+</Preview>
+
 | Size | Height | Use for |
 |---|---|---|
 | `default` | 36 | Most forms; matches Input and Small buttons |
 | `sm` | 32 | Dense filter bars and table toolbars |
+| `xs` | 28 | Compact panels and toolbars, next to X Small buttons. The chevron drops to 12; the text stays Paragraph/Small |
+
+`xs` is a Wright addition: shadcn's Select stops at `sm`. It matches the X Small size in the Figma kit.
 
 ## Item content
 
@@ -200,7 +208,7 @@ Built on Base UI's [Select](https://base-ui.com/react/components/select). Each p
 <PropsTable
   rows={[
     { prop: "variant", type: '"outline" | "ghost"', default: '"outline"', description: "Field look or a borderless toolbar look." },
-    { prop: "size", type: '"default" | "sm"', default: '"default"', description: "36 or 32 tall." },
+    { prop: "size", type: '"default" | "sm" | "xs"', default: '"default"', description: "36, 32 or 28 tall. xs is a Wright addition, not in shadcn." },
     { prop: "aria-invalid", type: "boolean", description: "Shows the error border and ring." },
   ]}
 />

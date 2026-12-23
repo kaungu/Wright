@@ -20,15 +20,18 @@ async function docKit() {
     const order = ['Components', 'Overview', 'Configuration', 'Color', 'Structure', 'Accessibility', 'Guidelines', 'Explorations'];
     const cv = (await N('2422:3685')).clone(); page.appendChild(cv); cv.x = -3200; cv.y = 960;
     const cp = cv.componentProperties; const set = {};
-    for (const k of Object.keys(cp)) { if (k.startsWith('Title#')) set[k] = cover.title; if (k.startsWith('Source#')) set[k] = cover.source; if (k.startsWith('Subtitle#')) set[k] = 'Component spec'; }
-    // cover.docs / cover.shadcn: page URLs. The clone carries Dialog's links, so they are always set or cleared here.
-    for (const k of Object.keys(cp)) if (k.startsWith('Show docs link#')) set[k] = !!cover.docs;
+    for (const k of Object.keys(cp)) { if (k.startsWith('Title#')) set[k] = cover.title; if (k.startsWith('Subtitle#')) set[k] = 'Component spec'; }
+    // cover.docs / cover.shadcn: page URLs. The clone carries Dialog's links, so both are always set or turned off here.
+    // cover.source may be the full line ("SOURCE  →  shadcn/ui (base-vega)  ·  …"): the label and "shadcn/ui" are their own layers.
+    let src = cover.source.replace(/^SOURCE\s+→\s+/, ''); if (cover.shadcn) src = src.replace(/^shadcn\/ui\s*/, '');
+    for (const k of Object.keys(cp)) {
+      if (k.startsWith('Source#')) set[k] = src; if (k.startsWith('Source label#')) set[k] = 'SOURCE  →';
+      if (k.startsWith('Show docs link#')) set[k] = !!cover.docs; if (k.startsWith('Show shadcn link#')) set[k] = !!cover.shadcn;
+    }
     await loadNodeFonts(cv); cv.setProperties(set); frames.Cover = cv;
-    const url = v => (v ? { type: 'URL', value: v } : null); const layer = n => cv.findOne(x => x.type === 'TEXT' && x.name === n);
-    const view = layer('View'); if (cover.docs && view) view.hyperlink = url(cover.docs);
-    const source = layer('Source'); source.hyperlink = url(cover.shadcn); source.textDecoration = 'NONE';
-    const at = source.characters.indexOf('shadcn/ui');
-    if (cover.shadcn && at >= 0) source.setRangeTextDecoration(at, at + 9, 'UNDERLINE');
+    for (const [name, url] of [['View docs', cover.docs], ['shadcn/ui', cover.shadcn]]) {
+      if (url) cv.findOne(x => x.type === 'TEXT' && x.name === name).hyperlink = { type: 'URL', value: url };
+    }
     const cl = (await N('2422:3697')).clone(); page.appendChild(cl); cl.x = -1760; cl.y = 960; await loadNodeFonts(cl);
     for (const c of [...cl.children[1].children]) c.remove(); frames.Changelog = cl;
     const hp = cl.children[0]; const hk = Object.keys(hp.componentProperties).find(k => k.startsWith('Tag#')); hp.setProperties({ [hk]: tag });

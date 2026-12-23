@@ -165,9 +165,9 @@
           "radius-xl": "calc(var(--radius) + 4px)",
           "radius-2xl": "calc(var(--radius) + 8px)",
           "border-width-lg": "4px",
-          "font-sans": "var(--font-satoshi), ui-sans-serif, system-ui, sans-serif",
+          "font-sans": "var(--font-satoshi, system-ui), system-ui, sans-serif",
           "font-heading": "var(--font-sans)",
-          "font-mono": "var(--font-geist-mono), ui-monospace, monospace",
+          "font-mono": "var(--font-geist-mono, ui-monospace), ui-monospace, monospace",
           "font-weight-label-strong": "700",
           "font-weight-paragraph": "440",
           "text-display-lg": "6rem",
@@ -269,7 +269,18 @@
           "shadow-bevel-destructive": "inset 0 -1px 0 0 color-mix(in oklab, var(--color-black) 16%, transparent), inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 24%, transparent)",
           "shadow-bevel-destructive-pressed": "inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent)",
           "shadow-bevel-neutral": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim)",
-          "shadow-bevel-brand-featured": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim)"
+          "shadow-bevel-brand-featured": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim)",
+          "color-brand-50": "#f3f7ff",
+          "color-brand-100": "#e4eeff",
+          "color-brand-200": "#c9ddff",
+          "color-brand-300": "#a0c2ff",
+          "color-brand-400": "#6c9dff",
+          "color-brand-500": "#3f79ff",
+          "color-brand-600": "#225cf4",
+          "color-brand-700": "#184ad2",
+          "color-brand-800": "#143ca5",
+          "color-brand-900": "#13317e",
+          "color-brand-950": "#0b1e4e"
         },
         "light": {
           "color-brand-50": "#f3f7ff",
@@ -1787,7 +1798,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "shadcn's Popover (Base UI, vega) in the kit's look: 288 wide, 16px padding and gap, background-elevated with a border and Shadow/MD, and a header with a Label/Small title and Paragraph/Small description.",
+      "description": "shadcn's Popover (Base UI, vega) in the kit's look: 288 wide, 16px padding and gap, background-elevated with a border and Shadow/MD, and a header with a Label/Small title and Paragraph/Small description. Adds anchor, to place it against an element other than the trigger (not in shadcn).",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1827,7 +1838,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "shadcn's Skeleton with the Figma kit's shapes: line (16 tall, radius-md), block (128 tall, radius-lg) and circle (36), in background-tertiary with a pulse.",
+      "description": "shadcn's Skeleton with the Figma kit's shapes: line (16 tall, radius-md), block (128 tall, radius-lg) and circle (36), in background-tertiary with a pulse. Hidden from screen readers, and still under reduced motion.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -1927,7 +1938,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "shadcn's Select (Base UI, vega) in Wright's look: outline (the Input look) or ghost trigger, an elevated popup with Shadow/MD, 32px Paragraph/Small items with a check, group labels and separators.",
+      "description": "shadcn's Select (Base UI, vega) in Wright's look: outline (the Input look) or ghost trigger in three sizes (36, 32, 28), an elevated popup with Shadow/MD, 32px Paragraph/Small items with a check, group labels and separators.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",

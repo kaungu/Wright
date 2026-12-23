@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import PopoverOverview from "~/demos/popover/overview"
 import PopoverPlacement from "~/demos/popover/placement"
+import PopoverAnchor from "~/demos/popover/anchor"
 
 export const metadata = { title: "Popover", description: "Rich content in a bubble, opened by a click." }
 
@@ -93,6 +94,20 @@ Popovers open below the trigger by default, 4 away, and flip to the other side w
 | `align` | `start`, `center`, `end` | `center` |
 | `sideOffset` | Pixels from the trigger | 4 |
 
+## Anchor to another element
+
+A popover sits next to its trigger. When it should line up with something else, such as the bar the trigger sits in, pass that element's ref to `anchor` on `PopoverContent`. The trigger still opens it, and focus still goes back to the trigger when it closes; only the position changes.
+
+<Callout title="A Wright addition">
+  shadcn's Base UI Popover doesn't have `anchor`, so you won't find it in shadcn's docs, and a Popover installed from shadcn doesn't accept it. Wright passes it to Base UI's [Positioner](https://base-ui.com/react/components/popover#positioner), so it takes what Base UI takes: a ref, an element, a function that returns one, or a virtual element.
+</Callout>
+
+<Preview file="popover/anchor">
+  <PopoverAnchor />
+</Preview>
+
+`side`, `align` and the offsets then count from the anchor. Keep the anchor close to the trigger, so it stays clear what opened the popover.
+
 ## Behaviour
 
 - **Opening.** A click or <Kbd>Enter</Kbd> on the trigger opens it with a short fade and zoom, sliding from the trigger's side.
@@ -145,6 +160,7 @@ import {
     { prop: "align", type: '"start" | "center" | "end"', default: '"center"', description: "How it lines up with the trigger." },
     { prop: "sideOffset", type: "number", default: "4", description: "Distance from the trigger." },
     { prop: "alignOffset", type: "number", default: "0", description: "Shift along the trigger's edge." },
+    { prop: "anchor", type: "RefObject<Element> | Element | VirtualElement | (() => Element | VirtualElement | null) | null", default: "the trigger", description: "Wright addition, not in shadcn. The element to place the popover against." },
   ]}
 />
 
