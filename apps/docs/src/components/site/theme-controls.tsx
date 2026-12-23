@@ -12,21 +12,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { setTheme, useTheme } from "~/lib/theme"
 
 /** Light and dark, as in the Figma kit's colour modes. Saved for the next visit. */
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false)
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), [])
-
-  function toggle() {
-    const next = !dark
-    setDark(next)
-    document.documentElement.classList.toggle("dark", next)
-    localStorage.setItem("wright-theme", next ? "dark" : "light")
-  }
+  const dark = useTheme() === "dark"
 
   return (
-    <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label={dark ? "Switch to light" : "Switch to dark"}>
+    <Button variant="ghost" size="icon-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Switch to light" : "Switch to dark"}>
       {dark ? <SunIcon /> : <MoonIcon />}
     </Button>
   )

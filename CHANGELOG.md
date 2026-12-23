@@ -6,6 +6,11 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 24 Dec 2026
+
+- **Docs site: search works again, with a new window.** Opening search crashed the page, because the list was missing the `Command` it needs around it. The window now follows the Wright Site design in Figma: quick actions (the Figma kit, GitHub, light or dark), pages grouped as in the sidebar, popular pages when nothing matches, and key hints along the bottom. It also finds a page by the other names people use, so "modal" finds Dialog and "color" finds Colour. The shortcut used to open two windows at once; it opens one. ([#91](https://github.com/kaungu/Wright/pull/91))
+- **Docs site: the sidebar is grouped like the Figma kit.** Foundations, Base components and AI elements, A to Z in each, in place of the seven component groups. At rest one line runs from the section title to the open page; the full line shows while the pointer or keyboard focus is in the menu. The menu also scrolls to the open page. AI elements are listed as Soon until they have pages. ([#91](https://github.com/kaungu/Wright/pull/91))
+
 ### 23 Dec 2026
 
 - **Tokens: motion.** Five durations (100, 150, 200, 350 and 450 ms), three curves, and the slide and zoom distances, from the Figma kit's new **9. Motion** collection. The values are shadcn's own timings, so nothing moves differently. New in Tailwind: `duration-quick` to `duration-slower`, and `ease-popup`, `ease-glide` and `ease-fade`. Under `prefers-reduced-motion` the longer durations drop to 150 ms and the slide and zoom go away. Wright's menus, dialogs, drawers and other moving components don't read the tokens yet, so they don't follow reduced motion yet. `cn()` knows the new class names, and `ai/rules/tokens.md` says what to use where. Matches kit v0.28.1. ([#89](https://github.com/kaungu/Wright/pull/89))
