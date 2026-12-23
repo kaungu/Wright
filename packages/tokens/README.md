@@ -6,7 +6,7 @@ Wright's design tokens, exported from the Figma kit as code, in light and dark. 
 |---|---|
 | `tokens.json` | The raw export from Figma, one token per line, so every change shows up clearly in a pull request |
 | `tokens.css` | The tokens as CSS variables: light in `:root`, dark in `.dark`, plus the mode switches below |
-| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `rounded-xl`, `text-label-sm` and `shadow-bevel-primary` give the Wright value |
+| `theme.css` | The Tailwind v4 theme, so classes like `bg-background`, `text-content-brand`, `bg-brand-500`, `rounded-xl`, `text-label-sm` and `shadow-bevel-primary` give the Wright value |
 | `REPORT.md` | What the build had to decide, and any value that breaks the multiples-of-4 rule. Read it after every export |
 | `registry.json` item `theme` (repo root) | The same tokens as a shadcn theme, for `npx shadcn add` |
 
@@ -63,7 +63,7 @@ Figma's Bevel and Skeuo effect styles are exported too, as `shadow-bevel-*` and 
 
 - **Trading-only tokens** (outcome and result colours, the altitude ruler, crypto icon colours and sheens, the Up/Down button sheens) stay in Prometheus.
 - **6. Social** (social sign-in button colours) is not exported yet.
-- **Primitives** (the raw colour ramps) stay internal: only the ones a token points at are included, and Tailwind's own colour ramps are used where they match.
+- **Primitives** (the raw colour ramps) stay internal, except the brand ramp: only the ones a token points at are included, and Tailwind's own colour ramps are used where they match. Tailwind has no brand ramp, so `theme.css` adds `brand-50` to `brand-950` as colour classes (`bg-brand-500`, `text-brand-300`). It is Wright's blue in every mode; use a role first (`bg-background-brand`).
 
 The full list is in `excluded` at the top of `tokens.json`.
 
