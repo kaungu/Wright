@@ -22,6 +22,7 @@ You are working in a project that uses **Wright, the right design system**. Wrig
 | Typography | [ai/rules/typography.md](ai/rules/typography.md) |
 | Components and variants | [ai/rules/components.md](ai/rules/components.md) |
 | Working in the Figma kit | [ai/rules/figma.md](ai/rules/figma.md) |
+| Scripting Figma through the Plugin API | [ai/rules/figma-plugin-api.md](ai/rules/figma-plugin-api.md) |
 | QA checklist before handoff | [ai/rules/qa.md](ai/rules/qa.md) |
 
 Project-specific rules (product conventions, file layouts) live in the consuming project, not here. If a project rule conflicts with Wright, flag it to the design owner instead of picking one.
