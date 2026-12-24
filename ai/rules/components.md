@@ -10,6 +10,7 @@
 - **Flat and Fancy are separate components.** `Button` is flat, and `FancyButton` is the raised one with gradients and bevels. They take the same props, so pick one look for a product and don't mix them side by side. Wright's own components (Dialog, Toast, Pagination …) keep the Fancy button inside. A Fancy version is its own component named "Fancy <component>", never a variant or a className on the flat one.
 - **Destructive Button is solid red with white text.** shadcn's is a light red tint; the difference is on purpose, so don't change it back.
 - **Use Wright's button inside other components.** Never build a new button part for a close, an action or a link.
+- **One banner at a time.** `Banner` is for status and news across the whole page, and its colour comes from Intent. `FancyBanner` is for launches on marketing pages, and its colour comes from the brand colour mode. For a message about one part of the page, use Alert. The link and the close button in a banner are Fancy buttons (`variant="link"`, and `variant="ghost"` with `size="icon-sm"`).
 - Primary buttons have no drop shadow.
 - Composite components (NavigationMenu, Menubar, Pagination) expose their items, so labels and states are edited from props, not by reaching into internals.
 - Before extending an existing implementation, check it for inconsistencies with Wright and fix or flag them first.

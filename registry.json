@@ -1041,6 +1041,27 @@
       ]
     },
     {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "The Wright Banner from the Figma kit: a full-width strip for news and status, with an optional icon, link and close button. Four variants, solid (default), subtle, outline and white, coloured by data-intent (neutral, brand, success, warning, danger), in a centred, left or stacked layout.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/banner/banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/banner.tsx"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
@@ -1101,6 +1122,27 @@
           "path": "registry/wright/button/button.tsx",
           "type": "registry:ui",
           "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fancy-banner",
+      "type": "registry:ui",
+      "title": "Fancy banner",
+      "description": "The boxed Wright banner from the Figma kit, for launches and news: flat colour, a thin ring and a soft shadow. Default (charcoal in light and dark), brand (coloured by data-brand) and outline. Same parts as Banner.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/banner"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/fancy-banner/fancy-banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/fancy-banner.tsx"
         }
       ]
     },

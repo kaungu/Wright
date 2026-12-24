@@ -55,6 +55,8 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 | Component | Page | Recommendation |
 |---|---|---|
 | Fancy button | Buttons | The raised button, same props as Button; **in registry** as `fancy-button` |
+| Banner | Banners | Not in shadcn; the reference is AlignUI. solid, subtle, outline and white, colour from Intent; **in registry** as `banner` |
+| Fancy banner | Banners | The boxed banner, colour from the brand colour mode; **in registry** as `fancy-banner` |
 | Brand button (6 colours) | Buttons | In the registry as Button and Fancy button `variant="brand"`. The colour comes from `data-brand` (the "8. Brand colour" mode in Figma) |
 | Switch skeuomorphic / oval | Switches | Ship as a Switch style prop |
 | Social button | Buttons | Ship (sign-in with Google etc.) |
