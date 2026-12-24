@@ -30,6 +30,8 @@ const bannerLayoutVariants = cva(
     "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit]",
     // The buttons. The focus ring is the button's text colour: the blue one can't be seen on a blue banner.
     "*:data-[slot=button]:focus-visible:ring-current",
+    // Icons inside them too: on its own, a ghost button's icon is grey, which can't be seen on a solid banner.
+    "*:data-[slot=button]:data-variant:[&_svg]:text-current",
     "*:data-[variant=link]:col-start-2 *:data-[variant=link]:mt-1 *:data-[variant=link]:mb-1 *:data-[variant=link]:justify-self-start *:data-[variant=link]:px-0 *:data-[variant=link]:underline",
     "*:data-[size^=icon]:col-start-3 *:data-[size^=icon]:row-span-2 *:data-[size^=icon]:row-start-1 *:data-[size^=icon]:ml-3",
     // On touch screens the 36 close button takes taps in a 44 area.
