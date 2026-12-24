@@ -2,100 +2,19 @@
    Tailwind, the Wright tokens, and the CSS each registry item adds. */
 @import "tailwindcss";
 @import "tw-animate-css"; /* shadcn init adds it; the Tooltip animates with it */
+/* shadcn init adds this one too: the data-* variants, the accordion keyframes (after tw-animate-css,
+   which has its own of the same name), and the shimmer and scroll-fade utilities. */
+@import "shadcn/tailwind.css";
 @import "../../../packages/tokens/tokens.css";
 @import "../../../packages/tokens/theme.css";
 @import "./generated/registry.css";
 
 @source "../../../registry/wright";
 @source "../../../registry/base";
+@source "../../../registry/ai";
 @source "../stories";
 
 @custom-variant dark (&:is(.dark *, .dark));
-
-/* The data-* variants from shadcn/tailwind.css, which `shadcn init` adds to a project
-   (data-horizontal, data-checked …). Copied from shadcn-ui/ui@c666d3c. */
-@custom-variant data-open {
-  &:where([data-state="open"]),
-  &:where([data-open]:not([data-open="false"])) {
-    @slot;
-  }
-}
-
-@custom-variant data-closed {
-  &:where([data-state="closed"]),
-  &:where([data-closed]:not([data-closed="false"])) {
-    @slot;
-  }
-}
-
-@custom-variant data-checked {
-  &:where([data-state="checked"]),
-  &:where([data-checked]:not([data-checked="false"])) {
-    @slot;
-  }
-}
-
-@custom-variant data-unchecked {
-  &:where([data-state="unchecked"]),
-  &:where([data-unchecked]:not([data-unchecked="false"])) {
-    @slot;
-  }
-}
-
-@custom-variant data-selected {
-  &:where([data-selected="true"]) {
-    @slot;
-  }
-}
-
-@custom-variant data-disabled {
-  &:where([data-disabled="true"]),
-  &:where([data-disabled]:not([data-disabled="false"])) {
-    @slot;
-  }
-}
-
-@custom-variant data-active {
-  &:where([data-state="active"]),
-  &:where([data-active]:not([data-active="false"])) {
-    @slot;
-  }
-}
-
-@custom-variant data-horizontal {
-  &:where([data-orientation="horizontal"]) {
-    @slot;
-  }
-}
-
-@custom-variant data-vertical {
-  &:where([data-orientation="vertical"]) {
-    @slot;
-  }
-}
-
-
-/* The accordion keyframes from shadcn/tailwind.css (Base UI sets --accordion-panel-height).
-   tw-animate-css defines keyframes of the same name that don't read it, so these come after. */
-@theme inline {
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
-    }
-    to {
-      height: 0;
-    }
-  }
-}
 
 /* Input OTP's caret, as the input-otp registry item adds it (shadcn's new-york-v4 item does the same). */
 @theme inline {

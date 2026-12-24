@@ -9,7 +9,7 @@
 //   - every Wright component a file imports (`@/components/ui/x`, `@/lib/utils`, `@/hooks/x`)
 //     is listed in the item's `registryDependencies`
 //   - every UI item has Storybook stories (apps/storybook/stories/<name>.stories.tsx)
-// and that no file under registry/base or registry/wright is left out of every item, apart from the
+// and that no file under registry/base, registry/wright or registry/ai is left out of every item, apart from the
 // untouched upstream copies marked "Not installable." that the weekly shadcn check compares against.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
@@ -24,8 +24,12 @@ const PROVIDED = new Set(["react", "react-dom"])
 const LOCAL = [
   [/^@\/components\/ui\/(.+)$/, (m) => m[1]],
   [/^@\/hooks\/(.+)$/, (m) => m[1]],
-  [/^@\/lib\/utils$/, () => "utils"],
+  [/^@\/lib\/(.+)$/, (m) => libOwner(m[1])],
 ]
+// `@/lib/highlighter` → the item that installs lib/highlighter.ts(x), whatever its name.
+const libOwner = (file) =>
+  registry.items.find((item) => item.files?.some((f) => f.target?.replace(/\.tsx?$/, "") === `lib/${file}`))?.name ??
+  file
 
 const problems = []
 const fail = (item, message) => problems.push(`${item}: ${message}`)
@@ -103,13 +107,13 @@ for (const item of items) {
   }
 }
 
-// Files under registry/base and registry/wright that no item ships.
+// Files under registry/base, registry/wright and registry/ai that no item ships.
 const walk = (dir) =>
   readdirSync(dir).flatMap((entry) => {
     const path = join(dir, entry)
     return statSync(path).isDirectory() ? walk(path) : [relative(root, path)]
   })
-for (const dir of ["registry/base", "registry/wright"]) {
+for (const dir of ["registry/base", "registry/wright", "registry/ai"]) {
   for (const file of walk(join(root, dir))) {
     if (!/\.(tsx?|css)$/.test(file) || listed.has(file)) continue
     if (readFileSync(join(root, file), "utf8").slice(0, 1000).includes("Not installable.")) continue
