@@ -7,12 +7,11 @@ const sides = ["left", "right"] as const
 
 /**
  * The rulers on both edges of the window, after the altitude ruler in Prometheus: a slim strip with the numbers
- * turned on their side, a tag at the middle of the window with the reader's place on the page, and a line from
- * the start of the current section to it. Decoration only, so assistive tech skips them.
+ * turned on their side, and a tag at the middle of the window with the reader's place on the page. Decoration
+ * only, so assistive tech skips them.
  */
 export function Rulers() {
   const root = useRef<HTMLDivElement>(null)
-  const lines = useRef<(HTMLSpanElement | null)[]>([])
   const tags = useRef<(HTMLSpanElement | null)[]>([])
   const [height, setHeight] = useState(1200)
 
@@ -31,16 +30,6 @@ export function Rulers() {
     function draw() {
       frame = 0
       const here = Math.round(window.scrollY + window.innerHeight / 2)
-      let start = 0
-      for (const section of document.querySelectorAll("[data-ruler-stop]")) {
-        const top = section.getBoundingClientRect().top + window.scrollY
-        if (top <= here) start = Math.round(top)
-      }
-      for (const line of lines.current) {
-        if (!line) continue
-        line.style.top = `${start}px`
-        line.style.height = `${here - start}px`
-      }
       for (const tag of tags.current) if (tag) tag.textContent = here.toLocaleString("en-US")
     }
     function schedule() {
@@ -71,30 +60,24 @@ export function Rulers() {
               <span key={mark} style={{ top: mark }} className="absolute inset-x-0">
                 <span className={`absolute top-0 h-px w-1.5 bg-content-tertiary/60 ${left ? "right-0" : "left-0"}`} />
                 <span
-                  className={`absolute top-0 flex -translate-y-1/2 rotate-180 font-mono text-ruler text-content-tertiary tabular-nums [writing-mode:vertical-rl] ${left ? "left-0.5" : "right-0.5"}`}
+                  className={`absolute top-0 flex -translate-y-1/2 rotate-180 font-mono text-label-xs text-content-tertiary tabular-nums [writing-mode:vertical-rl] ${left ? "left-0" : "right-0"}`}
                 >
                   {mark.toLocaleString("en-US")}
                 </span>
               </span>
             ))}
-            <span
-              ref={(node) => {
-                lines.current[i] = node
-              }}
-              className={`absolute w-0.75 rounded-full bg-background-brand ${left ? "right-0" : "left-0"}`}
-            />
             {/* The strip fades out at the top and bottom of the window. */}
             <span className="fixed top-0 h-24 w-5.75 bg-linear-to-b from-canvas to-transparent" />
             <span className="fixed bottom-0 h-24 w-5.75 bg-linear-to-t from-canvas to-transparent" />
             <span
               className={`fixed top-1/2 flex -translate-y-1/2 items-center ${left ? "left-6" : "right-6 flex-row-reverse"}`}
             >
-              <span className={`size-0 border-y-5 border-y-transparent ${left ? "border-r-6 border-r-background-brand" : "border-l-6 border-l-background-brand"}`} />
+              <span className={`size-0 border-y-5 border-y-transparent ${left ? "border-r-6 border-r-foreground" : "border-l-6 border-l-foreground"}`} />
               <span
                 ref={(node) => {
                   tags.current[i] = node
                 }}
-                className="rounded-sm bg-background-brand px-1.5 py-0.5 font-mono text-label-xs text-content-on-color tabular-nums"
+                className="rounded-sm bg-foreground px-1.5 py-0.5 font-mono text-label-xs text-background tabular-nums"
               />
             </span>
           </div>

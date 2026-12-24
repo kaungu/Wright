@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { BlocksIcon, BoxIcon, HeartHandshakeIcon, MessageCircleQuestionIcon, PaletteIcon, SparklesIcon } from "lucide-react"
+import { BlocksIcon, HeartHandshakeIcon, PaletteIcon, SparklesIcon } from "lucide-react"
 
 import { AiSetup } from "~/components/landing/ai-setup"
 import { Ask } from "~/components/landing/ask"
@@ -44,13 +44,12 @@ export default async function LandingPage() {
         <Products
           components={components}
           tokenCount={tokenCount()}
-          code={await highlight(demoSource("landing/invoice"))}
           tokens={tokenRows()}
           rules={agentRules()}
         />
       </div>
 
-      <RailSeparator icon={<SparklesIcon />} className="mt-16 lg:mt-24" />
+      <RailSeparator className="mt-16 lg:mt-24" />
       <Section id="ai" className="scroll-mt-10">
         <SectionHeading icon={<SparklesIcon />} label="Build with AI" title="Say what you need. Get it in Wright.">
           Your AI tool learns <b>the parts</b>, <b>the tokens</b> and <b>the rules</b>, so what it builds matches what you designed.
@@ -61,7 +60,7 @@ export default async function LandingPage() {
         </Reveal>
       </Section>
 
-      <RailSeparator icon={<HeartHandshakeIcon />} className="mt-16 lg:mt-24" />
+      <RailSeparator className="mt-16 lg:mt-24" />
       <Section>
         <SectionHeading icon={<HeartHandshakeIcon />} label="Why Wright" title="Design and code that finally agree">
           Nobody has to translate a design into code by eye. <b>Both sides use the same parts.</b>
@@ -82,7 +81,7 @@ export default async function LandingPage() {
         <Customise />
       </Section>
 
-      <RailSeparator icon={<BoxIcon />} className="mt-16 lg:mt-24" />
+      <RailSeparator className="mt-16 lg:mt-24" />
       <Section>
         <SectionHeading icon={<BlocksIcon />} label="Components" title={`${components} components, each with its own page`}>
           Every page says <b>when to use it</b> and what to use instead, before it shows you how.
@@ -90,7 +89,7 @@ export default async function LandingPage() {
         <Gallery components={components} />
       </Section>
 
-      <RailSeparator icon={<MessageCircleQuestionIcon />} className="mt-12 lg:mt-16" />
+      <RailSeparator className="mt-12 lg:mt-16" />
       <Section>
         <Questions />
       </Section>

@@ -4,7 +4,9 @@ import { useState } from "react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ToolLogo } from "~/components/landing/tool-logos"
 import type { SetupPrompt } from "~/lib/site"
 
 const steps = [
@@ -24,7 +26,7 @@ export function AiSetup({ prompts }: { prompts: SetupPrompt[] }) {
   const current = prompts.find((p) => p.tool === tool) ?? prompts[0]
 
   return (
-    <div className="site-card grid overflow-hidden rounded-[2rem] lg:grid-cols-[22rem_minmax(0,1fr)]">
+    <Card className="grid gap-0 py-0 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <div className="flex flex-col justify-between gap-10 border-border p-6 max-lg:border-b sm:p-10 lg:border-r">
         <ol className="flex flex-col gap-8">
           {steps.map((step, i) => (
@@ -54,7 +56,9 @@ export function AiSetup({ prompts }: { prompts: SetupPrompt[] }) {
         <div className="scrollbar-thin overflow-x-auto border-b border-border">
           <TabsList variant="line" className="h-12 px-4 shadow-none!" aria-label="AI tool">
             {prompts.map((p) => (
-              <TabsTrigger key={p.tool} value={p.tool} className="px-3">
+              <TabsTrigger key={p.tool} value={p.tool} className="group/tool px-3">
+                {/* Grey until its tab is open. */}
+                <ToolLogo tool={p.tool} className="opacity-60 grayscale transition-[filter,opacity] duration-base group-data-active/tool:opacity-100 group-data-active/tool:grayscale-0" />
                 {shortName(p.tool)}
               </TabsTrigger>
             ))}
@@ -75,6 +79,6 @@ export function AiSetup({ prompts }: { prompts: SetupPrompt[] }) {
           </TabsContent>
         ))}
       </Tabs>
-    </div>
+    </Card>
   )
 }

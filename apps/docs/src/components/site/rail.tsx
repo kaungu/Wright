@@ -1,6 +1,5 @@
-import { PanelsTopLeftIcon } from "lucide-react"
-
 import { cn } from "@/lib/utils"
+import { Emblem } from "~/components/site/logo"
 
 /** The small raised square where two lines meet, or where one ends. */
 export function RailHandle({ className }: { className?: string }) {
@@ -26,8 +25,8 @@ export function RailCrossing({ className }: { className?: string }) {
   )
 }
 
-/** Between two parts of a page: a short line on each side of a raised tile, with a handle on every end. */
-export function RailSeparator({ icon, className }: { icon?: React.ReactNode; className?: string }) {
+/** Between two parts of a page: a short line on each side of a raised tile with the W on it, and a handle on every end. */
+export function RailSeparator({ className }: { className?: string }) {
   const line = (
     <span className="relative h-px w-full max-w-60 bg-site-line">
       <RailHandle className="-top-1 left-0" />
@@ -37,8 +36,8 @@ export function RailSeparator({ icon, className }: { icon?: React.ReactNode; cla
   return (
     <div aria-hidden="true" className={cn("flex items-center justify-center gap-5 px-6", className)}>
       {line}
-      <span className="site-raised-sm flex h-7 w-9 shrink-0 items-center justify-center rounded-lg text-content-tertiary [&_svg]:size-4">
-        {icon ?? <PanelsTopLeftIcon />}
+      <span className="site-raised-sm flex h-7 w-9 shrink-0 items-center justify-center rounded-lg text-content-tertiary">
+        <Emblem className="h-2.5 w-auto" />
       </span>
       {line}
     </div>

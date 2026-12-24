@@ -51,7 +51,7 @@ export function Toc() {
   return (
     <aside className="hidden pr-6 xl:block">
       <div className="scrollbar-thin sticky top-(--header-height) max-h-[calc(100svh-var(--header-height))] overflow-y-auto pt-10 pb-12">
-        <p className="mb-3 flex items-center gap-2 font-mono text-label-xs tracking-wide text-content-tertiary uppercase">
+        <p className="mb-3 flex items-center gap-2 font-mono text-label-xs text-content-tertiary uppercase">
           <TextAlignStartIcon className="size-3" />
           On this page
         </p>

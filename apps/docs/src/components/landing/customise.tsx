@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react"
 import { ChevronsLeftRightIcon, MoonIcon, SunIcon, TrendingUpIcon } from "lucide-react"
-import { animate, motion } from "motion/react"
+import { animate } from "motion/react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Window } from "~/components/landing/window"
 import { brands } from "~/components/site/theme-controls"
 import { ease, useReducedMotion, useScene } from "~/lib/motion"
@@ -84,8 +85,6 @@ function Board({ className, style }: { className?: string; style?: React.CSSProp
   )
 }
 
-const round = "site-raised-sm flex size-9 items-center justify-center rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-border-focus-ring"
-
 /** One screen in six brand colours, with a line to drag between day and night. */
 export function Customise() {
   const { ref, inView } = useScene(0.4)
@@ -136,34 +135,29 @@ export function Customise() {
           </span>
         </div>
       </Window>
-      <motion.div
-        className="site-raised mx-auto mt-5 flex w-fit items-center gap-1 rounded-2xl p-2 xl:absolute xl:top-1/2 xl:-right-5 xl:mt-0 xl:-translate-y-1/2 xl:flex-col"
-        role="group"
-        aria-label="Try it in another colour"
-      >
-        {brands.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-label={option.label}
-            aria-pressed={brand === option.value}
-            onClick={() => setBrand(option.value)}
-            className="group flex size-9 items-center justify-center rounded-lg outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-border-focus-ring aria-pressed:bg-accent"
-          >
-            <span
-              className="size-4 rounded-full shadow-[inset_0_1px_1px_rgb(255_255_255/0.4)] transition-transform duration-base group-aria-pressed:scale-125"
-              style={{ background: option.swatch }}
-            />
-          </button>
-        ))}
-        <span aria-hidden="true" className="m-1 bg-border max-xl:h-6 max-xl:w-px xl:h-px xl:w-6" />
-        <button type="button" aria-label="All light" onClick={() => slideTo(100)} className={round}>
-          <SunIcon className="size-4" />
-        </button>
-        <button type="button" aria-label="All dark" onClick={() => slideTo(0)} className={round}>
-          <MoonIcon className="size-4" />
-        </button>
-      </motion.div>
+      <Card size="sm" className="mx-auto mt-5 w-fit flex-row items-center gap-1 p-2 xl:absolute xl:top-1/2 xl:-right-5 xl:mt-0 xl:-translate-y-1/2 xl:flex-col">
+        <ToggleGroup
+          spacing={1}
+          value={[brand]}
+          onValueChange={([next]) => next && setBrand(next)}
+          aria-label="Try it in another colour"
+          className="xl:flex-col"
+        >
+          {brands.map((option) => (
+            <ToggleGroupItem key={option.value} value={option.value} aria-label={option.label}>
+              <span className="size-4 rounded-full" style={{ background: option.swatch }} />
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <Separator className="m-1 max-xl:hidden xl:w-6" />
+        <Separator orientation="vertical" className="m-1 h-6 xl:hidden" />
+        <Button variant="outline" size="icon" aria-label="All light" onClick={() => slideTo(100)}>
+          <SunIcon />
+        </Button>
+        <Button variant="outline" size="icon" aria-label="All dark" onClick={() => slideTo(0)}>
+          <MoonIcon />
+        </Button>
+      </Card>
     </div>
   )
 }

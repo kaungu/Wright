@@ -79,14 +79,14 @@ export function Hero({ components }: { components: number }) {
       animate="show"
     >
       <motion.div variants={rise} data-reveal>
-        <Badge size="md" className="site-raised-sm border-0 max-sm:text-label-sm">
+        <Badge variant="outline" size="md" className="max-sm:text-label-sm">
           <BadgeDot />
           {components} components, the same in Figma and React
         </Badge>
       </motion.div>
-      <h1 className="mt-7 text-display-xs sm:text-display-md">
+      <h1 className="mt-7 text-display-xs sm:text-display-md lg:text-hero">
         <span className="sr-only">The wright design system for dashboards, websites and AI products</span>
-        <span aria-hidden="true" className="flex flex-col items-center gap-2">
+        <span aria-hidden="true" className="flex flex-col items-center gap-2 lg:gap-4">
           <span className="text-balance">
             <Words text="The wright design system" />
           </span>
@@ -113,7 +113,7 @@ export function Hero({ components }: { components: number }) {
           Styled with Tailwind CSS
         </li>
       </motion.ul>
-      <motion.div variants={rise} data-reveal className="site-lift mt-8">
+      <motion.div variants={rise} data-reveal className="mt-8">
         <Button size="md" render={<Link href={installation} />} nativeButton={false}>
           Get started, it's free
           <ChevronRightIcon />

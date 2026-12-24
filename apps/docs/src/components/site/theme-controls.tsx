@@ -20,9 +20,8 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon-sm"
-      className="site-raised-sm"
       onClick={() => setTheme(dark ? "light" : "dark")}
       aria-label={dark ? "Switch to light" : "Switch to dark"}
     >
@@ -56,7 +55,7 @@ export function BrandPicker() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Brand colour" className="site-raised-sm" />}>
+      <DropdownMenuTrigger render={<Button variant="outline" size="icon-sm" aria-label="Brand colour" />}>
         <span className="size-4 rounded-full bg-background-brand shadow-bevel-brand" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">

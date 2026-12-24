@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
-/** A browser window drawn as a grey tray around a white sheet. */
-export function Window({ address, actions, className, children }: { address: string; actions?: React.ReactNode; className?: string; children: React.ReactNode }) {
+/** A browser window drawn as a grey tray around a white sheet, or `bare` for cards that sit straight on the tray. */
+export function Window({ address, actions, bare, className, children }: { address: string; actions?: React.ReactNode; bare?: boolean; className?: string; children: React.ReactNode }) {
   return (
     <div className={cn("site-frame rounded-[1.75rem] p-2", className)}>
       <div className="grid h-10 grid-cols-[1fr_auto_1fr] items-center px-3 pb-2">
@@ -15,7 +15,7 @@ export function Window({ address, actions, className, children }: { address: str
         </span>
         <span className="flex justify-end">{actions}</span>
       </div>
-      <div className="site-paper overflow-hidden rounded-[1.25rem]">{children}</div>
+      <div className={bare ? "px-1 pb-1 sm:px-2" : "site-paper overflow-hidden rounded-[1.25rem]"}>{children}</div>
     </div>
   )
 }

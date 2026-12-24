@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { Tabs } from "@base-ui/react/tabs"
 import {
@@ -17,59 +17,91 @@ import {
   SwatchBookIcon,
   TrashIcon,
 } from "lucide-react"
-import { useInView } from "motion/react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { FeaturedIcon } from "@/components/ui/featured-icon"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Item, ItemActions, ItemContent, ItemTitle } from "@/components/ui/item"
 import { FigmaLogo } from "~/components/site/nav-icons"
-import { Code, Window } from "~/components/landing/window"
+import { Showcase } from "~/components/landing/showcase"
+import { Window } from "~/components/landing/window"
 import { RailHandle } from "~/components/site/rail"
-import Invoice from "~/demos/landing/invoice"
 import { links } from "~/lib/links"
-import { Reveal, useReducedMotion } from "~/lib/motion"
+import { Reveal } from "~/lib/motion"
 import { cn } from "@/lib/utils"
 
 export type TokenRow = { name: string; css: string; tailwind: string; light: string; dark: string }
 
-const wait = 7000
-
-/** The four things Wright is made of, in a row between two lines. Picking one changes the window underneath. */
+/** The four things Wright is made of, in a row between two lines. Picking one changes the window underneath, which opens on the components. */
 export function Products({
   components,
   tokenCount,
-  code,
   tokens,
   rules,
 }: {
   components: number
   tokenCount: number
-  code: string
   tokens: TokenRow[]
   rules: string[]
 }) {
   const [value, setValue] = useState("components")
-  const [held, setHeld] = useState(false)
-  const root = useRef<HTMLDivElement>(null)
-  const inView = useInView(root, { amount: 0.4 })
-  const reduced = useReducedMotion()
 
   const products = [
-    { value: "components", title: "Components", tag: "React", text: `${components} parts, ready to use`, icon: BoxIcon },
-    { value: "figma", title: "Figma kit", tag: "Design", text: "The same parts to design with", icon: FigmaLogo },
-    { value: "tokens", title: "Tokens", tag: "CSS", text: `${tokenCount} values from one place`, icon: SwatchBookIcon },
-    { value: "ai", title: "AI rules", tag: "Agents", text: "So your AI tool gets it right", icon: BotIcon },
+    {
+      value: "components",
+      title: "Components",
+      tag: "React",
+      text: `${components} parts, ready to use`,
+      icon: BoxIcon,
+      address: "Made with Wright",
+      headline: `${components} components, all free`,
+      line: "Everything above is made from them. Go on, click something.",
+      action: "See the components",
+      link: <Link href="/components/button/" />,
+    },
+    {
+      value: "figma",
+      title: "Figma kit",
+      tag: "Design",
+      text: "The same parts to design with",
+      icon: FigmaLogo,
+      address: "Wright UI Kit",
+      headline: "The same parts, in Figma",
+      line: "Every variant and state, ready to drop into a design.",
+      action: "Open in Figma",
+      link: <a href={links.figma} target="_blank" rel="noreferrer" />,
+    },
+    {
+      value: "tokens",
+      title: "Tokens",
+      tag: "CSS",
+      text: `${tokenCount} values from one place`,
+      icon: SwatchBookIcon,
+      address: "tokens.css",
+      headline: "Change a value once",
+      line: "Every component picks it up, in light and dark.",
+      action: "See the tokens",
+      link: <Link href="/foundations/colour/" />,
+    },
+    {
+      value: "ai",
+      title: "AI rules",
+      tag: "Agents",
+      text: "So your AI tool gets it right",
+      icon: BotIcon,
+      address: "AGENTS.md",
+      headline: "Rules your AI tool can follow",
+      line: "It uses the parts you have and never makes up a style.",
+      action: "Set up your AI tool",
+      link: <a href="#ai" />,
+    },
   ]
-
-  // Moves on by itself until someone picks one, and waits while the pointer or the keyboard is in it.
-  useEffect(() => {
-    if (!inView || held || reduced) return
-    const order = ["components", "figma", "tokens", "ai"]
-    const id = setTimeout(() => setValue(order[(order.indexOf(value) + 1) % order.length]), wait)
-    return () => clearTimeout(id)
-  }, [value, inView, held, reduced])
+  const page = products.find((product) => product.value === value) ?? products[0]
 
   return (
-    <Tabs.Root ref={root} value={value} onValueChange={(next) => setValue(String(next))} onPointerEnter={() => setHeld(true)} onFocus={() => setHeld(true)}>
+    <Tabs.Root value={value} onValueChange={(next) => setValue(String(next))}>
       <div className="relative">
         <span aria-hidden="true" className="absolute top-0 left-1/2 h-px w-screen -translate-x-1/2 bg-site-line" />
         <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-px w-screen -translate-x-1/2 bg-site-line" />
@@ -88,9 +120,9 @@ export function Products({
                 i > 1 && "max-lg:border-t"
               )}
             >
-              <span className="site-raised-sm flex h-9 w-12 items-center justify-center rounded-[0.625rem] text-content-tertiary transition-colors duration-slow group-data-active:bg-background-brand group-data-active:text-content-on-color group-data-active:shadow-bevel-brand [&_svg]:size-4.5">
+              <FeaturedIcon variant={id === value ? "solid" : "outline"} data-intent={id === value ? "brand" : undefined}>
                 <Icon />
-              </span>
+              </FeaturedIcon>
               <span className="flex flex-col gap-1.5">
                 <span className="flex items-center gap-2 text-label-md">
                   {title}
@@ -105,46 +137,35 @@ export function Products({
       </div>
 
       <div className="relative px-3 pt-8 sm:px-8 lg:pt-12">
-        <Reveal amount={0.15}>
-          <Window
-            address={{ components: "invoice.tsx", figma: "Wright UI Kit", tokens: "tokens.css", ai: "AGENTS.md" }[value] ?? ""}
-          >
-            {/* One height for all four, so the page doesn't jump when the window changes. */}
-            <div className="lg:h-124">
-              <Tabs.Panel value="components" className="grid h-full outline-none lg:grid-cols-2">
-                <Code html={code} label="Code for the invoice card" className="h-full max-lg:order-2 max-lg:max-h-80 border-border max-lg:border-t lg:border-r" />
-                <div className="site-dots flex items-center justify-center p-6 max-lg:py-12 lg:pb-24">
-                  <Invoice />
-                </div>
-              </Tabs.Panel>
-              <Tabs.Panel value="figma" className="h-full outline-none">
-                <FigmaFile />
-              </Tabs.Panel>
-              <Tabs.Panel value="tokens" className="h-full outline-none">
-                <TokenTable rows={tokens} />
-              </Tabs.Panel>
-              <Tabs.Panel value="ai" className="h-full outline-none">
-                <Rules rules={rules} />
-              </Tabs.Panel>
-            </div>
+        <Reveal amount={0.1}>
+          <Window address={page.address} bare={value === "components"}>
+            <Tabs.Panel value="components" className="max-h-272 overflow-hidden outline-none md:max-h-168">
+              <Showcase />
+            </Tabs.Panel>
+            {/* One height for the other three, so the page stays still between them. */}
+            <Tabs.Panel value="figma" className="outline-none lg:h-136">
+              <FigmaFile />
+            </Tabs.Panel>
+            <Tabs.Panel value="tokens" className="outline-none lg:h-136">
+              <TokenTable rows={tokens} />
+            </Tabs.Panel>
+            <Tabs.Panel value="ai" className="outline-none lg:h-136">
+              <Rules rules={rules} />
+            </Tabs.Panel>
           </Window>
         </Reveal>
-        {/* The window fades into the page, with the way on. */}
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px flex h-36 items-end justify-center bg-linear-to-t from-canvas from-25% to-transparent">
-          <Button
-            variant="ghost"
-            className="site-raised-sm pointer-events-auto mb-2"
-            nativeButton={false}
-            render={
-              {
-                components: <Link href="/components/button/" />,
-                figma: <a href={links.figma} target="_blank" rel="noreferrer" />,
-                tokens: <Link href="/foundations/colour/" />,
-                ai: <a href="#ai" />,
-              }[value]
-            }
-          >
-            {{ components: "See the components", figma: "Open in Figma", tokens: "See the tokens", ai: "Set up your AI tool" }[value]}
+        {/* The window fades into the page, under the bar with the way on. */}
+        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-72 bg-linear-to-t from-canvas from-20% to-transparent" />
+        <div className="site-band dark absolute inset-x-3 bottom-0 mx-auto flex max-w-240 items-center gap-5 rounded-[1.75rem] p-5 text-foreground max-sm:flex-col max-sm:items-stretch sm:inset-x-8 sm:px-7">
+          <FeaturedIcon variant="outline" size="md" className="max-sm:hidden">
+            <page.icon />
+          </FeaturedIcon>
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="text-heading-xs">{page.headline}</span>
+            <span className="text-paragraph-md text-muted-foreground">{page.line}</span>
+          </span>
+          <Button variant="brand" size="md" nativeButton={false} render={page.link}>
+            {page.action}
             {value === "figma" ? <ArrowUpRightIcon /> : <ChevronRightIcon />}
           </Button>
         </div>
@@ -193,7 +214,7 @@ function FigmaFile() {
         ))}
       </div>
       <div className="site-dots flex items-center justify-center overflow-hidden p-6 max-lg:py-14 lg:pb-24">
-        <div className="relative grid grid-cols-[auto_auto] items-center gap-x-6 gap-y-5 rounded-lg border border-dashed border-site-figma bg-site-card p-7 max-sm:scale-85">
+        <div className="relative grid grid-cols-[auto_auto] items-center gap-x-6 gap-y-5 rounded-lg border border-dashed border-site-figma bg-site-card p-7 max-sm:gap-x-3 max-sm:p-4">
           <span className="absolute -top-6 left-0 flex items-center gap-1 text-label-xs text-site-figma">
             <ComponentIcon className="size-3" />
             Button
@@ -296,30 +317,38 @@ function Rules({ rules }: { rules: string[] }) {
         <p className="ml-auto max-w-72 rounded-2xl rounded-br-md bg-primary px-4 py-3 text-paragraph-sm text-primary-foreground">
           Let people delete a project. Make it hard to do by mistake.
         </p>
-        <div className="site-paper flex max-w-88 flex-col gap-4 rounded-2xl rounded-bl-md p-5">
-          <p className="flex items-start gap-2 text-paragraph-sm">
-            <CheckIcon className="mt-0.5 size-4 shrink-0 text-content-positive" />
-            Done. The button asks first, using Wright's Alert dialog.
-          </p>
-          <div className="flex items-center justify-between rounded-xl border border-border p-3 pl-4">
-            <span className="text-label-sm">Delete project</span>
-            <Button variant="destructive">
-              <TrashIcon />
-              Delete
-            </Button>
-          </div>
-          <span className="flex flex-wrap gap-1.5">
-            <Badge>Button</Badge>
-            <Badge>Alert dialog</Badge>
-            <Badge data-intent="success">No made-up styles</Badge>
-          </span>
-        </div>
-        <div className="site-float flex h-12 max-w-88 items-center justify-between rounded-2xl pr-2 pl-4 text-paragraph-sm text-muted-foreground">
-          Ask for a change
-          <Button size="icon-xs" aria-label="Send">
-            <ArrowUpIcon />
-          </Button>
-        </div>
+        <Card size="sm" className="max-w-88">
+          <CardContent className="flex flex-col gap-4">
+            <p className="flex items-start gap-2 text-paragraph-sm">
+              <CheckIcon className="mt-0.5 size-4 shrink-0 text-content-positive" />
+              Done. The button asks first, using Wright's Alert dialog.
+            </p>
+            <Item variant="outline" size="sm">
+              <ItemContent>
+                <ItemTitle>Delete project</ItemTitle>
+              </ItemContent>
+              <ItemActions>
+                <Button variant="destructive">
+                  <TrashIcon />
+                  Delete
+                </Button>
+              </ItemActions>
+            </Item>
+            <span className="flex flex-wrap gap-1.5">
+              <Badge>Button</Badge>
+              <Badge>Alert dialog</Badge>
+              <Badge data-intent="success">No made-up styles</Badge>
+            </span>
+          </CardContent>
+        </Card>
+        <InputGroup className="max-w-88 bg-background">
+          <InputGroupInput placeholder="Ask for a change" aria-label="Ask for a change" />
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton size="icon-xs" variant="default" aria-label="Send">
+              <ArrowUpIcon />
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
       </div>
     </div>
   )

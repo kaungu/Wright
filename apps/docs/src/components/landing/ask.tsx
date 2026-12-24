@@ -1,9 +1,10 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { ArrowRightIcon } from "lucide-react"
 import { motion, useInView } from "motion/react"
 
+import { Badge } from "@/components/ui/badge"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Code, Window } from "~/components/landing/window"
 import { RailFork } from "~/components/site/rail"
 import SignIn1 from "~/demos/landing/sign-in-1"
@@ -27,26 +28,28 @@ export function Ask({ code }: { code: string[] }) {
 
   return (
     <div ref={root} className="mt-12" onPointerEnter={() => setHeld(true)} onFocus={() => setHeld(true)}>
-      <Reveal className="mx-auto flex max-w-220 flex-col items-stretch gap-3 md:flex-row md:items-center md:gap-4">
-        {steps.map(({ ask }, i) => (
-          <div key={ask} className="contents">
-            {i > 0 && <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0 text-content-tertiary max-md:hidden" />}
-            <button
-              type="button"
-              aria-pressed={i === step}
-              onClick={() => {
-                setHeld(true)
-                setStep(i)
-              }}
-              className="site-raised-sm group flex h-13 shrink-0 items-center md:flex-1 gap-3 rounded-2xl pr-4 pl-3 text-left text-label-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-border-focus-ring aria-pressed:text-foreground"
-            >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted font-mono text-label-xs transition-colors duration-slow group-aria-pressed:bg-background-brand group-aria-pressed:text-content-on-color group-aria-pressed:shadow-bevel-brand">
+      <Reveal>
+        <ToggleGroup
+          variant="outline"
+          size="lg"
+          spacing={3}
+          value={[String(step)]}
+          onValueChange={([next]) => {
+            setHeld(true)
+            if (next) setStep(Number(next))
+          }}
+          aria-label="Requests"
+          className="mx-auto max-md:w-full max-md:flex-col max-md:items-stretch"
+        >
+          {steps.map(({ ask }, i) => (
+            <ToggleGroupItem key={ask} value={String(i)} className="gap-2 bg-background max-md:justify-start">
+              <Badge variant={i === step ? "solid" : "subtle"} data-intent={i === step ? "brand" : undefined}>
                 {i + 1}
-              </span>
+              </Badge>
               “{ask}”
-            </button>
-          </div>
-        ))}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </Reveal>
       <RailFork className="mx-auto max-w-150 py-3" />
       <Reveal amount={0.2} className="max-md:mt-6">

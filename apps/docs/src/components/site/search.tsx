@@ -99,19 +99,15 @@ export function Search({ compact = false }: { compact?: boolean }) {
   return (
     <>
       {compact ? (
-        <Button variant="ghost" size="icon-sm" aria-label="Search" className="site-raised-sm" onClick={() => setOpen(true)}>
+        <Button variant="outline" size="icon-sm" aria-label="Search" onClick={() => setOpen(true)}>
           <SearchIcon />
         </Button>
       ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="flex h-9 w-full max-w-80 items-center gap-2 site-raised-sm rounded-lg px-3 text-paragraph-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-border-focus-ring"
-        >
-          <SearchIcon className="size-4" />
+        <Button variant="outline" className="w-full max-w-80 justify-start px-3 text-paragraph-sm text-muted-foreground" onClick={() => setOpen(true)}>
+          <SearchIcon />
           Search the system…
           <Kbd className="ml-auto">/</Kbd>
-        </button>
+        </Button>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
         {/* Sits under the dialog's own 10% overlay: about 20% black in light and 40% in dark, with a stronger blur. */}

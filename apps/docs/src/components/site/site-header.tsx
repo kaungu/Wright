@@ -150,19 +150,19 @@ export function SiteHeader({ synced, components }: { synced: string; components:
             </div>
             <ThemeToggle />
             <Button
-              variant="ghost"
+              variant="outline"
               size="icon-sm"
               aria-label="Wright on GitHub"
-              className="site-raised-sm max-sm:hidden"
+              className="max-sm:hidden"
               render={<a href={links.github} target="_blank" rel="noreferrer" />}
               nativeButton={false}
             >
               <GitHubLogo />
             </Button>
             <Button
-              variant="ghost"
+              variant="outline"
               size="icon-sm"
-              className="site-raised-sm lg:hidden"
+              className="lg:hidden"
               aria-label="Open menu"
               onClick={() => setMenu(true)}
             >
@@ -175,7 +175,7 @@ export function SiteHeader({ synced, components }: { synced: string; components:
           <div
             inert={scrolled}
             className={cn(
-              "pointer-events-auto mx-auto flex h-11 max-w-226 items-center gap-2 rounded-b-[1.125rem] border border-t-0 border-site-line bg-site-well pr-2 pl-4 text-label-sm text-muted-foreground transition-transform duration-slower ease-glide",
+              "pointer-events-auto mx-auto flex h-11 w-fit max-w-full items-center gap-2 rounded-b-[1.125rem] border border-t-0 border-site-line bg-site-well pr-2 pl-4 text-label-sm text-muted-foreground transition-transform duration-slower ease-glide",
               scrolled && "-translate-y-full"
             )}
           >
@@ -184,15 +184,16 @@ export function SiteHeader({ synced, components }: { synced: string; components:
               <span className="text-foreground">Figma library in sync with the code</span>
               <span className="max-sm:hidden"> · {synced}</span>
             </span>
-            <a
-              href={links.figma}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-border-focus-ring"
+            <Button
+              variant="ghost"
+              size="xs"
+              className="ml-2"
+              render={<a href={links.figma} target="_blank" rel="noreferrer" />}
+              nativeButton={false}
             >
               <span className="max-sm:sr-only">Open in Figma</span>
-              <ArrowUpRightIcon className="size-4 text-muted-foreground" />
-            </a>
+              <ArrowUpRightIcon />
+            </Button>
           </div>
         </div>
       </header>

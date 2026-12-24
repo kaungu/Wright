@@ -1,22 +1,23 @@
+import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { Reveal } from "~/lib/motion"
 
-/** One part of the landing page. Its place is where the rulers start their line from. */
+/** One part of the landing page. */
 export function Section({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section id={id} data-ruler-stop className={cn("relative px-4 pt-16 sm:px-8 lg:pt-20", className)}>
+    <section id={id} className={cn("relative px-4 pt-16 sm:px-8 lg:pt-20", className)}>
       {children}
     </section>
   )
 }
 
-/** The small raised label over a heading. */
+/** The small label over a heading. */
 export function Chip({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <span className="site-raised-sm inline-flex h-8 items-center gap-2 rounded-[0.625rem] pr-3 pl-2.5 text-label-sm [&_svg]:size-4 [&_svg]:text-content-brand">
+    <Badge variant="outline" size="md">
       {icon}
       {children}
-    </span>
+    </Badge>
   )
 }
 

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { animate, motion, MotionConfig, useInView, type Variants } from "motion/react"
+import { motion, MotionConfig, useInView, type Variants } from "motion/react"
 
 // The site's movement: the same curves, distances and springs as Ebureau's home page.
 
@@ -35,12 +35,6 @@ export const pop: Variants = {
     scale: 1,
     transition: { type: "spring", stiffness: 420, damping: 22, ...(delay !== undefined && { delay }) },
   }),
-}
-
-/** Slides in from the left: rows in a list. */
-export const slide: Variants = {
-  hidden: { opacity: 0, x: -20 },
-  show: (delay?: number) => ({ opacity: 1, x: 0, transition: timed(0.6, delay) }),
 }
 
 /** A parent that shows its children one after another. */
@@ -101,26 +95,6 @@ export function useScene<T extends Element = HTMLDivElement>(amount = 0.5) {
   const ref = useRef<T>(null)
   const inView = useInView(ref, { once: true, amount })
   return { ref, inView, state: inView ? "show" : "hidden" }
-}
-
-/** Types `text` once `play` is true. Everyone who asked for less motion gets the whole sentence. */
-export function useTyped(text: string, play: boolean, { speed = 0.035, delay = 0 } = {}) {
-  const reduced = useReducedMotion()
-  const [count, setCount] = useState(0)
-
-  useEffect(() => {
-    if (!play || reduced) return
-    const controls = animate(0, text.length, {
-      duration: text.length * speed,
-      delay,
-      ease: "linear",
-      onUpdate: (value) => setCount(Math.round(value)),
-    })
-    return () => controls.stop()
-  }, [play, reduced, text, speed, delay])
-
-  const shown = reduced ? text.length : count
-  return { typed: text.slice(0, shown), done: shown >= text.length }
 }
 
 /** Counts from 0 to length - 1 and round again while `running`, waiting `wait` milliseconds at each step. */
