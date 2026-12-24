@@ -6,6 +6,7 @@
 @import "../../../../packages/tokens/tokens.css";
 @import "../../../../packages/tokens/theme.css";
 @import "../../.wright/registry.css";
+@import "./site.css";
 
 /* .wright/ is gitignored, so Tailwind has to be told to scan it. */
 @source "../../.wright";
