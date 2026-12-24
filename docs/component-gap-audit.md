@@ -4,7 +4,7 @@ _7 Dec 2026 · Wright UI Kit — Alpha (Figma `tP5K2hUBcRXSfm27ghPOFY`) against 
 
 **Summary:** 37 of shadcn's 66 components are designed in Wright (Card, Dialog and Accordion added 9 Dec, kit v0.19.0). 29 have no Wright design yet, and 27 of those need one. Wright adds its own components and styles too (brand button colours, skeuomorphic switch, comments, featured icons, glass). The trading-specific ones (market activity rows, outcome and one-tap buttons) should stay out of the public registry.
 
-Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Collapsible, Combobox, Command, Comment, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Featured icon, Field, Hover Card, Input, Input Group, Item, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group and Tooltip since 8 Dec); every other row is not in the registry yet.
+Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wright/<name>` (Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Chart, Checkbox, Collapsible, Combobox, Command, Comment, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Featured icon, Field, Hover Card, Input, Input Group, Item, Kbd, Label, Menubar, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group and Tooltip since 8 Dec; Message, Message Scroller, Bubble, Attachment, Marker, Code Block, Trace, Questionnaire and the 21 AI elements since 25 Dec); every other row is not in the registry yet.
 
 ## 1. In Wright Figma and in shadcn (37)
 
@@ -105,14 +105,26 @@ Grouped by priority for a general-purpose design system.
 
 | Component | Notes |
 |---|---|
-| Message | |
-| Message Scroller | |
-| Bubble | |
-| Attachment | |
-| Marker | |
-| Code Block | New |
-| Trace | New |
-| Questionnaire | |
+| Message | Designed in Figma v0.27.0 (Messages page). **in registry** |
+| Message Scroller | Designed in Figma v0.27.0 (Message scroller page). **in registry** |
+| Bubble | Designed in Figma v0.27.0 (Bubbles page). **in registry** |
+| Attachment | Designed in Figma v0.27.0 (Attachments page). **in registry** |
+| Marker | Designed in Figma v0.27.0 (Markers page). **in registry** |
+| Code Block | Designed in Figma v0.27.0 (Code blocks page). **in registry** |
+| Trace | Designed in Figma v0.27.0 (Trace page). **in registry** |
+| Questionnaire | Designed in Figma v0.27.0 (Questionnaire page). **in registry** |
+
+**AI elements (23 Dec, kit v0.27.0)**
+
+shadcn ships these as examples to copy, so they aren't in its count of 66 components. Wright has all 21, each with its own Figma page and its own registry item in `registry/ai`: AI Message, Chain of Thought, Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Model Selector, Plan, Prompt Input, Queue, Reasoning, Sources, Stack Trace, Subagent, Suggestion, Task, Terminal, Test Results and Tool; **in registry**.
+
+Wright gaps found while building them:
+
+- No syntax colours in the kit. Code block uses Shiki's GitHub themes.
+- No hover colour for muted, tinted and destructive bubbles used as buttons. They rely on the cursor and the focus ring.
+- No stop button on Prompt input for a reply that is still coming.
+- Secondary text on background-tertiary is 4.3:1, under AA.
+- The smallest pill is 28 tall, so a line of text with an Inline citation grows. A 24 one would fit better.
 
 **No Figma page needed**
 
