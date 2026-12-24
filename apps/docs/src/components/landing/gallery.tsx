@@ -1,105 +1,192 @@
+import { readdirSync } from "node:fs"
+import { join } from "node:path"
 import Link from "next/link"
-import { BoldIcon, CopyIcon, ItalicIcon, MailIcon, TrashIcon, UnderlineIcon } from "lucide-react"
+import { BoldIcon, CheckIcon, ChevronRightIcon, ItalicIcon, MailIcon, PlusIcon, SearchIcon, UnderlineIcon } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
+import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ButtonGroup } from "@/components/ui/button-group"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Spinner } from "@/components/ui/spinner"
+import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { cn } from "@/lib/utils"
+import { Reveal } from "~/lib/motion"
 
-function Tile({ title, slug, className, children }: { title: string; slug: string; className?: string; children: React.ReactNode }) {
-  return (
-    <li className={cn("flex flex-col bg-background", className)}>
-      <div className="flex h-44 items-center justify-center overflow-hidden px-6">{children}</div>
-      <Link
-        href={`/components/${slug}/`}
-        className="flex h-12 items-center justify-between border-t border-border px-6 text-label-sm text-muted-foreground outline-none transition-colors hover:bg-background-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-border-focus-ring focus-visible:ring-inset"
-      >
-        {title}
-      </Link>
-    </li>
-  )
+const tiles: { title: string; slug: string; drawing: React.ReactNode }[] = [
+  {
+    title: "Button",
+    slug: "button",
+    drawing: (
+      <div className="flex flex-col items-center gap-3">
+        <Button variant="brand" size="md">Get started</Button>
+        <Button variant="outline">Not now</Button>
+      </div>
+    ),
+  },
+  {
+    title: "Badge",
+    slug: "badge",
+    drawing: (
+      <div className="flex max-w-48 flex-wrap justify-center gap-2">
+        <Badge size="md" data-intent="success"><CheckIcon />Paid</Badge>
+        <Badge size="md" data-intent="warning"><BadgeDot />Pending</Badge>
+        <Badge size="md" data-intent="danger">Overdue</Badge>
+        <Badge size="md" data-intent="brand" variant="solid">New</Badge>
+      </div>
+    ),
+  },
+  {
+    title: "Avatar",
+    slug: "avatar",
+    drawing: (
+      <AvatarGroup>
+        {[1, 2, 3].map((n) => (
+          <Avatar key={n} size="lg">
+            <AvatarImage src={`/demo/mesh-${n}.svg`} alt="" />
+            <AvatarFallback>W</AvatarFallback>
+          </Avatar>
+        ))}
+        <AvatarGroupCount>+5</AvatarGroupCount>
+      </AvatarGroup>
+    ),
+  },
+  {
+    title: "Input group",
+    slug: "input-group",
+    drawing: (
+      <InputGroup className="w-52 bg-site-card">
+        <InputGroupAddon><SearchIcon /></InputGroupAddon>
+        <InputGroupInput placeholder="Search…" aria-label="Search" />
+        <InputGroupAddon align="inline-end"><Kbd>/</Kbd></InputGroupAddon>
+      </InputGroup>
+    ),
+  },
+  {
+    title: "Tabs",
+    slug: "tabs",
+    drawing: (
+      <Tabs defaultValue="week">
+        <TabsList aria-label="Period">
+          <TabsTrigger value="day">Day</TabsTrigger>
+          <TabsTrigger value="week">Week</TabsTrigger>
+          <TabsTrigger value="month">Month</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    ),
+  },
+  {
+    title: "Switch",
+    slug: "switch",
+    drawing: (
+      <div className="site-paper flex w-52 flex-col gap-4 rounded-xl p-4">
+        {["Email", "Text message"].map((label, i) => (
+          <span key={label} className="flex items-center justify-between">
+            <Label>{label}</Label>
+            <Switch theme="brand" defaultChecked={i === 0} aria-label={label} />
+          </span>
+        ))}
+      </div>
+    ),
+  },
+  {
+    title: "Progress",
+    slug: "progress",
+    drawing: (
+      <Progress value={64} className="site-paper w-52 rounded-xl p-4">
+        <ProgressLabel>Uploading</ProgressLabel>
+        <ProgressValue />
+      </Progress>
+    ),
+  },
+  {
+    title: "Featured icon",
+    slug: "featured-icon",
+    drawing: (
+      <div className="flex gap-3">
+        <FeaturedIcon variant="solid" data-intent="brand" size="md"><MailIcon /></FeaturedIcon>
+        <FeaturedIcon variant="subtle" data-intent="brand" size="md"><MailIcon /></FeaturedIcon>
+        <FeaturedIcon variant="outline" size="md"><PlusIcon /></FeaturedIcon>
+      </div>
+    ),
+  },
+  {
+    title: "Toggle group",
+    slug: "toggle-group",
+    drawing: (
+      <ToggleGroup variant="outline" spacing={0} multiple defaultValue={["bold"]} aria-label="Text style" className="bg-site-card">
+        <ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon /></ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon /></ToggleGroupItem>
+        <ToggleGroupItem value="underline" aria-label="Underline"><UnderlineIcon /></ToggleGroupItem>
+      </ToggleGroup>
+    ),
+  },
+  {
+    title: "Radio group",
+    slug: "radio-group",
+    drawing: (
+      <RadioGroup className="w-auto" defaultValue="card" aria-label="Pay with">
+        {["Card", "M-Pesa", "Bank transfer"].map((label) => (
+          <span key={label} className="flex items-center gap-3">
+            <RadioGroupItem value={label.toLowerCase()} aria-label={label} />
+            <Label>{label}</Label>
+          </span>
+        ))}
+      </RadioGroup>
+    ),
+  },
+  { title: "Slider", slug: "slider", drawing: <Slider defaultValue={[60]} className="w-48" aria-label="Volume" /> },
+  {
+    title: "Kbd",
+    slug: "kbd",
+    drawing: (
+      <KbdGroup>
+        <Kbd>Ctrl</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>
+    ),
+  },
+]
+
+function examples(slug: string) {
+  const count = readdirSync(join(process.cwd(), "src/demos", slug)).length
+  return `${count} ${count === 1 ? "example" : "examples"}`
 }
 
-/** Eight components, live, each with the way to its page. Phones show four, because the full list comes next. */
-export function Gallery() {
+/** Twelve components on grey tiles. The last row fades away under the button to all of them. */
+export function Gallery({ components }: { components: number }) {
   return (
-    <ul className="grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-      <Tile title="Button" slug="button">
-        <div className="flex flex-col items-center gap-3">
-          <Button>Save changes</Button>
-          <Button variant="outline" disabled>
-            <Spinner />
-            Saving
+    <div className="relative mt-12 pb-10">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+        {tiles.map(({ title, slug, drawing }, i) => (
+          <li key={slug} className={i > 7 ? "max-lg:hidden" : undefined}>
+            <Reveal amount={0.15} delay={(i % 4) * 0.09}>
+              <Link href={`/components/${slug}/`} className="group flex flex-col gap-4 rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-border-focus-ring">
+                <span inert className="site-tile flex h-44 items-center justify-center overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_rgb(0_0_0/0.02)] sm:h-56">
+                  <span className="transition-transform duration-slower ease-glide group-hover:-translate-y-1 max-sm:scale-75">{drawing}</span>
+                </span>
+                <span className="flex flex-col gap-1 px-1">
+                  <span className="text-label-md">{title}</span>
+                  <span className="text-paragraph-sm text-muted-foreground">{examples(slug)}</span>
+                </span>
+              </Link>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-96 items-end justify-center bg-linear-to-t from-canvas from-30% to-transparent pb-6">
+        <span className="site-lift pointer-events-auto">
+          <Button size="md" render={<Link href="/components/button/" />} nativeButton={false}>
+            Browse all {components} components
+            <ChevronRightIcon />
           </Button>
-        </div>
-      </Tile>
-      <Tile title="Input OTP" slug="input-otp">
-        <InputOTP maxLength={4} aria-label="One-time code">
-          <InputOTPGroup>
-            {[0, 1, 2, 3].map((i) => (
-              <InputOTPSlot key={i} index={i} />
-            ))}
-          </InputOTPGroup>
-        </InputOTP>
-      </Tile>
-      <Tile title="Toggle group" slug="toggle-group">
-        <ToggleGroup variant="outline" spacing={0} multiple defaultValue={["bold"]} aria-label="Text style">
-          <ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon /></ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon /></ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Underline"><UnderlineIcon /></ToggleGroupItem>
-        </ToggleGroup>
-      </Tile>
-      <Tile title="Avatar" slug="avatar">
-        <AvatarGroup>
-          {[1, 2, 3].map((n) => (
-            <Avatar key={n}>
-              <AvatarImage src={`/demo/mesh-${n}.svg`} alt="" />
-              <AvatarFallback>W</AvatarFallback>
-            </Avatar>
-          ))}
-          <AvatarGroupCount>+5</AvatarGroupCount>
-        </AvatarGroup>
-      </Tile>
-      <Tile title="Radio group" slug="radio-group" className="max-sm:hidden">
-        <RadioGroup className="w-auto" defaultValue="card" aria-label="Pay with">
-          {[
-            ["card", "Card"],
-            ["mpesa", "M-Pesa"],
-            ["bank", "Bank transfer"],
-          ].map(([value, label]) => (
-            <div key={value} className="flex items-center gap-3">
-              <RadioGroupItem value={value} id={`gallery-${value}`} />
-              <Label htmlFor={`gallery-${value}`}>{label}</Label>
-            </div>
-          ))}
-        </RadioGroup>
-      </Tile>
-      <Tile title="Featured icon" slug="featured-icon" className="max-sm:hidden">
-        <div className="flex gap-3">
-          <FeaturedIcon variant="solid" data-intent="brand" size="md"><MailIcon /></FeaturedIcon>
-          <FeaturedIcon variant="subtle" data-intent="brand" size="md"><MailIcon /></FeaturedIcon>
-          <FeaturedIcon variant="outline" size="md"><MailIcon /></FeaturedIcon>
-        </div>
-      </Tile>
-      <Tile title="Progress" slug="progress" className="max-sm:hidden">
-        <Progress value={40} className="w-full max-w-48">
-          <ProgressLabel>Uploading</ProgressLabel>
-          <ProgressValue />
-        </Progress>
-      </Tile>
-      <Tile title="Button group" slug="button-group" className="max-sm:hidden">
-        <ButtonGroup aria-label="Actions">
-          <Button variant="outline"><CopyIcon />Copy</Button>
-          <Button variant="outline" size="icon-sm" aria-label="Delete"><TrashIcon /></Button>
-        </ButtonGroup>
-      </Tile>
-    </ul>
+        </span>
+      </div>
+    </div>
   )
 }

@@ -25,12 +25,15 @@ export function Logo() {
   return (
     <Link
       href="/"
-      aria-label="Wright, home"
+      aria-label="Wright Alpha, home"
       className="flex shrink-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-border-focus-ring"
     >
-      <img src="/brand/wright-tile.png" alt="" width={36} height={36} className="size-9" />
+      {/* The Logo page's blue tile with its shadow on. The picture is bigger than the tile, so the shadow has room. */}
+      <span className="relative size-10">
+        <img src="/brand/wright-logo.png" alt="" width={197} height={174} className="absolute -top-0.75 -left-3.25 h-14.5 w-auto max-w-none" />
+      </span>
       <Wordmark className="h-5 w-auto translate-y-0.5 lg:hidden" />
-      <Badge size="xs">Alpha</Badge>
+      <Badge>Alpha</Badge>
     </Link>
   )
 }

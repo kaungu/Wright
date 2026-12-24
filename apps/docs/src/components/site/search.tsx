@@ -99,14 +99,14 @@ export function Search({ compact = false }: { compact?: boolean }) {
   return (
     <>
       {compact ? (
-        <Button variant="ghost" size="icon-sm" aria-label="Search" onClick={() => setOpen(true)}>
+        <Button variant="ghost" size="icon-sm" aria-label="Search" className="site-raised-sm" onClick={() => setOpen(true)}>
           <SearchIcon />
         </Button>
       ) : (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex h-9 w-full max-w-80 items-center gap-2 rounded-lg border border-input bg-background px-3 text-paragraph-sm text-muted-foreground shadow-bevel-outline outline-none transition-colors hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-border-focus-ring"
+          className="flex h-9 w-full max-w-80 items-center gap-2 site-raised-sm rounded-lg px-3 text-paragraph-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-border-focus-ring"
         >
           <SearchIcon className="size-4" />
           Search the system…

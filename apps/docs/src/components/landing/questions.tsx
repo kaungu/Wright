@@ -25,7 +25,7 @@ const questions = [
   },
   {
     q: "How is it different from shadcn/ui?",
-    a: "Wright is built on shadcn/ui and keeps its names, so shadcn examples still work. It adds a Figma kit that matches the code, brand colours, status colours, more sizes, and a page for each component on when to use it.",
+    a: "Wright is built on shadcn/ui and keeps its names, so shadcn examples still work. It adds a Figma kit that matches the code, brand colours, status colours, more sizes, and a page for each component that says when to use it.",
   },
   {
     q: "Do I need Figma?",
@@ -39,10 +39,10 @@ const questions = [
 
 export function Questions() {
   return (
-    <div className="grid gap-10 px-6 py-20 sm:px-12 lg:grid-cols-[1fr_2fr]">
+    <div className="mx-auto grid max-w-280 gap-10 lg:grid-cols-[1fr_1.6fr]">
       <div>
-        <h2 className="text-heading-lg">Questions</h2>
-        <p className="mt-4 max-w-72 text-paragraph-md text-muted-foreground">
+        <h2 className="text-heading-lg text-balance sm:text-heading-2xl">Good to know before you start</h2>
+        <p className="mt-4 max-w-72 text-paragraph-lg text-muted-foreground">
           Something else?{" "}
           <a href={links.issues} target="_blank" rel="noreferrer" className={linkClass}>
             Ask on GitHub
@@ -53,8 +53,8 @@ export function Questions() {
       <Accordion defaultValue={["0"]}>
         {questions.map((item, i) => (
           <AccordionItem key={item.q} value={String(i)}>
-            <AccordionTrigger className="text-label-md">{item.q}</AccordionTrigger>
-            <AccordionContent className="max-w-140 text-muted-foreground">{item.a}</AccordionContent>
+            <AccordionTrigger className="py-5 text-label-lg">{item.q}</AccordionTrigger>
+            <AccordionContent className="max-w-140 text-paragraph-md text-muted-foreground">{item.a}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

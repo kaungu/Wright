@@ -19,16 +19,14 @@
   --font-satoshi: "Satoshi-Variable", "Satoshi";
   --font-geist-mono: "Geist Mono";
   /* Site layout */
-  --page-width: 75rem;
-  --ruler-width: 3rem;
-  --header-height: 5rem;
+  --header-height: 6.5rem;
   --sidebar-width: 15rem;
   --toc-width: 13rem;
 }
 
 @layer base {
   html {
-    @apply scroll-pt-28 bg-background text-foreground antialiased;
+    @apply scroll-pt-28 bg-canvas text-foreground antialiased;
     color-scheme: light;
   }
   html.dark {
@@ -62,19 +60,4 @@
 .scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
-}
-
-/* The page rulers: a tick every 20px and a longer one every 100px, along the edge of the box. */
-.ruler-ticks {
-  background-image:
-    repeating-linear-gradient(to bottom, var(--content-tertiary) 0 1px, transparent 1px 100px),
-    repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 20px);
-  background-size: 100% 100%, 50% 100%;
-  background-repeat: no-repeat;
-}
-.ruler-ticks[data-side="left"] {
-  background-position: right top;
-}
-.ruler-ticks[data-side="right"] {
-  background-position: left top;
 }

@@ -19,14 +19,20 @@ export function ThemeToggle() {
   const dark = useTheme() === "dark"
 
   return (
-    <Button variant="ghost" size="icon-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Switch to light" : "Switch to dark"}>
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      className="site-raised-sm"
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={dark ? "Switch to light" : "Switch to dark"}
+    >
       {dark ? <SunIcon /> : <MoonIcon />}
     </Button>
   )
 }
 
 // Figma's "8. Brand colour" collection: the colour behind the brand Button, focus rings and links.
-const brands = [
+export const brands = [
   { value: "blue", label: "Blue", swatch: "#2563eb" },
   { value: "red", label: "Red", swatch: "#dc2626" },
   { value: "orange", label: "Orange", swatch: "#ea580c" },
@@ -50,7 +56,7 @@ export function BrandPicker() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Brand colour" />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Brand colour" className="site-raised-sm" />}>
         <span className="size-4 rounded-full bg-background-brand shadow-bevel-brand" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">

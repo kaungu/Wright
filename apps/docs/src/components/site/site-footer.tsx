@@ -1,8 +1,10 @@
 import Link from "next/link"
+import { ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { FigmaLogo, GitHubLogo } from "~/components/site/nav-icons"
-import { Wordmark } from "~/components/site/logo"
+import { Emblem } from "~/components/site/logo"
+import { FooterScene } from "~/components/site/footer-scene"
 import { installation, introduction, links } from "~/lib/links"
 
 const columns = [
@@ -46,59 +48,65 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-border">
-      <div className="grid gap-12 px-6 pt-12 pb-16 sm:px-12 lg:grid-cols-[1fr_2fr]">
-        <div className="flex flex-col items-start gap-4">
-          <p className="max-w-60 text-label-lg">The right design system, from Figma to code.</p>
-          <div className="-ml-2 flex gap-1">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Wright on GitHub"
-              render={<a href={links.github} target="_blank" rel="noreferrer" />}
-              nativeButton={false}
-            >
-              <GitHubLogo />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Wright in Figma"
-              render={<a href={links.figma} target="_blank" rel="noreferrer" />}
-              nativeButton={false}
-            >
-              <FigmaLogo />
-            </Button>
+    // Dark in both modes: it's always night down here.
+    <footer className="dark relative z-10 mt-24 px-3 pb-3 text-foreground lg:mt-32 xl:px-7.5 xl:pb-7.5">
+      <div className="relative overflow-hidden rounded-[2rem] bg-[#111112]">
+        <div className="relative z-10 flex flex-col gap-14 p-6 pt-10 sm:p-10 xl:p-16">
+          <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr]">
+            <div className="flex flex-col items-start gap-8">
+              <Emblem className="h-6 w-auto text-white" />
+              <p className="max-w-80 text-label-lg text-muted-foreground">The right design system, from Figma to code. Free and open source.</p>
+              <Button variant="secondary" size="md" render={<Link href={installation} />} nativeButton={false}>
+                Get started
+                <ChevronRightIcon />
+              </Button>
+            </div>
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
+              {columns.map((column) => (
+                <div key={column.title} className="flex flex-col gap-5">
+                  <h2 className="text-label-sm text-muted-foreground">{column.title}</h2>
+                  <ul className="flex flex-col gap-3.5">
+                    {column.items.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          {...(item.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                          className="rounded-sm text-paragraph-md text-white outline-none transition-opacity hover:opacity-70 focus-visible:ring-3 focus-visible:ring-border-focus-ring"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-paragraph-sm text-muted-foreground">
+            <span>© 2026 Ryan Kaungu. Built on shadcn/ui and Base UI.</span>
+            <span className="flex gap-1">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Wright on GitHub"
+                render={<a href={links.github} target="_blank" rel="noreferrer" />}
+                nativeButton={false}
+              >
+                <GitHubLogo />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Wright in Figma"
+                render={<a href={links.figma} target="_blank" rel="noreferrer" />}
+                nativeButton={false}
+              >
+                <FigmaLogo />
+              </Button>
+            </span>
           </div>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {columns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-4">
-              <h2 className="text-label-sm">{column.title}</h2>
-              <ul className="flex flex-col gap-3">
-                {column.items.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      {...(item.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                      className="rounded-sm text-paragraph-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-border-focus-ring"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-6 py-4 text-paragraph-sm text-muted-foreground sm:px-12">
-        <span>© 2026 Ryan Kaungu</span>
-        <span>Free and open source, on shadcn/ui and Base UI</span>
-      </div>
-      {/* The name, as wide as the box, the way ryan.ke opens. */}
-      <div className="border-t border-border px-6 pt-12 pb-8 sm:px-12">
-        <Wordmark className="h-auto w-full text-foreground" />
+        <FooterScene />
       </div>
     </footer>
   )

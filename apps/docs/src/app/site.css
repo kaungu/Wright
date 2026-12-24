@@ -1,205 +1,226 @@
-/* The website's own look, on top of Wright's tokens: the page colour, the raised cards, the engraved lines and the
-   drawings on the landing page. Only the site uses these. They are not part of the kit or the registry. */
+/* The website's own look, on top of Wright's tokens: the page colour, raised surfaces, engraved lines and the
+   coloured drawings on the landing page. Only the site uses these. They are not part of the kit or the registry. */
 
 :root,
 .light {
+  /* The purple Figma draws around components. */
+  --site-figma: #9747ff;
   --site-canvas: #f7f7f7;
   --site-card: #ffffff;
-  --site-card-shadow: 0 0 0 1px rgb(16 24 40 / 0.03), 0 12px 32px -12px rgb(16 24 40 / 0.1), 0 4px 12px -4px rgb(16 24 40 / 0.05);
-  --site-sheet-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --site-line: #dedede;
-  --site-line-light: #ffffff;
-  --site-raised-from: #ffffff;
-  --site-raised-to: #f4f4f4;
-  --site-raised-edge: #d9d9d9;
-  --site-raised-shadow: 0 1px 2px rgb(0 0 0 / 0.08), inset 0 1px 0 #ffffff, inset 0 -1px 0 rgb(0 0 0 / 0.04);
+  --site-well: #f2f2f2;
+  --site-tile-from: #eaeaea;
+  --site-tile-to: #efefef;
+  --site-line: #e0e0e0;
+  --site-node: #ffffff;
+  --site-node-edge: #d4d4d4;
+  --site-raised:
+    0 0 0 1px rgb(41 41 41 / 0.05), 0 1px 1px 0.5px rgb(41 41 41 / 0.04), 0 3px 3px -1.5px rgb(41 41 41 / 0.03),
+    0 6px 6px -3px rgb(41 41 41 / 0.04), 0 12px 12px -6px rgb(41 41 41 / 0.04), 0 24px 24px -12px rgb(41 41 41 / 0.04),
+    0 48px 48px -24px rgb(41 41 41 / 0.05), inset 0 -1px 1px -0.5px rgb(51 51 51 / 0.06);
+  --site-raised-sm:
+    0 0 0 1px rgb(51 51 51 / 0.09), 0 1px 1px 0.5px rgb(51 51 51 / 0.04), 0 3px 3px -1.5px rgb(51 51 51 / 0.03),
+    0 6px 6px -3px rgb(51 51 51 / 0.05), 0 12px 12px -6px rgb(51 51 51 / 0.04), inset 0 -1px 1px -0.5px rgb(51 51 51 / 0.08);
+  --site-card-shadow: 0 4px 6px rgb(16 24 40 / 0.04), 0 12px 16px rgb(16 24 40 / 0.08);
+  --site-paper-shadow: 0 1px 2px -1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.1);
+  --site-float-shadow: 0 14px 28px -8px rgb(0 0 0 / 0.08), 0 4px 8px -2px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.05);
   --site-wire: #ffffff;
-  --site-tint: 100%;
 }
 .dark {
-  --site-canvas: #0d0d0d;
+  --site-canvas: #0c0c0c;
   --site-card: #171717;
+  --site-well: #141414;
+  --site-tile-from: #1a1a1a;
+  --site-tile-to: #151515;
+  --site-line: #262626;
+  --site-node: #1c1c1c;
+  --site-node-edge: #424242;
+  --site-raised:
+    0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5),
+    0 12px 16px -6px rgb(0 0 0 / 0.5), 0 32px 48px -16px rgb(0 0 0 / 0.6);
+  --site-raised-sm:
+    0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.6),
+    0 6px 8px -3px rgb(0 0 0 / 0.5);
   --site-card-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 16px 32px -12px rgb(0 0 0 / 0.6);
-  --site-sheet-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 4px 12px -4px rgb(0 0 0 / 0.6);
-  --site-line: #000000;
-  --site-line-light: #2b2b2b;
-  --site-raised-from: #2c2c2c;
-  --site-raised-to: #1d1d1d;
-  --site-raised-edge: #3b3b3b;
-  --site-raised-shadow: 0 1px 3px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
-  --site-wire: rgb(255 255 255 / 0.28);
-  --site-tint: 34%;
+  --site-paper-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 4px 12px -4px rgb(0 0 0 / 0.6);
+  --site-float-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 14px 28px -8px rgb(0 0 0 / 0.6);
+  --site-wire: rgb(255 255 255 / 0.3);
 }
 
 @theme inline {
   --color-canvas: var(--site-canvas);
   --color-site-card: var(--site-card);
+  --color-site-well: var(--site-well);
+  --color-site-line: var(--site-line);
+  --color-site-figma: var(--site-figma);
   /* The rulers' numbers: 10px, as on the altitude ruler. */
   --text-ruler: 0.625rem;
   --text-ruler--line-height: 0.75rem;
 }
 
-/* Surfaces */
+/* Raised surfaces, lit from above */
+@utility site-raised {
+  background-color: var(--site-card);
+  box-shadow: var(--site-raised);
+}
+@utility site-raised-sm {
+  background-color: var(--site-card);
+  box-shadow: var(--site-raised-sm);
+}
+/* The page's main button: Wright's own Button with a longer shadow under it. */
+@utility site-lift {
+  filter: drop-shadow(0 1px 1px rgb(31 31 31 / 0.12)) drop-shadow(0 4px 4px rgb(31 31 31 / 0.1)) drop-shadow(0 10px 8px rgb(31 31 31 / 0.06));
+}
 @utility site-card {
   background: var(--site-card);
   box-shadow: var(--site-card-shadow);
 }
-@utility site-sheet {
+@utility site-paper {
   background: var(--site-card);
-  box-shadow: var(--site-sheet-shadow);
+  box-shadow: var(--site-paper-shadow);
 }
-.dark .site-sheet {
+.dark .site-paper {
   background: #1f1f1f;
 }
-
-/* The coloured band behind a drawing: strongest just above the middle, gone by the bottom of the tray. */
-[data-tone="blue"] {
-  --tone: #c5dcea;
+@utility site-float {
+  background: var(--site-card);
+  box-shadow: var(--site-float-shadow);
 }
+.dark .site-float {
+  background: #1f1f1f;
+}
+/* A window frame's edge: a grey tray around a white sheet. */
+@utility site-frame {
+  background: var(--site-well);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+}
+@utility site-tile {
+  background: linear-gradient(to bottom, var(--site-tile-from), var(--site-tile-to));
+}
+
+/* The dots of a design canvas. */
+@utility site-dots {
+  background-color: var(--site-well);
+  background-image: radial-gradient(var(--site-node-edge) 1px, transparent 1px);
+  background-position: center;
+  background-size: 20px 20px;
+}
+
+/* The coloured trays, with the colours of Ebureau's home page. */
 [data-tone="yellow"] {
-  --tone: #f8e3a0;
+  --tone: #f5dd8d;
+  --tone-soft: #fcefc3;
+  --tone-ink: #461901;
+}
+[data-tone="blue"] {
+  --tone: #b6d2da;
+  --tone-soft: #dae8f2;
+  --tone-ink: #052f4a;
 }
 [data-tone="green"] {
-  --tone: #b4dec4;
+  --tone: #b2dec2;
+  --tone-soft: #dbede5;
+  --tone-ink: #032e15;
 }
 [data-tone="pink"] {
-  --tone: #f0c3ce;
+  --tone: #efc4cf;
+  --tone-soft: #f9e3e9;
+  --tone-ink: #510424;
 }
-@utility site-band {
-  --band: color-mix(in oklab, var(--tone) var(--site-tint), var(--site-card));
+@utility site-tray {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--tone-soft) 20%, transparent), var(--tone) 47%, var(--site-card)),
+    var(--background-secondary);
+}
+.dark .site-tray {
   background: linear-gradient(
     to bottom,
-    color-mix(in oklab, var(--band) 18%, var(--site-card)),
-    var(--band) 46%,
+    color-mix(in oklab, var(--tone) 5%, var(--site-card)),
+    color-mix(in oklab, var(--tone) 30%, var(--site-card)) 47%,
     var(--site-card)
   );
 }
-@utility site-tile {
-  background: color-mix(in oklab, var(--tone) var(--site-tint), var(--site-card));
+@utility site-chip {
+  background: var(--tone);
+  color: var(--tone-ink);
 }
 
-/* Engraved lines and the raised handles and tiles that sit on them */
-@utility rail-line {
-  background: var(--site-line);
-  box-shadow: 0 1px 0 var(--site-line-light);
+/* The dark band, and the night behind the footer. Both stay dark in light mode. */
+.site-band {
+  background: linear-gradient(to bottom, #1f1f1f, #141414);
+  box-shadow:
+    0 0 0 1px #0f0f0f,
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 3px rgb(255 255 255 / 0.03),
+    0 16px 24px -12px rgb(0 0 0 / 0.25);
 }
-@utility rail-line-y {
-  background: var(--site-line);
-  box-shadow: 1px 0 0 var(--site-line-light);
-}
-@utility rail-handle {
-  border: 1px solid var(--site-raised-edge);
-  border-radius: 3px;
-  background: linear-gradient(to bottom, var(--site-raised-from), var(--site-raised-to));
-  box-shadow: var(--site-raised-shadow);
-}
-@utility rail-tile {
-  border: 1px solid var(--site-raised-edge);
-  background: linear-gradient(to bottom, var(--site-raised-from), var(--site-raised-to));
-  box-shadow: var(--site-raised-shadow);
+.site-night {
+  background: linear-gradient(to bottom, rgb(17 17 18 / 0), #161b2b 30%, #20304f 50%, #3c5a83 68%, #8c98a6 84%, #d9b48f);
 }
 
-/* A key on a keyboard */
-@utility site-key {
-  border: 1px solid var(--site-raised-edge);
-  background: linear-gradient(to bottom, var(--site-raised-from), var(--site-raised-to));
-  box-shadow: 0 2px 0 var(--site-raised-edge), 0 4px 6px -2px rgb(0 0 0 / 0.16), inset 0 1px 0 var(--site-line-light);
+/* Drawings */
+.site-caret {
+  animation: site-caret 1.1s steps(1) infinite;
 }
-
-/* Drawings: wires, typing, and small entrances */
-.site-wire {
-  stroke: var(--site-wire);
-}
-.site-wire-pulse {
-  stroke: var(--background-brand);
-  stroke-dasharray: 0.22 2;
-  stroke-dashoffset: 0.22;
-  animation: site-pulse 1.1s var(--motion-ease-fade) both;
-}
-@keyframes site-pulse {
-  to {
-    stroke-dashoffset: -1.02;
+@keyframes site-caret {
+  0%,
+  49% {
+    opacity: 1;
   }
-}
-.site-rise {
-  animation: site-rise var(--motion-duration-slower) var(--motion-ease-glide) both;
-}
-@keyframes site-rise {
-  from {
+  50%,
+  100% {
     opacity: 0;
-    transform: translateY(6px);
   }
 }
-.site-type {
-  display: inline-block;
-  vertical-align: bottom;
+.site-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 42%, #fffc, transparent),
+    radial-gradient(1.5px 1.5px at 41% 12%, #fff, transparent), radial-gradient(1px 1px at 55% 34%, #fff9, transparent),
+    radial-gradient(1px 1px at 68% 20%, #fffc, transparent), radial-gradient(1.5px 1.5px at 81% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 14%, #fffa, transparent), radial-gradient(1px 1px at 4% 58%, #fff8, transparent);
+  background-size: 640px 260px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 40%, transparent 78%);
 }
-.site-typing {
-  animation: site-type 1.5s steps(var(--chars)) both;
+.site-flight {
+  animation: site-flight 90s linear infinite;
 }
-@keyframes site-type {
+@keyframes site-flight {
   from {
-    clip-path: inset(0 100% 0 0);
+    left: -6%;
   }
   to {
-    clip-path: inset(0 0 0 0);
+    left: 104%;
   }
 }
-.site-key-press {
-  animation: site-key-press 1.1s var(--motion-ease-glide) infinite;
+/* Code in the page's windows: line numbers, and a tint on the lines a step added. */
+.site-code .line {
+  counter-increment: line;
+  padding-right: 1.25rem;
 }
-@keyframes site-key-press {
-  0%,
-  24%,
-  100% {
-    transform: none;
-  }
-  8% {
-    transform: translateY(2px);
-  }
+.site-code .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2.25rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--content-tertiary);
+  opacity: 0.7;
 }
-
-/* Day and night: the dark card is uncovered from the right, and back again. */
-.site-wipe-top {
-  clip-path: inset(0 0 0 50% round 1.25rem);
-}
-.site-wipe-edge {
-  left: calc(50% - 1px);
-}
-.site-wipe[data-running] .site-wipe-top {
-  animation: site-wipe 7s var(--motion-ease-fade) infinite alternate;
-}
-.site-wipe[data-running] .site-wipe-edge {
-  animation: site-wipe-edge 7s var(--motion-ease-fade) infinite alternate;
-}
-@keyframes site-wipe {
-  0%,
-  20% {
-    clip-path: inset(0 0 0 86% round 1.25rem);
-  }
-  80%,
-  100% {
-    clip-path: inset(0 0 0 14% round 1.25rem);
-  }
-}
-@keyframes site-wipe-edge {
-  0%,
-  20% {
-    left: calc(86% - 1px);
-  }
-  80%,
-  100% {
-    left: calc(14% - 1px);
-  }
+.site-code .line.is-new {
+  background: color-mix(in oklab, var(--background-brand) 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--background-brand);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-wire-pulse,
-  .site-rise,
-  .site-typing,
-  .site-key-press,
-  .site-wipe[data-running] .site-wipe-top,
-  .site-wipe[data-running] .site-wipe-edge {
+  .site-caret {
     animation: none;
   }
+  .site-flight {
+    animation: none;
+    left: 62%;
+  }
+}
+
+/* The bar is taller than its menu buttons, so the menus open below the bar and not on its edge. */
+[data-slot="navigation-menu-popup"] {
+  margin-top: 1rem;
 }

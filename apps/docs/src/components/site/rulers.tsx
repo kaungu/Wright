@@ -59,19 +59,19 @@ export function Rulers() {
   const marks = Array.from({ length: Math.floor(height / step) }, (_, i) => (i + 1) * step)
 
   return (
-    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden select-none lg:block">
+    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden select-none xl:block">
       {sides.map((side, i) => {
         const left = side === "left"
         return (
           <div
             key={side}
-            className={`absolute inset-y-0 w-6 border-border-translucent bg-background ${left ? "left-0 border-r" : "right-0 border-l"}`}
+            className={`absolute inset-y-0 w-6 border-site-line bg-canvas ${left ? "left-0 border-r" : "right-0 border-l"}`}
           >
             {marks.map((mark) => (
               <span key={mark} style={{ top: mark }} className="absolute inset-x-0">
-                <span className={`absolute top-0 h-px w-1.5 bg-content-tertiary ${left ? "right-0" : "left-0"}`} />
+                <span className={`absolute top-0 h-px w-1.5 bg-content-tertiary/60 ${left ? "right-0" : "left-0"}`} />
                 <span
-                  className={`absolute top-0 flex -translate-y-1/2 rotate-180 font-mono text-ruler text-muted-foreground tabular-nums [writing-mode:vertical-rl] ${left ? "left-0.5" : "right-0.5"}`}
+                  className={`absolute top-0 flex -translate-y-1/2 rotate-180 font-mono text-ruler text-content-tertiary tabular-nums [writing-mode:vertical-rl] ${left ? "left-0.5" : "right-0.5"}`}
                 >
                   {mark.toLocaleString("en-US")}
                 </span>
@@ -84,8 +84,8 @@ export function Rulers() {
               className={`absolute w-0.75 rounded-full bg-background-brand ${left ? "right-0" : "left-0"}`}
             />
             {/* The strip fades out at the top and bottom of the window. */}
-            <span className="fixed top-0 h-24 w-5.75 bg-linear-to-b from-background to-transparent" />
-            <span className="fixed bottom-0 h-24 w-5.75 bg-linear-to-t from-background to-transparent" />
+            <span className="fixed top-0 h-24 w-5.75 bg-linear-to-b from-canvas to-transparent" />
+            <span className="fixed bottom-0 h-24 w-5.75 bg-linear-to-t from-canvas to-transparent" />
             <span
               className={`fixed top-1/2 flex -translate-y-1/2 items-center ${left ? "left-6" : "right-6 flex-row-reverse"}`}
             >

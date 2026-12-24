@@ -1,119 +1,71 @@
-import { CheckIcon, InboxIcon, XIcon } from "lucide-react"
+import {
+  AccessibilityIcon,
+  CodeIcon,
+  EyeIcon,
+  HeartHandshakeIcon,
+  LayersIcon,
+  ListChecksIcon,
+  MoonStarIcon,
+  PackageCheckIcon,
+  PaletteIcon,
+  TrafficConeIcon,
+} from "lucide-react"
 
-import { Badge, BadgeDot } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Kbd, KbdGroup } from "@/components/ui/kbd"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
+import { Reveal } from "~/lib/motion"
+import { cn } from "@/lib/utils"
 
-function Cell({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
-  return (
-    <li className="flex flex-col bg-background">
-      <div className="flex h-56 items-center justify-center overflow-hidden bg-background-secondary px-6">{children}</div>
-      <div className="flex flex-col gap-1 border-t border-border px-6 pt-6 pb-8">
-        <h3 className="text-label-md">{title}</h3>
-        <p className="text-paragraph-sm text-pretty text-muted-foreground">{text}</p>
-      </div>
-    </li>
-  )
-}
+const features = [
+  { icon: AccessibilityIcon, title: "Works for everyone", text: "Keyboard, focus and screen readers are handled by Base UI, so you start from a good place." },
+  { icon: MoonStarIcon, title: "Light and dark", text: "Both are designed in Figma, colour by colour. Dark isn't light turned upside down." },
+  { icon: PaletteIcon, title: "Six brand colours", text: "Set one attribute and the buttons follow, from the glow to the pressed state." },
+  { icon: TrafficConeIcon, title: "Colours that mean something", text: "Say it's a success, a warning or a danger. Wright picks the right colour." },
+  { icon: ListChecksIcon, title: "Every state is drawn", text: "Hover, focus, loading, error and disabled are designed, not left to chance." },
+  { icon: CodeIcon, title: "Names you know", text: "The parts are called what shadcn/ui calls them, so its examples still work." },
+  { icon: PackageCheckIcon, title: "The code is yours", text: "Components are copied into your project. Change them, keep them, ship them." },
+  { icon: EyeIcon, title: "Checked on every change", text: "Each part is compared with its last version, in light and in dark, before it ships." },
+  { icon: HeartHandshakeIcon, title: "Free and open source", text: "MIT licence, for personal and paid work. Ask, report or add something on GitHub." },
+]
 
-function MiniCard({ id }: { id: string }) {
-  return (
-    <Card size="sm" className="w-48 shrink-0">
-      <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <Label htmlFor={`${id}-email`}>Email</Label>
-          <Switch id={`${id}-email`} theme="brand" defaultChecked />
-        </div>
-        <div className="flex items-center justify-between">
-          <Label htmlFor={`${id}-text`}>Text message</Label>
-          <Switch id={`${id}-text`} theme="brand" />
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-/** What every component gets, each shown with the real thing. */
+/** The dark band: nine things that come with Wright, in a grid with crossing dotted lines. */
 export function Inside() {
   return (
-    <ul className="grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-      <Cell title="Light and dark" text="Both are designed in Figma, with the same colour names in code.">
-        {/* A picture of one card, half in each mode, so it takes no focus. */}
-        <div inert className="-mx-6 grid h-full w-[calc(100%+3rem)] grid-cols-2">
-          <div className="light flex items-center justify-end overflow-hidden bg-background-secondary text-foreground">
-            <div className="-mr-24">
-              <MiniCard id="light" />
-            </div>
-          </div>
-          <div className="dark flex items-center overflow-hidden bg-background text-foreground">
-            <div className="-ml-24">
-              <MiniCard id="dark" />
-            </div>
-          </div>
-        </div>
-      </Cell>
-      <Cell title="Six brand colours" text="Set one attribute and every button, link and focus ring follows.">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {["blue", "red", "orange", "yellow", "green", "purple"].map((colour) => (
-            <div key={colour} data-brand={colour}>
-              <Button variant="brand" className="w-full capitalize">
-                {colour}
-              </Button>
-            </div>
+    <div className="site-band dark relative left-1/2 w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-hidden rounded-[2rem] px-5 py-16 text-foreground sm:px-10 lg:py-24 xl:w-[calc(100vw-3.75rem)]">
+      <div className="mx-auto max-w-280">
+        <Reveal className="flex flex-col items-center text-center">
+          <span className="inline-flex h-8 items-center gap-2 rounded-[0.625rem] bg-white/5 pr-3 pl-2.5 text-label-sm shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.08)]">
+            <LayersIcon className="size-4 text-content-brand" />
+            What's inside
+          </span>
+          <h2 className="mt-6 max-w-180 text-heading-lg text-balance sm:text-heading-2xl">The parts that usually get left for later</h2>
+          <p className="mt-4 max-w-140 text-paragraph-md text-balance text-muted-foreground sm:text-paragraph-lg">
+            They come with every component, in Figma and in code.
+          </p>
+        </Reveal>
+        <ul className="mt-12 grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, text }, i) => (
+            <li
+              key={title}
+              className={cn(
+                "border-dashed border-white/10 max-sm:border-t",
+                i > 1 && "sm:max-lg:border-t",
+                i % 2 === 1 && "sm:max-lg:border-l",
+                i > 2 && "lg:border-t",
+                i % 3 > 0 && "lg:border-l"
+              )}
+            >
+              <Reveal delay={(i % 3) * 0.08} className="flex flex-col gap-5 px-2 py-8 sm:px-8 lg:py-10">
+                <span className="flex h-9 w-12 items-center justify-center rounded-[0.625rem] bg-white/6 text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06),inset_0_1px_0_rgb(255_255_255/0.12),0_4px_8px_rgb(0_0_0/0.3)]">
+                  <Icon className="size-4.5" />
+                </span>
+                <span className="flex flex-col gap-2">
+                  <h3 className="text-label-lg">{title}</h3>
+                  <p className="text-paragraph-md text-pretty text-muted-foreground">{text}</p>
+                </span>
+              </Reveal>
+            </li>
           ))}
-        </div>
-      </Cell>
-      <Cell title="Colours that mean something" text="Say what a status is, and Wright picks the colour for it.">
-        <div className="flex max-w-72 flex-wrap justify-center gap-3">
-          <Badge data-intent="success"><CheckIcon />Paid</Badge>
-          <Badge data-intent="warning"><BadgeDot />Pending</Badge>
-          <Badge data-intent="danger"><XIcon />Overdue</Badge>
-          <Badge data-intent="brand" variant="solid">New</Badge>
-          <Badge data-intent="success" variant="outline">Live now</Badge>
-          <Badge>Draft</Badge>
-        </div>
-      </Cell>
-      <Cell title="Works from the keyboard" text="Focus, arrow keys and screen readers are handled by Base UI.">
-        <div className="flex flex-col items-center gap-6">
-          <Button variant="outline" tabIndex={-1} className="border-ring ring-3 ring-border-focus-ring">
-            <InboxIcon />
-            Open inbox
-          </Button>
-          <KbdGroup>
-            <Kbd>Tab</Kbd>
-            <Kbd>Enter</Kbd>
-            <Kbd>Esc</Kbd>
-          </KbdGroup>
-        </div>
-      </Cell>
-      <Cell title="Every state is drawn" text="Hover, focus, loading and error are designed, not left to chance.">
-        <div className="flex w-full max-w-60 flex-col gap-3">
-          <div className="grid gap-2">
-            <Label htmlFor="inside-email">Work email</Label>
-            <Input id="inside-email" defaultValue="amani@" aria-invalid="true" aria-describedby="inside-error" />
-            <p id="inside-error" className="text-paragraph-xs text-destructive">Add the part after the @.</p>
-          </div>
-        </div>
-      </Cell>
-      <Cell title="Checked on every change" text="Each story is compared in light and dark before a change can ship.">
-        <div className="flex w-full max-w-60 flex-col gap-3 text-paragraph-sm">
-          {["Lint and types", "Tokens match Figma", "Visual tests, light", "Visual tests, dark"].map((check) => (
-            <span key={check} className="flex items-center gap-2">
-              <span className="flex size-4 items-center justify-center rounded-full bg-background-positive text-content-on-color">
-                <CheckIcon className="size-3" />
-              </span>
-              {check}
-            </span>
-          ))}
-        </div>
-      </Cell>
-    </ul>
+        </ul>
+      </div>
+    </div>
   )
 }

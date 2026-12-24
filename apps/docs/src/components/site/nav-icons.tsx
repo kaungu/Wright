@@ -50,3 +50,22 @@ export function FigmaLogo(props: React.ComponentProps<"svg">) {
     </svg>
   )
 }
+
+export function ReactLogo(props: React.ComponentProps<"svg">) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.2} aria-hidden="true" {...props}>
+      <circle cx={12} cy={12} r={2.1} fill="currentColor" stroke="none" />
+      <ellipse cx={12} cy={12} rx={11} ry={4.3} />
+      <ellipse cx={12} cy={12} rx={11} ry={4.3} transform="rotate(60 12 12)" />
+      <ellipse cx={12} cy={12} rx={11} ry={4.3} transform="rotate(120 12 12)" />
+    </svg>
+  )
+}
+
+export function TailwindLogo(props: React.ComponentProps<"svg">) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8ZM6.001 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12Z" />
+    </svg>
+  )
+}

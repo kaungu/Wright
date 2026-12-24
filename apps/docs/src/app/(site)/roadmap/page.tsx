@@ -73,19 +73,21 @@ export default function RoadmapPage() {
           </Button>
         </div>
       </div>
-      <Section>
-        <div className="grid bg-background-secondary lg:grid-cols-3">
+      <Section className="pt-0 lg:pt-0">
+        <div className="site-frame grid overflow-hidden rounded-[1.75rem] lg:grid-cols-3">
           {roadmap.map((column) => (
             <section
               key={column.title}
               aria-label={column.title}
-              className="border-border p-4 not-first:border-t sm:p-6 lg:not-first:border-t-0 lg:not-first:border-l"
+              className="border-site-line p-4 not-first:border-t sm:p-6 lg:not-first:border-t-0 lg:not-first:border-l"
             >
               <div className="mb-4 flex h-8 items-center justify-between">
-                <Badge data-intent={column.intent} size="sm">
-                  <BadgeDot />
-                  {column.title}
-                </Badge>
+                <h2>
+                  <Badge data-intent={column.intent} size="sm">
+                    <BadgeDot />
+                    {column.title}
+                  </Badge>
+                </h2>
                 <span className="font-mono text-label-sm text-muted-foreground tabular-nums">{column.items.length}</span>
               </div>
               <div className="flex flex-col gap-4">

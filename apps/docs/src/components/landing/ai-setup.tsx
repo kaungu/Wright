@@ -24,8 +24,8 @@ export function AiSetup({ prompts }: { prompts: SetupPrompt[] }) {
   const current = prompts.find((p) => p.tool === tool) ?? prompts[0]
 
   return (
-    <div className="grid border-t border-border lg:grid-cols-[20rem_minmax(0,1fr)]">
-      <div className="flex flex-col justify-between gap-10 border-border p-6 max-lg:border-b sm:p-12 lg:border-r lg:px-6 lg:py-8">
+    <div className="site-card grid overflow-hidden rounded-[2rem] lg:grid-cols-[22rem_minmax(0,1fr)]">
+      <div className="flex flex-col justify-between gap-10 border-border p-6 max-lg:border-b sm:p-10 lg:border-r">
         <ol className="flex flex-col gap-8">
           {steps.map((step, i) => (
             <li key={step.title} className="flex gap-4">
@@ -38,7 +38,6 @@ export function AiSetup({ prompts }: { prompts: SetupPrompt[] }) {
           ))}
         </ol>
         <Button
-          variant="brand"
           size="md"
           onClick={async () => {
             await navigator.clipboard.writeText(current.prompt)
