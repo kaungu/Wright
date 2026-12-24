@@ -288,11 +288,11 @@ The [package README](packages/ai-rules) shows which file each tool reads. Fonts,
 | **Storybook** · [`apps/storybook/`](apps/storybook) | Internal review of every variant and state, light and dark, with Chromatic visual tests on every pull request |
 
 <details>
-<summary><b>All 61 components</b></summary>
+<summary><b>All 62 components</b></summary>
 
 <br>
 
-Accordion · Alert · Alert Dialog · Aspect Ratio · Avatar · Badge · Banner · Breadcrumb · Button · Button Group · Calendar · Card · Carousel · Chart · Checkbox · Collapsible · Combobox · Command · Comment · Context Menu · Data Table · Date Picker · Dialog · Drawer · Dropdown Menu · Empty · Fancy Banner · Fancy Button · Featured Icon · Field · Hover Card · Input · Input Group · Input OTP · Item · Kbd · Label · Menubar · Native Select · Navigation Menu · Pagination · Popover · Progress · Radio Group · Resizable · Scroll Area · Select · Separator · Sheet · Sidebar · Skeleton · Slider · Spinner · Switch · Table · Tabs · Textarea · Toast · Toggle · Toggle Group · Tooltip
+Accordion · Alert · Alert Dialog · Aspect Ratio · Avatar · Badge · Banner · Breadcrumb · Button · Button Group · Calendar · Card · Carousel · Chart · Checkbox · Collapsible · Combobox · Command · Comment · Context Menu · Data Table · Date Picker · Dialog · Drawer · Dropdown Menu · Emoji Picker · Empty · Fancy Banner · Fancy Button · Featured Icon · Field · Hover Card · Input · Input Group · Input OTP · Item · Kbd · Label · Menubar · Native Select · Navigation Menu · Pagination · Popover · Progress · Radio Group · Resizable · Scroll Area · Select · Separator · Sheet · Sidebar · Skeleton · Slider · Spinner · Switch · Table · Tabs · Textarea · Toast · Toggle · Toggle Group · Tooltip
 
 </details>
 
