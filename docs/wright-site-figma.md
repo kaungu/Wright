@@ -1,6 +1,6 @@
 # Wright Site in Figma
 
-_24 Dec 2026 · Wright Site (Figma `ywn95lnXB9rdcp9Eup1c5f`), the designs for the Wright website._
+_25 Dec 2026 · Wright Site (Figma `ywn95lnXB9rdcp9Eup1c5f`), the designs for the Wright website._
 
 Where everything lives in the [Wright Site file](https://www.figma.com/design/ywn95lnXB9rdcp9Eup1c5f/Wright-Site). To open a frame, add its id to `https://www.figma.com/design/ywn95lnXB9rdcp9Eup1c5f?node-id=`, with a dash in place of the colon.
 
@@ -43,4 +43,3 @@ Each docs page has a cover, review notes and the desktop design.
 - On 24 Dec the landing page work was split into core flows and milestones. Frames were moved, never redrawn, so their ids and older links still work.
 - "New light (in progress)", "New dark (in progress)" and "New phone (in progress)" became `Landing — Desktop — Light` and so on. The section name says which round.
 - To undo that move, restore the Figma version "Before organizing the Landing page · 24 December".
-- Known fault on 24 Dec: the Docs page and Roadmap frames are 1200 wide around a 1440 layout, so their left and right edges are cut off.
