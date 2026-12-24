@@ -4,12 +4,12 @@
 // Source: shadcn-ui/ui@c666d3c (main, 8 Dec 2026) apps/v4/registry/bases/base/ui/pagination.tsx, with
 //   the cn-* classes from apps/v4/registry/styles/style-vega.css written in.
 // Structure and data-slot names are upstream's. Wright changes:
-//   links      Wright's Button (ghost, outline when active, Small: 36 tall, radius-lg), so the Figma look
+//   links      Wright's Fancy button (ghost, outline when active, Small: 36 tall, radius-lg), so the Figma look
 //              comes from the button item; page numbers get 3. Label/Small (the icon size has no text style)
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
@@ -46,7 +46,7 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 
 type PaginationLinkProps = {
   isActive?: boolean
-} & Pick<React.ComponentProps<typeof Button>, "size"> &
+} & Pick<React.ComponentProps<typeof FancyButton>, "size"> &
   React.ComponentProps<"a">
 
 function PaginationLink({
@@ -56,7 +56,7 @@ function PaginationLink({
   ...props
 }: PaginationLinkProps) {
   return (
-    <Button
+    <FancyButton
       variant={isActive ? "outline" : "ghost"}
       size={size}
       className={cn("gap-2 text-label-sm", className)}

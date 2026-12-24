@@ -8,7 +8,7 @@ npx shadcn add kaungu/Wright/hover-card
 
 ```tsx
 <HoverCard>
-  <HoverCardTrigger render={<Button variant="link" />}>@wright</HoverCardTrigger>
+  <HoverCardTrigger render={<FancyButton variant="link" />}>@wright</HoverCardTrigger>
   <HoverCardContent>…</HoverCardContent>
 </HoverCard>
 ```

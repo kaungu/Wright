@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "../../../registry/wright/button/button"
+import { FancyButton } from "../../../registry/wright/fancy-button/fancy-button"
 import { Separator } from "../../../registry/base/separator/separator"
 import { figmaUrl } from "./grid"
 
@@ -74,9 +74,9 @@ export const ShowLabel: Story = {
 export const SignIn: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-4">
-      <Button variant="outline">Continue with Google</Button>
+      <FancyButton variant="outline">Continue with Google</FancyButton>
       <Separator label="or" />
-      <Button>Continue with email</Button>
+      <FancyButton>Continue with email</FancyButton>
     </div>
   ),
 }

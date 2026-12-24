@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ChevronDownIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Label } from "@/components/ui/label"
@@ -30,7 +30,7 @@ export default function CollapsibleMore() {
       <CollapsibleContent className="flex flex-col gap-3">
         {hidden.map((name) => <Option key={name} name={name} />)}
       </CollapsibleContent>
-      <CollapsibleTrigger render={<Button variant="link" size="sm" className="self-start px-0" />}>
+      <CollapsibleTrigger render={<FancyButton variant="link" size="sm" className="self-start px-0" />}>
         {open ? "Show fewer" : `Show ${hidden.length} more`}
         <ChevronDownIcon className={open ? "rotate-180 transition-transform" : "transition-transform"} />
       </CollapsibleTrigger>

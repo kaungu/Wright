@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { Input } from "../../../registry/base/input/input"
 import { Label } from "../../../registry/base/label/label"
@@ -23,7 +23,7 @@ type Args = { open?: boolean; side: Side; showCloseButton: boolean; showFooter: 
 function Example({ open, side, showCloseButton, showFooter }: Args) {
   return (
     <Sheet open={open}>
-      <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+      <SheetTrigger render={<FancyButton variant="outline" />}>Open</SheetTrigger>
       <SheetContent side={side} showCloseButton={showCloseButton}>
         <SheetHeader>
           <SheetTitle>Edit profile</SheetTitle>
@@ -41,8 +41,8 @@ function Example({ open, side, showCloseButton, showFooter }: Args) {
         </div>
         {showFooter && (
           <SheetFooter>
-            <Button type="submit">Save changes</Button>
-            <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
+            <FancyButton type="submit">Save changes</FancyButton>
+            <SheetClose render={<FancyButton variant="outline" />}>Close</SheetClose>
           </SheetFooter>
         )}
       </SheetContent>

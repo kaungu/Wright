@@ -1,5 +1,5 @@
 import { ChevronsUpDownIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import CollapsibleOverview from "~/demos/collapsible/overview"
 import CollapsibleMore from "~/demos/collapsible/more"
@@ -47,7 +47,7 @@ export const metadata = { title: "Collapsible", description: "One section that o
     <div className="flex items-center justify-between gap-4 px-4">
       <span className="text-label-sm-strong text-foreground">Order #4189</span>
       <Pin n={2} side="right">
-        <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
+        <CollapsibleTrigger render={<FancyButton variant="ghost" size="icon-sm" />}>
           <ChevronsUpDownIcon />
           <span className="sr-only">Show order details</span>
         </CollapsibleTrigger>
@@ -88,13 +88,13 @@ A common pattern: show the first few options and put the rest in the panel, with
   <Do caption="Keep a summary visible and give the icon trigger a name.">
     <div className="flex w-56 items-center justify-between rounded-md border border-border px-3 py-2">
       <span className="text-label-sm text-foreground">Order #4189 · Shipped</span>
-      <Button variant="ghost" size="icon-sm" aria-label="Show order details"><ChevronsUpDownIcon /></Button>
+      <FancyButton variant="ghost" size="icon-sm" aria-label="Show order details"><ChevronsUpDownIcon /></FancyButton>
     </div>
   </Do>
   <Dont caption="Don't hide everything behind a bare “More”.">
     <div className="flex w-56 items-center justify-between rounded-md border border-border px-3 py-2">
       <span className="text-label-sm text-muted-foreground">More</span>
-      <Button variant="ghost" size="icon-sm" aria-label="More"><ChevronsUpDownIcon /></Button>
+      <FancyButton variant="ghost" size="icon-sm" aria-label="More"><ChevronsUpDownIcon /></FancyButton>
     </div>
   </Dont>
 </Guidelines>
@@ -128,7 +128,7 @@ Style the trigger's open state with `data-panel-open:`, for example to turn a ch
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 
 <Collapsible>
-  <CollapsibleTrigger render={<Button variant="link" size="sm" />}>Show 3 more</CollapsibleTrigger>
+  <CollapsibleTrigger render={<FancyButton variant="link" size="sm" />}>Show 3 more</CollapsibleTrigger>
   <CollapsibleContent>…</CollapsibleContent>
 </Collapsible>
 ```

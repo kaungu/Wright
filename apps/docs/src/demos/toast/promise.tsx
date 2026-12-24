@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { toast } from "@/components/ui/toast"
 
 function exportReport() {
@@ -9,7 +9,7 @@ function exportReport() {
 
 export default function ToastPromise() {
   return (
-    <Button
+    <FancyButton
       variant="outline"
       onClick={() =>
         toast.promise(exportReport(), {
@@ -20,6 +20,6 @@ export default function ToastPromise() {
       }
     >
       Export report
-    </Button>
+    </FancyButton>
   )
 }

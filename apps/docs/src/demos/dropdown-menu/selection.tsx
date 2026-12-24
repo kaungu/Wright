@@ -3,7 +3,7 @@
 import * as React from "react"
 import { SlidersHorizontalIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -22,7 +22,7 @@ export default function DropdownMenuSelection() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
+      <DropdownMenuTrigger render={<FancyButton variant="outline" />}>
         <SlidersHorizontalIcon />
         View
       </DropdownMenuTrigger>

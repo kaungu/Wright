@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { CheckIcon, MoonIcon, SunIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,9 +19,9 @@ export function ThemeToggle() {
   const dark = useTheme() === "dark"
 
   return (
-    <Button variant="ghost" size="icon-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Switch to light" : "Switch to dark"}>
+    <FancyButton variant="ghost" size="icon-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Switch to light" : "Switch to dark"}>
       {dark ? <SunIcon /> : <MoonIcon />}
-    </Button>
+    </FancyButton>
   )
 }
 
@@ -50,7 +50,7 @@ export function BrandPicker() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Brand colour" />}>
+      <DropdownMenuTrigger render={<FancyButton variant="ghost" size="icon-sm" aria-label="Brand colour" />}>
         <span className="size-4 rounded-full bg-background-brand shadow-bevel-brand" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">

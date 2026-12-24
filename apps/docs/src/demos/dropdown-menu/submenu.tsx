@@ -1,6 +1,6 @@
 import { MailIcon, MessageSquareIcon, LinkIcon, UserPlusIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +14,7 @@ import {
 export default function DropdownMenuSubmenu() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Share</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<FancyButton variant="outline" />}>Share</DropdownMenuTrigger>
       <DropdownMenuContent className="w-52">
         <DropdownMenuItem>
           <LinkIcon />

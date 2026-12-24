@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import {
   Card,
@@ -44,7 +44,7 @@ function Example({ size, media, showHeader, showDescription, showAction, showFoo
           {showDescription && <CardDescription>Enter your email below to login to your account</CardDescription>}
           {showAction && (
             <CardAction>
-              <Button variant="link">Sign up</Button>
+              <FancyButton variant="link">Sign up</FancyButton>
             </CardAction>
           )}
         </CardHeader>
@@ -63,8 +63,8 @@ function Example({ size, media, showHeader, showDescription, showAction, showFoo
       </CardContent>
       {showFooter && (
         <CardFooter>
-          <Button variant="outline">Cancel</Button>
-          <Button>Login</Button>
+          <FancyButton variant="outline">Cancel</FancyButton>
+          <FancyButton>Login</FancyButton>
         </CardFooter>
       )}
     </Card>

@@ -1,6 +1,6 @@
 import { CircleCheckIcon, XIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Toaster } from "@/components/ui/toast"
 import ToastOverview from "~/demos/toast/overview"
 import ToastTypes from "~/demos/toast/types"
@@ -46,8 +46,8 @@ export const metadata = { title: "Toast", description: "A brief message about so
     { name: "Icon", description: "16, set by the type. Error is red; the rest use the text colour.", optional: true },
     { name: "Title", description: "Label/Small. What happened." },
     { name: "Description", description: "Paragraph/Small in the secondary colour.", optional: true },
-    { name: "Action", description: "One outline Button, such as Undo or View.", optional: true },
-    { name: "Close", description: "A ghost icon Button. Toasts also swipe away." },
+    { name: "Action", description: "One outline Fancy button, such as Undo or View.", optional: true },
+    { name: "Close", description: "A ghost icon Fancy button. Toasts also swipe away." },
   ]}
 >
   <div className="relative flex w-96 items-center gap-3 rounded-2xl bg-popover p-4 text-left shadow-lg before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-border">
@@ -57,8 +57,8 @@ export const metadata = { title: "Toast", description: "A brief message about so
       <Pin n={3} side="top"><span className="text-label-sm">Invoice sent</span></Pin>
       <Pin n={4} side="bottom"><span className="text-paragraph-sm text-muted-foreground">Acme Ltd will get it by email.</span></Pin>
     </div>
-    <Pin n={5} side="top"><Button variant="outline">Undo</Button></Pin>
-    <Pin n={6} side="bottom"><Button variant="ghost" size="icon-sm" aria-label="Close toast" className="text-muted-foreground"><XIcon /></Button></Pin>
+    <Pin n={5} side="top"><FancyButton variant="outline">Undo</FancyButton></Pin>
+    <Pin n={6} side="bottom"><FancyButton variant="ghost" size="icon-sm" aria-label="Close toast" className="text-muted-foreground"><XIcon /></FancyButton></Pin>
   </div>
 </Anatomy>
 

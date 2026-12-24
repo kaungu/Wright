@@ -1,5 +1,5 @@
 /* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
-   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-23. */
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-24. */
 /* Tailwind v4 theme. Import after tailwindcss and tokens.css:
      @import "tailwindcss";
      @import "@wright-ui/tokens/tokens.css";
@@ -266,6 +266,7 @@
   --shadow-bevel-destructive-pressed: inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent);
   --shadow-bevel-neutral: inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim);
   --shadow-bevel-brand-featured: inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim);
+  --shadow-fancy-raised: 0 1px 3px 0 color-mix(in oklab, var(--color-black) 8%, transparent), 0 5px 5px 0 color-mix(in oklab, var(--color-black) 6%, transparent), 0 11px 6px 0 color-mix(in oklab, var(--color-black) 4%, transparent), inset 0 -0.5px 0.5px 0 color-mix(in oklab, var(--color-white) 35%, transparent);
   --transition-duration-quick: var(--motion-duration-quick);
   --transition-duration-fast: var(--motion-duration-fast);
   --transition-duration-base: var(--motion-duration-base);

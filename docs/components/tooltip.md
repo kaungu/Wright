@@ -14,13 +14,13 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 <TooltipProvider>
   <Tooltip>
-    <TooltipTrigger render={<Button variant="outline" />}>Save</TooltipTrigger>
+    <TooltipTrigger render={<FancyButton variant="outline" />}>Save</TooltipTrigger>
     <TooltipContent>
       Save changes <Kbd>S</Kbd>
     </TooltipContent>
   </Tooltip>
   <Tooltip>
-    <TooltipTrigger render={<Button variant="outline" />}>Print</TooltipTrigger>
+    <TooltipTrigger render={<FancyButton variant="outline" />}>Print</TooltipTrigger>
     <TooltipContent>
       Print document{" "}
       <KbdGroup>

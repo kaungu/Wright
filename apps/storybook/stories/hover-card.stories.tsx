@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../../../registry/base/hover-card/hover-card"
 import { figmaUrl } from "./grid"
@@ -8,7 +8,7 @@ import { figmaUrl } from "./grid"
 function Example({ open }: { open?: boolean }) {
   return (
     <HoverCard open={open}>
-      <HoverCardTrigger render={<Button variant="link" />}>@wright</HoverCardTrigger>
+      <HoverCardTrigger render={<FancyButton variant="link" />}>@wright</HoverCardTrigger>
       <HoverCardContent>
         <div className="flex flex-col gap-1">
           <p className="text-label-sm text-foreground">Wright</p>

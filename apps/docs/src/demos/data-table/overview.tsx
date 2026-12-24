@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-table"
 import { EllipsisIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu,
@@ -104,7 +104,7 @@ const columns = columnHelper.columns([
       <div className="flex justify-end">
         <DropdownMenu>
           {/* A 36 ghost icon button fills the 36 row: -my-2 takes back the cell's padding (Figma). */}
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" className="-my-2" />}>
+          <DropdownMenuTrigger render={<FancyButton variant="ghost" size="icon-sm" className="-my-2" />}>
             <span className="sr-only">Open menu</span>
             <EllipsisIcon />
           </DropdownMenuTrigger>

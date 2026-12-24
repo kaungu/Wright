@@ -15,13 +15,13 @@
 // - Title 3. Label/Large, description 4. Paragraph/Small in content-secondary.
 // - AlertDialogMedia takes Figma's Variant as a prop: "default" (background-tertiary, icon in
 //   content-primary) or "destructive" (Menu/destructive-highlight, icon in content-negative).
-// - Action and Cancel are Wright Buttons at the default size (36, the Figma Button Small).
+// - Action and Cancel are Wright Fancy buttons at the default size (36, the Figma Fancy button Small).
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
@@ -176,9 +176,9 @@ function AlertDialogDescription({
 function AlertDialogAction({
   className,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof FancyButton>) {
   return (
-    <Button
+    <FancyButton
       data-slot="alert-dialog-action"
       className={cn(className)}
       {...props}
@@ -192,12 +192,12 @@ function AlertDialogCancel({
   size = "default",
   ...props
 }: AlertDialogPrimitive.Close.Props &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof FancyButton>, "variant" | "size">) {
   return (
     <AlertDialogPrimitive.Close
       data-slot="alert-dialog-cancel"
       className={cn(className)}
-      render={<Button variant={variant} size={size} />}
+      render={<FancyButton variant={variant} size={size} />}
       {...props}
     />
   )

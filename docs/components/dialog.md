@@ -8,7 +8,7 @@ npx shadcn add kaungu/Wright/dialog
 
 ```tsx
 <Dialog>
-  <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+  <DialogTrigger render={<FancyButton variant="outline" />}>Edit profile</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Edit profile</DialogTitle>
@@ -16,8 +16,8 @@ npx shadcn add kaungu/Wright/dialog
     </DialogHeader>
     …
     <DialogFooter>
-      <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-      <Button>Save changes</Button>
+      <DialogClose render={<FancyButton variant="outline" />}>Cancel</DialogClose>
+      <FancyButton>Save changes</FancyButton>
     </DialogFooter>
   </DialogContent>
 </Dialog>
@@ -28,7 +28,7 @@ npx shadcn add kaungu/Wright/dialog
 | Dialog.Overlay: background-overlay (black 10%), Overlay/Backdrop (overlay-blur) | `bg-background-overlay backdrop-blur-xs` (the `overlay-blur` token, 4px in CSS) |
 | Dialog.Content Desktop: 448 wide, padding 24, gap 24, radius-xl, background-elevated, 1px border-opaque inside stroke, no shadow | `sm:max-w-md p-6 gap-6 rounded-xl bg-popover`, a 1px `border-border` line drawn inside the edge (an `::after`, like Figma's inside stroke) |
 | Dialog.Content Mobile: 328 on a 360 screen, footer stacked with the main action on top | Below 640px the popup is 16 in from each edge and the footer is `flex-col-reverse` |
-| Show close button: ghost Button Small Square (36), 16 from the corner | `showCloseButton` (default on): Wright's `Button variant="ghost" size="icon-sm"` at `top-4 right-4` |
+| Show close button: ghost Button Small Square (36), 16 from the corner | `showCloseButton` (default on): Wright's `FancyButton variant="ghost" size="icon-sm"` at `top-4 right-4` |
 | Dialog.Header: gap 8 | `DialogHeader` (`gap-2`) |
 | Dialog.Title: 3. Label/Small, content-primary | `DialogTitle` (`text-label-sm text-foreground`) |
 | Dialog.Description: 4. Paragraph/Small, content-secondary | `DialogDescription` |

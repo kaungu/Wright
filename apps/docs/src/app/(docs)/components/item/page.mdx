@@ -1,6 +1,6 @@
 import { InboxIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import ItemOverview from "~/demos/item/overview"
 import ItemVariants from "~/demos/item/variants"
@@ -53,7 +53,7 @@ export const metadata = { title: "Item", description: "A row of content with med
         <Pin n={3} className="w-fit"><ItemTitle>Weekly digest</ItemTitle></Pin>
         <Pin n={4} side="bottom" className="w-fit"><ItemDescription>Every Monday at 9 AM.</ItemDescription></Pin>
       </ItemContent>
-      <Pin n={5} side="right"><ItemActions><Button variant="outline" size="sm">Edit</Button></ItemActions></Pin>
+      <Pin n={5} side="right"><ItemActions><FancyButton variant="outline" size="sm">Edit</FancyButton></ItemActions></Pin>
     </Item>
   </Pin>
 </Anatomy>
@@ -70,13 +70,13 @@ export const metadata = { title: "Item", description: "A row of content with med
   <Do caption="Put one primary action on the right, or a chevron for the whole row.">
     <Item variant="outline" size="sm" className="w-64">
       <ItemContent><ItemTitle>Billing</ItemTitle></ItemContent>
-      <ItemActions><Button variant="outline" size="xs">Manage</Button></ItemActions>
+      <ItemActions><FancyButton variant="outline" size="xs">Manage</FancyButton></ItemActions>
     </Item>
   </Do>
   <Dont caption="Don't crowd a row with actions; move extras into a menu.">
     <Item variant="outline" size="sm" className="w-64">
       <ItemContent><ItemTitle>Billing</ItemTitle></ItemContent>
-      <ItemActions><Button variant="outline" size="xs">Edit</Button><Button variant="outline" size="xs">Copy</Button><Button variant="outline" size="xs">Delete</Button></ItemActions>
+      <ItemActions><FancyButton variant="outline" size="xs">Edit</FancyButton><FancyButton variant="outline" size="xs">Copy</FancyButton><FancyButton variant="outline" size="xs">Delete</FancyButton></ItemActions>
     </Item>
   </Dont>
 </Guidelines>
@@ -159,7 +159,7 @@ import {
     <ItemTitle>Weekly digest</ItemTitle>
     <ItemDescription>Every Monday at 9 AM.</ItemDescription>
   </ItemContent>
-  <ItemActions><Button variant="outline" size="sm">Edit</Button></ItemActions>
+  <ItemActions><FancyButton variant="outline" size="sm">Edit</FancyButton></ItemActions>
 </Item>
 ```
 

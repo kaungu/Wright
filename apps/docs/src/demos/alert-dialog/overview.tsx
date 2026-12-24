@@ -13,13 +13,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 
 export default function AlertDialogOverview() {
   const [open, setOpen] = React.useState(false)
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger render={<Button variant="outline" />}>Send all invoices</AlertDialogTrigger>
+      <AlertDialogTrigger render={<FancyButton variant="outline" />}>Send all invoices</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Send 14 invoices?</AlertDialogTitle>

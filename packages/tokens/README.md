@@ -65,7 +65,7 @@ When someone's device asks for less motion, the longer durations drop to 150ms a
 
 ### Shadows
 
-Figma's Bevel and Skeuo effect styles are exported too, as `shadow-bevel-*` and `shadow-skeuo-*` (for example `shadow-bevel-primary`, `shadow-skeuo-destructive-pressed`). Each one is the Figma style layer for layer, in the same order, with the same colour tokens. Trading-only styles (Positive, Negative, crypto) are left out.
+Figma's Bevel, Skeuo and Fancy effect styles are exported too, as `shadow-bevel-*`, `shadow-skeuo-*` and `shadow-fancy-raised` (for example `shadow-bevel-primary`, `shadow-skeuo-destructive-pressed`). Each one is the Figma style layer for layer, in the same order, with the same colour tokens. Trading-only styles (Positive, Negative, crypto) are left out.
 
 ### Glass
 

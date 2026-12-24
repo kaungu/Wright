@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import DrawerOverview from "~/demos/drawer/overview"
 import DrawerDirections from "~/demos/drawer/directions"
 
@@ -54,7 +54,7 @@ export const metadata = { title: "Drawer", description: "A panel that slides up 
         <span className="text-paragraph-xs text-muted-foreground">Today or tomorrow</span>
       </div>
       <Pin n={5} side="right" className="flex w-full"><div className="flex w-full flex-col gap-1.5"><div className="h-2 w-full rounded-full bg-muted" /><div className="h-2 w-2/3 rounded-full bg-muted" /></div></Pin>
-      <Pin n={6} side="right" className="flex w-full"><Button size="xs" className="w-full">Confirm</Button></Pin>
+      <Pin n={6} side="right" className="flex w-full"><FancyButton size="xs" className="w-full">Confirm</FancyButton></Pin>
     </Surface>
   </div>
 </Anatomy>
@@ -139,7 +139,7 @@ import {
 } from "@/components/ui/drawer"
 
 <Drawer>
-  <DrawerTrigger render={<Button variant="outline" />}>Pick a time</DrawerTrigger>
+  <DrawerTrigger render={<FancyButton variant="outline" />}>Pick a time</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Pick a delivery time</DrawerTitle>
@@ -147,8 +147,8 @@ import {
     </DrawerHeader>
     {/* body */}
     <DrawerFooter>
-      <Button>Confirm</Button>
-      <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+      <FancyButton>Confirm</FancyButton>
+      <DrawerClose render={<FancyButton variant="outline" />}>Cancel</DrawerClose>
     </DrawerFooter>
   </DrawerContent>
 </Drawer>

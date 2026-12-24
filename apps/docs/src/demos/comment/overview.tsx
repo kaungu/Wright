@@ -5,7 +5,7 @@ import { ChevronDownIcon } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Comment,
   CommentActions,
@@ -55,7 +55,7 @@ export default function CommentOverview() {
       <CommentList>
         <CommentListToolbar>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="xs" />}>
+            <DropdownMenuTrigger render={<FancyButton variant="ghost" size="xs" />}>
               {sort === "newest" ? "Newest" : "Top"}
               <ChevronDownIcon />
             </DropdownMenuTrigger>

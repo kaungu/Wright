@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronDown } from "lucide-react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { ButtonGroup, ButtonGroupSeparator } from "../../../registry/base/button-group/button-group"
 import { Grid, figmaUrl } from "./grid"
@@ -16,11 +16,11 @@ function Example({ layout, size, dividers }: { layout: (typeof layouts)[number];
   if (layout === "split")
     return (
       <ButtonGroup>
-        <Button size={size}>Save</Button>
+        <FancyButton size={size}>Save</FancyButton>
         {dividers && <ButtonGroupSeparator />}
-        <Button size={icon[size]} aria-label="More options">
+        <FancyButton size={icon[size]} aria-label="More options">
           <ChevronDown />
-        </Button>
+        </FancyButton>
       </ButtonGroup>
     )
   const labels = ["Archive", "Report", "Snooze"]
@@ -28,9 +28,9 @@ function Example({ layout, size, dividers }: { layout: (typeof layouts)[number];
     <ButtonGroup orientation={layout}>
       {labels.map((label, i) => [
         dividers && i > 0 ? <ButtonGroupSeparator key={label + "-sep"} orientation={layout === "vertical" ? "horizontal" : "vertical"} /> : null,
-        <Button key={label} variant={dividers ? "secondary" : "outline"} size={size}>
+        <FancyButton key={label} variant={dividers ? "secondary" : "outline"} size={size}>
           {label}
-        </Button>,
+        </FancyButton>,
       ])}
     </ButtonGroup>
   )

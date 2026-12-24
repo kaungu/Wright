@@ -1,6 +1,6 @@
 import { ChevronsUpDownIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 
 function Row({ title, text }: { title: string; text: string }) {
@@ -17,7 +17,7 @@ export default function CollapsibleOverview() {
     <Collapsible className="flex w-88 flex-col gap-2">
       <div className="flex items-center justify-between gap-4 px-4">
         <h4 className="text-label-sm-strong text-foreground">Order #4189</h4>
-        <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
+        <CollapsibleTrigger render={<FancyButton variant="ghost" size="icon-sm" />}>
           <ChevronsUpDownIcon />
           <span className="sr-only">Show order details</span>
         </CollapsibleTrigger>

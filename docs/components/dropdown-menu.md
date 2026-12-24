@@ -8,7 +8,7 @@ npx shadcn add kaungu/Wright/dropdown-menu
 
 ```tsx
 <DropdownMenu>
-  <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
+  <DropdownMenuTrigger render={<FancyButton variant="outline" />}>Open</DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuLabel>My account</DropdownMenuLabel>
     <DropdownMenuItem>

@@ -1,6 +1,6 @@
 import { SearchIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -18,7 +18,7 @@ export default function KbdInContext() {
         </InputGroupAddon>
       </InputGroup>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" size="sm" />}>Save</TooltipTrigger>
+        <TooltipTrigger render={<FancyButton variant="outline" size="sm" />}>Save</TooltipTrigger>
         <TooltipContent>
           Save draft{" "}
           <KbdGroup>

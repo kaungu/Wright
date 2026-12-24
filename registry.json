@@ -270,6 +270,7 @@
           "shadow-bevel-destructive-pressed": "inset 0 2px 4px 0 color-mix(in oklab, var(--color-black) 28%, transparent)",
           "shadow-bevel-neutral": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-neutral-rim)",
           "shadow-bevel-brand-featured": "inset 2px 2px 3px 0 var(--featured-icon-highlight), inset -3px -3px 4px 0 var(--featured-icon-brand-rim)",
+          "shadow-fancy-raised": "0 1px 3px 0 color-mix(in oklab, var(--color-black) 8%, transparent), 0 5px 5px 0 color-mix(in oklab, var(--color-black) 6%, transparent), 0 11px 6px 0 color-mix(in oklab, var(--color-black) 4%, transparent), inset 0 -0.5px 0.5px 0 color-mix(in oklab, var(--color-white) 35%, transparent)",
           "transition-duration-quick": "var(--motion-duration-quick)",
           "transition-duration-fast": "var(--motion-duration-fast)",
           "transition-duration-base": "var(--motion-duration-base)",
@@ -309,15 +310,15 @@
           "color-brand-sheen-rim": "#bfe5fb",
           "color-brand-sheen-glow": "#94acf3",
           "color-brand-sheen-shade": "#131ae4",
+          "color-yellow-sheen-start": "#f0a800",
+          "color-yellow-sheen-end": "#a35a00",
+          "color-purple-sheen-start": "#b75cff",
           "color-neutral-sheen-start": "#787878",
           "color-neutral-sheen-end": "#333333",
           "color-neutral-bevel-glow": "#85868b",
           "color-neutral-bevel-ambient": "#7785a4",
           "color-neutral-bevel-shade": "#1c1d22",
           "color-neutral-bevel-rim": "#464853",
-          "color-yellow-sheen-start": "#f0a800",
-          "color-yellow-sheen-end": "#a35a00",
-          "color-purple-sheen-start": "#b75cff",
           "radius": "0.625rem",
           "paragraph-max-width": "45rem",
           "background": "var(--color-white, #ffffff)",
@@ -449,6 +450,7 @@
           "overlay-hover-on-dark": "color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent)",
           "overlay-hover-on-light": "color-mix(in oklab, var(--color-black, #000000) 4%, transparent)",
           "overlay-hover-primary": "color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent)",
+          "overlay-hover-solid": "color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent)",
           "tabs-inactive-label": "color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 60%, transparent)",
           "tabs-active-fill": "var(--color-white, #ffffff)",
           "tabs-active-border": "transparent",
@@ -530,6 +532,7 @@
           "brand-content": "var(--content-on-color)",
           "brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
           "brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
+          "brand-solid": "var(--color-brand-600)",
           "control-height": "calc(var(--spacing) * 9)",
           "control-padding-x": "calc(var(--spacing) * 4)",
           "control-padding-icon": "0.625rem",
@@ -642,6 +645,7 @@
           "menu-destructive-highlight": "color-mix(in oklab, var(--color-red-600, #e7000b) 20%, transparent)",
           "overlay-hover": "color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent)",
           "overlay-hover-primary": "color-mix(in oklab, var(--color-black, #000000) 6%, transparent)",
+          "overlay-hover-solid": "color-mix(in oklab, var(--color-black, #000000) 12%, transparent)",
           "tabs-inactive-label": "var(--color-neutral-400, #a1a1a1)",
           "tabs-active-fill": "color-mix(in oklab, var(--color-neutral-700, #404040) 30%, transparent)",
           "tabs-active-border": "var(--input)",
@@ -772,7 +776,8 @@
             "--brand-shade-pressed": "color-mix(in oklab, var(--color-brand-sheen-shade) 35%, transparent)",
             "--brand-content": "var(--content-on-color)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
-            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)"
+            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
+            "--brand-solid": "var(--color-brand-600)"
           },
           "[data-brand=\"red\"]": {
             "--brand-sheen-start": "var(--sheen-red-start)",
@@ -784,7 +789,8 @@
             "--brand-shade-pressed": "color-mix(in oklab, var(--color-red-800, #9f0712) 35%, transparent)",
             "--brand-content": "var(--sheen-red-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
-            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)"
+            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
+            "--brand-solid": "var(--color-red-600, #e7000b)"
           },
           "[data-brand=\"orange\"]": {
             "--brand-sheen-start": "var(--sheen-orange-start)",
@@ -796,7 +802,8 @@
             "--brand-shade-pressed": "color-mix(in oklab, var(--color-orange-900, #7e2a0c) 35%, transparent)",
             "--brand-content": "var(--sheen-orange-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
-            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)"
+            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
+            "--brand-solid": "var(--color-orange-700, #ca3500)"
           },
           "[data-brand=\"yellow\"]": {
             "--brand-sheen-start": "var(--sheen-yellow-start)",
@@ -808,7 +815,8 @@
             "--brand-shade-pressed": "color-mix(in oklab, var(--color-yellow-900, #733e0a) 36%, transparent)",
             "--brand-content": "var(--sheen-yellow-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-yellow-400, #fdc700) 30%, transparent)",
-            "--brand-highlight-end": "color-mix(in oklab, var(--color-yellow-400, #fdc700) 0%, transparent)"
+            "--brand-highlight-end": "color-mix(in oklab, var(--color-yellow-400, #fdc700) 0%, transparent)",
+            "--brand-solid": "var(--color-yellow-700, #a65f00)"
           },
           "[data-brand=\"green\"]": {
             "--brand-sheen-start": "var(--sheen-green-start)",
@@ -820,7 +828,8 @@
             "--brand-shade-pressed": "color-mix(in oklab, var(--color-green-900, #0d542b) 35%, transparent)",
             "--brand-content": "var(--sheen-green-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
-            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)"
+            "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
+            "--brand-solid": "var(--color-green-700, #008236)"
           },
           "[data-brand=\"purple\"]": {
             "--brand-sheen-start": "var(--sheen-purple-start)",
@@ -832,7 +841,8 @@
             "--brand-shade-pressed": "color-mix(in oklab, var(--color-violet-900, #4d179a) 36%, transparent)",
             "--brand-content": "var(--sheen-purple-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-violet-400, #a684ff) 80%, transparent)",
-            "--brand-highlight-end": "color-mix(in oklab, var(--color-violet-400, #a684ff) 0%, transparent)"
+            "--brand-highlight-end": "color-mix(in oklab, var(--color-violet-400, #a684ff) 0%, transparent)",
+            "--brand-solid": "var(--color-purple-600, #9810fa)"
           },
           "[data-control-size=\"small\"]": {
             "--control-height": "calc(var(--spacing) * 9)",
@@ -961,7 +971,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {
@@ -1077,7 +1087,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "The Wright Button from the Figma kit: default, brand, secondary, outline, ghost, destructive and link, in five sizes, square and pill shapes, with the Bevel and Skeuo shadows. Built on Base UI.",
+      "description": "The standard Wright button, flat, based on shadcn's: default, brand, secondary, outline, ghost, destructive and link, in five sizes, square and pill shapes. For the raised look, use Fancy button. Built on Base UI.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -1091,6 +1101,27 @@
           "path": "registry/wright/button/button.tsx",
           "type": "registry:ui",
           "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fancy-button",
+      "type": "registry:ui",
+      "title": "Fancy button",
+      "description": "The raised button from the Figma kit, with gradients and bevels: default, brand, secondary, outline, ghost, destructive and link, in five sizes, square and pill shapes. Same props as Button. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/fancy-button/fancy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/fancy-button.tsx"
         }
       ],
       "css": {
@@ -1171,7 +1202,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {
@@ -1210,7 +1241,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {
@@ -1338,7 +1369,7 @@
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
         "kaungu/Wright/avatar",
-        "kaungu/Wright/button",
+        "kaungu/Wright/fancy-button",
         "kaungu/Wright/dropdown-menu",
         "kaungu/Wright/input-group"
       ],
@@ -1384,7 +1415,7 @@
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
         "kaungu/Wright/table",
-        "kaungu/Wright/button",
+        "kaungu/Wright/fancy-button",
         "kaungu/Wright/dropdown-menu",
         "kaungu/Wright/select"
       ],
@@ -1433,7 +1464,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {
@@ -1616,7 +1647,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button",
+        "kaungu/Wright/fancy-button",
         "kaungu/Wright/input",
         "kaungu/Wright/textarea"
       ],
@@ -1812,7 +1843,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {
@@ -2017,7 +2048,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button",
+        "kaungu/Wright/fancy-button",
         "kaungu/Wright/input",
         "kaungu/Wright/separator",
         "kaungu/Wright/sheet",
@@ -2186,7 +2217,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {
@@ -2228,7 +2259,7 @@
       "registryDependencies": [
         "kaungu/Wright/theme",
         "kaungu/Wright/utils",
-        "kaungu/Wright/button"
+        "kaungu/Wright/fancy-button"
       ],
       "files": [
         {

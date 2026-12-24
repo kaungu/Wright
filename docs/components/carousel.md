@@ -18,7 +18,7 @@ npx shadcn add kaungu/Wright/carousel
 
 | Figma | Code |
 |---|---|
-| Previous / Next: 36 outline buttons in a circle, chevron icons | `Button variant="outline" size="icon-sm"` with `rounded-full` (shadcn's vega class) |
+| Previous / Next: 36 outline buttons in a circle, chevron icons | `FancyButton variant="outline" size="icon-sm"` with `rounded-full` (shadcn's vega class) |
 | Buttons 12 outside the viewport, centred on it | `-left-12` / `-right-12` (horizontal), `-top-12` / `-bottom-12` and rotated (vertical) |
 | Previous disabled on the first slide, Next on the last | `canScrollPrev` / `canScrollNext` from Embla |
 | Slides 16 apart | `-ml-4` on the track, `pl-4` on each item (`-mt-4` / `pt-4` vertical) |

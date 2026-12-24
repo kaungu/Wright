@@ -1,7 +1,7 @@
 import { CircleCheckIcon, InfoIcon, OctagonXIcon, TriangleAlertIcon } from "lucide-react"
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import AlertOverview from "~/demos/alert/overview"
 import AlertVariants from "~/demos/alert/variants"
 import AlertActionDemo from "~/demos/alert/action"
@@ -51,7 +51,7 @@ export const metadata = { title: "Alert", description: "A message about the page
       <TriangleAlertIcon />
       <AlertTitle>Card expires soon</AlertTitle>
       <AlertDescription>Update it before 31 Dec.</AlertDescription>
-      <AlertAction><Pin n={5} side="right"><Button variant="outline" size="xs">Update</Button></Pin></AlertAction>
+      <AlertAction><Pin n={5} side="right"><FancyButton variant="outline" size="xs">Update</FancyButton></Pin></AlertAction>
     </Alert>
     <span className="absolute flex size-0 top-0 left-[70%]"><Pin n={1} side="top"><span className="block size-0" /></Pin></span>
     <span className="absolute flex size-0 top-5.5 left-6"><Pin n={2} side="left"><span className="block size-0" /></Pin></span>

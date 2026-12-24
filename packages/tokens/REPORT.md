@@ -1,6 +1,6 @@
 # Token build report
 
-Generated from tokens.json (2026-12-23) by scripts/build.mjs. It lists what the build had to decide, so it can be checked in Figma.
+Generated from tokens.json (2026-12-24) by scripts/build.mjs. It lists what the build had to decide, so it can be checked in Figma.
 
 ## Values off the multiples-of-4 rule
 
@@ -40,7 +40,7 @@ These tokens share a code syntax with another token but hold a different value i
 
 ## Shadows from effect styles
 
-Each Bevel/* and Skeuo/* effect style becomes a Tailwind shadow utility. Their offsets and blurs are plain numbers in Figma (only Bevel/Brand's rim blur is a variable), so the CSS uses the same numbers.
+Each Bevel/*, Skeuo/* and Fancy/* effect style becomes a Tailwind shadow utility. Their offsets and blurs are plain numbers in Figma (only Bevel/Brand's rim blur is a variable), so the CSS uses the same numbers.
 
 - `shadow-skeuo-brand` ← Skeuo/Brand
 - `shadow-skeuo-brand-pressed` ← Skeuo/Brand pressed
@@ -66,3 +66,4 @@ Each Bevel/* and Skeuo/* effect style becomes a Tailwind shadow utility. Their o
 - `shadow-bevel-destructive-pressed` ← Bevel/Destructive pressed
 - `shadow-bevel-neutral` ← Bevel/Neutral
 - `shadow-bevel-brand-featured` ← Bevel/Brand featured
+- `shadow-fancy-raised` ← Fancy/Raised

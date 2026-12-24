@@ -14,8 +14,8 @@ npx shadcn add kaungu/Wright/empty
     <EmptyDescription>Get started by creating your first project.</EmptyDescription>
   </EmptyHeader>
   <EmptyContent className="flex-row justify-center gap-2">
-    <Button>Create Project</Button>
-    <Button variant="outline">Import Project</Button>
+    <FancyButton>Create Project</FancyButton>
+    <FancyButton variant="outline">Import Project</FancyButton>
   </EmptyContent>
 </Empty>
 ```
@@ -29,6 +29,6 @@ npx shadcn add kaungu/Wright/empty
 | Title: 3. Label/Large, content-primary | `EmptyTitle` (`text-label-lg text-foreground`) |
 | Description: 4. Paragraph/Small, content-secondary | `EmptyDescription` |
 | Empty.Content slot, gap 16 | `EmptyContent` |
-| Show link: link Button with arrow-up-right | A Wright `Button variant="link"` in the example |
+| Show link: link Button with arrow-up-right | A Wright `FancyButton variant="link"` in the example |
 
 Checked against Figma in Storybook: 0 mismatches.

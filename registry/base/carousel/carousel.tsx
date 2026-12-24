@@ -5,7 +5,7 @@
 //   Carousel.Item 2511:2427, Carousel.Previous 2511:2604, Carousel.Next 2511:2686).
 // Source: shadcn-ui/ui@c666d3c (main, 8 Dec 2026) apps/v4/registry/bases/base/ui/carousel.tsx, with the
 //   cn-carousel classes from apps/v4/registry/styles/style-vega.css written in (rounded-full).
-// Upstream already matches Figma with Wright's Button: 36 outline icon buttons (size icon-sm) in a circle,
+// Upstream already matches Figma with Wright's Fancy button: 36 outline icon buttons (size icon-sm) in a circle,
 //   12 from the viewport (-left-12 / -right-12), slides 16 apart (pl-4 / pt-4). No dot indicators
 //   (Ryan, 15 Dec 2026: shadcn has none, so neither does Wright).
 
@@ -17,7 +17,7 @@ import useEmblaCarousel, {
 
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -186,11 +186,11 @@ function CarouselPrevious({
   variant = "outline",
   size = "icon-sm",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof FancyButton>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
-    <Button
+    <FancyButton
       data-slot="carousel-previous"
       variant={variant}
       size={size}
@@ -207,7 +207,7 @@ function CarouselPrevious({
     >
       <ChevronLeftIcon className="rtl:rotate-180" />
       <span className="sr-only">Previous slide</span>
-    </Button>
+    </FancyButton>
   )
 }
 
@@ -216,11 +216,11 @@ function CarouselNext({
   variant = "outline",
   size = "icon-sm",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof FancyButton>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
-    <Button
+    <FancyButton
       data-slot="carousel-next"
       variant={variant}
       size={size}
@@ -237,7 +237,7 @@ function CarouselNext({
     >
       <ChevronRightIcon className="rtl:rotate-180" />
       <span className="sr-only">Next slide</span>
-    </Button>
+    </FancyButton>
   )
 }
 

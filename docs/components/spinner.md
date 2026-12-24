@@ -10,14 +10,14 @@ This also installs the Wright `theme` and `utils` if you don't have them yet.
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 
 <Spinner />
 
-<Button disabled>
+<FancyButton disabled>
   <Spinner />
   Saving
-</Button>
+</FancyButton>
 ```
 
 ## Figma to code
@@ -44,4 +44,4 @@ shadcn's Spinner inherits the text colour wherever it sits. Wright's is `muted-f
 Rendered in Chrome with the Wright tokens and compared with Figma:
 
 1. **Values:** size, position in the button, colour, stroke, spin animation and the screen-reader attributes for the spinner on its own (light and dark), in all seven Button variants, and in every button size including the icon-only ones. 0 mismatches.
-2. **Pixels:** each variant's Small loading button against its Figma screenshot, with the spin stopped: 0.8 to 2.3 out of 255 average difference. The loading column in [the Button's side-by-side sheet](button/figma-vs-code.png) shows them.
+2. **Pixels:** each variant's Small loading button against its Figma screenshot, with the spin stopped: 0.8 to 2.3 out of 255 average difference. The loading column in [the Button's side-by-side sheet](fancy-button/figma-vs-code.png) shows them.

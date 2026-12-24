@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useEffect } from "react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { Toaster, createToastManager, toast } from "../../../registry/base/toast/toast"
 import { figmaUrl } from "./grid"
@@ -20,9 +20,9 @@ function Example({ type, title, description, showAction }: Args) {
   }
   return (
     <Toaster>
-      <Button variant="outline" onClick={show}>
+      <FancyButton variant="outline" onClick={show}>
         Show Toast
-      </Button>
+      </FancyButton>
     </Toaster>
   )
 }

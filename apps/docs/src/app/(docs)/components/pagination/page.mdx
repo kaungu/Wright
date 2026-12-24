@@ -1,6 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import PaginationOverview from "~/demos/pagination/overview"
 import PaginationLive from "~/demos/pagination/live"
 
@@ -36,20 +36,20 @@ export const metadata = { title: "Pagination", description: "Moves between pages
 
 <Anatomy
   parts={[
-    { name: "Previous", description: "A ghost Button with a chevron and the word “Previous” (hidden on phones)." },
-    { name: "Page link", description: "A 36 square ghost Button with the number in Label/Small." },
-    { name: "Current page", description: "The outline Button, with aria-current." },
+    { name: "Previous", description: "A ghost Fancy button with a chevron and the word “Previous” (hidden on phones)." },
+    { name: "Page link", description: "A 36 square ghost Fancy button with the number in Label/Small." },
+    { name: "Current page", description: "The outline Fancy button, with aria-current." },
     { name: "Ellipsis", description: "A 36 box with a dots icon for skipped pages. Not a link." },
     { name: "Next", description: "Like Previous, chevron after." },
   ]}
 >
   <div className="flex items-center gap-1">
-    <Pin n={1} side="bottom"><Button variant="ghost" className="pl-2"><ChevronLeftIcon />Previous</Button></Pin>
-    <Pin n={2}><Button variant="ghost" size="icon">1</Button></Pin>
-    <Pin n={3} side="bottom"><Button variant="outline" size="icon">2</Button></Pin>
-    <Button variant="ghost" size="icon">3</Button>
+    <Pin n={1} side="bottom"><FancyButton variant="ghost" className="pl-2"><ChevronLeftIcon />Previous</FancyButton></Pin>
+    <Pin n={2}><FancyButton variant="ghost" size="icon">1</FancyButton></Pin>
+    <Pin n={3} side="bottom"><FancyButton variant="outline" size="icon">2</FancyButton></Pin>
+    <FancyButton variant="ghost" size="icon">3</FancyButton>
     <Pin n={4}><span className="grid size-9 place-items-center"><MoreHorizontalIcon className="size-4" /></span></Pin>
-    <Pin n={5} side="bottom"><Button variant="ghost" className="pr-2">Next<ChevronRightIcon /></Button></Pin>
+    <Pin n={5} side="bottom"><FancyButton variant="ghost" className="pr-2">Next<ChevronRightIcon /></FancyButton></Pin>
   </div>
 </Anatomy>
 
@@ -63,10 +63,10 @@ export const metadata = { title: "Pagination", description: "Moves between pages
 
 <Guidelines>
   <Do caption="Show the first, last and nearby pages, with ellipses for gaps.">
-    <div className="flex items-center gap-1 text-label-sm"><Button variant="ghost" size="icon-xs">1</Button><MoreHorizontalIcon className="size-3" /><Button variant="outline" size="icon-xs">5</Button><Button variant="ghost" size="icon-xs">6</Button><MoreHorizontalIcon className="size-3" /><Button variant="ghost" size="icon-xs">12</Button></div>
+    <div className="flex items-center gap-1 text-label-sm"><FancyButton variant="ghost" size="icon-xs">1</FancyButton><MoreHorizontalIcon className="size-3" /><FancyButton variant="outline" size="icon-xs">5</FancyButton><FancyButton variant="ghost" size="icon-xs">6</FancyButton><MoreHorizontalIcon className="size-3" /><FancyButton variant="ghost" size="icon-xs">12</FancyButton></div>
   </Do>
   <Dont caption="Don't list every page number.">
-    <div className="flex items-center gap-0.5">{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => <Button key={n} variant={n === 5 ? "outline" : "ghost"} size="icon-xs">{n}</Button>)}</div>
+    <div className="flex items-center gap-0.5">{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => <FancyButton key={n} variant={n === 5 ? "outline" : "ghost"} size="icon-xs">{n}</FancyButton>)}</div>
   </Dont>
 </Guidelines>
 
@@ -97,7 +97,7 @@ Keep the list the same length as people move, so the controls don't jump: first 
 - Every link is a real `<a>` with an `href`, so it works with the keyboard and in new tabs.
 
 <Callout tone="warning" title="Known issue">
-  The links are drawn with Wright's Button, and Base UI's Button adds `role="button"` to the `<a>`, so screen readers announce page links as buttons. shadcn's Base UI Pagination does the same. A fix in the registry is tracked separately; until then, the links still work and keep their `href`.
+  The links are drawn with Wright's Fancy button, and Base UI's Button adds `role="button"` to the `<a>`, so screen readers announce page links as buttons. shadcn's Base UI Pagination does the same. A fix in the registry is tracked separately; until then, the links still work and keep their `href`.
 </Callout>
 
 ## Installation

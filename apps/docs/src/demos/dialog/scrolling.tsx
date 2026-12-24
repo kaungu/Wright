@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Dialog,
   DialogContent,
@@ -16,7 +16,7 @@ const terms = Array.from({ length: 12 }, (_, i) => i + 1)
 export default function DialogScrolling() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Read terms</DialogTrigger>
+      <DialogTrigger render={<FancyButton variant="outline" />}>Read terms</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Payout terms</DialogTitle>
@@ -31,7 +31,7 @@ export default function DialogScrolling() {
           ))}
         </div>
         <DialogFooter showCloseButton>
-          <Button>Accept</Button>
+          <FancyButton>Accept</FancyButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -1,7 +1,7 @@
 import { TriangleAlertIcon } from "lucide-react"
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 
 export default function AlertActionDemo() {
   return (
@@ -10,7 +10,7 @@ export default function AlertActionDemo() {
       <AlertTitle>Your card expires on 31 Dec</AlertTitle>
       <AlertDescription>Update it to keep your plan running without a break.</AlertDescription>
       <AlertAction>
-        <Button variant="outline" size="xs">Update</Button>
+        <FancyButton variant="outline" size="xs">Update</FancyButton>
       </AlertAction>
     </Alert>
   )

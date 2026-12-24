@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -10,7 +10,7 @@ export default function CardOverview() {
         <CardTitle>Sign in to your account</CardTitle>
         <CardDescription>Enter your email to get a sign-in link.</CardDescription>
         <CardAction>
-          <Button variant="link" size="sm">Sign up</Button>
+          <FancyButton variant="link" size="sm">Sign up</FancyButton>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -20,8 +20,8 @@ export default function CardOverview() {
         </div>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline" size="sm">Cancel</Button>
-        <Button size="sm">Send link</Button>
+        <FancyButton variant="outline" size="sm">Cancel</FancyButton>
+        <FancyButton size="sm">Send link</FancyButton>
       </CardFooter>
     </Card>
   )

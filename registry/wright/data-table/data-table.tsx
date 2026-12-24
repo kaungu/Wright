@@ -11,7 +11,7 @@
 //   (apps/v4/app/(app)/examples/tasks/components/data-table-{column-header,pagination,view-options}.tsx)
 //   for the column header and the full pagination.
 // Wright changes:
-// - Built from Wright's Table, Button, Dropdown menu and Select, so sizes come from the kit: 36 buttons and
+// - Built from Wright's Table, Fancy button, Dropdown menu and Select, so sizes come from the kit: 36 buttons and
 //   select (shadcn's tasks example squeezes them to 32), a 32 ghost button in the column header.
 // - The bordered frame is radius-lg (10) in border-opaque.
 // - Pagination has a variant: "simple" (Previous / Next, the guide) or "full" (rows per page, page count,
@@ -51,7 +51,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -189,7 +189,7 @@ function DataTableViewOptions<TFeatures extends TableFeatures, TData extends Row
     <DropdownMenu>
       <DropdownMenuTrigger
         data-slot="data-table-view-options"
-        render={<Button variant="outline" className={cn("ml-auto", className)} />}
+        render={<FancyButton variant="outline" className={cn("ml-auto", className)} />}
       >
         {label} <ChevronDownIcon />
       </DropdownMenuTrigger>
@@ -247,7 +247,7 @@ function DataTableColumnHeader<
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button
+            <FancyButton
               variant="ghost"
               className="-ml-2 h-8 gap-1.5 px-2 data-popup-open:bg-accent"
             />
@@ -319,20 +319,20 @@ function DataTablePagination<TFeatures extends TableFeatures, TData extends RowD
       </div>
       {variant === "simple" ? (
         <>
-          <Button
+          <FancyButton
             variant="outline"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
             Previous
-          </Button>
-          <Button
+          </FancyButton>
+          <FancyButton
             variant="outline"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
             Next
-          </Button>
+          </FancyButton>
         </>
       ) : (
         <div className="flex items-center gap-8">
@@ -358,7 +358,7 @@ function DataTablePagination<TFeatures extends TableFeatures, TData extends RowD
             Page {pageIndex + 1} of {Math.max(table.getPageCount(), 1)}
           </div>
           <div className="flex items-center gap-2">
-            <Button
+            <FancyButton
               variant="outline"
               size="icon-sm"
               className="hidden lg:flex"
@@ -367,8 +367,8 @@ function DataTablePagination<TFeatures extends TableFeatures, TData extends RowD
             >
               <span className="sr-only">Go to first page</span>
               <ChevronsLeftIcon className="rtl:rotate-180" />
-            </Button>
-            <Button
+            </FancyButton>
+            <FancyButton
               variant="outline"
               size="icon-sm"
               onClick={() => table.previousPage()}
@@ -376,8 +376,8 @@ function DataTablePagination<TFeatures extends TableFeatures, TData extends RowD
             >
               <span className="sr-only">Go to previous page</span>
               <ChevronLeftIcon className="rtl:rotate-180" />
-            </Button>
-            <Button
+            </FancyButton>
+            <FancyButton
               variant="outline"
               size="icon-sm"
               onClick={() => table.nextPage()}
@@ -385,8 +385,8 @@ function DataTablePagination<TFeatures extends TableFeatures, TData extends RowD
             >
               <span className="sr-only">Go to next page</span>
               <ChevronRightIcon className="rtl:rotate-180" />
-            </Button>
-            <Button
+            </FancyButton>
+            <FancyButton
               variant="outline"
               size="icon-sm"
               className="hidden lg:flex"
@@ -395,7 +395,7 @@ function DataTablePagination<TFeatures extends TableFeatures, TData extends RowD
             >
               <span className="sr-only">Go to last page</span>
               <ChevronsRightIcon className="rtl:rotate-180" />
-            </Button>
+            </FancyButton>
           </div>
         </div>
       )}

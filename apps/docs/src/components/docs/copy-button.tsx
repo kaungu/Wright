@@ -3,13 +3,13 @@
 import { useState } from "react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { cn } from "@/lib/utils"
 
 export function CopyButton({ value, className, label = "Copy" }: { value: string; className?: string; label?: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <Button
+    <FancyButton
       variant="ghost"
       size="xs"
       className={cn("text-muted-foreground", className)}
@@ -21,6 +21,6 @@ export function CopyButton({ value, className, label = "Copy" }: { value: string
     >
       {copied ? <CheckIcon /> : <CopyIcon />}
       {copied ? "Copied" : label}
-    </Button>
+    </FancyButton>
   )
 }

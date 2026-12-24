@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 import { Spinner } from "@/spinner/spinner"
 
 import { Grid, figmaUrl } from "./grid"
@@ -39,10 +39,10 @@ export const InButton: Story = {
       columns={["xs", "sm", "md", "lg"] as const}
       name={(value) => ({ xs: "X Small · xs", sm: "Small · sm", md: "Medium · md", lg: "Large · lg" })[value as "xs"] ?? value}
       cell={(variant, size) => (
-        <Button variant={variant} size={size} disabled>
+        <FancyButton variant={variant} size={size} disabled>
           <Spinner />
           Saving
-        </Button>
+        </FancyButton>
       )}
     />
   ),

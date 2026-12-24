@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import SpinnerOverview from "~/demos/spinner/overview"
@@ -67,10 +67,10 @@ export const metadata = { title: "Spinner", description: "Something is loading a
 
 <Guidelines>
   <Do caption="Keep the button's label and disable it while it works.">
-    <Button disabled><Spinner />Saving</Button>
+    <FancyButton disabled><Spinner />Saving</FancyButton>
   </Do>
   <Dont caption="Don't swap the label for a spinner; the button shrinks and people lose track of what they pressed.">
-    <Button disabled className="w-9 px-0"><Spinner /></Button>
+    <FancyButton disabled className="w-9 px-0"><Spinner /></FancyButton>
   </Dont>
 </Guidelines>
 
@@ -129,10 +129,10 @@ In a field, put the spinner in an end addon while results load. In a badge, it s
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
 
-<Button disabled>
+<FancyButton disabled>
   <Spinner />
   Saving
-</Button>
+</FancyButton>
 ```
 
 ## API reference

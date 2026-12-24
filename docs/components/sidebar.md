@@ -6,7 +6,7 @@ shadcn's Sidebar matched to the Figma kit (Sidebars page in the Alpha file: `Sid
 npx shadcn add kaungu/Wright/sidebar
 ```
 
-Installs `button`, `input`, `separator`, `sheet`, `skeleton`, `tooltip` and the `use-mobile` hook too.
+Installs `fancy-button`, `input`, `separator`, `sheet`, `skeleton`, `tooltip` and the `use-mobile` hook too.
 
 ```tsx
 <SidebarProvider>

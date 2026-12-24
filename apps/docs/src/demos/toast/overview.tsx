@@ -1,11 +1,11 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { toast } from "@/components/ui/toast"
 
 export default function ToastOverview() {
   return (
-    <Button
+    <FancyButton
       variant="outline"
       onClick={() =>
         toast.add({
@@ -17,6 +17,6 @@ export default function ToastOverview() {
       }
     >
       Send invoice
-    </Button>
+    </FancyButton>
   )
 }

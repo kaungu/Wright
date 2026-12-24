@@ -1,6 +1,6 @@
 import { DownloadIcon, PrinterIcon, Share2Icon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 const actions = [
@@ -14,7 +14,7 @@ export default function TooltipOverview() {
     <div className="flex gap-2">
       {actions.map(({ label, icon: Icon }) => (
         <Tooltip key={label}>
-          <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label={label} />}>
+          <TooltipTrigger render={<FancyButton variant="outline" size="icon-sm" aria-label={label} />}>
             <Icon />
           </TooltipTrigger>
           <TooltipContent>{label}</TooltipContent>

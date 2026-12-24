@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Dialog,
   DialogClose,
@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input"
 export default function DialogOverview() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Edit customer</DialogTrigger>
+      <DialogTrigger render={<FancyButton variant="outline" />}>Edit customer</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit customer</DialogTitle>
@@ -34,8 +34,8 @@ export default function DialogOverview() {
           </Field>
         </div>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-          <Button>Save changes</Button>
+          <DialogClose render={<FancyButton variant="outline" />}>Cancel</DialogClose>
+          <FancyButton>Save changes</FancyButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

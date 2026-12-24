@@ -381,7 +381,7 @@ for (const s of T.textStyles) {
   if (s.letterSpacingPercent) theme.push([`${base}--letter-spacing`, `${s.letterSpacingPercent / 100}em`])
 }
 
-// shadows: the Bevel/* and Skeuo/* effect styles, as shadow-bevel-primary, shadow-skeuo-destructive …
+// shadows: the Bevel/*, Skeuo/* and Fancy/* effect styles, as shadow-bevel-primary, shadow-skeuo-destructive …
 // Colours and the rim blur stay variables, so light, dark and the brand colour modes follow on their own.
 // Figma stacks effects bottom to top; CSS lists the top shadow first, so the order is reversed.
 const knownVars = new Set([...blocks.flatMap((b) => b.decls.map(([n]) => n)), ...theme.map(([n]) => n)])
@@ -527,7 +527,7 @@ r.push(report.conflicts.length ? report.conflicts.map((c) => `- \`${c.token}\` s
 r.push("\n## Tokens that share one CSS variable (same value)\n")
 r.push(report.shared.map((s) => `- \`--${s.css}\`: ${s.tokens.map((t) => `\`${t}\``).join(", ")}`).join("\n"))
 r.push("\n## Shadows from effect styles\n")
-r.push("Each Bevel/* and Skeuo/* effect style becomes a Tailwind shadow utility. Their offsets and blurs are plain numbers in Figma (only Bevel/Brand's rim blur is a variable), so the CSS uses the same numbers.\n")
+r.push("Each Bevel/*, Skeuo/* and Fancy/* effect style becomes a Tailwind shadow utility. Their offsets and blurs are plain numbers in Figma (only Bevel/Brand's rim blur is a variable), so the CSS uses the same numbers.\n")
 r.push(shadows.map(([n, , st]) => `- \`${n}\` ← ${st}`).join("\n"))
 if (report.notes.length) r.push("\n## Other notes\n\n" + report.notes.map((x) => `- ${x}`).join("\n"))
 writeFileSync(join(pkg, "REPORT.md"), r.join("\n") + "\n")

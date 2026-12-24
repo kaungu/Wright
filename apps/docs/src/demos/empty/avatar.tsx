@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 export default function EmptyAvatar() {
@@ -17,7 +17,7 @@ export default function EmptyAvatar() {
         <EmptyDescription>Share the workspace so others can send invoices and approve payouts.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline">Invite people</Button>
+        <FancyButton variant="outline">Invite people</FancyButton>
       </EmptyContent>
     </Empty>
   )

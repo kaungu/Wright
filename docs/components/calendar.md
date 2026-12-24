@@ -17,7 +17,7 @@ const [date, setDate] = React.useState<Date | undefined>(new Date())
 | Type Single / Range / Dropdown | `mode="single"`, `mode="range"` with `numberOfMonths={2}`, `captionLayout="dropdown"` |
 | Show border | the docs example's `className="rounded-lg border border-border"` |
 | Padding 12, months 16 apart, rows 8 apart | `p-3`, `gap-4`, `mt-2` (upstream) |
-| Caption: 3. Label/Small between two 32 nav buttons (radius-md, background-hover on hover) | `text-label-sm`; the Wright ghost Button at `size-8 rounded-md` |
+| Caption: 3. Label/Small between two 32 nav buttons (radius-md, background-hover on hover) | `text-label-sm`; the Wright ghost Fancy button at `size-8 rounded-md` |
 | Dropdowns: 32 tall, the Input look, Label/Small with a 16px content-secondary chevron, 6 apart | `dropdown_root` and `caption_label` classes |
 | Weekday: 4. Paragraph/X Small, content-secondary | `text-paragraph-xs text-muted-foreground` |
 | Day: 32, radius-md, 4. Paragraph/Small | `CalendarDayButton` (`text-paragraph-sm`) |

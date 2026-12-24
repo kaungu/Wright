@@ -1,6 +1,6 @@
 import { CopyIcon, DownloadIcon, MoreHorizontalIcon, PencilIcon, SendIcon, Trash2Icon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +14,7 @@ import {
 export default function DropdownMenuOverview() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" size="icon-sm" aria-label="Invoice actions" />}>
+      <DropdownMenuTrigger render={<FancyButton variant="outline" size="icon-sm" aria-label="Invoice actions" />}>
         <MoreHorizontalIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">

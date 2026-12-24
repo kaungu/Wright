@@ -14,7 +14,7 @@ npx shadcn add kaungu/Wright/item
       <ItemTitle>Basic Item</ItemTitle>
       <ItemDescription>A simple item with title and description.</ItemDescription>
     </ItemContent>
-    <ItemActions><Button variant="outline">Action</Button></ItemActions>
+    <ItemActions><FancyButton variant="outline">Action</FancyButton></ItemActions>
   </Item>
 </ItemGroup>
 ```

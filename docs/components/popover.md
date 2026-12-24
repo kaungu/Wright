@@ -8,7 +8,7 @@ npx shadcn add kaungu/Wright/popover
 
 ```tsx
 <Popover>
-  <PopoverTrigger render={<Button variant="outline" />}>Open</PopoverTrigger>
+  <PopoverTrigger render={<FancyButton variant="outline" />}>Open</PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>Dimensions</PopoverTitle>

@@ -114,7 +114,7 @@ export const nav: NavSection[] = [
           component("Avatar", "avatar", "A person or an organisation, as a picture or initials.", "Profile picture, user image, persona"),
           component("Badge", "badge", "A short label for status or a count.", "Tag, pill, chip, status label, lozenge"),
           component("Breadcrumb", "breadcrumb", "Where the page sits in the hierarchy.", "Breadcrumbs, crumb trail, path, location"),
-          component("Button", "button", "Lets people take an action, confirm a choice or move forward.", "Action, call to action, CTA"),
+          component("Button", "button", "Lets people take an action, confirm a choice or move forward.", "Action, call to action, CTA, fancy button, raised button"),
           component("Button group", "button-group", "Related buttons joined into one control.", "Segmented buttons, split button, toolbar group"),
           component("Calendar", "calendar", "Picks a date or a range on a month grid.", "Date grid, month view, day picker"),
           component("Card", "card", "A surface that groups related content.", "Panel, tile, container, surface"),

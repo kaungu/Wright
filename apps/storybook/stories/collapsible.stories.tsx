@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronsUpDownIcon } from "lucide-react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import {
   Collapsible,
@@ -27,7 +27,7 @@ function Example({ open, showPeek }: Args) {
     <Collapsible open={open} className="flex w-88 flex-col gap-2">
       <div className="flex items-center justify-between gap-4 px-4">
         <h4 className="text-label-sm-strong text-foreground">Order #4189</h4>
-        <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
+        <CollapsibleTrigger render={<FancyButton variant="ghost" size="icon-sm" />}>
           <ChevronsUpDownIcon />
           <span className="sr-only">Toggle details</span>
         </CollapsibleTrigger>

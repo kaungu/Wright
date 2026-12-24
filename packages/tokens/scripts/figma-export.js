@@ -4,7 +4,7 @@
 // Why this exists: Figma's REST variables API needs an Enterprise plan, so the variables are
 // read from inside the file instead. A tool call can only return about 48 KB, so the export
 // comes back in pages. Run it once per page (PAGE = 0, 1, 2 … until `page + 1 === pages`)
-// and once with PAGE = "styles" for the text styles and the Bevel/Skeuo effect styles. Save each result as its own .json file,
+// and once with PAGE = "styles" for the text styles and the Bevel, Skeuo and Fancy effect styles. Save each result as its own .json file,
 // then run:
 //
 //   node scripts/import-figma.mjs page-0.json page-1.json …   # rewrites tokens.json
@@ -134,9 +134,9 @@ const rows = out.map(({ v, c }) => {
 })
 
 const pages = Math.ceil(rows.length / PAGE_SIZE)
-// Effect styles that become shadow tokens: the Bevel/* and Skeuo/* sets (buttons, inputs, featured
+// Effect styles that become shadow tokens: the Bevel/*, Skeuo/* and Fancy/* sets (buttons, inputs, banners, featured
 // icons). Trading-only bevels (Up/Down outcomes, crypto featured icons) stay in Prometheus.
-const EFFECT_STYLES = /^(Bevel|Skeuo)\//
+const EFFECT_STYLES = /^(Bevel|Skeuo|Fancy)\//
 const EXCLUDE_EFFECTS = /^(Bevel|Skeuo)\/(Positive|Negative|Bitcoin|Ethereum|Solana|Tether)( |$)/
 // A shadow colour is a variable: name it, and give its code (primitives get the name Tailwind uses)
 function colorRef(e) {

@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import HoverCardOverview from "~/demos/hover-card/overview"
 import HoverCardPreview from "~/demos/hover-card/preview"
 
@@ -69,7 +69,7 @@ export const metadata = { title: "Hover card", description: "A preview of a link
   <Dont caption="Don't put actions in a hover card; it closes when the pointer moves to them.">
     <div className="flex w-56 flex-col gap-2 rounded-lg border border-border bg-popover p-3 text-left shadow-md">
       <span className="text-label-xs">Wanjiru Njoroge</span>
-      <div className="flex gap-1.5"><Button size="xs">Message</Button><Button size="xs" variant="outline">Remove</Button></div>
+      <div className="flex gap-1.5"><FancyButton size="xs">Message</FancyButton><FancyButton size="xs" variant="outline">Remove</FancyButton></div>
     </div>
   </Dont>
 </Guidelines>

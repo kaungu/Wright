@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpRightIcon, FolderCodeIcon } from "lucide-react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 import {
   Empty,
   EmptyContent,
@@ -38,13 +38,13 @@ function Example({ variant, showMedia, showDescription, showLink }: Args) {
         )}
       </EmptyHeader>
       <EmptyContent className="flex-row justify-center gap-2">
-        <Button>Create Project</Button>
-        <Button variant="outline">Import Project</Button>
+        <FancyButton>Create Project</FancyButton>
+        <FancyButton variant="outline">Import Project</FancyButton>
       </EmptyContent>
       {showLink && (
-        <Button variant="link" render={<a href="#" />} className="text-muted-foreground" nativeButton={false}>
+        <FancyButton variant="link" render={<a href="#" />} className="text-muted-foreground" nativeButton={false}>
           Learn More <ArrowUpRightIcon />
-        </Button>
+        </FancyButton>
       )}
     </Empty>
   )

@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -42,9 +42,9 @@ export default function SkeletonCard() {
           )}
         </CardContent>
       </Card>
-      <Button variant="outline" size="xs" onClick={() => setLoading((l) => !l)}>
+      <FancyButton variant="outline" size="xs" onClick={() => setLoading((l) => !l)}>
         {loading ? "Show content" : "Show skeleton"}
-      </Button>
+      </FancyButton>
     </div>
   )
 }

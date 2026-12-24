@@ -6,6 +6,11 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 25 Dec 2026
+
+- **Button is flat now, and the raised one is Fancy button.** `kaungu/Wright/button` is a new flat button based on shadcn's, for people who don't want the skeuomorphic look: same variants, sizes, shapes and props as before. The raised button with gradients and bevels keeps its look under a new name, `kaungu/Wright/fancy-button` (`FancyButton`). Dialog, Toast, Pagination and the other components with a button inside use the Fancy button and look the same. **This changes your buttons when you update Button.** To keep the raised look, add `fancy-button` and import `FancyButton` in its place; the props are the same. The steps are in [docs/components/button.md](docs/components/button.md#upgrading-from-the-raised-button). Destructive is solid red with white text, on purpose different from shadcn's light red. On both buttons the ghost hover is now see-through, so an icon stays visible on a coloured surface. Matches kit v0.32.0. ([#94](https://github.com/kaungu/Wright/pull/94))
+- **Tokens: `--brand-solid`, `--overlay-hover-solid` and `shadow-fancy-raised`.** A flat fill for each brand colour (white text is 4.7:1 or more on all six), the hover for solid buttons, and the soft shadow of the Fancy banner. A fresh Figma export; no other value changed. ([#94](https://github.com/kaungu/Wright/pull/94))
+
 ### 24 Dec 2026
 
 - **Docs site: search works again, with a new window.** Opening search crashed the page, because the list was missing the `Command` it needs around it. The window now follows the Wright Site design in Figma: quick actions (the Figma kit, GitHub, light or dark), pages grouped as in the sidebar, popular pages when nothing matches, and key hints along the bottom. It also finds a page by the other names people use, so "modal" finds Dialog and "color" finds Colour. The shortcut used to open two windows at once; it opens one. ([#91](https://github.com/kaungu/Wright/pull/91))
