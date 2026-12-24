@@ -6,27 +6,27 @@
 @import "../../../../packages/tokens/tokens.css";
 @import "../../../../packages/tokens/theme.css";
 @import "../../.wright/registry.css";
+@import "./site.css";
 
 /* .wright/ is gitignored, so Tailwind has to be told to scan it. */
 @source "../../.wright";
 @source "../";
 
-@custom-variant dark (&:is(.dark *, .dark));
+@custom-variant dark (&:is(.dark *, .dark):not(.light *, .light));
 
 /* Satoshi comes from Fontshare and Geist Mono from Google Fonts (see app/layout.tsx), at view time. */
 :root {
   --font-satoshi: "Satoshi-Variable", "Satoshi";
   --font-geist-mono: "Geist Mono";
   /* Site layout */
-  --header-height: 4rem;
-  --sidebar-width: 17rem;
-  --toc-width: 15rem;
-  --content-width: 46.5rem;
+  --header-height: 6.5rem;
+  --sidebar-width: 15rem;
+  --toc-width: 13rem;
 }
 
 @layer base {
   html {
-    @apply scroll-pt-24 bg-background text-foreground antialiased;
+    @apply scroll-pt-28 bg-canvas text-foreground antialiased;
     color-scheme: light;
   }
   html.dark {

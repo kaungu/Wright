@@ -327,7 +327,7 @@ pnpm install
 pnpm registry:build   # checks registry.json
 pnpm lint             # also: typecheck, registry:check, tokens:check (CI runs all of them)
 pnpm storybook        # the review Storybook on http://localhost:6006
-pnpm docs             # the website on http://localhost:3000
+pnpm run docs         # the website on http://localhost:3000 (`pnpm docs` alone is a pnpm command)
 ```
 
 npm packages use the `@wright-ui` scope (`@wright` on npm belongs to someone else), with versions and changelogs from [Changesets](.changeset/README.md). Components install through the shadcn CLI, not npm.

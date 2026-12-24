@@ -1,0 +1,164 @@
+/* The website's own look, on top of Wright's tokens: the page colour, raised surfaces, engraved lines and the
+   drawings on the landing page. Only the site uses these. They are not part of the kit or the registry. */
+
+:root,
+.light {
+  /* The purple Figma draws around components. */
+  --site-figma: #9747ff;
+  /* The pink of Figma's measurements. */
+  --site-measure: #e0218a;
+  --site-canvas: #f7f7f7;
+  --site-card: #ffffff;
+  --site-well: #f2f2f2;
+  --site-tile-from: #eaeaea;
+  --site-tile-to: #efefef;
+  --site-line: #e0e0e0;
+  --site-node: #ffffff;
+  --site-node-edge: #d4d4d4;
+  --site-raised:
+    0 0 0 1px rgb(41 41 41 / 0.05), 0 1px 1px 0.5px rgb(41 41 41 / 0.04), 0 3px 3px -1.5px rgb(41 41 41 / 0.03),
+    0 6px 6px -3px rgb(41 41 41 / 0.04), 0 12px 12px -6px rgb(41 41 41 / 0.04), 0 24px 24px -12px rgb(41 41 41 / 0.04),
+    0 48px 48px -24px rgb(41 41 41 / 0.05), inset 0 -1px 1px -0.5px rgb(51 51 51 / 0.06);
+  --site-raised-sm:
+    0 0 0 1px rgb(51 51 51 / 0.09), 0 1px 1px 0.5px rgb(51 51 51 / 0.04), 0 3px 3px -1.5px rgb(51 51 51 / 0.03),
+    0 6px 6px -3px rgb(51 51 51 / 0.05), 0 12px 12px -6px rgb(51 51 51 / 0.04), inset 0 -1px 1px -0.5px rgb(51 51 51 / 0.08);
+  --site-paper-shadow: 0 1px 2px -1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.1);
+}
+.dark {
+  --site-canvas: #0c0c0c;
+  --site-card: #171717;
+  --site-well: #141414;
+  --site-tile-from: #1a1a1a;
+  --site-tile-to: #151515;
+  --site-line: #262626;
+  --site-node: #1c1c1c;
+  --site-node-edge: #424242;
+  --site-raised:
+    0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5),
+    0 12px 16px -6px rgb(0 0 0 / 0.5), 0 32px 48px -16px rgb(0 0 0 / 0.6);
+  --site-raised-sm:
+    0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.6),
+    0 6px 8px -3px rgb(0 0 0 / 0.5);
+  --site-paper-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 4px 12px -4px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-canvas: var(--site-canvas);
+  --color-site-card: var(--site-card);
+  --color-site-well: var(--site-well);
+  --color-site-line: var(--site-line);
+  --color-site-figma: var(--site-figma);
+  --color-site-measure: var(--site-measure);
+  /* The headline: 80px, the one size on the site that isn't a Wright text style. */
+  --text-hero: 5rem;
+  --text-hero--line-height: 5.5rem;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 700;
+}
+
+/* Raised surfaces, lit from above */
+@utility site-raised {
+  background-color: var(--site-card);
+  box-shadow: var(--site-raised);
+}
+@utility site-raised-sm {
+  background-color: var(--site-card);
+  box-shadow: var(--site-raised-sm);
+}
+@utility site-paper {
+  background: var(--site-card);
+  box-shadow: var(--site-paper-shadow);
+}
+.dark .site-paper {
+  background: #1f1f1f;
+}
+/* A window frame's edge: a grey tray around a white sheet. */
+@utility site-frame {
+  background: var(--site-well);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+}
+@utility site-tile {
+  background: linear-gradient(to bottom, var(--site-tile-from), var(--site-tile-to));
+}
+
+/* The dots of a design canvas. */
+@utility site-dots {
+  background-color: var(--site-well);
+  background-image: radial-gradient(var(--site-node-edge) 1px, transparent 1px);
+  background-position: center;
+  background-size: 20px 20px;
+}
+
+/* A measured gap, striped the way Figma marks padding. */
+@utility site-measure {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--site-measure) 28%, transparent) 0 1px,
+    color-mix(in srgb, var(--site-measure) 10%, transparent) 1px 5px
+  );
+}
+
+/* The dark band, and the night behind the footer. Both stay dark in light mode. */
+.site-band {
+  background: linear-gradient(to bottom, #1f1f1f, #141414);
+  box-shadow:
+    0 0 0 1px #0f0f0f,
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 3px rgb(255 255 255 / 0.03),
+    0 16px 24px -12px rgb(0 0 0 / 0.25);
+}
+.site-night {
+  background: linear-gradient(to bottom, rgb(17 17 18 / 0), #161b2b 30%, #20304f 50%, #3c5a83 68%, #8c98a6 84%, #d9b48f);
+}
+
+/* Drawings */
+.site-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 42%, #fffc, transparent),
+    radial-gradient(1.5px 1.5px at 41% 12%, #fff, transparent), radial-gradient(1px 1px at 55% 34%, #fff9, transparent),
+    radial-gradient(1px 1px at 68% 20%, #fffc, transparent), radial-gradient(1.5px 1.5px at 81% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 14%, #fffa, transparent), radial-gradient(1px 1px at 4% 58%, #fff8, transparent);
+  background-size: 640px 260px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 40%, transparent 78%);
+}
+.site-flight {
+  animation: site-flight 90s linear infinite;
+}
+@keyframes site-flight {
+  from {
+    left: -6%;
+  }
+  to {
+    left: 104%;
+  }
+}
+/* Code in the page's windows: line numbers, and a tint on the lines a step added. */
+.site-code .line {
+  counter-increment: line;
+  padding-right: 1.25rem;
+}
+.site-code .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2.25rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--content-tertiary);
+  opacity: 0.7;
+}
+.site-code .line.is-new {
+  background: color-mix(in oklab, var(--background-brand) 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--background-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-flight {
+    animation: none;
+    left: 62%;
+  }
+}
+
+/* The bar is taller than its menu buttons, so the menus open below the bar and not on its edge. */
+[data-slot="navigation-menu-popup"] {
+  margin-top: 1rem;
+}

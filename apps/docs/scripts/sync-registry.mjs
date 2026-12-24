@@ -40,6 +40,15 @@ for (const item of registry.items) {
 const css = registry.items
   .filter((item) => item.type !== "registry:theme" && item.css)
   .map((item) => `/* ${item.name} */\n${toCss(item.css)}`)
+
+// `.light` shows a part of a dark page in light mode, the reverse of `.dark`: the landing page puts the two
+// side by side. The values are the light block of @wright-ui/tokens, copied as they are. (Git on Windows
+// checks files out with CRLF line endings.)
+const tokens = readFileSync(resolve(root, "packages/tokens/tokens.css"), "utf8").replaceAll("\r\n", "\n")
+const light = tokens.match(/\/\* Light [^\n]*\n:root (\{\n[\s\S]*?\n\})/)?.[1]
+if (!light) throw new Error("No light block found in packages/tokens/tokens.css")
+css.push(`/* Light mode for part of a dark page */\n.light ${light}`)
+
 writeFileSync(
   resolve(out, "registry.css"),
   `/* Generated from registry.json by scripts/sync-registry.mjs. Do not edit. */\n\n${css.join("\n\n")}\n`

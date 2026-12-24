@@ -39,7 +39,7 @@ export const nav: NavSection[] = [
       {
         title: "",
         items: [
-          { title: "Introduction", href: "/", description: "What Wright is and how it fits together." },
+          { title: "Introduction", href: "/get-started/introduction/", description: "What Wright is and how it fits together." },
           {
             title: "Installation",
             href: "/get-started/installation/",

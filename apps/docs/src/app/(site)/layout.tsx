@@ -1,0 +1,9 @@
+import { SiteShell } from "~/components/site/site-shell"
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SiteShell>
+      <main id="content">{children}</main>
+    </SiteShell>
+  )
+}

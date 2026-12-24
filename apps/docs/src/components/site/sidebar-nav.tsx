@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { ChevronDownIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { NavIcon } from "~/components/site/nav-icons"
 import { nav, type NavItem, type NavSection } from "~/lib/nav"
@@ -111,7 +112,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             >
               {section.title}
               {soon && (
-                <span className="rounded-sm bg-muted px-1 font-mono text-label-xs text-muted-foreground">Soon</span>
+                <Badge>Soon</Badge>
               )}
               <ChevronDownIcon
                 className={cn("ml-auto size-4 text-muted-foreground transition-transform", !open && "-rotate-90")}

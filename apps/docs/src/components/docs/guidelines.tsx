@@ -32,7 +32,7 @@ function Example({
   const t = tones[tone]
   const Icon = t.icon
   return (
-    <figure className="flex flex-col">
+    <figure className="flex min-w-0 flex-col">
       <div
         className={cn(
           "relative flex min-h-56 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-border bg-background-secondary p-8",

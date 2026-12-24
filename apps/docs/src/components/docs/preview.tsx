@@ -19,7 +19,7 @@ export async function Preview({
   className?: string
   align?: "center" | "start"
 }) {
-  const source = await readFile(join(process.cwd(), "src/demos", `${file}.tsx`), "utf8")
+  const source = (await readFile(join(process.cwd(), "src/demos", `${file}.tsx`), "utf8")).replaceAll("\r\n", "\n")
   const code = source.replace(/^"use client"\n+/, "").trim()
   const html = await highlight(code)
   return (

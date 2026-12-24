@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 
 import "./globals.css"
 
+import { SiteMotion } from "~/lib/motion"
+
 export const metadata: Metadata = {
   title: { default: "Wright: the right design system", template: "%s · Wright" },
   description:
@@ -24,8 +26,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&display=swap"
         />
+        {/* Parts of the landing page start hidden and move in. Without JavaScript they just show. */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}[data-tone] [style]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteMotion>{children}</SiteMotion>
+      </body>
     </html>
   )
 }
