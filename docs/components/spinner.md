@@ -25,7 +25,7 @@ import { FancyButton } from "@/components/ui/fancy-button"
 | Figma | Code |
 |---|---|
 | Spinner on its own: 16px, `content-secondary` | `<Spinner />`: `size-4`, `text-muted-foreground` |
-| Inside a Button (State: loading): the label's colour, at the button's icon size (12 in X Small, 16, 20 in Medium, 24 in Large and Docked) | Automatic: the Wright Button sets any `data-slot="spinner"` inside it to the label colour and its own icon size |
+| Inside a Button (State: loading): the colour of the button's icons (`content-secondary` on secondary, outline and ghost, the label's colour on the rest), at the button's icon size (12 in X Small, 16, 20 in Medium, 24 in Large and Docked) | Automatic: the Wright Button sets any `data-slot="spinner"` inside it to its own icon colour and size |
 | Stroke 1.33 at 16px (1 at 12, 1.67 at 20, 2 at 24) | lucide's stroke width 2 on its 24px grid, which scales to the same values |
 | "Animate in prototypes with a 360° rotation" | `animate-spin` |
 

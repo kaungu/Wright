@@ -11,6 +11,8 @@
 //            Square · Circle  → size="icon-xs" … "icon-lg" (with shape="pill" for Circle)
 //   State    hover · active · focus-visible · disabled come from the browser. For loading, put a
 //            spinner before the label and set disabled, as Figma's loading state does.
+//   Icons    On secondary, outline and ghost, icons and the spinner are content-secondary
+//            (muted-foreground) in every state. Give an icon a text-* class to change it.
 //   Ghost hover is Overlay/hover, which is see-through, so an icon stays visible on a coloured banner.
 //   Brand colour (Figma's "8. Brand colour" mode) → data-brand="green" on the button or any parent.
 //
@@ -30,11 +32,11 @@ const fancyButtonVariants = cva(
         brand:
           "button-brand button-hairline text-(--brand-content) shadow-bevel-brand hover:button-brand-hover hover:shadow-skeuo-brand active:button-brand-pressed active:shadow-bevel-brand-pressed active:before:hidden focus-visible:button-focus-brand",
         secondary:
-          "button-secondary button-hairline text-foreground shadow-bevel-secondary hover:button-secondary-flat hover:shadow-bevel-secondary-hover hover:before:hidden active:button-secondary-flat active:shadow-bevel-secondary-pressed active:before:hidden focus-visible:button-focus-secondary",
+          "button-secondary button-hairline text-foreground shadow-bevel-secondary hover:button-secondary-flat hover:shadow-bevel-secondary-hover hover:before:hidden active:button-secondary-flat active:shadow-bevel-secondary-pressed active:before:hidden focus-visible:button-focus-secondary [&_svg:not([class*='text-'])]:text-muted-foreground [&_[data-slot=spinner]]:text-muted-foreground",
         outline:
-          "button-outline border border-input bg-background text-foreground shadow-bevel-outline hover:bg-accent active:bg-accent active:bg-none active:shadow-bevel-outline-pressed focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-border-focus-ring",
+          "button-outline border border-input bg-background text-foreground shadow-bevel-outline hover:bg-accent active:bg-accent active:bg-none active:shadow-bevel-outline-pressed focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-border-focus-ring [&_svg:not([class*='text-'])]:text-muted-foreground [&_[data-slot=spinner]]:text-muted-foreground",
         ghost:
-          "text-foreground hover:bg-(--overlay-hover) active:bg-(--overlay-hover) focus-visible:ring-3 focus-visible:ring-border-focus-ring",
+          "text-foreground hover:bg-(--overlay-hover) active:bg-(--overlay-hover) focus-visible:ring-3 focus-visible:ring-border-focus-ring [&_svg:not([class*='text-'])]:text-muted-foreground [&_[data-slot=spinner]]:text-muted-foreground",
         destructive:
           "button-destructive bg-background-negative text-content-on-color shadow-skeuo-destructive hover:button-destructive-hover active:bg-none active:shadow-skeuo-destructive-pressed focus-visible:button-focus-destructive",
         link: "text-foreground underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-border-focus-ring",

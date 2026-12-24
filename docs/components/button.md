@@ -51,6 +51,7 @@ Wright components that have a button inside (Dialog, Toast, Pagination and so on
 | Shape: Square, Circle | `size="icon-xs"` … `"icon-lg"`, plus `shape="pill"` for Circle |
 | State: hover, active, focus-visible, disabled | Come from the browser. `disabled` is the prop |
 | State: loading | `disabled` plus the Wright [Spinner](spinner.md) before the label |
+| Icon colour | Built in: `muted-foreground` (content-secondary) on secondary, outline and ghost in every state, and the label's colour on the rest. Give the icon a `text-*` class to change it |
 | State: error | `aria-invalid` on the button: a 3px `border-negative-focus-ring` ring |
 | Brand colour mode (8. Brand colour) | `data-brand` on the button or any parent. The label is white in every colour |
 | Intent mode (5. Intent) | Default and secondary are pinned to Neutral and destructive to Danger, so a parent's Intent doesn't recolour them. Set `data-intent` on the button itself for another one |

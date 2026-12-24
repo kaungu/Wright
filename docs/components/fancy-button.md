@@ -28,7 +28,8 @@ import { FancyButton } from "@/components/ui/fancy-button"
 | Shape: Rectangle, Pill | `shape="rectangle"` (default), `"pill"` |
 | Shape: Square, Circle | `size="icon-xs"` … `"icon-lg"`, plus `shape="pill"` for Circle |
 | State: hover, active, focus-visible, disabled | Come from the browser. `disabled` is the prop |
-| State: loading | `disabled` plus the Wright [Spinner](spinner.md) before the label. Inside the button the spinner takes the label colour and the button's icon size, as in Figma |
+| State: loading | `disabled` plus the Wright [Spinner](spinner.md) before the label. Inside the button the spinner takes the colour and size of the button's icons, as in Figma |
+| Icon colour | Built in: `muted-foreground` (content-secondary) on secondary, outline and ghost in every state, and the label's colour on the rest. Give the icon a `text-*` class to change it. Since kit v0.27.2 |
 | State: error | `aria-invalid` on the button (for example when its field fails validation): a 3px `border-negative-focus-ring` ring over the rest look |
 | Link hover underline | Built in: the label underlines on hover, 4px below the text (`underline-offset-4`) |
 | Ghost hover | `--overlay-hover`, see-through (black at 4% in light, white at 6% in dark), so an icon stays visible on a coloured banner. Since kit v0.32.0 |

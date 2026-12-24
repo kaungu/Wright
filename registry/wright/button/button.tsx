@@ -11,6 +11,8 @@
 //            Square · Circle  → size="icon-xs" … "icon-lg" (with shape="pill" for Circle)
 //   State    hover · active · focus-visible · disabled come from the browser. For loading, put a
 //            spinner before the label and set disabled, as Figma's loading state does.
+//   Icons    On secondary, outline and ghost, icons and the spinner are content-secondary
+//            (muted-foreground) in every state. Give an icon a text-* class to change it.
 //   Intent   default and secondary are pinned to Neutral and destructive to Danger, so a parent's
 //            Intent (an Alert, a Banner) doesn't recolour them. Set data-intent on the button itself
 //            for another one, such as data-intent="success".
@@ -34,11 +36,11 @@ const buttonVariants = cva(
         brand:
           "bg-(--brand-solid) bg-linear-to-b from-transparent to-transparent text-(--brand-content) hover:from-black/12 hover:to-black/12 active:from-black/12 active:to-black/12 focus-visible:ring-3 focus-visible:ring-border-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         secondary:
-          "bg-intent-subtle bg-linear-to-b from-transparent to-transparent text-foreground hover:from-(--overlay-hover) hover:to-(--overlay-hover) active:from-(--overlay-hover) active:to-(--overlay-hover) focus-visible:ring-3 focus-visible:ring-border-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-intent-subtle bg-linear-to-b from-transparent to-transparent text-foreground hover:from-(--overlay-hover) hover:to-(--overlay-hover) active:from-(--overlay-hover) active:to-(--overlay-hover) focus-visible:ring-3 focus-visible:ring-border-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg:not([class*='text-'])]:text-muted-foreground [&_[data-slot=spinner]]:text-muted-foreground",
         outline:
-          "border border-input bg-background bg-linear-to-b from-transparent to-transparent text-foreground hover:from-(--overlay-hover) hover:to-(--overlay-hover) active:from-(--overlay-hover) active:to-(--overlay-hover) focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-border-focus-ring",
+          "border border-input bg-background bg-linear-to-b from-transparent to-transparent text-foreground hover:from-(--overlay-hover) hover:to-(--overlay-hover) active:from-(--overlay-hover) active:to-(--overlay-hover) focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-border-focus-ring [&_svg:not([class*='text-'])]:text-muted-foreground [&_[data-slot=spinner]]:text-muted-foreground",
         ghost:
-          "text-foreground hover:bg-(--overlay-hover) active:bg-(--overlay-hover) focus-visible:ring-3 focus-visible:ring-border-focus-ring",
+          "text-foreground hover:bg-(--overlay-hover) active:bg-(--overlay-hover) focus-visible:ring-3 focus-visible:ring-border-focus-ring [&_svg:not([class*='text-'])]:text-muted-foreground [&_[data-slot=spinner]]:text-muted-foreground",
         destructive:
           "bg-intent-solid bg-linear-to-b from-transparent to-transparent text-intent-solid-foreground hover:from-black/12 hover:to-black/12 active:from-black/12 active:to-black/12 focus-visible:ring-3 focus-visible:ring-border-negative-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         link: "text-foreground underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-border-focus-ring",
