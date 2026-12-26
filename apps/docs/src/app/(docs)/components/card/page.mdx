@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import CardOverview from "~/demos/card/overview"
 import CardSizes from "~/demos/card/sizes"
@@ -50,13 +50,13 @@ export const metadata = { title: "Card", description: "A container for one subje
       <CardHeader>
         <Pin n={2} className="w-fit"><CardTitle>Team plan</CardTitle></Pin>
         <Pin n={3} side="left" className="w-fit"><CardDescription>Billed monthly</CardDescription></Pin>
-        <CardAction><Pin n={4} side="right"><Button variant="link" size="sm">Change</Button></Pin></CardAction>
+        <CardAction><Pin n={4} side="right"><FancyButton variant="link" size="sm">Change</FancyButton></Pin></CardAction>
       </CardHeader>
       <CardContent>
         <Pin n={5} side="right" className="w-full"><div className="h-12 w-full rounded-md bg-muted" /></Pin>
       </CardContent>
       <CardFooter>
-        <Pin n={6} side="bottom"><Button size="sm">Upgrade</Button></Pin>
+        <Pin n={6} side="bottom"><FancyButton size="sm">Upgrade</FancyButton></Pin>
       </CardFooter>
     </Card>
   </Pin>
@@ -150,10 +150,10 @@ import {
   <CardHeader>
     <CardTitle>Team plan</CardTitle>
     <CardDescription>Billed monthly</CardDescription>
-    <CardAction><Button variant="link">Change</Button></CardAction>
+    <CardAction><FancyButton variant="link">Change</FancyButton></CardAction>
   </CardHeader>
   <CardContent>…</CardContent>
-  <CardFooter><Button>Upgrade</Button></CardFooter>
+  <CardFooter><FancyButton>Upgrade</FancyButton></CardFooter>
 </Card>
 ```
 

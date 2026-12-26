@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import {
   Popover,
@@ -16,13 +16,13 @@ import { figmaUrl } from "./grid"
 function Example({ open }: { open?: boolean }) {
   return (
     <Popover open={open}>
-      <PopoverTrigger render={<Button variant="outline" />}>Open popover</PopoverTrigger>
+      <PopoverTrigger render={<FancyButton variant="outline" />}>Open popover</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
         </PopoverHeader>
-        <Button>Apply</Button>
+        <FancyButton>Apply</FancyButton>
       </PopoverContent>
     </Popover>
   )
@@ -61,7 +61,7 @@ function AnchoredExample() {
     <div ref={bar} className="flex w-96 items-center justify-between rounded-lg border border-border bg-background p-2 pl-4">
       <span className="text-label-sm">Invoices</span>
       <Popover open>
-        <PopoverTrigger render={<Button variant="outline" size="xs" />}>View totals</PopoverTrigger>
+        <PopoverTrigger render={<FancyButton variant="outline" size="xs" />}>View totals</PopoverTrigger>
         <PopoverContent anchor={bar} align="start" sideOffset={8}>
           <PopoverHeader>
             <PopoverTitle>This month</PopoverTitle>

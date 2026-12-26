@@ -6,7 +6,7 @@ shadcn's Base UI Toast in Wright's look, from the Figma kit (Toasts page in the 
 npx shadcn add kaungu/Wright/toast
 ```
 
-Installs `button` too.
+Installs `fancy-button` too.
 
 ```tsx
 // once, at the root of the app

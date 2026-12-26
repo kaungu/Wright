@@ -11,6 +11,7 @@ import ButtonStates from "~/demos/button/states"
 import ButtonBrandColours from "~/demos/button/brand-colours"
 import ButtonDocked from "~/demos/button/docked"
 import ButtonAsLink from "~/demos/button/as-link"
+import ButtonFancy from "~/demos/button/fancy"
 
 export const metadata = {
   title: "Button",
@@ -24,7 +25,7 @@ export const metadata = {
   description="Buttons let people take an action, confirm a choice or move forward in a flow."
   aliases="Action, call to action, CTA"
   links={[
-    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=49-182" },
+    { label: "Figma", href: "https://www.figma.com/design/tP5K2hUBcRXSfm27ghPOFY/?node-id=2863-8792" },
     { label: "Source", href: "https://github.com/kaungu/Wright/blob/main/registry/wright/button/button.tsx" },
     { label: "Base UI", href: "https://base-ui.com/react/components/button" },
   ]}
@@ -59,7 +60,7 @@ A button is a container with a label, and up to two icons. An icon-only button d
 
 <Anatomy
   parts={[
-    { name: "Container", description: "Holds the content and carries the variant's fill, bevel and focus ring." },
+    { name: "Container", description: "Holds the content and carries the variant's fill and focus ring." },
     { name: "Leading icon", description: "Reinforces the label, such as a download arrow on “Export”.", optional: true },
     { name: "Label", description: "One to three words, sentence case, starting with a verb." },
     { name: "Trailing icon", description: "Says what comes next: a chevron opens a menu, an arrow moves on.", optional: true },
@@ -190,6 +191,20 @@ When a disabled button is the right call (the action really isn't available yet)
   </Dont>
 </Guidelines>
 
+## Flat or fancy
+
+Button is flat. Fancy button is the same button with gradients and bevels: same variants, sizes, shapes and props, so you can swap one for the other. Pick one look for a product and keep to it. Wright's own components, such as Dialog and Toast, use the Fancy button inside.
+
+<Preview file="button/fancy">
+  <ButtonFancy />
+</Preview>
+
+It installs on its own:
+
+<InstallCommand item="fancy-button" />
+
+If your project already has Wright's raised Button, add the Fancy button and import it in its place before you update Button. The props are the same.
+
 ## Sizes
 
 Five sizes. Small is the default for web apps; Medium and Large are for touch and for moments that need more presence.
@@ -220,7 +235,7 @@ Icon-only buttons come in the same sizes (`icon-xs` to `icon-lg`) and are square
 
 ## Icons
 
-An icon before the label reinforces it; an icon after says what comes next. Use one of each at most, from Lucide, at the size the button sets.
+An icon before the label reinforces it; an icon after says what comes next. Use one of each at most, from Lucide, at the size the button sets. On secondary, outline and ghost the icon is grey, so the label stands out; on the rest it has the label's colour.
 
 <Preview file="button/icons">
   <ButtonIcons />
@@ -253,8 +268,8 @@ Every variant has the same set of states, in light and dark. Hover, pressed and 
 
 | State | What changes | How |
 |---|---|---|
-| Hover | The fill lightens or darkens a step; outline and ghost get the accent background | Automatic |
-| Pressed | The bevel flips inward, so the button looks pushed in | Automatic |
+| Hover | The fill lightens or darkens a step; link gets an underline | Automatic |
+| Pressed | The same step as hover, so touch screens show the press too | Automatic |
 | Focus | A 3px ring in the brand focus colour, only for keyboard focus | Automatic (`:focus-visible`) |
 | Disabled | 50% opacity, no pointer events | `disabled` |
 | Loading | A spinner before the label; the button is disabled so it can't be pressed twice | `<Spinner />` + `disabled` |
@@ -331,8 +346,8 @@ Button labels are the shortest copy in a product, and the most read. Write them 
 - When it navigates, render it as an `<a>` with `render` and set `nativeButton={false}`, so screen readers announce a link.
 - Icon-only buttons need `aria-label`. The icon itself is hidden from screen readers.
 - Labels on the default, secondary, outline, ghost and link variants are well above 4.5:1 contrast in light and dark. The focus ring meets 3:1 against the page.
-- White on destructive is about 4.6:1, and 4.3:1 on hover.
-- White on a brand colour varies: about 4.7:1 on purple, 4.5:1 on red, 3.9:1 on orange, 3.7:1 on blue, 2.8:1 on green and 2.7:1 on yellow. Where text has to meet 4.5:1, use the default variant for the main action.
+- White on destructive is 4.8:1, and higher on hover.
+- White on the brand fill is at least 4.7:1 in all six brand colours. The Fancy button's brand colours are lighter: white is about 4.7:1 on purple, 4.5:1 on red, 3.9:1 on orange, 3.7:1 on blue, 2.8:1 on green and 2.7:1 on yellow, so use Button where text has to meet 4.5:1.
 - Prefer `focusableWhenDisabled` on buttons that are disabled for a reason, so keyboard users can reach the explanation.
 
 ## Installation

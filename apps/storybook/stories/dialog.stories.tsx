@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import {
   Dialog,
@@ -21,7 +21,7 @@ type Args = { open?: boolean; showCloseButton: boolean; showFooter: boolean }
 function Example({ open, showCloseButton, showFooter }: Args) {
   return (
     <Dialog open={open}>
-      <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+      <DialogTrigger render={<FancyButton variant="outline" />}>Edit profile</DialogTrigger>
       <DialogContent showCloseButton={showCloseButton}>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
@@ -39,8 +39,8 @@ function Example({ open, showCloseButton, showFooter }: Args) {
         </div>
         {showFooter && (
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-            <Button>Save changes</Button>
+            <DialogClose render={<FancyButton variant="outline" />}>Cancel</DialogClose>
+            <FancyButton>Save changes</FancyButton>
           </DialogFooter>
         )}
       </DialogContent>

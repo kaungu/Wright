@@ -1,21 +1,21 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Spinner } from "@/components/ui/spinner"
 
 export default function SpinnerInButton() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      <Button disabled>
+      <FancyButton disabled>
         <Spinner />
         Saving
-      </Button>
-      <Button variant="outline" disabled>
+      </FancyButton>
+      <FancyButton variant="outline" disabled>
         <Spinner />
         Loading
-      </Button>
-      <Button variant="brand" size="md" disabled>
+      </FancyButton>
+      <FancyButton variant="brand" size="md" disabled>
         <Spinner />
         Paying KES 4,500
-      </Button>
+      </FancyButton>
     </div>
   )
 }

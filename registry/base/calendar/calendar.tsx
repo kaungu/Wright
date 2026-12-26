@@ -10,11 +10,11 @@
 //   cells      32 (--cell-size) with radius-md (--cell-radius), as upstream
 //   caption    3. Label/Small (upstream: text-sm font-medium)
 //   weekday    4. Paragraph/X Small in content-secondary (upstream: text-[0.8rem])
-//   day        4. Paragraph/Small; hover background-hover (the Wright ghost Button); today background-tertiary;
+//   day        4. Paragraph/Small; hover background-hover (the Wright ghost Fancy button); today background-tertiary;
 //              selected, range start and range end background-inverse-primary with content-inverse-primary;
 //              the range band background-tertiary. Outside and disabled days set content-secondary on the
-//              button too, because the Wright ghost Button sets content-primary
-//   nav        the Wright ghost Button at 32 with radius-md, so it matches Figma's Calendar.Nav
+//              button too, because the Wright ghost Fancy button sets content-primary
+//   nav        the Wright ghost Fancy button at 32 with radius-md, so it matches Figma's Calendar.Nav
 //   dropdowns  the Input look: 32 tall with the border (upstream 34), background-primary + border-secondary with
 //              the Skeuo inset, Label/Small, a 16px content-secondary chevron, 8 / 4 padding, 6 apart
 //   focus      the Wright focus ring on the focused day and dropdowns
@@ -31,7 +31,7 @@ import {
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { FancyButton, fancyButtonVariants } from "@/components/ui/fancy-button"
 
 function Calendar({
   className,
@@ -44,7 +44,7 @@ function Calendar({
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+  buttonVariant?: React.ComponentProps<typeof FancyButton>["variant"]
 }) {
   const defaultClassNames = getDefaultClassNames()
 
@@ -76,12 +76,12 @@ function Calendar({
           defaultClassNames.nav
         ),
         button_previous: cn(
-          buttonVariants({ variant: buttonVariant }),
+          fancyButtonVariants({ variant: buttonVariant }),
           "size-(--cell-size) rounded-(--cell-radius) p-0 select-none aria-disabled:opacity-50",
           defaultClassNames.button_previous
         ),
         button_next: cn(
-          buttonVariants({ variant: buttonVariant }),
+          fancyButtonVariants({ variant: buttonVariant }),
           "size-(--cell-size) rounded-(--cell-radius) p-0 select-none aria-disabled:opacity-50",
           defaultClassNames.button_next
         ),
@@ -207,7 +207,7 @@ function CalendarDayButton({
   }, [modifiers.focused])
 
   return (
-    <Button
+    <FancyButton
       variant="ghost"
       size="icon"
       data-day={day.date.toLocaleDateString(locale?.code)}

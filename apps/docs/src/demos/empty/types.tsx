@@ -1,6 +1,6 @@
 import { SearchXIcon, TriangleAlertIcon, UsersIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 export default function EmptyTypes() {
@@ -13,7 +13,7 @@ export default function EmptyTypes() {
           <EmptyDescription>Add one, or import a CSV.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button size="xs">Add customer</Button>
+          <FancyButton size="xs">Add customer</FancyButton>
         </EmptyContent>
       </Empty>
       <Empty variant="outline" className="p-6">
@@ -23,7 +23,7 @@ export default function EmptyTypes() {
           <EmptyDescription>Check the spelling or try a shorter search.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button size="xs" variant="outline">Clear search</Button>
+          <FancyButton size="xs" variant="outline">Clear search</FancyButton>
         </EmptyContent>
       </Empty>
       <Empty variant="outline" className="p-6">
@@ -33,7 +33,7 @@ export default function EmptyTypes() {
           <EmptyDescription>Something went wrong on our side.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button size="xs" variant="outline">Try again</Button>
+          <FancyButton size="xs" variant="outline">Try again</FancyButton>
         </EmptyContent>
       </Empty>
     </div>

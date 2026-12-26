@@ -10,12 +10,12 @@
 // Dialog; a background-elevated panel with Shadow/LG and a 1px border-opaque line on the inner edge,
 // drawn inside like Figma's inside stroke so the 16 padding is measured from the outside; Sheet.Title
 // 3. Label/Small in content-primary, description and body 4. Paragraph/Small; Wright's ghost icon-sm
-// Button (36) 16 from the corner for the close button.
+// Fancy button (36) 16 from the corner for the close button.
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { XIcon } from "lucide-react"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
@@ -74,7 +74,7 @@ function SheetContent({
           <SheetPrimitive.Close
             data-slot="sheet-close"
             render={
-              <Button
+              <FancyButton
                 variant="ghost"
                 className="absolute top-4 right-4"
                 size="icon-sm"

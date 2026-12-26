@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { BadgeCheckIcon, ChevronRightIcon, InboxIcon } from "lucide-react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import {
   Item,
@@ -54,7 +54,7 @@ function Example(a: Args) {
       </ItemContent>
       {a.showActions && (
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <FancyButton variant="outline">Action</FancyButton>
         </ItemActions>
       )}
       {a.showFooter && (

@@ -8,7 +8,7 @@ npx shadcn add kaungu/Wright/alert-dialog
 
 ```tsx
 <AlertDialog>
-  <AlertDialogTrigger render={<Button variant="outline" />}>Show Dialog</AlertDialogTrigger>
+  <AlertDialogTrigger render={<FancyButton variant="outline" />}>Show Dialog</AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
       <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
@@ -28,7 +28,7 @@ npx shadcn add kaungu/Wright/alert-dialog
 | AlertDialog.Content Size Default, Desktop: 512 wide, padding 24, gap 24, radius-xl, background-elevated, 1px border-opaque inside stroke | `size="default"`: `sm:max-w-lg p-6 gap-6 rounded-xl bg-popover`, the border drawn inside the edge (an `::after`) |
 | Size Default, Mobile and Size Small: 320 wide, header centred | `max-w-xs` below 640px and at `size="sm"` |
 | AlertDialog.Footer: 8 apart, right-aligned; stacked on Mobile (main action on top); two columns at Small | `AlertDialogFooter`: `sm:flex-row sm:justify-end`, `flex-col-reverse` on phones, `grid-cols-2` at `sm` |
-| Buttons: Button Small (36), outline Cancel, default Continue | `AlertDialogCancel` (outline), `AlertDialogAction` (default); both Wright Buttons |
+| Buttons: Button Small (36), outline Cancel, default Continue | `AlertDialogCancel` (outline), `AlertDialogAction` (default); both Wright Fancy buttons |
 | AlertDialog.Header Align Start / Center, gap 6; media 24 from the text | `AlertDialogHeader` (`gap-1.5`, `gap-x-6` with media) |
 | AlertDialog.Title: 3. Label/Large, content-primary | `AlertDialogTitle` (`text-label-lg text-foreground`) |
 | AlertDialog.Description: 4. Paragraph/Small, content-secondary | `AlertDialogDescription` |

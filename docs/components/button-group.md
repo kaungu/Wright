@@ -1,6 +1,6 @@
 # Button Group
 
-shadcn's Base UI Button Group for Wright [Buttons](button.md), from the Figma kit (Button groups page, `Button group` `106:57` in the Alpha file).
+shadcn's Base UI Button Group for Wright [Buttons](button.md) and [Fancy buttons](fancy-button.md), from the Figma kit (Button groups page, `Button group` `106:57` in the Alpha file).
 
 ```bash
 npx shadcn add kaungu/Wright/button-group kaungu/Wright/button
@@ -8,9 +8,9 @@ npx shadcn add kaungu/Wright/button-group kaungu/Wright/button
 
 ```tsx
 <ButtonGroup>
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
-  <Button variant="outline">Snooze</Button>
+  <FancyButton variant="outline">Archive</FancyButton>
+  <FancyButton variant="outline">Report</FancyButton>
+  <FancyButton variant="outline">Snooze</FancyButton>
 </ButtonGroup>
 ```
 

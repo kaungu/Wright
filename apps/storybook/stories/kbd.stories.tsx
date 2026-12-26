@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import type { ReactNode } from "react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { Kbd, KbdGroup } from "../../../registry/base/kbd/kbd"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../../registry/base/tooltip/tooltip"
@@ -63,7 +63,7 @@ export const Contexts: Story = {
           <div className="flex h-24 w-40 items-end justify-center">
             <TooltipProvider>
               <Tooltip open>
-                <TooltipTrigger render={<Button variant="ghost" size="xs" />}>Trigger</TooltipTrigger>
+                <TooltipTrigger render={<FancyButton variant="ghost" size="xs" />}>Trigger</TooltipTrigger>
                 <TooltipContent>Action {examples[example]}</TooltipContent>
               </Tooltip>
             </TooltipProvider>

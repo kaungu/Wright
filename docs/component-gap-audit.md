@@ -15,7 +15,7 @@ Code status: rows marked **in registry** install with `npx shadcn add kaungu/Wri
 | Avatar | Avatars | Avatar, Avatar group; status badge from Intent; **in registry** |
 | Badge | Badges | colour from Intent; **in registry** |
 | Breadcrumb | Breadcrumbs | Breadcrumb.Link, Breadcrumb.Page …; **in registry** |
-| Button | Buttons | variants default, secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading and error; **in registry** |
+| Button | Buttons | flat since kit v0.32.0; variants default (neutral in Figma), secondary, outline, ghost, destructive, link, **brand**; sizes incl. X Small (web) and Docked (mobile); shapes Rectangle, Pill, Square, Circle; states incl. loading and error; **in registry** |
 | Button Group | Button groups | **in registry** |
 | Card | Cards | Card (Size Default / Small, Media None / Image), Card.Header with an Action slot, Title, Description, Content and Footer slots; **in registry** |
 | Chart | Charts | Area chart (Neutral / Gain / Loss), Chart tooltip; **in registry** |
@@ -54,7 +54,10 @@ _(Field, Skeleton, Spinner, Textarea share a page with a sibling; under the one-
 
 | Component | Page | Recommendation |
 |---|---|---|
-| Brand button (6 colours) | Buttons | In the registry as Button `variant="brand"`. The colour comes from `data-brand` (the "8. Brand colour" mode in Figma) |
+| Fancy button | Buttons | The raised button, same props as Button; **in registry** as `fancy-button` |
+| Banner | Banners | Not in shadcn; the reference is AlignUI. solid, subtle, outline and white, colour from Intent; **in registry** as `banner` |
+| Fancy banner | Banners | The boxed banner, colour from the brand colour mode; **in registry** as `fancy-banner` |
+| Brand button (6 colours) | Buttons | In the registry as Button and Fancy button `variant="brand"`. The colour comes from `data-brand` (the "8. Brand colour" mode in Figma) |
 | Switch skeuomorphic / oval | Switches | Ship as a Switch style prop |
 | Social button | Buttons | Ship (sign-in with Google etc.) |
 | Featured icons | Featured icons | Ship; **in registry** |

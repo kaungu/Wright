@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import PopoverOverview from "~/demos/popover/overview"
 import PopoverPlacement from "~/demos/popover/placement"
 import PopoverAnchor from "~/demos/popover/anchor"
@@ -42,7 +42,7 @@ export const metadata = { title: "Popover", description: "Rich content in a bubb
   ]}
 >
   <div className="flex flex-col items-start gap-1">
-    <Pin n={1} side="left"><Button variant="outline" size="xs">Set reminder</Button></Pin>
+    <Pin n={1} side="left"><FancyButton variant="outline" size="xs">Set reminder</FancyButton></Pin>
     <Pin n={2} side="right">
       <div className="flex w-72 flex-col gap-4 rounded-md border border-border bg-popover p-4 text-left shadow-md">
         <div className="flex flex-col gap-1">
@@ -140,7 +140,7 @@ import {
 } from "@/components/ui/popover"
 
 <Popover>
-  <PopoverTrigger render={<Button variant="outline" />}>Set reminder</PopoverTrigger>
+  <PopoverTrigger render={<FancyButton variant="outline" />}>Set reminder</PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>Payment reminder</PopoverTitle>

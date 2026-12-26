@@ -1,23 +1,23 @@
 import { ArchiveIcon, ClockIcon, FlagIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { ButtonGroup } from "@/components/ui/button-group"
 
 export default function ButtonGroupOverview() {
   return (
     <ButtonGroup>
-      <Button variant="outline">
+      <FancyButton variant="outline">
         <ArchiveIcon />
         Archive
-      </Button>
-      <Button variant="outline">
+      </FancyButton>
+      <FancyButton variant="outline">
         <FlagIcon />
         Report
-      </Button>
-      <Button variant="outline">
+      </FancyButton>
+      <FancyButton variant="outline">
         <ClockIcon />
         Snooze
-      </Button>
+      </FancyButton>
     </ButtonGroup>
   )
 }

@@ -24,7 +24,10 @@ What's in it now:
 |---|---|
 | `theme` | The Wright tokens: colours light and dark, radius, text styles, the Bevel and Skeuo shadows, brand colour and other modes |
 | `utils` | `lib/utils.ts` with `cn()`, set up so Wright's text styles (`text-label-sm` …) don't get dropped as if they were colours |
-| `button` | The Wright Button ([docs](../docs/components/button.md)). Pulls in `theme` and `utils` |
+| `button` | The Wright Button, flat ([docs](../docs/components/button.md)). Pulls in `theme` and `utils` |
+| `fancy-button` | The raised button, with gradients and bevels ([docs](../docs/components/fancy-button.md)). Pulls in `theme` and `utils` |
+| `banner` | The flat Banner: a full-width strip for news and status ([docs](../docs/components/banner.md)). Pulls in `theme`, `utils` and `fancy-button` |
+| `fancy-banner` | The boxed banner for launches ([docs](../docs/components/fancy-banner.md)). Pulls in `theme`, `utils` and `banner` |
 | `kbd` | Kbd and KbdGroup, the key chips ([docs](../docs/components/kbd.md)). Pulls in `theme` and `utils` |
 | `tooltip` | Tooltip, with an optional Kbd shortcut ([docs](../docs/components/tooltip.md)). Pulls in `theme` and `utils` |
 

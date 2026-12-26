@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 import {
   Drawer,
   DrawerClose,
@@ -20,7 +20,7 @@ type Args = { open?: boolean; direction: Direction; showSwipeHandle: boolean; sh
 function Example({ open, direction, showSwipeHandle, showHeader, showFooter }: Args) {
   return (
     <Drawer open={open} swipeDirection={direction} showSwipeHandle={showSwipeHandle}>
-      <DrawerTrigger render={<Button variant="outline" />}>Open Drawer</DrawerTrigger>
+      <DrawerTrigger render={<FancyButton variant="outline" />}>Open Drawer</DrawerTrigger>
       <DrawerContent>
         {showHeader && (
           <DrawerHeader>
@@ -33,8 +33,8 @@ function Example({ open, direction, showSwipeHandle, showHeader, showFooter }: A
         </div>
         {showFooter && (
           <DrawerFooter>
-            <Button>Confirm</Button>
-            <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+            <FancyButton>Confirm</FancyButton>
+            <DrawerClose render={<FancyButton variant="outline" />}>Cancel</DrawerClose>
           </DrawerFooter>
         )}
       </DrawerContent>

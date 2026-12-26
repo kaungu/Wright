@@ -16,7 +16,7 @@ import {
   XIcon,
 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Command,
   CommandGroup,
@@ -99,9 +99,9 @@ export function Search({ compact = false }: { compact?: boolean }) {
   return (
     <>
       {compact ? (
-        <Button variant="ghost" size="icon-sm" aria-label="Search" onClick={() => setOpen(true)}>
+        <FancyButton variant="ghost" size="icon-sm" aria-label="Search" onClick={() => setOpen(true)}>
           <SearchIcon />
-        </Button>
+        </FancyButton>
       ) : (
         <button
           type="button"
@@ -202,7 +202,7 @@ function SearchPanel({ close }: { close: () => void }) {
           placeholder="Type a command or search…"
           className="h-full min-w-0 flex-1 bg-transparent text-paragraph-sm text-foreground outline-hidden placeholder:text-muted-foreground"
         />
-        <DialogClose render={<Button variant="ghost" size="icon-xs" aria-label="Close search" />}>
+        <DialogClose render={<FancyButton variant="ghost" size="icon-xs" aria-label="Close search" />}>
           <XIcon className="size-4 text-muted-foreground" />
         </DialogClose>
       </div>

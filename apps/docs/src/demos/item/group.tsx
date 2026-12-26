@@ -1,7 +1,7 @@
 import { PlusIcon } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from "@/components/ui/item"
 
 const people = [
@@ -28,9 +28,9 @@ export default function ItemGroupDemo() {
               <ItemDescription>{p.email}</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <Button variant="ghost" size="icon-sm" aria-label={`Invite ${p.name}`}>
+              <FancyButton variant="ghost" size="icon-sm" aria-label={`Invite ${p.name}`}>
                 <PlusIcon />
-              </Button>
+              </FancyButton>
             </ItemActions>
           </Item>
         </div>

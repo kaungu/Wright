@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Drawer,
   DrawerClose,
@@ -22,7 +22,7 @@ export default function DrawerOverview() {
   const [time, setTime] = React.useState(times[0])
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>Pick a delivery time</DrawerTrigger>
+      <DrawerTrigger render={<FancyButton variant="outline" />}>Pick a delivery time</DrawerTrigger>
       <DrawerContent>
         <div className="mx-auto flex w-full max-w-sm flex-col gap-4">
           <DrawerHeader>
@@ -38,8 +38,8 @@ export default function DrawerOverview() {
             ))}
           </RadioGroup>
           <DrawerFooter>
-            <DrawerClose render={<Button />}>Confirm</DrawerClose>
-            <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+            <DrawerClose render={<FancyButton />}>Confirm</DrawerClose>
+            <DrawerClose render={<FancyButton variant="outline" />}>Cancel</DrawerClose>
           </DrawerFooter>
         </div>
       </DrawerContent>

@@ -6,11 +6,11 @@ shadcn's Base UI Sheet in Wright's look, from the Figma kit (Sheets page in the 
 npx shadcn add kaungu/Wright/sheet
 ```
 
-Installs `button` too.
+Installs `fancy-button` too.
 
 ```tsx
 <Sheet>
-  <SheetTrigger render={<Button variant="outline">Open</Button>} />
+  <SheetTrigger render={<FancyButton variant="outline">Open</FancyButton>} />
   <SheetContent side="right">
     <SheetHeader>
       <SheetTitle>Edit profile</SheetTitle>
@@ -18,8 +18,8 @@ Installs `button` too.
     </SheetHeader>
     {/* body */}
     <SheetFooter>
-      <Button>Save changes</Button>
-      <SheetClose render={<Button variant="outline">Close</Button>} />
+      <FancyButton>Save changes</FancyButton>
+      <SheetClose render={<FancyButton variant="outline">Close</FancyButton>} />
     </SheetFooter>
   </SheetContent>
 </Sheet>

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { FileTextIcon, PlusIcon, SettingsIcon, UsersIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Command,
   CommandDialog,
@@ -32,13 +32,13 @@ export default function CommandDialogDemo() {
 
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <FancyButton variant="outline" onClick={() => setOpen(true)}>
         Open command menu
         <KbdGroup>
           <Kbd>⌘</Kbd>
           <Kbd>J</Kbd>
         </KbdGroup>
-      </Button>
+      </FancyButton>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
           <CommandInput placeholder="Type a command or search…" />

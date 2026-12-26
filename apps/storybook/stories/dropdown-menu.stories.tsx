@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CopyIcon, LogOutIcon, SettingsIcon, UserIcon } from "lucide-react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import {
   DropdownMenu,
@@ -24,7 +24,7 @@ import { figmaUrl } from "./grid"
 function Example({ open }: { open?: boolean }) {
   return (
     <DropdownMenu open={open}>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Open menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<FancyButton variant="outline" />}>Open menu</DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel>My account</DropdownMenuLabel>

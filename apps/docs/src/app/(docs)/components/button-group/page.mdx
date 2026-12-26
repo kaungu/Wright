@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
 import ButtonGroupOverview from "~/demos/button-group/overview"
 import ButtonGroupSplit from "~/demos/button-group/split"
@@ -48,12 +48,12 @@ export const metadata = { title: "Button group", description: "Related buttons j
   <Pin n={1} side="bottom">
     <ButtonGroup>
       <Pin n={2}>
-        <Button variant="secondary" size="md">Merge</Button>
+        <FancyButton variant="secondary" size="md">Merge</FancyButton>
       </Pin>
       <Pin n={3}>
         <ButtonGroupSeparator />
       </Pin>
-      <Button variant="secondary" size="icon-md" aria-label="More"><ChevronDownIcon /></Button>
+      <FancyButton variant="secondary" size="icon-md" aria-label="More"><ChevronDownIcon /></FancyButton>
     </ButtonGroup>
   </Pin>
 </Anatomy>
@@ -71,14 +71,14 @@ Use a button group for a few related actions that people use together: a toolbar
 <Guidelines>
   <Do caption="Group actions that act on the same item, in one variant.">
     <ButtonGroup>
-      <Button variant="outline">Reply</Button>
-      <Button variant="outline">Forward</Button>
+      <FancyButton variant="outline">Reply</FancyButton>
+      <FancyButton variant="outline">Forward</FancyButton>
     </ButtonGroup>
   </Do>
   <Dont caption="Don't mix variants in a group; it stops reading as one control.">
     <ButtonGroup>
-      <Button>Reply</Button>
-      <Button variant="outline">Forward</Button>
+      <FancyButton>Reply</FancyButton>
+      <FancyButton variant="outline">Forward</FancyButton>
     </ButtonGroup>
   </Dont>
 </Guidelines>
@@ -134,12 +134,12 @@ A group takes its size from its buttons. Use the same size for every button; the
 <InstallCommand item="button-group" />
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { ButtonGroup } from "@/components/ui/button-group"
 
 <ButtonGroup>
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
+  <FancyButton variant="outline">Archive</FancyButton>
+  <FancyButton variant="outline">Report</FancyButton>
 </ButtonGroup>
 ```
 

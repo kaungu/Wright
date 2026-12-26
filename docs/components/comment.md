@@ -1,6 +1,6 @@
 # Comment
 
-Wright's Comments set, from the Figma kit (Comments page in the Alpha file: `Comment` `349:58`, `Comment input` `349:124`, `Comment menu` `349:62`, `Comment list` `349:224`). Wright-only, built from Avatar, Button, Dropdown menu and Input Group.
+Wright's Comments set, from the Figma kit (Comments page in the Alpha file: `Comment` `349:58`, `Comment input` `349:124`, `Comment menu` `349:62`, `Comment list` `349:224`). Wright-only, built from Avatar, Fancy button, Dropdown menu and Input Group.
 
 ```bash
 npx shadcn add kaungu/Wright/comment

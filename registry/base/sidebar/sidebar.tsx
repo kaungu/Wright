@@ -18,7 +18,7 @@
 //   sub menu      4 below its button (the menu's gap in Figma) and 16 in from the menu edge, then a 1px
 //                 border-opaque line, 10 of padding and 4 between items;
 //                 upstream's 1px nudges are gone so sub buttons sit on the 4px grid
-//   trigger       Wright's ghost icon Button at 32 (Figma's Small square), radius-lg
+//   trigger       Wright's ghost icon Fancy button at 32 (Figma's Small square), radius-lg
 //   edges         the theme sets no default border colour, so the side border and the floating edge name
 //                 border-sidebar-border; the floating edge is an inside border, as in Figma, not a ring
 
@@ -29,7 +29,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 import { useIsMobile } from "@/hooks/use-mobile"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import {
@@ -277,11 +277,11 @@ function SidebarTrigger({
   className,
   onClick,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof FancyButton>) {
   const { toggleSidebar } = useSidebar()
 
   return (
-    <Button
+    <FancyButton
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
       variant="ghost"
@@ -295,7 +295,7 @@ function SidebarTrigger({
     >
       <PanelLeftIcon className="rtl:rotate-180" />
       <span className="sr-only">Toggle Sidebar</span>
-    </Button>
+    </FancyButton>
   )
 }
 

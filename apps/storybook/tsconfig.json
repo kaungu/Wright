@@ -18,6 +18,12 @@
       "@/components/ui/button": [
         "../../registry/wright/button/button.tsx"
       ],
+      "@/components/ui/fancy-button": [
+        "../../registry/wright/fancy-button/fancy-button.tsx"
+      ],
+      "@/components/ui/banner": [
+        "../../registry/wright/banner/banner.tsx"
+      ],
       "@/components/ui/input": [
         "../../registry/base/input/input.tsx"
       ],

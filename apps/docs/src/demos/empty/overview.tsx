@@ -1,6 +1,6 @@
 import { ReceiptTextIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 export default function EmptyOverview() {
@@ -14,7 +14,7 @@ export default function EmptyOverview() {
         <EmptyDescription>Create your first invoice and send it to a customer. It'll show up here.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button>Create invoice</Button>
+        <FancyButton>Create invoice</FancyButton>
       </EmptyContent>
     </Empty>
   )

@@ -1,6 +1,6 @@
 import { CircleCheckIcon, OctagonXIcon, XIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 
 // A still drawing of one toast for the anatomy and guidelines. The real Toast only renders inside a
 // Toaster's viewport, fixed to the corner of the screen.
@@ -29,10 +29,10 @@ export default function ToastStatic({
         <span className="text-label-sm text-foreground">{title}</span>
         {description && <span className="text-paragraph-sm text-muted-foreground">{description}</span>}
       </div>
-      {action && <Button variant="outline" className="shrink-0">{action}</Button>}
-      <Button variant="ghost" size="icon-sm" aria-label="Close toast" className="shrink-0 text-muted-foreground">
+      {action && <FancyButton variant="outline" className="shrink-0">{action}</FancyButton>}
+      <FancyButton variant="ghost" size="icon-sm" aria-label="Close toast" className="shrink-0 text-muted-foreground">
         <XIcon />
-      </Button>
+      </FancyButton>
     </div>
   )
 }

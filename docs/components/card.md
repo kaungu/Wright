@@ -12,13 +12,13 @@ npx shadcn add kaungu/Wright/card
     <CardTitle>Login to your account</CardTitle>
     <CardDescription>Enter your email below to login to your account</CardDescription>
     <CardAction>
-      <Button variant="link">Sign up</Button>
+      <FancyButton variant="link">Sign up</FancyButton>
     </CardAction>
   </CardHeader>
   <CardContent>…</CardContent>
   <CardFooter>
-    <Button variant="outline">Cancel</Button>
-    <Button>Login</Button>
+    <FancyButton variant="outline">Cancel</FancyButton>
+    <FancyButton>Login</FancyButton>
   </CardFooter>
 </Card>
 ```

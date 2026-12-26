@@ -59,10 +59,10 @@ const meta = {
   title: "Components/Button",
   component: Button,
   parameters: {
-    design: { type: "figma", url: figmaUrl("49:182") },
+    design: { type: "figma", url: figmaUrl("2863:8792") },
     docs: {
       description: {
-        component: `The Button from the Figma kit (Buttons page, set 49:182), built on Base UI. Install with \`npx shadcn add kaungu/Wright/button\`. [Open in Figma](${figmaUrl("49:182")})\n\nUse the **Theme** and **Brand** switches in the toolbar to check light, dark and every brand colour.`,
+        component: `The standard, flat Button from the Figma kit (Buttons page, set 2863:8792), built on Base UI. Install with \`npx shadcn add kaungu/Wright/button\`. [Open in Figma](${figmaUrl("2863:8792")})\n\nUse the **Theme** and **Brand** switches in the toolbar to check light, dark and every brand colour.`,
       },
     },
   },
@@ -114,7 +114,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   ),
 }
 
-/** Every variant in every state, at Small Rectangle, like the Figma Buttons page. */
+/** Every variant in every state (Figma calls default neutral), at Small Rectangle, like the Figma Buttons page. */
 export const States: Story = {
   parameters: { pseudo },
   render: () => (
@@ -194,6 +194,32 @@ export const BrandColours: Story = {
           </StatefulButton>
         </div>
       )}
+    />
+  ),
+}
+
+/**
+ * Default and secondary are pinned to Neutral and destructive to Danger, so a parent's Intent doesn't change
+ * them. Set data-intent on the button itself to recolour default and secondary.
+ */
+export const Intent: Story = {
+  render: () => (
+    <Grid
+      rowLabel="data-intent on"
+      rows={["Parent", "Button"] as const}
+      columnLabel="Variant"
+      columns={["default", "secondary", "destructive"] as const}
+      cell={(where, variant) =>
+        where === "Parent" ? (
+          <div data-intent="success">
+            <Button variant={variant}>Button</Button>
+          </div>
+        ) : (
+          <Button variant={variant} data-intent={variant === "destructive" ? "danger" : "success"}>
+            Button
+          </Button>
+        )
+      }
     />
   ),
 }

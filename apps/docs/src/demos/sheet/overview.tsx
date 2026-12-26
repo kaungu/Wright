@@ -1,7 +1,7 @@
 "use client"
 
 import { Badge, BadgeDot } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   Sheet,
   SheetClose,
@@ -23,7 +23,7 @@ const lines = [
 export default function SheetOverview() {
   return (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>View invoice</SheetTrigger>
+      <SheetTrigger render={<FancyButton variant="outline" />}>View invoice</SheetTrigger>
       <SheetContent>
         <SheetHeader>
           <SheetTitle>INV-0142</SheetTitle>
@@ -44,8 +44,8 @@ export default function SheetOverview() {
           </dl>
         </div>
         <SheetFooter>
-          <Button>Send reminder</Button>
-          <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
+          <FancyButton>Send reminder</FancyButton>
+          <SheetClose render={<FancyButton variant="outline" />}>Close</SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>

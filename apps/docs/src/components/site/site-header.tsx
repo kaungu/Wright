@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { MenuIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Logo } from "~/components/site/logo"
 import { Search } from "~/components/site/search"
@@ -32,9 +32,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="flex h-(--header-height) items-center gap-3 px-5 sm:px-8 xl:px-12">
-        <Button variant="ghost" size="icon-sm" className="lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}>
+        <FancyButton variant="ghost" size="icon-sm" className="lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}>
           <MenuIcon />
-        </Button>
+        </FancyButton>
         <div className="lg:hidden">
           <Logo />
         </div>
@@ -47,7 +47,7 @@ export function SiteHeader() {
           </div>
           <BrandPicker />
           <ThemeToggle />
-          <Button
+          <FancyButton
             variant="ghost"
             size="icon-sm"
             aria-label="Figma kit"
@@ -56,8 +56,8 @@ export function SiteHeader() {
             nativeButton={false}
           >
             <FigmaIcon />
-          </Button>
-          <Button
+          </FancyButton>
+          <FancyButton
             variant="ghost"
             size="icon-sm"
             aria-label="GitHub"
@@ -66,7 +66,7 @@ export function SiteHeader() {
             nativeButton={false}
           >
             <GitHubIcon />
-          </Button>
+          </FancyButton>
         </div>
       </div>
       <Sheet open={menu} onOpenChange={setMenu}>

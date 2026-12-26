@@ -13,7 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/alert-dialog/alert-dialog"
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { figmaUrl } from "./grid"
 
@@ -27,7 +27,7 @@ function Example({ open, size, media }: Args) {
   const destructive = media === "destructive"
   return (
     <AlertDialog open={open}>
-      <AlertDialogTrigger render={<Button variant={destructive ? "destructive" : "outline"} />}>
+      <AlertDialogTrigger render={<FancyButton variant={destructive ? "destructive" : "outline"} />}>
         {destructive ? "Delete Chat" : "Show Dialog"}
       </AlertDialogTrigger>
       <AlertDialogContent size={size}>

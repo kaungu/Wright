@@ -1,5 +1,5 @@
 /* Generated from tokens.json by scripts/build.mjs. Do not edit by hand.
-   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-23. */
+   Source: ❖ Wright UI Kit — Alpha (Figma tP5K2hUBcRXSfm27ghPOFY), exported 2026-12-24. */
 
 /* Wright primitives (internal). Tailwind's own colour ramps are used for the rest. */
 :root {
@@ -21,15 +21,15 @@
   --color-brand-sheen-rim: #bfe5fb;
   --color-brand-sheen-glow: #94acf3;
   --color-brand-sheen-shade: #131ae4;
+  --color-yellow-sheen-start: #f0a800;
+  --color-yellow-sheen-end: #a35a00;
+  --color-purple-sheen-start: #b75cff;
   --color-neutral-sheen-start: #787878;
   --color-neutral-sheen-end: #333333;
   --color-neutral-bevel-glow: #85868b;
   --color-neutral-bevel-ambient: #7785a4;
   --color-neutral-bevel-shade: #1c1d22;
   --color-neutral-bevel-rim: #464853;
-  --color-yellow-sheen-start: #f0a800;
-  --color-yellow-sheen-end: #a35a00;
-  --color-purple-sheen-start: #b75cff;
 }
 
 /* Light (1. Color modes → Light) and the default of every mode set */
@@ -165,6 +165,7 @@
   --overlay-hover-on-dark: color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent);
   --overlay-hover-on-light: color-mix(in oklab, var(--color-black, #000000) 4%, transparent);
   --overlay-hover-primary: color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent);
+  --overlay-hover-solid: color-mix(in oklab, var(--color-white, #ffffff) 12%, transparent);
   --tabs-inactive-label: color-mix(in oklab, var(--color-neutral-950, #0a0a0a) 60%, transparent);
   --tabs-active-fill: var(--color-white, #ffffff);
   --tabs-active-border: transparent;
@@ -250,6 +251,7 @@
   --brand-content: var(--content-on-color);
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
+  --brand-solid: var(--color-brand-600);
   /* 3. Size → Small */
   --control-height: calc(var(--spacing) * 9);
   --control-padding-x: calc(var(--spacing) * 4);
@@ -366,6 +368,7 @@
   --menu-destructive-highlight: color-mix(in oklab, var(--color-red-600, #e7000b) 20%, transparent);
   --overlay-hover: color-mix(in oklab, var(--color-white, #ffffff) 6%, transparent);
   --overlay-hover-primary: color-mix(in oklab, var(--color-black, #000000) 6%, transparent);
+  --overlay-hover-solid: color-mix(in oklab, var(--color-black, #000000) 12%, transparent);
   --tabs-inactive-label: var(--color-neutral-400, #a1a1a1);
   --tabs-active-fill: color-mix(in oklab, var(--color-neutral-700, #404040) 30%, transparent);
   --tabs-active-border: var(--input);
@@ -514,6 +517,7 @@
   --brand-content: var(--content-on-color);
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
+  --brand-solid: var(--color-brand-600);
 }
 
 /* 8. Brand colour → Red */
@@ -528,6 +532,7 @@
   --brand-content: var(--sheen-red-content);
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
+  --brand-solid: var(--color-red-600, #e7000b);
 }
 
 /* 8. Brand colour → Orange */
@@ -542,6 +547,7 @@
   --brand-content: var(--sheen-orange-content);
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
+  --brand-solid: var(--color-orange-700, #ca3500);
 }
 
 /* 8. Brand colour → Yellow */
@@ -556,6 +562,7 @@
   --brand-content: var(--sheen-yellow-content);
   --brand-highlight: color-mix(in oklab, var(--color-yellow-400, #fdc700) 30%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-yellow-400, #fdc700) 0%, transparent);
+  --brand-solid: var(--color-yellow-700, #a65f00);
 }
 
 /* 8. Brand colour → Green */
@@ -570,6 +577,7 @@
   --brand-content: var(--sheen-green-content);
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
+  --brand-solid: var(--color-green-700, #008236);
 }
 
 /* 8. Brand colour → Purple */
@@ -584,6 +592,7 @@
   --brand-content: var(--sheen-purple-content);
   --brand-highlight: color-mix(in oklab, var(--color-violet-400, #a684ff) 80%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-violet-400, #a684ff) 0%, transparent);
+  --brand-solid: var(--color-purple-600, #9810fa);
 }
 
 /* 3. Size → Small (default) */

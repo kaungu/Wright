@@ -10,13 +10,13 @@
 // border-opaque line drawn inside the edge like Figma's inside stroke (a ::before, since the ::after
 // keeps the hover gap between stacked toasts); title 3. Label/Small, description 4. Paragraph/Small in
 // content-secondary; a 16 icon in content-primary (content-negative for error); the Wright focus ring;
-// the outline Button (36) for the action and the ghost icon-sm Button (36) for close.
+// the outline Fancy button (36) for the action and the ghost icon-sm Fancy button (36) for close.
 
 import * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   CircleCheckIcon,
   InfoIcon,
@@ -114,7 +114,7 @@ function ToastDescription({
 
 function ToastAction({
   className,
-  render = <Button variant="outline" />,
+  render = <FancyButton variant="outline" />,
   ...props
 }: ToastPrimitive.Action.Props) {
   return (
@@ -130,7 +130,7 @@ function ToastAction({
 function ToastClose({
   className,
   children,
-  render = <Button variant="ghost" size="icon-sm" />,
+  render = <FancyButton variant="ghost" size="icon-sm" />,
   ...props
 }: ToastPrimitive.Close.Props) {
   return (

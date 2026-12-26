@@ -1,25 +1,25 @@
 "use client"
 
 // Wright Comment: a discussion thread for a page or market. Wright-only (no shadcn counterpart), built from Wright
-// items: Avatar, Button, Dropdown menu and Input Group.
+// items: Avatar, Fancy button, Dropdown menu and Input Group.
 // Figma: Wright UI Kit — Alpha, Comments page (Comment 349:58, Comment input 349:124, Comment menu 349:62,
 // Comment list 349:224).
 //   Comment       avatar (Avatar xs, 28) 12 from the body; the body stacks header and text 4 apart, then the
 //                 actions 8 below the text (plus Figma's 2 of top padding). Header: author 3. Label/Small in content-primary, an optional badge (Figma's
 //                 Show position, a Badge subtle X Small) and the time in 4. Paragraph/X Small content-secondary, 8
-//                 apart, with the more menu (ghost icon-xs Button, 12px ellipsis) at the end. Text 4. Paragraph/Small.
+//                 apart, with the more menu (ghost icon-xs Fancy button, 12px ellipsis) at the end. Text 4. Paragraph/Small.
 //   Actions       Like and Reply, 16 apart, each a 16px icon 8 from its label in content-secondary. The like count
 //                 is 3. Label/Small and Reply is 3. Label/X Small, as in Figma. Liked=true fills the heart and turns
 //                 the count content-negative.
 //   Comment menu  Dropdown menu, aligned to the end: Share and Report by default.
 //   Comment input Input Group 48 tall, radius-xl, 4. Paragraph/Medium text, 16 in from the left; an optional
-//                 ghost icon Button (Figma's sticker) and a brand Post button, disabled until there is text.
+//                 ghost icon Fancy button (Figma's sticker) and a brand Post button, disabled until there is text.
 //   Comment list  a toolbar row (12 apart) over the comments, 8 between them; comments are 16 apart.
 import * as React from "react"
 import { EllipsisIcon, FlagIcon, HeartIcon, MessageCircleIcon, ShareIcon, StickerIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -143,7 +143,7 @@ function CommentMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button data-slot="comment-menu-trigger" variant="ghost" size="icon-xs" aria-label={label} />}
+        render={<FancyButton data-slot="comment-menu-trigger" variant="ghost" size="icon-xs" aria-label={label} />}
       >
         <EllipsisIcon />
       </DropdownMenuTrigger>
@@ -215,13 +215,13 @@ function CommentInput({
         />
         <InputGroupAddon align="inline-end" className="pl-0.5 pr-1.5">
           {sticker && (
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="Add a sticker" onClick={onSticker}>
+            <FancyButton type="button" variant="ghost" size="icon-sm" aria-label="Add a sticker" onClick={onSticker}>
               <StickerIcon />
-            </Button>
+            </FancyButton>
           )}
-          <Button type="submit" variant="brand" size="sm" disabled={!text.trim()}>
+          <FancyButton type="submit" variant="brand" size="sm" disabled={!text.trim()}>
             {postLabel}
-          </Button>
+          </FancyButton>
         </InputGroupAddon>
       </InputGroup>
     </form>

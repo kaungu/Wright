@@ -1,6 +1,6 @@
 import { XIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import DialogOverview from "~/demos/dialog/overview"
 import DialogScrolling from "~/demos/dialog/scrolling"
 
@@ -54,9 +54,9 @@ export const metadata = { title: "Dialog", description: "A window over the page 
       </div>
       <Pin n={4} side="left" className="flex"><div className="h-9 w-full rounded-lg border border-input" /></Pin>
       <div className="flex justify-end gap-2">
-        <Pin n={5} side="bottom"><span className="flex gap-2"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Save</Button></span></Pin>
+        <Pin n={5} side="bottom"><span className="flex gap-2"><FancyButton variant="outline" size="xs">Cancel</FancyButton><FancyButton size="xs">Save</FancyButton></span></Pin>
       </div>
-      <span className="absolute top-3 right-3"><Pin n={6} side="right"><Button variant="ghost" size="icon-xs" aria-label="Close"><XIcon /></Button></Pin></span>
+      <span className="absolute top-3 right-3"><Pin n={6} side="right"><FancyButton variant="ghost" size="icon-xs" aria-label="Close"><XIcon /></FancyButton></Pin></span>
     </Surface>
   </Screen>
 </Anatomy>
@@ -75,7 +75,7 @@ export const metadata = { title: "Dialog", description: "A window over the page 
       <Surface className="absolute top-1/2 left-1/2 flex w-48 -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-xl p-4 text-left">
         <span className="text-label-sm">Rename file</span>
         <div className="h-7 rounded-md border border-input" />
-        <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Save</Button></div>
+        <div className="flex justify-end gap-1.5"><FancyButton variant="outline" size="xs">Cancel</FancyButton><FancyButton size="xs">Save</FancyButton></div>
       </Surface>
     </Screen>
   </Do>
@@ -92,10 +92,10 @@ export const metadata = { title: "Dialog", description: "A window over the page 
 
 <Guidelines>
   <Do caption="Name the main button after what it does.">
-    <div className="flex gap-2"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Save changes</Button></div>
+    <div className="flex gap-2"><FancyButton variant="outline" size="xs">Cancel</FancyButton><FancyButton size="xs">Save changes</FancyButton></div>
   </Do>
   <Dont caption="Don't use “OK” or “Yes”; people should know what happens without reading the body.">
-    <div className="flex gap-2"><Button variant="outline" size="xs">No</Button><Button size="xs">OK</Button></div>
+    <div className="flex gap-2"><FancyButton variant="outline" size="xs">No</FancyButton><FancyButton size="xs">OK</FancyButton></div>
   </Dont>
 </Guidelines>
 
@@ -154,7 +154,7 @@ import {
 } from "@/components/ui/dialog"
 
 <Dialog>
-  <DialogTrigger render={<Button variant="outline" />}>Edit customer</DialogTrigger>
+  <DialogTrigger render={<FancyButton variant="outline" />}>Edit customer</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Edit customer</DialogTitle>
@@ -162,8 +162,8 @@ import {
     </DialogHeader>
     {/* fields */}
     <DialogFooter>
-      <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-      <Button>Save changes</Button>
+      <DialogClose render={<FancyButton variant="outline" />}>Cancel</DialogClose>
+      <FancyButton>Save changes</FancyButton>
     </DialogFooter>
   </DialogContent>
 </Dialog>

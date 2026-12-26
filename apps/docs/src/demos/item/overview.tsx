@@ -1,6 +1,6 @@
 import { BadgeCheckIcon, ChevronRightIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 
 export default function ItemOverview() {
@@ -12,7 +12,7 @@ export default function ItemOverview() {
           <ItemDescription>Ask for a code from your authenticator app when you sign in.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline" size="sm">Set up</Button>
+          <FancyButton variant="outline" size="sm">Set up</FancyButton>
         </ItemActions>
       </Item>
       <Item variant="outline" size="sm" render={<a href="#item-content" />}>

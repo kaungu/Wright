@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import type { ReactNode } from "react"
 
-import { Button } from "@/button/button"
+import { FancyButton } from "@/fancy-button/fancy-button"
 
 import { Kbd, KbdGroup } from "../../../registry/base/kbd/kbd"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../../registry/base/tooltip/tooltip"
@@ -39,7 +39,7 @@ function Example({
   return (
     <TooltipProvider>
       <Tooltip open={open}>
-        <TooltipTrigger render={<Button variant="outline" />}>{trigger}</TooltipTrigger>
+        <TooltipTrigger render={<FancyButton variant="outline" />}>{trigger}</TooltipTrigger>
         <TooltipContent side={side}>
           {label}
           {shortcut !== "Off" && " "}
@@ -106,13 +106,13 @@ export const ShadcnExample: Story = {
     <div className="flex min-h-40 items-center justify-center gap-4">
       <TooltipProvider>
         <Tooltip>
-          <TooltipTrigger render={<Button variant="outline" aria-keyshortcuts="Meta+S" />}>Save</TooltipTrigger>
+          <TooltipTrigger render={<FancyButton variant="outline" aria-keyshortcuts="Meta+S" />}>Save</TooltipTrigger>
           <TooltipContent>
             Save Changes <Kbd>S</Kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger render={<Button variant="outline" aria-keyshortcuts="Control+P" />}>Print</TooltipTrigger>
+          <TooltipTrigger render={<FancyButton variant="outline" aria-keyshortcuts="Control+P" />}>Print</TooltipTrigger>
           <TooltipContent>
             Print Document{" "}
             <KbdGroup>

@@ -1,12 +1,12 @@
 # Pagination
 
-shadcn's Pagination on the Wright Button, from the Figma kit (Pagination page in the Alpha file: `Pagination` `2236:1344`, `Pagination.Link` `2236:1200`, `Pagination.Previous` `2236:1225`, `Pagination.Next` `2236:1250`, `Pagination.Ellipsis` `2236:1259`).
+shadcn's Pagination on the Wright Fancy button, from the Figma kit (Pagination page in the Alpha file: `Pagination` `2236:1344`, `Pagination.Link` `2236:1200`, `Pagination.Previous` `2236:1225`, `Pagination.Next` `2236:1250`, `Pagination.Ellipsis` `2236:1259`).
 
 ```bash
 npx shadcn add kaungu/Wright/pagination
 ```
 
-Installs `button` too.
+Installs `fancy-button` too.
 
 ```tsx
 <Pagination>
@@ -30,4 +30,4 @@ Installs `button` too.
 | Breakpoint base: chevrons only | labels are `hidden sm:block` |
 | Pagination.Ellipsis: 36 square, 16px ellipsis | `PaginationEllipsis` |
 
-The look of each link (fills, borders, hover, focus) is the Wright Button's. Checked against Figma: 0 mismatches.
+The look of each link (fills, borders, hover, focus) is the Wright Fancy button's. Checked against Figma: 0 mismatches.

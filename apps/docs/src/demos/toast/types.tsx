@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { toast } from "@/components/ui/toast"
 
 const types = [
@@ -16,14 +16,14 @@ export default function ToastTypes() {
   return (
     <div className="flex flex-wrap justify-center gap-2">
       {types.map((t) => (
-        <Button
+        <FancyButton
           key={t.label}
           variant="outline"
           size="xs"
           onClick={() => toast.add({ title: t.title, description: t.description, type: t.type })}
         >
           {t.label}
-        </Button>
+        </FancyButton>
       ))}
     </div>
   )

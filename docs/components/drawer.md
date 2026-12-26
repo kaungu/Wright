@@ -8,7 +8,7 @@ npx shadcn add kaungu/Wright/drawer
 
 ```tsx
 <Drawer>
-  <DrawerTrigger render={<Button variant="outline">Open Drawer</Button>} />
+  <DrawerTrigger render={<FancyButton variant="outline">Open Drawer</FancyButton>} />
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Move Goal</DrawerTitle>
@@ -16,8 +16,8 @@ npx shadcn add kaungu/Wright/drawer
     </DrawerHeader>
     {/* body */}
     <DrawerFooter>
-      <Button>Submit</Button>
-      <DrawerClose render={<Button variant="outline">Cancel</Button>} />
+      <FancyButton>Submit</FancyButton>
+      <DrawerClose render={<FancyButton variant="outline">Cancel</FancyButton>} />
     </DrawerFooter>
   </DrawerContent>
 </Drawer>

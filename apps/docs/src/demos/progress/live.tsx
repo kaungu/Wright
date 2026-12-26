@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
 
 export default function ProgressLive() {
@@ -27,7 +27,7 @@ export default function ProgressLive() {
         <ProgressLabel>{value === 100 ? "Import complete" : "Importing 1,240 transactions"}</ProgressLabel>
         <ProgressValue />
       </Progress>
-      <Button
+      <FancyButton
         variant="outline"
         size="xs"
         onClick={() => {
@@ -37,7 +37,7 @@ export default function ProgressLive() {
         disabled={running}
       >
         {value === 0 ? "Start import" : "Run again"}
-      </Button>
+      </FancyButton>
     </div>
   )
 }

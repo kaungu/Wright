@@ -1,6 +1,6 @@
 import { Trash2Icon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import AlertDialogOverview from "~/demos/alert-dialog/overview"
 import AlertDialogDestructive from "~/demos/alert-dialog/destructive"
 import AlertDialogSmall from "~/demos/alert-dialog/small"
@@ -41,8 +41,8 @@ export const metadata = { title: "Alert dialog", description: "Asks people to co
     { name: "Media", description: "A 64 tile with a 32 icon. The destructive tile is red.", optional: true },
     { name: "Title", description: "Label/Large. The question." },
     { name: "Description", description: "Paragraph/Small in the secondary colour. What happens." },
-    { name: "Cancel", description: "An outline Button that closes it. Always there." },
-    { name: "Action", description: "A Button that does the thing. Destructive for deletes." },
+    { name: "Cancel", description: "An outline Fancy button that closes it. Always there." },
+    { name: "Action", description: "A Fancy button that does the thing. Destructive for deletes." },
   ]}
 >
   <Pin n={1} side="left">
@@ -54,8 +54,8 @@ export const metadata = { title: "Alert dialog", description: "Asks people to co
       </div>
       <span className="absolute top-17 right-6 flex size-0"><Pin n={4} side="right"><span className="block size-0" /></Pin></span>
       <div className="flex justify-end gap-2">
-        <Pin n={5} side="bottom"><Button variant="outline">Cancel</Button></Pin>
-        <Pin n={6} side="right"><Button variant="destructive">Delete</Button></Pin>
+        <Pin n={5} side="bottom"><FancyButton variant="outline">Cancel</FancyButton></Pin>
+        <Pin n={6} side="right"><FancyButton variant="destructive">Delete</FancyButton></Pin>
       </div>
     </Surface>
   </Pin>
@@ -73,13 +73,13 @@ export const metadata = { title: "Alert dialog", description: "Asks people to co
   <Do caption="Ask a specific question and name the action on the button.">
     <Surface className="flex w-64 flex-col gap-3 rounded-xl p-4 text-left">
       <span className="text-label-sm">Delete 3 invoices?</span>
-      <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">Cancel</Button><Button variant="destructive" size="xs">Delete invoices</Button></div>
+      <div className="flex justify-end gap-1.5"><FancyButton variant="outline" size="xs">Cancel</FancyButton><FancyButton variant="destructive" size="xs">Delete invoices</FancyButton></div>
     </Surface>
   </Do>
   <Dont caption="Don't ask a vague question with Yes and No; people have to read the body twice.">
     <Surface className="flex w-64 flex-col gap-3 rounded-xl p-4 text-left">
       <span className="text-label-sm">Are you sure?</span>
-      <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">No</Button><Button size="xs">Yes</Button></div>
+      <div className="flex justify-end gap-1.5"><FancyButton variant="outline" size="xs">No</FancyButton><FancyButton size="xs">Yes</FancyButton></div>
     </Surface>
   </Dont>
 </Guidelines>
@@ -87,20 +87,20 @@ export const metadata = { title: "Alert dialog", description: "Asks people to co
 <Guidelines>
   <Do caption="Use an Undo toast when the action can be reversed; it's faster for everyone.">
     <Surface className="flex w-64 items-center gap-3 rounded-2xl p-3 text-left">
-      <span className="flex-1 text-label-sm">Invoice archived</span><Button variant="outline" size="xs">Undo</Button>
+      <span className="flex-1 text-label-sm">Invoice archived</span><FancyButton variant="outline" size="xs">Undo</FancyButton>
     </Surface>
   </Do>
   <Dont caption="Don't confirm everyday, reversible actions like archiving or moving.">
     <Surface className="flex w-64 flex-col gap-3 rounded-xl p-4 text-left">
       <span className="text-label-sm">Archive this invoice?</span>
-      <div className="flex justify-end gap-1.5"><Button variant="outline" size="xs">Cancel</Button><Button size="xs">Archive</Button></div>
+      <div className="flex justify-end gap-1.5"><FancyButton variant="outline" size="xs">Cancel</FancyButton><FancyButton size="xs">Archive</FancyButton></div>
     </Surface>
   </Dont>
 </Guidelines>
 
 ## Destructive
 
-For deletes, use the destructive media tile and the destructive Button, and let the Cancel label say what staying means (“Keep workspace”).
+For deletes, use the destructive media tile and the destructive Fancy button, and let the Cancel label say what staying means (“Keep workspace”).
 
 <Preview file="alert-dialog/destructive">
   <AlertDialogDestructive />
@@ -156,7 +156,7 @@ import {
 } from "@/components/ui/alert-dialog"
 
 <AlertDialog>
-  <AlertDialogTrigger render={<Button variant="outline" />}>Send all invoices</AlertDialogTrigger>
+  <AlertDialogTrigger render={<FancyButton variant="outline" />}>Send all invoices</AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
       <AlertDialogTitle>Send 14 invoices?</AlertDialogTitle>
@@ -189,12 +189,12 @@ import {
 <PropsTable
   intro="AlertDialogCancel and AlertDialogAction"
   rows={[
-    { prop: "variant", type: "Button variant", default: '"outline" / "default"', description: "The Button look. Use destructive on the action for deletes." },
+    { prop: "variant", type: "Fancy button variant", default: '"outline" / "default"', description: "The Fancy button look. Use destructive on the action for deletes." },
     { prop: "size", type: "Button size", default: '"default"', description: "36 tall." },
   ]}
 />
 
-`AlertDialog` takes `open`, `defaultOpen` and `onOpenChange`, as Dialog does. `AlertDialogAction` is a Button and doesn't close the dialog on its own: control the dialog with `open` and `onOpenChange`, run the action, then close it, as the examples on this page do.
+`AlertDialog` takes `open`, `defaultOpen` and `onOpenChange`, as Dialog does. `AlertDialogAction` is a Fancy button and doesn't close the dialog on its own: control the dialog with `open` and `onOpenChange`, run the action, then close it, as the examples on this page do.
 
 ## Related
 

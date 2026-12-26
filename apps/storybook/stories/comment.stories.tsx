@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { Avatar, AvatarFallback } from "../../../registry/wright/avatar/avatar"
 import { Badge } from "../../../registry/wright/badge/badge"
-import { Button } from "../../../registry/wright/button/button"
+import { FancyButton } from "../../../registry/wright/fancy-button/fancy-button"
 import { Checkbox } from "../../../registry/base/checkbox/checkbox"
 import { Label } from "../../../registry/base/label/label"
 import {
@@ -108,7 +108,7 @@ export const Playground: Story = {
         <CommentList>
           <CommentListToolbar>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
+              <DropdownMenuTrigger render={<FancyButton variant="ghost" size="sm" />}>
                 {sort === "newest" ? "Newest" : "Top"}
                 <ChevronDownIcon />
               </DropdownMenuTrigger>

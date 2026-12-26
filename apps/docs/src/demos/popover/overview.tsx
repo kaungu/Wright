@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitl
 export default function PopoverOverview() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>Set reminder</PopoverTrigger>
+      <PopoverTrigger render={<FancyButton variant="outline" />}>Set reminder</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Payment reminder</PopoverTitle>
@@ -18,7 +18,7 @@ export default function PopoverOverview() {
           <FieldLabel htmlFor="popover-days">Days before due</FieldLabel>
           <Input id="popover-days" type="number" defaultValue={3} />
         </Field>
-        <Button size="xs" className="self-end">Save</Button>
+        <FancyButton size="xs" className="self-end">Save</FancyButton>
       </PopoverContent>
     </Popover>
   )

@@ -1,16 +1,16 @@
 import { ChevronDownIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
 
 export default function ButtonGroupSplit() {
   return (
     <ButtonGroup>
-      <Button variant="secondary">Merge pull request</Button>
+      <FancyButton variant="secondary">Merge pull request</FancyButton>
       <ButtonGroupSeparator />
-      <Button variant="secondary" size="icon-sm" aria-label="More merge options">
+      <FancyButton variant="secondary" size="icon-sm" aria-label="More merge options">
         <ChevronDownIcon />
-      </Button>
+      </FancyButton>
     </ButtonGroup>
   )
 }

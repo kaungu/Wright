@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import SwitchOverview from "~/demos/switch/overview"
@@ -73,7 +73,7 @@ export const metadata = { title: "Switch", description: "Turns a setting on or o
   <Dont caption="Don't put switches in a form that waits for Save; people think it's already done.">
     <div className="flex flex-col items-start gap-3">
       <div className="flex items-center gap-2"><Switch defaultChecked aria-label="Accept terms" /><Label>Accept terms</Label></div>
-      <Button size="sm">Save</Button>
+      <FancyButton size="sm">Save</FancyButton>
     </div>
   </Dont>
 </Guidelines>

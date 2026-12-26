@@ -11,12 +11,12 @@
 // sits 16 from the corner (shadcn: ring-foreground/10, drawn outside), 448 wide from sm up (16 in from each edge
 // below that, 328 on a 360 phone), padding and gap 24, radius-xl, no shadow. Title 3. Label/Small in
 // content-primary, description 4. Paragraph/Small in content-secondary. The close button is Wright's
-// ghost icon-sm Button (36, the Figma Button Small Square).
+// ghost icon-sm Fancy button (36, the Figma Fancy button Small Square).
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { XIcon } from "lucide-react"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -75,7 +75,7 @@ function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             render={
-              <Button
+              <FancyButton
                 variant="ghost"
                 className="absolute top-4 right-4"
                 size="icon-sm"
@@ -120,7 +120,7 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="outline" />}>
+        <DialogPrimitive.Close render={<FancyButton variant="outline" />}>
           Close
         </DialogPrimitive.Close>
       )}

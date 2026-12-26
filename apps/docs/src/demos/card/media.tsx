@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function CardMedia() {
@@ -14,7 +14,7 @@ export default function CardMedia() {
         <Badge data-intent="brand">Video</Badge>
       </CardContent>
       <CardFooter>
-        <Button size="sm" variant="outline" className="w-full">Watch</Button>
+        <FancyButton size="sm" variant="outline" className="w-full">Watch</FancyButton>
       </CardFooter>
     </Card>
   )

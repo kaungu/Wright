@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { FancyButton } from "@/components/ui/fancy-button"
 import { ButtonGroup } from "@/components/ui/button-group"
 
 export default function ButtonGroupSizes() {
@@ -6,9 +6,9 @@ export default function ButtonGroupSizes() {
     <div className="flex flex-col items-center gap-4">
       {(["xs", "sm", "md"] as const).map((size) => (
         <ButtonGroup key={size}>
-          <Button variant="outline" size={size}>Day</Button>
-          <Button variant="outline" size={size}>Week</Button>
-          <Button variant="outline" size={size}>Month</Button>
+          <FancyButton variant="outline" size={size}>Day</FancyButton>
+          <FancyButton variant="outline" size={size}>Week</FancyButton>
+          <FancyButton variant="outline" size={size}>Month</FancyButton>
         </ButtonGroup>
       ))}
     </div>
