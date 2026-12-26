@@ -10,6 +10,8 @@
 //   tab        30 tall in default, 36 in line; padding 4 / 8, gap 6, radius-md, 3. Label/Small. Inactive label
 //              Tabs/inactive-label, hover and active content-primary. Active (default): Tabs/active-fill,
 //              Tabs/active-border and Shadow/SM. Line: a 2px content-primary indicator on the tab's bottom edge
+//   icon only  Figma's Content = Icon (kit v0.31.0) needs no prop: a trigger holding only an icon is 34 wide. Give it
+//              an aria-label and a Tooltip with the same name
 //   focus      border-focus + the 3px border-focus-ring (upstream ring/50 plus a 1px outline)
 //   content    4. Paragraph/Small
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"

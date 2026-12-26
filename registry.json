@@ -1558,6 +1558,46 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "Wright's Emoji Picker: a 320 popup (a Drawer on phones) for picking an emoji or a GIF, with search, icon-only category tabs, a scrolling grid of the device's own emojis, a name tooltip, skin tones, recent emojis and an optional header. GIFs come from a loadGifs function; lib/giphy.ts has one for GIPHY. Built from Popover, Tabs, Input Group, Tooltip and Skeleton.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/drawer",
+        "kaungu/Wright/input-group",
+        "kaungu/Wright/popover",
+        "kaungu/Wright/scroll-area",
+        "kaungu/Wright/skeleton",
+        "kaungu/Wright/tabs",
+        "kaungu/Wright/tooltip",
+        "kaungu/Wright/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "registry/wright/emoji-picker/emoji-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/emoji-picker.tsx"
+        },
+        {
+          "path": "registry/wright/emoji-picker/emoji-picker-data.ts",
+          "type": "registry:ui",
+          "target": "components/ui/emoji-picker-data.ts"
+        },
+        {
+          "path": "registry/wright/emoji-picker/giphy.ts",
+          "type": "registry:lib",
+          "target": "lib/giphy.ts"
+        }
+      ]
+    },
+    {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
@@ -2169,7 +2209,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "shadcn's Tabs (Base UI, vega) with Wright tokens: a default list with raised active tabs or a line list with a 2px indicator, Label/Small tabs and the Tabs tokens.",
+      "description": "shadcn's Tabs (Base UI, vega) with Wright tokens: a default list with raised active tabs or a line list with a 2px indicator, Label/Small or icon-only tabs and the Tabs tokens.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"

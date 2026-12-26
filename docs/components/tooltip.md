@@ -59,6 +59,23 @@ The popup sits 4px from its trigger: `sideOffset={4}` is `spacing-xs`, the gap F
 
 Everything else already lands on the Figma tokens: `bg-foreground text-background` (Tooltip/background and /content), `rounded-md` (radius-md), `px-3 py-1.5` (spacing-lg, spacing-sm), and with a shortcut `gap-1.5 pr-1.5` (spacing-sm). Kbd is `h-5 min-w-5` (20), `px-1 gap-1` (4), `rounded-sm` (radius-sm).
 
+## Wright addition: `anchor` and `collisionBoundary`
+
+shadcn's `TooltipContent` always points at its own trigger and stays inside the screen. Wright's also takes two of Base UI's own Positioner props, passed through:
+
+- `anchor` points the tooltip at another element.
+- `collisionBoundary` is the area the tooltip stays inside.
+
+Use them when many small targets share one tooltip, such as a grid of a thousand emojis, where a tooltip for each would be slow. The [Emoji Picker](emoji-picker.md) does this:
+
+```tsx
+<Tooltip open={hovered != null} onOpenChange={(open) => !open && setHovered(null)}>
+  <TooltipContent anchor={hovered} collisionBoundary={popup}>{name}</TooltipContent>
+</Tooltip>
+```
+
+They aren't in shadcn's docs, and a Tooltip installed from shadcn doesn't have them. Keep them when porting an upstream change. A tooltip that doesn't use them works as before.
+
 ## How it was checked
 
 The tooltip was rendered in Chrome with the Wright tokens, open, with no shortcut, one key and a combo, in light and dark, and compared with the values read from the Figma nodes. 0 mismatches:
