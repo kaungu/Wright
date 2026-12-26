@@ -13,7 +13,7 @@
     "build:chromatic": "pnpm registry-css && storybook build -o storybook-static --stats-json"
   },
   "dependencies": {
-    "@base-ui/react": "1.9.0",
+    "@base-ui/react": "1.10.0",
     "@shadcn/react": "0.3.1",
     "@tanstack/react-table": "9.3.1",
     "class-variance-authority": "0.7.1",
