@@ -252,7 +252,7 @@ Then import them after Tailwind, in this order:
 
 </details>
 
-**2. Add components** by name. Each one copies its source into your project, ready to edit, and the [docs](https://docs-alpha-bay.vercel.app) have a page for every one:
+**2. Add components** by name. Each one copies its source into your project, ready to edit, and the [docs](https://docs-alpha-bay.vercel.app) show how to use them:
 
 ```bash
 npx shadcn@latest add kaungu/Wright/button
@@ -281,18 +281,20 @@ The [package README](packages/ai-rules) shows which file each tool reads. Fonts,
 
 | Part | What it is |
 |---|---|
-| **Components** · [`registry/`](registry) | 58 components on Base UI, installed with the shadcn CLI |
+| **Components** · [`registry/`](registry) | 91 components on Base UI, 21 of them for AI chats, installed with the shadcn CLI |
 | **Tokens** · [`packages/tokens/`](packages/tokens) | The Figma variables as CSS variables and a Tailwind theme, light and dark |
 | **AI rules** · [`AGENTS.md`](AGENTS.md), [`ai/rules/`](ai/rules) | What coding agents follow to build on-system UI |
-| **Docs site** · [`apps/docs/`](apps/docs) | Foundations, principles and a page for every component, [live here](https://docs-alpha-bay.vercel.app) |
+| **Docs site** · [`apps/docs/`](apps/docs) | Foundations, principles and component pages, [live here](https://docs-alpha-bay.vercel.app). The AI elements and chat parts are in [`docs/components/`](docs/components) until their pages are up |
 | **Storybook** · [`apps/storybook/`](apps/storybook) | Internal review of every variant and state, light and dark, with Chromatic visual tests on every pull request |
 
 <details>
-<summary><b>All 62 components</b></summary>
+<summary><b>All 91 components</b></summary>
 
 <br>
 
-Accordion · Alert · Alert Dialog · Aspect Ratio · Avatar · Badge · Banner · Breadcrumb · Button · Button Group · Calendar · Card · Carousel · Chart · Checkbox · Collapsible · Combobox · Command · Comment · Context Menu · Data Table · Date Picker · Dialog · Drawer · Dropdown Menu · Emoji Picker · Empty · Fancy Banner · Fancy Button · Featured Icon · Field · Hover Card · Input · Input Group · Input OTP · Item · Kbd · Label · Menubar · Native Select · Navigation Menu · Pagination · Popover · Progress · Radio Group · Resizable · Scroll Area · Select · Separator · Sheet · Sidebar · Skeleton · Slider · Spinner · Switch · Table · Tabs · Textarea · Toast · Toggle · Toggle Group · Tooltip
+**Base components:** Accordion · Alert · Alert Dialog · Aspect Ratio · Attachment · Avatar · Badge · Banner · Breadcrumb · Bubble · Button · Button Group · Calendar · Card · Carousel · Chart · Checkbox · Code Block · Collapsible · Combobox · Command · Comment · Context Menu · Data Table · Date Picker · Dialog · Drawer · Dropdown Menu · Emoji Picker · Empty · Fancy Banner · Fancy Button · Featured Icon · Field · Hover Card · Input · Input Group · Input OTP · Item · Kbd · Label · Marker · Menubar · Message · Message Scroller · Native Select · Navigation Menu · Pagination · Popover · Progress · Questionnaire · Radio Group · Resizable · Scroll Area · Select · Separator · Sheet · Sidebar · Skeleton · Slider · Spinner · Switch · Table · Tabs · Textarea · Toast · Toggle · Toggle Group · Tooltip · Trace
+
+**AI elements:** AI Message · Chain of Thought · Chat · Checkpoint · Confirmation · Context · File Tree · Inline Citation · Model Selector · Plan · Prompt Input · Queue · Reasoning · Sources · Stack Trace · Subagent · Suggestion · Task · Terminal · Test Results · Tool
 
 </details>
 
@@ -313,7 +315,7 @@ Wright has three layers, each with its own reason to change.
 - [x] **Registry:** components installable with the shadcn CLI, with Storybook and Chromatic visual tests
 - [x] **Automation:** CI, weekly shadcn upstream check, Renovate, Changesets releases, 0.1.0 on npm
 - [x] **Docs site:** live at [docs-alpha-bay.vercel.app](https://docs-alpha-bay.vercel.app), plus a contributing guide
-- [ ] **Chat:** the last kit component to bring into the registry
+- [x] **Chat and AI elements:** all 21 AI elements and the base parts they are made of
 - [ ] **Launch:** v1.0.0 on 11 January 2027
 
 [docs/component-gap-audit.md](docs/component-gap-audit.md) compares what's in Figma, in shadcn, and in both.

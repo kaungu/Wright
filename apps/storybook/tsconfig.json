@@ -72,6 +72,126 @@
       "@/components/ui/table": [
         "../../registry/base/table/table.tsx"
       ],
+      "@/components/ui/collapsible": [
+        "../../registry/base/collapsible/collapsible.tsx"
+      ],
+      "@/components/ui/trace": [
+        "../../registry/base/trace/trace.tsx"
+      ],
+      "@/components/ui/code-block": [
+        "../../registry/base/code-block/code-block.tsx"
+      ],
+      "@/components/ui/attachment": [
+        "../../registry/base/attachment/attachment.tsx"
+      ],
+      "@/components/ui/message-scroller": [
+        "../../registry/base/message-scroller/message-scroller.tsx"
+      ],
+      "@/components/ui/questionnaire": [
+        "../../registry/base/questionnaire/questionnaire.tsx"
+      ],
+      "@/components/ui/marker": [
+        "../../registry/base/marker/marker.tsx"
+      ],
+      "@/components/ui/bubble": [
+        "../../registry/base/bubble/bubble.tsx"
+      ],
+      "@/components/ui/message": [
+        "../../registry/base/message/message.tsx"
+      ],
+      "@/hooks/use-highlighted-code": [
+        "../../registry/base/use-highlighted-code/use-highlighted-code.ts"
+      ],
+      "@/lib/highlighter": [
+        "../../registry/base/use-highlighted-code/highlighter.tsx"
+      ],
+      "@shadcn/react/*": [
+        "./node_modules/@shadcn/react/dist/*"
+      ],
+      "shiki/engine/javascript": [
+        "./node_modules/shiki/dist/engine-javascript.d.mts"
+      ],
+      "shiki/core": [
+        "./node_modules/shiki/dist/core.d.mts"
+      ],
+      "shiki/*": [
+        "./node_modules/shiki/dist/*"
+      ],
+      "@/components/ui/hover-card": [
+        "../../registry/base/hover-card/hover-card.tsx"
+      ],
+      "@/components/ui/progress": [
+        "../../registry/base/progress/progress.tsx"
+      ],
+      "@/components/ui/item": [
+        "../../registry/base/item/item.tsx"
+      ],
+      "@/components/ui/empty": [
+        "../../registry/wright/empty/empty.tsx"
+      ],
+      "@/components/ui/ai-message": [
+        "../../registry/ai/ai-message/ai-message.tsx"
+      ],
+      "@/components/ui/chain-of-thought": [
+        "../../registry/ai/chain-of-thought/chain-of-thought.tsx"
+      ],
+      "@/components/ui/chat": [
+        "../../registry/ai/chat/chat.tsx"
+      ],
+      "@/components/ui/checkpoint": [
+        "../../registry/ai/checkpoint/checkpoint.tsx"
+      ],
+      "@/components/ui/confirmation": [
+        "../../registry/ai/confirmation/confirmation.tsx"
+      ],
+      "@/components/ui/context": [
+        "../../registry/ai/context/context.tsx"
+      ],
+      "@/components/ui/file-tree": [
+        "../../registry/ai/file-tree/file-tree.tsx"
+      ],
+      "@/components/ui/inline-citation": [
+        "../../registry/ai/inline-citation/inline-citation.tsx"
+      ],
+      "@/components/ui/model-selector": [
+        "../../registry/ai/model-selector/model-selector.tsx"
+      ],
+      "@/components/ui/plan": [
+        "../../registry/ai/plan/plan.tsx"
+      ],
+      "@/components/ui/prompt-input": [
+        "../../registry/ai/prompt-input/prompt-input.tsx"
+      ],
+      "@/components/ui/queue": [
+        "../../registry/ai/queue/queue.tsx"
+      ],
+      "@/components/ui/reasoning": [
+        "../../registry/ai/reasoning/reasoning.tsx"
+      ],
+      "@/components/ui/sources": [
+        "../../registry/ai/sources/sources.tsx"
+      ],
+      "@/components/ui/stack-trace": [
+        "../../registry/ai/stack-trace/stack-trace.tsx"
+      ],
+      "@/components/ui/subagent": [
+        "../../registry/ai/subagent/subagent.tsx"
+      ],
+      "@/components/ui/suggestion": [
+        "../../registry/ai/suggestion/suggestion.tsx"
+      ],
+      "@/components/ui/task": [
+        "../../registry/ai/task/task.tsx"
+      ],
+      "@/components/ui/terminal": [
+        "../../registry/ai/terminal/terminal.tsx"
+      ],
+      "@/components/ui/test-results": [
+        "../../registry/ai/test-results/test-results.tsx"
+      ],
+      "@/components/ui/tool": [
+        "../../registry/ai/tool/tool.tsx"
+      ],
       "@/components/ui/drawer": [
         "../../registry/wright/drawer/drawer.tsx"
       ],
@@ -97,6 +217,7 @@
     ".storybook/**/*",
     "stories/**/*",
     "../../registry/wright/**/*",
-    "../../registry/base/**/*"
+    "../../registry/base/**/*",
+    "../../registry/ai/**/*"
   ]
 }

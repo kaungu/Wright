@@ -2363,6 +2363,624 @@
           "target": "hooks/use-mobile.ts"
         }
       ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "shadcn's Trace (Base UI, vega) in the kit's look: the steps an agent took, one Paragraph/Small line each with an icon, running (shimmer), error and pending states, and lines that open onto a border-opaque rail.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/base/trace/trace.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "title": "Use highlighted code",
+      "description": "shadcn's useHighlightedCode hook and its Shiki highlighter, unchanged: syntax colours for Code Block, line by line, also while the code streams in.",
+      "dependencies": [
+        "shiki"
+      ],
+      "files": [
+        {
+          "path": "registry/base/use-highlighted-code/use-highlighted-code.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-highlighted-code.ts"
+        },
+        {
+          "path": "registry/base/use-highlighted-code/highlighter.tsx",
+          "type": "registry:lib",
+          "target": "lib/highlighter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "shadcn's Code Block (Base UI, vega) in the kit's look: Geist Mono on background-tertiary without a border, two sizes, a destructive variant, a header with a title and copy button, floating actions, line numbers, and highlighted, added and removed lines.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/use-highlighted-code"
+      ],
+      "files": [
+        {
+          "path": "registry/base/code-block/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "shadcn's Attachment (Base UI, vega) in the kit's look: a file or image as a row or a tile at three sizes, with idle, uploading, processing, error and done states, actions, and a group that scrolls sideways.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/attachment/attachment.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/attachment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "shadcn's Message Scroller (@shadcn/react, vega) in the kit's look: a thread that keeps your place while a reply streams in, messages 32 apart, and a round outline button that jumps to the latest message.",
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/message-scroller/message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/message-scroller.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "shadcn's Questionnaire (@shadcn/react, vega) in the kit's look: one question at a time with single or multiple choices, letter or number shortcuts, a written answer, validation, and Previous, Skip and Next.",
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/base/questionnaire/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "shadcn's Marker (Base UI, vega) in the kit's look: a small line in a thread for a date, a status or an event, plain, between two lines, or with a line under it.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/marker/marker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "shadcn's Bubble (Base UI, vega) in the kit's look: a chat bubble in seven variants, aligned to the start or end, with reactions and a group for messages in a row.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/bubble/bubble.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "shadcn's Message (Base UI, vega) in the kit's look: one message in a chat between people, with an avatar, a header, the bubble and a footer for the time and status.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/base/message/message.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-message",
+      "type": "registry:ui",
+      "title": "AI Message",
+      "description": "One message in a chat with an agent, from shadcn's AI Elements in the kit's look: the agent's reply as plain content across the column, the person's as a muted Bubble, pending states and round X Small actions.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/bubble",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/message",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/ai-message/ai-message.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ai-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chain-of-thought",
+      "type": "registry:ui",
+      "title": "Chain of Thought",
+      "description": "The steps an agent took to reach an answer, from shadcn's AI Elements: one line that opens onto the steps, open by itself while it runs, with done, running and error states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/chain-of-thought/chain-of-thought.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chain-of-thought.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:ui",
+      "title": "Chat",
+      "description": "A whole chat with an agent, from shadcn's AI Elements: a header with Reset, a thread that follows the reply, an empty state and a composer for the Prompt Input.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/empty",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/message-scroller"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/chat/chat.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint",
+      "type": "registry:ui",
+      "title": "Checkpoint",
+      "description": "A point in a chat to go back to, from shadcn's AI Elements: a separator with a label and a Restore pill.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/marker"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/checkpoint/checkpoint.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkpoint.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "type": "registry:ui",
+      "title": "Confirmation",
+      "description": "Asks before an agent runs something, from shadcn's AI Elements: an outline Item with Deny and Approve that turns into one line once it's answered.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/item",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/confirmation/confirmation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/confirmation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context",
+      "type": "registry:ui",
+      "title": "Context",
+      "description": "How full the model's context is, from shadcn's AI Elements: an X Small pill with the percentage and a hover card with a bar and the tokens used.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/hover-card",
+        "kaungu/Wright/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/context/context.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Folders and files to pick from, from shadcn's AI Elements: 36px rows that open, with hover, selected and focus states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/file-tree/file-tree.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-citation",
+      "type": "registry:ui",
+      "title": "Inline Citation",
+      "description": "A source inside a sentence, from shadcn's AI Elements: an X Small secondary pill with the site that links to it, and a hover card about the page.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/hover-card"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/inline-citation/inline-citation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inline-citation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:ui",
+      "title": "Model Selector",
+      "description": "Picks a model or an effort level, from shadcn's AI Elements: an X Small outline pill that opens a menu of radio items in groups.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/dropdown-menu",
+        "kaungu/Wright/fancy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/model-selector/model-selector.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/model-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "registry:ui",
+      "title": "Plan",
+      "description": "What an agent is going to do, from shadcn's AI Elements: a title, how much is done, and one line per step.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/plan/plan.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "Where a person writes to an agent, from shadcn's AI Elements: a text box with attachments, round tools on the left and a square Send button on the right. Enter sends.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button",
+        "kaungu/Wright/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-input/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "type": "registry:ui",
+      "title": "Queue",
+      "description": "An agent's to-do list, from shadcn's AI Elements: groups for what's left and what's completed, one line per item.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/queue/queue.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "What a model thought before it answered, from shadcn's AI Elements: one line that opens onto the text, open by itself while it thinks.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/reasoning/reasoning.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "The pages an answer used, from shadcn's AI Elements: one line with the count that opens onto the links.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/sources/sources.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sources.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stack-trace",
+      "type": "registry:ui",
+      "title": "Stack Trace",
+      "description": "An error and where it came from, from shadcn's AI Elements: reads the stack, lists your files first and folds the framework's frames away.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/code-block",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/stack-trace/stack-trace.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stack-trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subagent",
+      "type": "registry:ui",
+      "title": "Subagent",
+      "description": "Another agent's work inside a reply, from shadcn's AI Elements: its steps and the report it came back with.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/subagent/subagent.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/subagent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "suggestion",
+      "type": "registry:ui",
+      "title": "Suggestion",
+      "description": "Prompts a person can send with one click, from shadcn's AI Elements: X Small outline pills in a row that scrolls sideways.",
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/utils",
+        "kaungu/Wright/fancy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/suggestion/suggestion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/suggestion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task",
+      "type": "registry:ui",
+      "title": "Task",
+      "description": "One piece of an agent's work, from shadcn's AI Elements: a title with a status and one plain line per step.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/task/task.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/task.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "A command and its output, from shadcn's AI Elements: running, ran or the exit code, with the output in a small Code Block.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/code-block",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/terminal/terminal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:ui",
+      "title": "Test Results",
+      "description": "A test run, from shadcn's AI Elements: the totals, one line per file and per test, and the error of a test that failed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/code-block",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/test-results/test-results.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/test-results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:ui",
+      "title": "Tool",
+      "description": "One tool call, from shadcn's AI Elements: done, running and error states, with the output in a small Code Block.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kaungu/Wright/theme",
+        "kaungu/Wright/code-block",
+        "kaungu/Wright/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/tool/tool.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tool.tsx"
+        }
+      ]
     }
   ]
 }
