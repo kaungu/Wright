@@ -12,7 +12,7 @@
     "typecheck": "pnpm sync && tsc --noEmit"
   },
   "dependencies": {
-    "@base-ui/react": "1.9.0",
+    "@base-ui/react": "1.10.0",
     "@mdx-js/loader": "3.1.1",
     "@mdx-js/react": "3.1.1",
     "@next/mdx": "16.5.2",
