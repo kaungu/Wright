@@ -192,6 +192,18 @@
       "@/components/ui/tool": [
         "../../registry/ai/tool/tool.tsx"
       ],
+      "@/components/ui/drawer": [
+        "../../registry/wright/drawer/drawer.tsx"
+      ],
+      "@/components/ui/scroll-area": [
+        "../../registry/base/scroll-area/scroll-area.tsx"
+      ],
+      "@/components/ui/tabs": [
+        "../../registry/base/tabs/tabs.tsx"
+      ],
+      "@/components/ui/emoji-picker": [
+        "../../registry/wright/emoji-picker/emoji-picker.tsx"
+      ],
       "@/*": [
         "../../registry/wright/*"
       ],

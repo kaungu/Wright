@@ -10,6 +10,9 @@
 // Everything else already matches the Figma tokens: bg-foreground and text-background
 // (Tooltip/background and /content), rounded-md (radius-md), px-3 py-1.5 (spacing-lg, spacing-sm),
 // and, with a Kbd inside, gap-1.5 and pr-1.5 (spacing-sm), which is Figma's Shortcut property.
+// Wright addition, not in shadcn: TooltipContent takes `anchor` and `collisionBoundary`, so one tooltip can
+// serve a whole grid (the Emoji picker moves it from emoji to emoji and keeps it inside the popup). Both are
+// Base UI's own Positioner props, passed through. Keep them when porting an upstream change.
 // sideOffset 4 is spacing-xs, the gap Figma builds into the popup (Ryan, 9 Dec 2026). Base UI positions
 // the popup in JS, so the prop takes the token's number, not a CSS variable.
 //
@@ -45,6 +48,8 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
 
 function TooltipContent({
   className,
+  anchor,
+  collisionBoundary,
   side = "top",
   sideOffset = 4, // spacing-xs
   align = "center",
@@ -55,10 +60,17 @@ function TooltipContent({
   Pick<
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    /** Wright addition, not in shadcn. The element the tooltip points at. Default: the trigger. */
+    anchor?: TooltipPrimitive.Positioner.Props["anchor"]
+    /** Wright addition, not in shadcn. The area the tooltip stays inside. Default: the screen. */
+    collisionBoundary?: TooltipPrimitive.Positioner.Props["collisionBoundary"]
+  }) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
+        anchor={anchor}
+        collisionBoundary={collisionBoundary}
         align={align}
         alignOffset={alignOffset}
         side={side}

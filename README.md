@@ -281,18 +281,18 @@ The [package README](packages/ai-rules) shows which file each tool reads. Fonts,
 
 | Part | What it is |
 |---|---|
-| **Components** · [`registry/`](registry) | 90 components on Base UI, 21 of them for AI chats, installed with the shadcn CLI |
+| **Components** · [`registry/`](registry) | 91 components on Base UI, 21 of them for AI chats, installed with the shadcn CLI |
 | **Tokens** · [`packages/tokens/`](packages/tokens) | The Figma variables as CSS variables and a Tailwind theme, light and dark |
 | **AI rules** · [`AGENTS.md`](AGENTS.md), [`ai/rules/`](ai/rules) | What coding agents follow to build on-system UI |
 | **Docs site** · [`apps/docs/`](apps/docs) | Foundations, principles and component pages, [live here](https://docs-alpha-bay.vercel.app). The AI elements and chat parts are in [`docs/components/`](docs/components) until their pages are up |
 | **Storybook** · [`apps/storybook/`](apps/storybook) | Internal review of every variant and state, light and dark, with Chromatic visual tests on every pull request |
 
 <details>
-<summary><b>All 90 components</b></summary>
+<summary><b>All 91 components</b></summary>
 
 <br>
 
-**Base components:** Accordion · Alert · Alert Dialog · Aspect Ratio · Attachment · Avatar · Badge · Banner · Breadcrumb · Bubble · Button · Button Group · Calendar · Card · Carousel · Chart · Checkbox · Code Block · Collapsible · Combobox · Command · Comment · Context Menu · Data Table · Date Picker · Dialog · Drawer · Dropdown Menu · Empty · Fancy Banner · Fancy Button · Featured Icon · Field · Hover Card · Input · Input Group · Input OTP · Item · Kbd · Label · Marker · Menubar · Message · Message Scroller · Native Select · Navigation Menu · Pagination · Popover · Progress · Questionnaire · Radio Group · Resizable · Scroll Area · Select · Separator · Sheet · Sidebar · Skeleton · Slider · Spinner · Switch · Table · Tabs · Textarea · Toast · Toggle · Toggle Group · Tooltip · Trace
+**Base components:** Accordion · Alert · Alert Dialog · Aspect Ratio · Attachment · Avatar · Badge · Banner · Breadcrumb · Bubble · Button · Button Group · Calendar · Card · Carousel · Chart · Checkbox · Code Block · Collapsible · Combobox · Command · Comment · Context Menu · Data Table · Date Picker · Dialog · Drawer · Dropdown Menu · Emoji Picker · Empty · Fancy Banner · Fancy Button · Featured Icon · Field · Hover Card · Input · Input Group · Input OTP · Item · Kbd · Label · Marker · Menubar · Message · Message Scroller · Native Select · Navigation Menu · Pagination · Popover · Progress · Questionnaire · Radio Group · Resizable · Scroll Area · Select · Separator · Sheet · Sidebar · Skeleton · Slider · Spinner · Switch · Table · Tabs · Textarea · Toast · Toggle · Toggle Group · Tooltip · Trace
 
 **AI elements:** AI Message · Chain of Thought · Chat · Checkpoint · Confirmation · Context · File Tree · Inline Citation · Model Selector · Plan · Prompt Input · Queue · Reasoning · Sources · Stack Trace · Subagent · Suggestion · Task · Terminal · Test Results · Tool
 
