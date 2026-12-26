@@ -1,5 +1,17 @@
 # @wright-ui/ai-rules
 
+## 0.4.0
+
+### Minor Changes
+
+- [#96](https://github.com/kaungu/Wright/pull/96) [`2d397b9`](https://github.com/kaungu/Wright/commit/2d397b921e6958349f8c32790f48592e4a0bf5bf) Thanks [@kaungu](https://github.com/kaungu)! - When to use the AI elements (Chat, AIMessage, PromptInput, Reasoning, Tool, Sources …) and when to use Message, Bubble and Marker.
+
+- [#94](https://github.com/kaungu/Wright/pull/94) [`1174dfb`](https://github.com/kaungu/Wright/commit/1174dfb94ba374bee36cc9eb7bc723e793c87773) Thanks [@kaungu](https://github.com/kaungu)! - Flat and Fancy are separate components: `Button` is flat, `FancyButton` is the raised one that used to be called Button. Also: destructive stays solid red, and other components use Wright's button instead of a new button part. And when to use Banner, Fancy banner or Alert.
+
+### Patch Changes
+
+- [#95](https://github.com/kaungu/Wright/pull/95) [`11c4a3e`](https://github.com/kaungu/Wright/commit/11c4a3ef2a3b65db0ef012f68ac464957ae739f9) Thanks [@kaungu](https://github.com/kaungu)! - Tooltip's `anchor` and `collisionBoundary` are listed as Wright additions, and icon-only tabs always carry their name in `aria-label` and a Tooltip.
+
 ## 0.3.0
 
 ### Minor Changes
