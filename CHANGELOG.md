@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 26 Dec 2026
+
+- **Emoji Picker: the emoji list's licence note stays in when you install it.** The list comes from emojibase, which is MIT and asks for its copyright line to stay with the data. `shadcn add` leaves out the comments at the top of a file, so the line was missing from installed copies; it now sits further down. Nothing else changed. ([#98](https://github.com/kaungu/Wright/pull/98))
+
 ### 25 Dec 2026
 
 - **New: Emoji Picker.** `kaungu/Wright/emoji-picker` is a popup for picking an emoji or a GIF: search and category tabs on top, a scrolling list, and a footer with the skin tone and the switch to GIFs. An emoji's name shows in a tooltip, and the header is optional. On phones it opens as a Drawer. It shows the device's own emojis, all 1,923 of them, and remembers recent ones and the skin tone. GIFs come from GIPHY with your own API key; the helper hasn't been run with a real key yet, and GIPHY's official mark has to be added before launch. The steps are in [docs/components/emoji-picker.md](docs/components/emoji-picker.md). Matches kit v0.31.0. ([#95](https://github.com/kaungu/Wright/pull/95))
