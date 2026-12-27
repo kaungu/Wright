@@ -1,5 +1,11 @@
 # @wright-ui/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- [#94](https://github.com/kaungu/Wright/pull/94) [`1174dfb`](https://github.com/kaungu/Wright/commit/1174dfb94ba374bee36cc9eb7bc723e793c87773) Thanks [@kaungu](https://github.com/kaungu)! - New tokens for the flat Button and the Fancy banner: `--brand-solid` (a flat fill for each brand colour, with white text at 4.7:1 or more), `--overlay-hover-solid` and the `shadow-fancy-raised` utility. No other value changed.
+
 ## 0.3.0
 
 ### Minor Changes
