@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 26 Dec 2026
+
+- **Emoji Picker: the emoji list's licence note stays in when you install it.** The list comes from emojibase, which is MIT and asks for its copyright line to stay with the data. `shadcn add` leaves out the comments at the top of a file, so the line was missing from installed copies; it now sits further down. Nothing else changed. ([#98](https://github.com/kaungu/Wright/pull/98))
+
 ### 25 Dec 2026
 
 - **New: the 21 AI elements.** Everything for a chat with an agent, matching shadcn's AI Elements and kit v0.27.4: AI Message, Chain of Thought, Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Model Selector, Plan, Prompt Input, Queue, Reasoning, Sources, Stack Trace, Subagent, Suggestion, Task, Terminal, Test Results and Tool. shadcn ships these as examples to copy; in Wright each one is a component with the Figma names and props, so `npx shadcn add kaungu/Wright/prompt-input` is enough. None of them needs an AI SDK. Lines with a running status open by themselves while the agent works. The pages on the docs site come later; until then the docs are in [docs/components](docs/components). ([#96](https://github.com/kaungu/Wright/pull/96))
