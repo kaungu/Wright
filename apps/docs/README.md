@@ -26,4 +26,4 @@ pnpm docs:build  # static site in apps/docs/out
 
 ## Hosting
 
-`vercel.json` builds it on Vercel with the project's Root Directory set to `apps/docs`. It serves `out` as plain static files (`framework: null`): with the Next.js framework preset, Vercel looks for Next's build manifest in the output directory and fails on a static export.
+`vercel.json` builds it on Vercel with the project's Root Directory set to `apps/docs`. It serves `out` as plain static files (`framework: null`): with the Next.js framework preset, Vercel looks for Next's build manifest in the output directory and fails on a static export. Renovate's dependency branches (`renovate/**`) aren't deployed, to save deployment storage; CI still builds the site for them.

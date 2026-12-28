@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 27 Dec 2026
+
+- **Vercel: dependency updates don't deploy.** Every push to a Renovate branch deployed both the docs site and Storybook, and those copies filled up Vercel's 10 GB of deployment storage. `renovate/**` branches now get no preview; CI and Chromatic still check them, and every other branch deploys as before. ([#99](https://github.com/kaungu/Wright/pull/99))
+
 ### 26 Dec 2026
 
 - **Emoji Picker: the emoji list's licence note stays in when you install it.** The list comes from emojibase, which is MIT and asks for its copyright line to stay with the data. `shadcn add` leaves out the comments at the top of a file, so the line was missing from installed copies; it now sits further down. Nothing else changed. ([#98](https://github.com/kaungu/Wright/pull/98))

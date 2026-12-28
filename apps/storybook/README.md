@@ -19,6 +19,8 @@ The Vercel project builds Storybook for every pull request and comments the prev
 - Root Directory `./`: the root [`vercel.json`](../../vercel.json) runs `pnpm storybook:build` and serves `apps/storybook/storybook-static`.
 - Root Directory `apps/storybook`: [`vercel.json`](vercel.json) in this folder runs `pnpm build` and serves `storybook-static`.
 
+Renovate's dependency branches (`renovate/**`) get no preview, set by `git.deploymentEnabled` in the same files. Every deployment is kept for a while and counts towards Vercel's 10 GB storage limit, and CI and Chromatic already check those pull requests. To look at one before merging, run `pnpm storybook` on its branch.
+
 ## Visual tests (Chromatic)
 
 [Chromatic](https://www.chromatic.com) takes a screenshot of every story, once in light and once in dark, and compares it with the approved baseline. It catches changes nobody looked for: a token edit that shifts every button, or a fix in one component that moves another.

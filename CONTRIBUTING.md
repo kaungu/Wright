@@ -78,7 +78,7 @@ Every Wednesday at 10 AM Nairobi time the **shadcn upstream** workflow compares 
 
 ## Dependency updates
 
-[Renovate](https://docs.renovatebot.com) opens dependency pull requests once a week, on Wednesday from 10 AM Nairobi time, labelled `Dependencies`, with related packages grouped: Base UI, React, Tailwind, Storybook, Next.js and MDX, TanStack, the UI libraries the components import, and tooling. A release has to be 3 days old before it's proposed. Versions stay exact, a lockfile refresh comes on the first of each month, and nothing merges on its own: CI and Chromatic run on each one, then a maintainer merges. The **Dependency updates** issue lists everything pending. Settings live in [`renovate.json`](renovate.json).
+[Renovate](https://docs.renovatebot.com) opens dependency pull requests once a week, on Wednesday from 10 AM Nairobi time, labelled `Dependencies`, with related packages grouped: Base UI, React, Tailwind, Storybook, Next.js and MDX, TanStack, the UI libraries the components import, and tooling. A release has to be 3 days old before it's proposed. Versions stay exact, a lockfile refresh comes on the first of each month, and nothing merges on its own: CI and Chromatic run on each one, then a maintainer merges. They get no Vercel preview, to save storage. The **Dependency updates** issue lists everything pending. Settings live in [`renovate.json`](renovate.json).
 
 ## Keeping the repo page current
 
