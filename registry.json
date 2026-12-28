@@ -72,8 +72,10 @@
           "color-sheen-brand-rim": "var(--sheen-brand-rim)",
           "color-sheen-brand-rim-pressed": "var(--sheen-brand-rim-pressed)",
           "color-sheen-brand-glow": "var(--sheen-brand-glow)",
+          "color-sheen-brand-fade": "var(--sheen-brand-fade)",
           "color-sheen-primary-start": "var(--sheen-primary-start)",
           "color-sheen-primary-end": "var(--sheen-primary-end)",
+          "color-sheen-primary-fade": "var(--sheen-primary-fade)",
           "color-sheen-secondary-start": "var(--sheen-secondary-start)",
           "color-sheen-secondary-end": "var(--sheen-secondary-end)",
           "color-sheen-neutral-start": "var(--sheen-neutral-start)",
@@ -408,8 +410,10 @@
           "sheen-brand-rim": "color-mix(in oklab, var(--color-brand-sheen-rim) 40%, transparent)",
           "sheen-brand-rim-pressed": "color-mix(in oklab, var(--color-brand-sheen-rim) 25%, transparent)",
           "sheen-brand-glow": "color-mix(in oklab, var(--color-brand-sheen-glow) 40%, transparent)",
+          "sheen-brand-fade": "color-mix(in oklab, var(--color-brand-sheen-start) 0%, transparent)",
           "sheen-primary-start": "var(--color-neutral-700, #404040)",
           "sheen-primary-end": "var(--color-black, #000000)",
+          "sheen-primary-fade": "color-mix(in oklab, var(--color-neutral-700, #404040) 0%, transparent)",
           "sheen-secondary-start": "var(--color-neutral-50, #fafafa)",
           "sheen-secondary-end": "var(--color-neutral-100, #f5f5f5)",
           "sheen-neutral-start": "var(--color-neutral-sheen-start)",
@@ -533,6 +537,7 @@
           "brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
           "brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
           "brand-solid": "var(--color-brand-600)",
+          "brand-sheen-fade": "var(--sheen-brand-fade)",
           "control-height": "calc(var(--spacing) * 9)",
           "control-padding-x": "calc(var(--spacing) * 4)",
           "control-padding-icon": "0.625rem",
@@ -622,8 +627,10 @@
           "sheen-brand-rim": "color-mix(in oklab, var(--color-brand-sheen-rim) 18%, transparent)",
           "sheen-brand-rim-pressed": "color-mix(in oklab, var(--color-brand-sheen-rim) 11%, transparent)",
           "sheen-brand-glow": "color-mix(in oklab, var(--color-brand-sheen-end-dark) 24%, transparent)",
+          "sheen-brand-fade": "color-mix(in oklab, var(--color-brand-sheen-start-dark) 0%, transparent)",
           "sheen-primary-start": "var(--color-neutral-50, #fafafa)",
           "sheen-primary-end": "var(--color-neutral-100, #f5f5f5)",
+          "sheen-primary-fade": "color-mix(in oklab, var(--color-neutral-50, #fafafa) 0%, transparent)",
           "sheen-secondary-start": "var(--color-neutral-700, #404040)",
           "sheen-secondary-end": "var(--color-neutral-800, #262626)",
           "sheen-red-rim": "color-mix(in oklab, var(--color-red-100, #ffe2e2) 18%, transparent)",
@@ -704,7 +711,8 @@
           "brand-rim": "var(--sheen-brand-rim)",
           "brand-rim-pressed": "var(--sheen-brand-rim-pressed)",
           "brand-glow": "var(--sheen-brand-glow)",
-          "brand-content": "var(--content-on-color)"
+          "brand-content": "var(--content-on-color)",
+          "brand-sheen-fade": "var(--sheen-brand-fade)"
         }
       },
       "css": {
@@ -777,7 +785,8 @@
             "--brand-content": "var(--content-on-color)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
             "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
-            "--brand-solid": "var(--color-brand-600)"
+            "--brand-solid": "var(--color-brand-600)",
+            "--brand-sheen-fade": "var(--sheen-brand-fade)"
           },
           "[data-brand=\"red\"]": {
             "--brand-sheen-start": "var(--sheen-red-start)",
@@ -790,7 +799,8 @@
             "--brand-content": "var(--sheen-red-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
             "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
-            "--brand-solid": "var(--color-red-600, #e7000b)"
+            "--brand-solid": "var(--color-red-600, #e7000b)",
+            "--brand-sheen-fade": "color-mix(in oklab, var(--color-red-500, #fb2c36) 0%, transparent)"
           },
           "[data-brand=\"orange\"]": {
             "--brand-sheen-start": "var(--sheen-orange-start)",
@@ -803,7 +813,8 @@
             "--brand-content": "var(--sheen-orange-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
             "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
-            "--brand-solid": "var(--color-orange-700, #ca3500)"
+            "--brand-solid": "var(--color-orange-700, #ca3500)",
+            "--brand-sheen-fade": "color-mix(in oklab, var(--color-orange-600, #f54900) 0%, transparent)"
           },
           "[data-brand=\"yellow\"]": {
             "--brand-sheen-start": "var(--sheen-yellow-start)",
@@ -816,7 +827,8 @@
             "--brand-content": "var(--sheen-yellow-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-yellow-400, #fdc700) 30%, transparent)",
             "--brand-highlight-end": "color-mix(in oklab, var(--color-yellow-400, #fdc700) 0%, transparent)",
-            "--brand-solid": "var(--color-yellow-700, #a65f00)"
+            "--brand-solid": "var(--color-yellow-700, #a65f00)",
+            "--brand-sheen-fade": "color-mix(in oklab, var(--color-yellow-sheen-start) 0%, transparent)"
           },
           "[data-brand=\"green\"]": {
             "--brand-sheen-start": "var(--sheen-green-start)",
@@ -829,7 +841,8 @@
             "--brand-content": "var(--sheen-green-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent)",
             "--brand-highlight-end": "color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent)",
-            "--brand-solid": "var(--color-green-700, #008236)"
+            "--brand-solid": "var(--color-green-700, #008236)",
+            "--brand-sheen-fade": "color-mix(in oklab, var(--color-green-600, #00a63e) 0%, transparent)"
           },
           "[data-brand=\"purple\"]": {
             "--brand-sheen-start": "var(--sheen-purple-start)",
@@ -842,7 +855,8 @@
             "--brand-content": "var(--sheen-purple-content)",
             "--brand-highlight": "color-mix(in oklab, var(--color-violet-400, #a684ff) 80%, transparent)",
             "--brand-highlight-end": "color-mix(in oklab, var(--color-violet-400, #a684ff) 0%, transparent)",
-            "--brand-solid": "var(--color-purple-600, #9810fa)"
+            "--brand-solid": "var(--color-purple-600, #9810fa)",
+            "--brand-sheen-fade": "color-mix(in oklab, var(--color-purple-sheen-start) 0%, transparent)"
           },
           "[data-control-size=\"small\"]": {
             "--control-height": "calc(var(--spacing) * 9)",
@@ -1174,36 +1188,39 @@
             "inset": "0",
             "border-radius": "inherit",
             "padding": "1.5px",
-            "background": "linear-gradient(to bottom in srgb, color-mix(in oklab, var(--color-white) 50%, transparent) 8.56%, color-mix(in oklab, var(--color-white) 0%, transparent) 85.04%)",
+            "background": "var(--button-edge, linear-gradient(transparent, transparent)), linear-gradient(to bottom in srgb, color-mix(in oklab, var(--color-white) var(--button-hairline, 15%), transparent) 8.56%, color-mix(in oklab, var(--color-white) 0%, transparent) 85.04%)",
             "mask": "linear-gradient(black 0 0) content-box, linear-gradient(black 0 0)",
             "mask-composite": "exclude",
-            "opacity": "var(--button-hairline, 0.3)",
             "pointer-events": "none"
           }
         },
         "@utility button-default": {
-          "background-image": "radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+          "--button-face": "radial-gradient(var(--button-glow) 100% at calc(var(--button-glow) * 0.0973) 17% in srgb, var(--sheen-primary-start) 11%, var(--sheen-primary-fade, transparent) 27%), radial-gradient(var(--button-glow) 100% at calc(var(--button-glow) * 0.0973) 17% in srgb, color-mix(in srgb, var(--sheen-primary-start) 80%, transparent) 11%, var(--sheen-primary-fade, transparent) 70%), radial-gradient(var(--button-glow) 100% at calc(var(--button-glow) * 0.0973) 17% in srgb, color-mix(in srgb, var(--sheen-primary-start) 42%, transparent) 11%, var(--sheen-primary-fade, transparent)), radial-gradient(105% 150% at 0% 0% in srgb, color-mix(in srgb, var(--sheen-primary-start) 60%, transparent), var(--sheen-primary-fade, transparent)), linear-gradient(var(--sheen-primary-end), var(--sheen-primary-end))",
+          "--button-edge": "radial-gradient(95% 130% at 5% 0% in srgb, color-mix(in oklab, var(--color-white) 42%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent))",
+          "background-image": "radial-gradient(calc(var(--button-glow) * 0.75) 110% at calc(100% - var(--button-glow) * 0.1633) 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), var(--button-face)"
         },
         "@utility button-default-hover": {
-          "background-image": "linear-gradient(var(--overlay-hover-primary), var(--overlay-hover-primary)), radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+          "background-image": "linear-gradient(var(--overlay-hover-primary), var(--overlay-hover-primary)), radial-gradient(calc(var(--button-glow) * 0.75) 110% at calc(100% - var(--button-glow) * 0.1633) 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), var(--button-face)"
         },
         "@utility button-default-pressed": {
-          "background-image": "radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+          "background-image": "var(--button-face)"
         },
         "@utility button-focus-default": {
           "box-shadow": "--theme(--shadow-bevel-primary), 0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background)"
         },
         "@utility button-brand": {
-          "--button-hairline": "0.45",
-          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
-          "background-blend-mode": "overlay, normal"
+          "--button-hairline": "22.5%",
+          "--button-face": "radial-gradient(var(--button-glow) 100% at calc(var(--button-glow) * 0.0973) 17% in srgb, var(--brand-sheen-start) 11%, var(--brand-sheen-fade, transparent) 27%), radial-gradient(var(--button-glow) 100% at calc(var(--button-glow) * 0.0973) 17% in srgb, color-mix(in srgb, var(--brand-sheen-start) 80%, transparent) 11%, var(--brand-sheen-fade, transparent) 70%), radial-gradient(var(--button-glow) 100% at calc(var(--button-glow) * 0.0973) 17% in srgb, color-mix(in srgb, var(--brand-sheen-start) 42%, transparent) 11%, var(--brand-sheen-fade, transparent)), radial-gradient(105% 150% at 0% 0% in srgb, color-mix(in srgb, var(--brand-sheen-start) 62%, transparent), var(--brand-sheen-fade, transparent)), linear-gradient(var(--brand-sheen-end), var(--brand-sheen-end))",
+          "--button-edge": "radial-gradient(95% 130% at 5% 0% in srgb, color-mix(in oklab, var(--color-white) 60%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent))",
+          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), var(--button-face)",
+          "background-blend-mode": "overlay, normal, normal, normal, normal, normal"
         },
         "@utility button-brand-hover": {
-          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
-          "background-blend-mode": "overlay, overlay, normal"
+          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), var(--button-face)",
+          "background-blend-mode": "overlay, overlay, normal, normal, normal, normal, normal"
         },
         "@utility button-brand-pressed": {
-          "background-image": "radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-image": "var(--button-face)",
           "background-blend-mode": "normal"
         },
         "@utility button-focus-brand": {

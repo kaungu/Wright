@@ -37,6 +37,22 @@ import { FancyButton } from "@/components/ui/fancy-button"
 
 shadcn's own size names still work: `size="default"` is Small and `size="icon"` is Small Square.
 
+## The glow
+
+On default and brand, a soft glow sits in the top left. It is pinned to the corner and keeps its size, so a wide button doesn't stretch it. A faint trail of the same light runs along the rest, and the top left edge catches a little light. Since kit v0.33.3; before that the glow stretched with the width. Secondary still stretches.
+
+| Part | Colour | Size |
+|---|---|---|
+| Base | `--sheen-primary-end` · `--brand-sheen-end` | the whole button |
+| Trail | `--sheen-primary-start` at 60% · `--brand-sheen-start` at 62%, fading out | follows the width |
+| Glow | `--sheen-primary-start` · `--brand-sheen-start`, fading out | `--button-glow`: twice the height, or the height on icon buttons |
+| Light, bottom right | white at 10% on default · `--brand-highlight` (overlay) on brand, twice on hover | pinned on default, follows the width on brand |
+| Edge, top left | white at 42% on default · 60% on brand | 1.5px |
+
+Each size sets `--button-glow`. If you give a button another height, set it to match: `className="h-10 [--button-glow:--spacing(20)]"`.
+
+![Black and brand buttons at four widths, before and after, and the six brand colours](fancy-button/widths-before-after.png)
+
 ## Where the shadows come from
 
 A shadow comes from a token only where the token matches Figma exactly. Where it doesn't, the button has the shadow written in.
@@ -66,14 +82,18 @@ Every variant and state was rendered in Chrome with the Wright tokens and compar
 1. **Values:** 635 checks of computed shadows (each layer's offset, blur, spread and colour), label colour, border, hairline, size, radius, text style, opacity and the link underline against the values read from the Figma nodes. 0 mismatches. Dark mode uses the same layers with the dark token values.
 2. **Pixels:** each Small Rectangle state against its Figma screenshot. Average difference 0.8 to 3.5 out of 255 per pixel; most of what's left is how Figma and Chrome draw text.
 
+The new glow (kit v0.33.3) was checked the same way on black and blue in light and dark: at three widths at rest, and at 320px hovered and pressed. Average difference on the button's face: 0.5 to 1.2 out of 255. The picture below is older and shows the glow as it was.
+
 ![Figma and code side by side](fancy-button/figma-vs-code.png)
 
-Dark mode, sizes and shapes (code):
+Every state in dark mode (code):
 
 ![Dark mode](fancy-button/code-dark.png)
 
+Sizes and shapes in light mode (code):
+
 ![Sizes and shapes in light mode](fancy-button/code-sizes-light.png)
 
-Brand colours, light and dark, with the yellow and purple from kit v0.27.1 (Figma). The code was rendered in Chrome in every state, light and dark, and the median contrast behind each yellow and purple label is within 0.05 of Figma's:
+Brand colours, light and dark (Figma, kit v0.33.3):
 
 ![The six brand colours in light and dark](fancy-button/figma-brand-colours.png)

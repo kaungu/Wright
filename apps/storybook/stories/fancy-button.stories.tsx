@@ -177,6 +177,27 @@ export const Docked: Story = {
   ),
 }
 
+/** The glow in the top left keeps its size, and a faint trail runs along the rest of a wide button. */
+export const Widths: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(["default", "brand"] as const).map((variant) => (
+        <div key={variant} className="flex flex-wrap items-center gap-4">
+          <FancyButton variant={variant} size="md">
+            Continue
+          </FancyButton>
+          <FancyButton variant={variant} size="md" className="w-80">
+            Continue
+          </FancyButton>
+          <FancyButton variant={variant} size="md" className="w-160">
+            Continue
+          </FancyButton>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
 /** The brand variant in all six brand colours (Figma collection 8. Brand colour). */
 export const BrandColours: Story = {
   parameters: { pseudo },
