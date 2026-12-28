@@ -13,9 +13,9 @@
 
 @custom-variant dark (&:is(.dark *, .dark));
 
-/* Satoshi comes from Fontshare and Geist Mono from Google Fonts (see app/layout.tsx), at view time. */
+/* Host Grotesk and Geist Mono come from Google Fonts (see app/layout.tsx), at view time. */
 :root {
-  --font-satoshi: "Satoshi-Variable", "Satoshi";
+  --font-host-grotesk: "Host Grotesk";
   --font-geist-mono: "Geist Mono";
   /* Site layout */
   --header-height: 4rem;
@@ -34,7 +34,6 @@
   }
   body {
     @apply font-sans text-paragraph-md;
-    font-feature-settings: "ss02", "ss03";
   }
   ::selection {
     @apply bg-background-brand-light text-foreground;

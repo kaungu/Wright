@@ -16,13 +16,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-brand="blue" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Satoshi Variable from Fontshare and Geist Mono from Google Fonts, loaded at view time. */}
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+        {/* Host Grotesk and Geist Mono from Google Fonts, loaded at view time. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap"
         />
       </head>
       <body>{children}</body>

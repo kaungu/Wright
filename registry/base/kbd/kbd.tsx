@@ -5,7 +5,7 @@
 //   apps/v4/registry/styles/style-vega.css written in, as shadcn's build does for base-vega.
 // Structure, parts and data-slot names are upstream's. Wright changes classes only:
 //   text-xs font-medium                                → text-label-xs (Figma 3. Label/X Small). font-sans stays:
-//                                                         it is Satoshi in Wright, and kbd elements default to mono
+//                                                         it is Host Grotesk in Wright, and a kbd defaults to mono
 //   in a tooltip: bg-background/20, dark:bg-background/10 → bg-(--kbd-tooltip-background)
 //                                                         (Figma Kbd/tooltip-background: white 20% light,
 //                                                         neutral-950 10% dark, the same values as one token)

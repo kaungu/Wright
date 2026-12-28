@@ -1,9 +1,9 @@
-export const metadata = { title: "Typography", description: "Satoshi and Geist Mono, and the Wright type scale." }
+export const metadata = { title: "Typography", description: "Host Grotesk and Geist Mono, and the Wright type scale." }
 
 <PageHeader
   eyebrow="Foundations"
   title="Typography"
-  description="Two typefaces and one scale. Satoshi carries the interface; Geist Mono carries numbers and code. Every piece of text uses a style from the scale, never a size set by hand."
+  description="Two typefaces and one scale. Host Grotesk carries the interface; Geist Mono carries numbers and code. Every piece of text uses a style from the scale, never a size set by hand."
 />
 
 ## Principles
@@ -20,10 +20,10 @@ export const metadata = { title: "Typography", description: "Satoshi and Geist M
 
 | Typeface | Used for | Code |
 |---|---|---|
-| **Satoshi Variable** | Every piece of interface text: headings, labels, paragraphs | `font-sans` (`--font-satoshi`) |
+| **[Host Grotesk](https://fonts.google.com/specimen/Host+Grotesk)** | Every piece of interface text: headings, labels, paragraphs | `font-sans` (`--font-host-grotesk`) |
 | **Geist Mono** | Numbers in tables and charts, prices, codes, keyboard keys | `font-mono` (`--font-geist-mono`) |
 
-Satoshi's alternate “a” and “t” (stylistic sets 2 and 3) are on everywhere, as in Figma.
+Host Grotesk takes up the same width in every weight, so text doesn't shift when a label goes from regular to strong.
 
 ## Display
 
@@ -69,7 +69,7 @@ Every family has a mono twin in Geist Mono. Use it for numbers that line up or c
       <p>12,480.25</p>
     </div>
   </Do>
-  <Dont caption="Proportional digits jump around and are hard to compare.">
+  <Dont caption="Numbers in the text font, without separators or matching decimals, are hard to compare.">
     <div className="w-40 space-y-1 text-right text-label-sm">
       <p>1204.00</p>
       <p>98.5</p>

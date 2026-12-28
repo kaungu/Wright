@@ -25,7 +25,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none [font-feature-settings:'ss02','ss03'] data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-border-negative-focus-ring [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_[data-slot=spinner]]:text-current",
+  "group/button relative inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-border-negative-focus-ring [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_[data-slot=spinner]]:text-current",
   {
     variants: {
       // Hover and pressed lay a see-through colour over the fill, as in Figma. The gradient is one flat

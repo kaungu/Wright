@@ -34,7 +34,7 @@ const meta = {
     design: { type: "figma", url: figmaUrl("2164:1619") },
     docs: {
       description: {
-        component: `The Kbd and Kbd.Group from the Figma kit (Kbd page, Kbd set 2164:1619, Kbd.Group 2167:1451): shadcn's Base UI Kbd with Wright's text style. Keys use Satoshi 3. Label/X Small. Inside a tooltip a key switches to the tooltip colours on its own (Figma's Context: tooltip). Install with \`npx shadcn add kaungu/Wright/kbd\`. [Open Kbd in Figma](${figmaUrl("2164:1619")}) · [Open Kbd.Group in Figma](${figmaUrl("2167:1451")})`,
+        component: `The Kbd and Kbd.Group from the Figma kit (Kbd page, Kbd set 2164:1619, Kbd.Group 2167:1451): shadcn's Base UI Kbd with Wright's text style. Keys use Host Grotesk 3. Label/X Small. Inside a tooltip a key switches to the tooltip colours on its own (Figma's Context: tooltip). Install with \`npx shadcn add kaungu/Wright/kbd\`. [Open Kbd in Figma](${figmaUrl("2164:1619")}) · [Open Kbd.Group in Figma](${figmaUrl("2167:1451")})`,
       },
     },
   },
