@@ -123,8 +123,10 @@
   --sheen-brand-rim: color-mix(in oklab, var(--color-brand-sheen-rim) 40%, transparent);
   --sheen-brand-rim-pressed: color-mix(in oklab, var(--color-brand-sheen-rim) 25%, transparent);
   --sheen-brand-glow: color-mix(in oklab, var(--color-brand-sheen-glow) 40%, transparent);
+  --sheen-brand-fade: color-mix(in oklab, var(--color-brand-sheen-start) 0%, transparent);
   --sheen-primary-start: var(--color-neutral-700, #404040);
   --sheen-primary-end: var(--color-black, #000000);
+  --sheen-primary-fade: color-mix(in oklab, var(--color-neutral-700, #404040) 0%, transparent);
   --sheen-secondary-start: var(--color-neutral-50, #fafafa);
   --sheen-secondary-end: var(--color-neutral-100, #f5f5f5);
   --sheen-neutral-start: var(--color-neutral-sheen-start);
@@ -252,6 +254,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
   --brand-solid: var(--color-brand-600);
+  --brand-sheen-fade: var(--sheen-brand-fade);
   /* 3. Size → Small */
   --control-height: calc(var(--spacing) * 9);
   --control-padding-x: calc(var(--spacing) * 4);
@@ -345,8 +348,10 @@
   --sheen-brand-rim: color-mix(in oklab, var(--color-brand-sheen-rim) 18%, transparent);
   --sheen-brand-rim-pressed: color-mix(in oklab, var(--color-brand-sheen-rim) 11%, transparent);
   --sheen-brand-glow: color-mix(in oklab, var(--color-brand-sheen-end-dark) 24%, transparent);
+  --sheen-brand-fade: color-mix(in oklab, var(--color-brand-sheen-start-dark) 0%, transparent);
   --sheen-primary-start: var(--color-neutral-50, #fafafa);
   --sheen-primary-end: var(--color-neutral-100, #f5f5f5);
+  --sheen-primary-fade: color-mix(in oklab, var(--color-neutral-50, #fafafa) 0%, transparent);
   --sheen-secondary-start: var(--color-neutral-700, #404040);
   --sheen-secondary-end: var(--color-neutral-800, #262626);
   --sheen-red-rim: color-mix(in oklab, var(--color-red-100, #ffe2e2) 18%, transparent);
@@ -432,6 +437,7 @@
   --brand-rim-pressed: var(--sheen-brand-rim-pressed);
   --brand-glow: var(--sheen-brand-glow);
   --brand-content: var(--content-on-color);
+  --brand-sheen-fade: var(--sheen-brand-fade);
 }
 
 /* 5. Intent → Neutral (default) */
@@ -518,6 +524,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
   --brand-solid: var(--color-brand-600);
+  --brand-sheen-fade: var(--sheen-brand-fade);
 }
 
 /* 8. Brand colour → Red */
@@ -533,6 +540,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
   --brand-solid: var(--color-red-600, #e7000b);
+  --brand-sheen-fade: color-mix(in oklab, var(--color-red-500, #fb2c36) 0%, transparent);
 }
 
 /* 8. Brand colour → Orange */
@@ -548,6 +556,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
   --brand-solid: var(--color-orange-700, #ca3500);
+  --brand-sheen-fade: color-mix(in oklab, var(--color-orange-600, #f54900) 0%, transparent);
 }
 
 /* 8. Brand colour → Yellow */
@@ -563,6 +572,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-yellow-400, #fdc700) 30%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-yellow-400, #fdc700) 0%, transparent);
   --brand-solid: var(--color-yellow-700, #a65f00);
+  --brand-sheen-fade: color-mix(in oklab, var(--color-yellow-sheen-start) 0%, transparent);
 }
 
 /* 8. Brand colour → Green */
@@ -578,6 +588,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-white, #ffffff) 60%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-white, #ffffff) 0%, transparent);
   --brand-solid: var(--color-green-700, #008236);
+  --brand-sheen-fade: color-mix(in oklab, var(--color-green-600, #00a63e) 0%, transparent);
 }
 
 /* 8. Brand colour → Purple */
@@ -593,6 +604,7 @@
   --brand-highlight: color-mix(in oklab, var(--color-violet-400, #a684ff) 80%, transparent);
   --brand-highlight-end: color-mix(in oklab, var(--color-violet-400, #a684ff) 0%, transparent);
   --brand-solid: var(--color-purple-600, #9810fa);
+  --brand-sheen-fade: color-mix(in oklab, var(--color-purple-sheen-start) 0%, transparent);
 }
 
 /* 3. Size → Small (default) */

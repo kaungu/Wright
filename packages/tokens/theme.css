@@ -68,8 +68,10 @@
   --color-sheen-brand-rim: var(--sheen-brand-rim);
   --color-sheen-brand-rim-pressed: var(--sheen-brand-rim-pressed);
   --color-sheen-brand-glow: var(--sheen-brand-glow);
+  --color-sheen-brand-fade: var(--sheen-brand-fade);
   --color-sheen-primary-start: var(--sheen-primary-start);
   --color-sheen-primary-end: var(--sheen-primary-end);
+  --color-sheen-primary-fade: var(--sheen-primary-fade);
   --color-sheen-secondary-start: var(--sheen-secondary-start);
   --color-sheen-secondary-end: var(--sheen-secondary-end);
   --color-sheen-neutral-start: var(--sheen-neutral-start);

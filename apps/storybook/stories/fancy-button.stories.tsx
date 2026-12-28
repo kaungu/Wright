@@ -177,7 +177,7 @@ export const Docked: Story = {
   ),
 }
 
-/** The light falls from top to bottom, so a button looks the same at every width. */
+/** The glow in the top left keeps its size, and a faint trail runs along the rest of a wide button. */
 export const Widths: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
