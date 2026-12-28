@@ -1,5 +1,11 @@
 # @wright-ui/tokens
 
+## 0.5.0
+
+### Minor Changes
+
+- [#100](https://github.com/kaungu/Wright/pull/100) [`4ae042e`](https://github.com/kaungu/Wright/commit/4ae042ee03d2a093e5180951550e84bd28785ee7) Thanks [@kaungu](https://github.com/kaungu)! - The text font is Host Grotesk, in place of Satoshi. Load Host Grotesk (free on Google Fonts) and set `--font-host-grotesk` in place of `--font-satoshi`; until then text shows in the system font. Paragraph text is 400, down from 440; sizes and line heights are the same. Matches kit v0.33.0.
+
 ## 0.4.0
 
 ### Minor Changes

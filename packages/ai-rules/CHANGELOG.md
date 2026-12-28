@@ -1,5 +1,15 @@
 # @wright-ui/ai-rules
 
+## 0.5.0
+
+### Minor Changes
+
+- [#100](https://github.com/kaungu/Wright/pull/100) [`4ae042e`](https://github.com/kaungu/Wright/commit/4ae042ee03d2a093e5180951550e84bd28785ee7) Thanks [@kaungu](https://github.com/kaungu)! - The typography rules name Host Grotesk as the text font, in place of Satoshi. The rule about Satoshi Bold being 701 in Figma is gone: Bold is 700 in both, and Paragraph is 400. Two notes for Figma scripts are new, on refreshing text inside instances and on weights that aren't one of the font's named styles.
+
+### Patch Changes
+
+- [#101](https://github.com/kaungu/Wright/pull/101) [`d58a51a`](https://github.com/kaungu/Wright/commit/d58a51a02ada571076fe4f71d9d92d193f637c59) Thanks [@kaungu](https://github.com/kaungu)! - Figma rules: a changelog entry shows its pull requests in their own row, with a status icon (open, merged or closed) and an underlined link, instead of a "Code: kaungu/Wright PR #n" bullet.
+
 ## 0.4.0
 
 ### Minor Changes
