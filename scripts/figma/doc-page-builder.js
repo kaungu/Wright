@@ -131,6 +131,16 @@ async function docKit() {
       const p = c.componentProperties; const set = {};
       for (const k of Object.keys(p)) { const n = k.split('#')[0]; if (e[n.toLowerCase()] !== undefined) set[k] = e[n.toLowerCase()]; }
       c.setProperties(set);
+      // e.prs: up to four pull requests, [{ n: 100, status: 'Open' | 'Merged' | 'Closed' }]. Always set, because the template entry may have its own.
+      const prs = e.prs || []; const key = (n) => Object.keys(p).find(k => k.split('#')[0] === n);
+      c.setProperties(Object.fromEntries(['Pull request', 'Second pull request', 'Third pull request', 'Fourth pull request'].map((n, i) => [key(n), i < prs.length])));
+      for (const [i, pr] of prs.entries()) {
+        const row = c.findOne(n => n.type === 'INSTANCE' && n.name === `Pull request ${i + 1}`);
+        const label = Object.keys(row.componentProperties).find(k => k.startsWith('Label#'));
+        row.setProperties({ Status: pr.status || 'Merged', [label]: `PR #${pr.n}` });
+        const tt = row.findOne(n => n.type === 'TEXT'); await loadNodeFonts(row);
+        tt.setRangeHyperlink(0, tt.characters.length, { type: 'URL', value: `https://github.com/kaungu/Wright/pull/${pr.n}` }); tt.setRangeTextDecoration(0, tt.characters.length, 'UNDERLINE');
+      }
       if (e.link) { const tt = c.findOne(n => n.type === 'TEXT' && n.characters === e.title); if (tt) tt.setRangeHyperlink(0, e.title.length, { type: 'NODE', value: e.link }); }
     }
   }

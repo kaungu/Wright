@@ -48,7 +48,8 @@ These apply to agents editing the Wright Figma library. The rules under **Before
 **Changes and releases**
 - **Log every library change** twice: on the ❖ Changelog page, which carries the kit version, and in the Changelog frame of each page it touches, which carries that component's own version. An entry has a date, time (with its time zone), author, type (Added / Changed / Fixed / Deprecated / Removed / Shipped), version and two or three short bullets. The author is the design owner's handle, as on the existing entries, never an agent's name.
 - **Every entry title links** to the page, frame or component that changed, and names what changed or shipped: "Sidebar, with Sheet for the mobile drawer", never "Shipped to the repo" or a bare version or pull request title.
-- **Code ships are logged too.** Every pull request merged into the Wright repo gets a bullet, "Code: kaungu/Wright PR #n", with the pull request linked on "PR #n", on the kit entry it matches and on the component page's entry. A ship with no kit change of its own gets its own entry with the type **Shipped** (purple). **Added** is for new design in Figma. The repo's `CHANGELOG.md` gets its line in the same pull request.
+- **Code ships are logged too.** Every pull request merged into the Wright repo is linked on the kit entry it matches and on the component page's entry. A ship with no kit change of its own gets its own entry with the type **Shipped** (purple). **Added** is for new design in Figma. The repo's `CHANGELOG.md` gets its line in the same pull request.
+- **Pull requests go in the entry's own row, not in the bullets.** Turn on Pull request on the .Changelog entry (Second, Third and Fourth for more), type "PR #n" and link that text to the pull request. Only pull request links are underlined. Status sets the icon: **Open** is green, **Merged** is purple, **Closed** without merging is red. When a pull request merges, switch it to Merged on every entry that shows it.
 - **Bump the version on every change:** patch = a fix, or a foundation addition on its own (token, style, icon); minor = a new component, variant or property; major = a structural change to an existing component.
 - **The kit changelog is grouped by release**, newest first, with one frame per minor version ("Release 26 · v0.26").
   - Versions read v0.<release>.<fix>, so release 10 comes after 9; it isn't 0.1.
@@ -70,7 +71,7 @@ These apply to agents editing the Wright Figma library. The rules under **Before
 | What | Node |
 |---|---|
 | ❖ Changelog page · its release frames · "How we ship changes" | `35:2` · `94:17` · `2094:13719` |
-| ❖ Doc kit page · .Changelog entry · .Release header | `64:2` · `64:127` · `2255:1157` |
+| ❖ Doc kit page · .Changelog entry · .Pull request · .Release header | `64:2` · `64:127` · `2939:2786` · `2255:1157` |
 | ❖ BASE COMPONENTS page · its cards grid | `35:12` · `181:105` |
 | ❖ SHARED ASSETS page | `724:2512` |
 | Buttons grid, the model for variant grids and descriptions | `69:162` |
