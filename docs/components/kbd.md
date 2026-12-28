@@ -37,8 +37,8 @@ Inside a [Tooltip](tooltip.md) a Kbd takes the tooltip colours on its own (Figma
 | Padding, gap | 4, 4 | `px-1 gap-1` |
 | Radius | radius-sm | `rounded-sm` |
 | Fill, text | background-tertiary, content-secondary | `bg-muted text-muted-foreground` |
-| Text style | 3. Label/X Small (Satoshi) | `font-sans text-label-xs` |
+| Text style | 3. Label/X Small (Host Grotesk) | `font-sans text-label-xs` |
 | In a tooltip | Kbd/tooltip-background, Tooltip/content | `bg-(--kbd-tooltip-background) text-background` |
 | Group gap | 4 | `gap-1` |
 
-`font-sans` stays because a `<kbd>` element is monospace by default; in Wright `font-sans` is Satoshi. How it was checked, and what changed from shadcn: see [Tooltip](tooltip.md).
+`font-sans` stays because a `<kbd>` element is monospace by default; in Wright `font-sans` is Host Grotesk. How it was checked, and what changed from shadcn: see [Tooltip](tooltip.md).

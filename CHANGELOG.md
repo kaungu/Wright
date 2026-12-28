@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 28 Dec 2026
+
+- **The text font is Host Grotesk, in place of Satoshi.** Every heading, label and paragraph changes, in the Figma kit, the tokens, the docs site and Storybook. Paragraph text is 400, down from 440. Sizes and line heights stay the same, but words are a little wider or narrower, so check tight layouts. Host Grotesk is free on Google Fonts and takes up the same width in every weight. Numbers stay in Geist Mono. **Projects have one thing to do when they update the tokens or the theme:** load [Host Grotesk](https://fonts.google.com/specimen/Host+Grotesk) and set `--font-host-grotesk` in place of `--font-satoshi`; until then text shows in the system font. The range Date Picker is 256 wide, up from 240, so the longest dates fit. Button and Fancy button no longer switch on Satoshi's alternate letters. Matches kit v0.33.0. ([#100](https://github.com/kaungu/Wright/pull/100))
+
 ### 27 Dec 2026
 
 - **Vercel: dependency updates don't deploy.** Every push to a Renovate branch deployed both the docs site and Storybook, and those copies filled up Vercel's 10 GB of deployment storage. `renovate/**` branches now get no preview; CI and Chromatic still check them, and every other branch deploys as before. ([#99](https://github.com/kaungu/Wright/pull/99))

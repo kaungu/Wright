@@ -93,7 +93,7 @@ export const nav: NavSection[] = [
           {
             title: "Typography",
             href: "/foundations/typography/",
-            description: "Satoshi and Geist Mono, the type scale.",
+            description: "Host Grotesk and Geist Mono, the type scale.",
             keywords: "Fonts, text styles",
           },
         ],

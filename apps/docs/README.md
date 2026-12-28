@@ -8,7 +8,7 @@ Layout follows [AlignUI](https://www.alignui.com/docs/v1.2/ui/button) (sidebar, 
 
 - **Next.js 16 (App Router) + MDX**, exported as a static site (`out/`).
 - **Real components.** `scripts/sync-registry.mjs` copies every registry item into `.wright/` at the path `npx shadcn add` would use (`components/ui`, `lib`, `hooks`) and writes the items' CSS to `.wright/registry.css`. Pages import `@/components/ui/button` exactly as a project does, so the site shows what installs. `.wright/` is regenerated before every `dev`, `build` and `typecheck` and isn't committed.
-- **Wright styles.** `globals.css` imports Tailwind, `shadcn/tailwind.css`, the tokens and theme from `packages/tokens`, and the registry CSS. Satoshi and Geist Mono load at view time.
+- **Wright styles.** `globals.css` imports Tailwind, `shadcn/tailwind.css`, the tokens and theme from `packages/tokens`, and the registry CSS. Host Grotesk and Geist Mono load at view time.
 - **Pages** live in `src/app/(docs)/**/page.mdx`. Live examples are files in `src/demos/<component>/`, shown with `<Preview file="button/variants">`, which also reads the file for the Code tab.
 - **Navigation** (sidebar, search, previous and next) comes from `src/lib/nav.ts`. A page marked `soon` shows in the sidebar until it's written.
 

@@ -33,9 +33,8 @@
   }
 }
 
-/* Satoshi comes from Fontshare and Geist Mono from Google Fonts (see preview-head.html). Without
-   --font-geist-mono, font-mono's var() is invalid and numbers fell back to Satoshi. */
+/* Host Grotesk and Geist Mono come from Google Fonts (see preview-head.html). */
 :root {
-  --font-satoshi: "Satoshi-Variable", "Satoshi";
+  --font-host-grotesk: "Host Grotesk";
   --font-geist-mono: "Geist Mono";
 }
