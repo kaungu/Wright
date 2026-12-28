@@ -1,5 +1,11 @@
 # @wright-ui/tokens
 
+## 0.6.0
+
+### Minor Changes
+
+- [#104](https://github.com/kaungu/Wright/pull/104) [`30b6705`](https://github.com/kaungu/Wright/commit/30b670526871feaffa86394c4e537b7734b3bf4d) Thanks [@kaungu](https://github.com/kaungu)! - New tokens for the Fancy button's glow: `--sheen-primary-fade`, `--sheen-brand-fade` and `--brand-sheen-fade`. Each is its sheen's start colour at 0%, so the glow fades out without a grey edge. No other value changed. Matches kit v0.33.3.
+
 ## 0.5.0
 
 ### Minor Changes
