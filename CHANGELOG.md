@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 28 Dec 2026
+
+- **Agent rules: pull requests in the Figma changelog have a status icon.** An entry's pull requests now sit in their own row under the bullets: an icon (green for open, purple for merged, red for closed) and an underlined "PR #n" link. `ai/rules/figma.md` says how to fill it in and when to switch the status. Matches kit v0.33.1. ([#101](https://github.com/kaungu/Wright/pull/101))
+
 ### 27 Dec 2026
 
 - **Vercel: dependency updates don't deploy.** Every push to a Renovate branch deployed both the docs site and Storybook, and those copies filled up Vercel's 10 GB of deployment storage. `renovate/**` branches now get no preview; CI and Chromatic still check them, and every other branch deploys as before. ([#99](https://github.com/kaungu/Wright/pull/99))
