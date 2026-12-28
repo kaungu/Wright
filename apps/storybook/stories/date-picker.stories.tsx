@@ -24,7 +24,7 @@ const meta = {
     layout: "padded",
     docs: {
       description: {
-        component: `The Date Picker from the Figma kit (Date pickers page, DatePicker 2507:7970, Type Single | Range × State empty | filled | open): shadcn's date-picker examples packaged as an item. The field has the Select trigger's outline look (Paragraph/Small, content-secondary placeholder, the focus ring while open), and the popup is the Wright Popover with no padding around the Calendar. Single is 212 wide with a chevron; Range is 240 with a calendar icon and two months. Install with \`npx shadcn add kaungu/Wright/date-picker\`. [Open in Figma](${figmaUrl("2507:7970")})`,
+        component: `The Date Picker from the Figma kit (Date pickers page, DatePicker 2507:7970, Type Single | Range × State empty | filled | open): shadcn's date-picker examples packaged as an item. The field has the Select trigger's outline look (Paragraph/Small, content-secondary placeholder, the focus ring while open), and the popup is the Wright Popover with no padding around the Calendar. Single is 212 wide with a chevron; Range is 256 with a calendar icon and two months. Install with \`npx shadcn add kaungu/Wright/date-picker\`. [Open in Figma](${figmaUrl("2507:7970")})`,
       },
     },
   },

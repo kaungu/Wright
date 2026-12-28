@@ -342,10 +342,11 @@ for (const v of colOf(DIM).variables) {
 const bw = all.get("5 · Border width/border-width-lg").v
 theme.push(["border-width-lg", bw.code])
 
-// fonts. Projects load Satoshi and Geist Mono and set --font-satoshi / --font-geist-mono (next/font does).
+// fonts. Projects load Host Grotesk and Geist Mono and set --font-host-grotesk / --font-geist-mono
+// (next/font does).
 // Until they do, the fallback has to sit inside the var() as well: a font list with an unset variable in it
 // is invalid as a whole, and the browser then draws its default serif (Times). The fallback is the system font
-// and nothing that has to be downloaded, so text is readable while Satoshi loads (Ryan, 23 Dec 2026).
+// and nothing that has to be downloaded, so text is readable while Host Grotesk loads (Ryan, 23 Dec 2026).
 const famCss = (tokenName) => all.get(all.get(tokenName).v.values[0].slice(1, -1)).v.code
 const fontStack = (tokenName, fallbacks) => [famCss(tokenName).replace(/\)$/, `, ${fallbacks[0]})`), ...fallbacks].join(", ")
 theme.push(["font-sans", fontStack("font-family/sans", ["system-ui", "sans-serif"])])
@@ -359,7 +360,7 @@ theme.push(["font-weight-label-strong", String(WEIGHT[deep("font-weight/label-st
 const paragraphStyle = T.textStyles.find((s) => s.name.startsWith("4. Paragraph/Medium"))
 theme.push(["font-weight-paragraph", String(styleWeight(paragraphStyle))])
 
-// text styles (Satoshi groups). Mono styles = font-mono + the same size utility.
+// text styles (Host Grotesk groups). Mono styles = font-mono + the same size utility.
 const SIZE_SUFFIX = { "XX Large": "2xl", "X Large": "xl", Large: "lg", Medium: "md", Small: "sm", "X Small": "xs" }
 for (const s of T.textStyles) {
   const m = s.name.match(/^[\d.]+ ([^/]+)\/(.+?) \(/)

@@ -44,7 +44,7 @@ To check a story locally without Chromatic, run `pnpm storybook` and switch the 
 | Light / dark and brand colour | Toolbar switches. They set the `dark` class and `data-brand` on the story's wrapper, like a project does |
 | Hover, pressed and focus | Forced with [storybook-addon-pseudo-states](https://github.com/chromaui/storybook-addon-pseudo-states), so the state grids show every state at once |
 | Figma link | The **Design** panel and the "Open in Figma" link on each Docs page |
-| Font | Satoshi Variable loads from Fontshare at view time ([`preview-head.html`](.storybook/preview-head.html)); the font isn't stored in the repo |
+| Font | Host Grotesk loads from Google Fonts at view time ([`preview-head.html`](.storybook/preview-head.html)); the font isn't stored in the repo |
 
 ## Adding a component
 

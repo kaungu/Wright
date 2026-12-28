@@ -52,7 +52,7 @@ The structure, parts, props and `data-slot` names are shadcn's (upstream `shadcn
 | Part | shadcn | Wright | Figma |
 |---|---|---|---|
 | Tooltip text | `text-xs` | `text-label-xs` | 3. Label/X Small (12/16) |
-| Kbd text | `font-sans text-xs font-medium` | `font-sans text-label-xs` | 3. Label/X Small (12/16), Satoshi |
+| Kbd text | `font-sans text-xs font-medium` | `font-sans text-label-xs` | 3. Label/X Small (12/16), Host Grotesk |
 | Kbd in a tooltip | `bg-background/20 dark:bg-background/10` | `bg-(--kbd-tooltip-background)` | Kbd/tooltip-background (white 20% light, neutral-950 10% dark) |
 
 The popup sits 4px from its trigger: `sideOffset={4}` is `spacing-xs`, the gap Figma builds into Tooltip.Popup as padding on the trigger side (Ryan, 9 Dec 2026). The arrow tip reaches about 1px into the trigger in both. Base UI positions the popup in JavaScript, so the prop takes the token's number rather than a CSS variable.

@@ -16,7 +16,7 @@ Both work controlled (`value` / `onValueChange`) or uncontrolled (`defaultValue`
 | Figma | Code |
 |---|---|
 | Type Single: 212 wide, chevron at the end | `DatePicker` (`w-53`) |
-| Type Range: 240 wide, calendar icon first, two months | `DateRangePicker` (`w-60`) |
+| Type Range: 256 wide, calendar icon first, two months | `DateRangePicker` (`w-64`) |
 | Field: Select.Trigger outline (36, padding 12, gap 8, radius-lg, the Skeuo inset, Paragraph/Small) | `selectTriggerVariants({ variant: "outline" })` from Select. shadcn's example uses an outline Button; Figma uses the Select field, so code does too |
 | State empty: placeholder in content-secondary | `data-placeholder` |
 | State filled: "December 15th, 2026" / "Dec 18, 2026 - Jan 07, 2027" | date-fns `format(date, "PPP")` / `"LLL dd, y"`, as shadcn |

@@ -10,7 +10,8 @@
 //              36 tall, padding 12, gap 8, radius-lg, background-primary + border-secondary with the Skeuo inset,
 //              Paragraph/Small, placeholder content-secondary, border-focus + the focus ring while open.
 //              Single ends with the chevron (content-primary at 50%), Range starts with a calendar icon.
-//   width      212 for Single and 240 for Range, as in Figma and the examples (set className to change it)
+//   width      212 for Single, as in the example, and 256 for Range, as in Figma: shadcn's 240 cuts off the
+//              longest dates in Host Grotesk (set className to change it)
 //   popup      the Wright Popover with no padding, so the Calendar (no border of its own) fills it
 //   format     "PPP" (December 15th, 2026) for one date and "LLL dd, y" for each end of a range, as shadcn
 import * as React from "react"
@@ -104,7 +105,7 @@ function DateRangePicker({
         data-slot="date-picker-trigger"
         data-size="default"
         data-placeholder={range?.from ? undefined : ""}
-        className={cn(selectTriggerVariants({ variant: "outline" }), "w-60 justify-start", className)}
+        className={cn(selectTriggerVariants({ variant: "outline" }), "w-64 justify-start", className)}
         {...props}
       >
         <CalendarIcon className="text-foreground size-4 pointer-events-none" />
