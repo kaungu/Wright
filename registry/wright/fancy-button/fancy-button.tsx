@@ -17,6 +17,7 @@
 //   Brand colour (Figma's "8. Brand colour" mode) → data-brand="green" on the button or any parent.
 //
 // The sheens, glints and the hairline edge are the `button-*` utilities this item adds to your CSS.
+// On default and brand the gradient follows the height only, so a wide button looks like a short one.
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 

@@ -37,6 +37,17 @@ import { FancyButton } from "@/components/ui/fancy-button"
 
 shadcn's own size names still work: `size="default"` is Small and `size="icon"` is Small Square.
 
+## Gradients
+
+On default and brand, light falls from top to bottom. The gradient follows the height only, so a 640px button looks the same as an 80px one. Since kit v0.33.3; before that it was a glow in the top left corner, which stretched with the width. Secondary still has the corner glow.
+
+| Variant | Rest | Hover | Pressed |
+|---|---|---|---|
+| default | `--sheen-primary-start` to `--sheen-primary-end` | adds `--overlay-hover-primary` | the gradient alone |
+| brand | `--brand-sheen-start` to `--brand-sheen-end`, under a highlight (`--brand-highlight`, blend mode overlay) that is strongest at the top edge | the highlight twice | the gradient alone |
+
+![Black and brand buttons at four widths, before and after](fancy-button/figma-widths-before-after.png)
+
 ## Where the shadows come from
 
 A shadow comes from a token only where the token matches Figma exactly. Where it doesn't, the button has the shadow written in.
@@ -66,6 +77,8 @@ Every variant and state was rendered in Chrome with the Wright tokens and compar
 1. **Values:** 635 checks of computed shadows (each layer's offset, blur, spread and colour), label colour, border, hairline, size, radius, text style, opacity and the link underline against the values read from the Figma nodes. 0 mismatches. Dark mode uses the same layers with the dark token values.
 2. **Pixels:** each Small Rectangle state against its Figma screenshot. Average difference 0.8 to 3.5 out of 255 per pixel; most of what's left is how Figma and Chrome draw text.
 
+This was done before kit v0.33.3, so the picture below shows default and brand with their old corner glow. The new gradients were compared with Figma from top to bottom on a 640px button.
+
 ![Figma and code side by side](fancy-button/figma-vs-code.png)
 
 Dark mode, sizes and shapes (code):
@@ -74,6 +87,6 @@ Dark mode, sizes and shapes (code):
 
 ![Sizes and shapes in light mode](fancy-button/code-sizes-light.png)
 
-Brand colours, light and dark, with the yellow and purple from kit v0.27.1 (Figma). The code was rendered in Chrome in every state, light and dark, and the median contrast behind each yellow and purple label is within 0.05 of Figma's:
+Brand colours, light and dark (Figma, kit v0.33.3):
 
 ![The six brand colours in light and dark](fancy-button/figma-brand-colours.png)

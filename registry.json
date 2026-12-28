@@ -1182,28 +1182,28 @@
           }
         },
         "@utility button-default": {
-          "background-image": "radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+          "background-image": "linear-gradient(to bottom in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
         },
         "@utility button-default-hover": {
-          "background-image": "linear-gradient(var(--overlay-hover-primary), var(--overlay-hover-primary)), radial-gradient(29.9% 135.25% at 83.67% 104.57% in srgb, color-mix(in oklab, var(--color-white) 10%, transparent), color-mix(in oklab, var(--color-white) 0%, transparent)), radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+          "background-image": "linear-gradient(var(--overlay-hover-primary), var(--overlay-hover-primary)), linear-gradient(to bottom in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
         },
         "@utility button-default-pressed": {
-          "background-image": "radial-gradient(85.96% 85.96% at 9.73% 17.28% in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
+          "background-image": "linear-gradient(to bottom in srgb, var(--sheen-primary-start) 15.38%, var(--sheen-primary-end))"
         },
         "@utility button-focus-default": {
           "box-shadow": "--theme(--shadow-bevel-primary), 0 0 0 5px var(--border-focus-ring), 0 0 0 2px var(--background)"
         },
         "@utility button-brand": {
           "--button-hairline": "0.45",
-          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-image": "linear-gradient(to bottom in srgb, var(--brand-highlight) -100%, var(--brand-highlight-end)), linear-gradient(to bottom in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
           "background-blend-mode": "overlay, normal"
         },
         "@utility button-brand-hover": {
-          "background-image": "radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(101.79% 101.79% at 65.61% 81.8% in srgb, var(--brand-highlight), var(--brand-highlight-end)), radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-image": "linear-gradient(to bottom in srgb, var(--brand-highlight) -100%, var(--brand-highlight-end)), linear-gradient(to bottom in srgb, var(--brand-highlight) -100%, var(--brand-highlight-end)), linear-gradient(to bottom in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
           "background-blend-mode": "overlay, overlay, normal"
         },
         "@utility button-brand-pressed": {
-          "background-image": "radial-gradient(114.65% 114.65% at 9.72% 17.27% in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
+          "background-image": "linear-gradient(to bottom in srgb, var(--brand-sheen-start), var(--brand-sheen-end))",
           "background-blend-mode": "normal"
         },
         "@utility button-focus-brand": {
