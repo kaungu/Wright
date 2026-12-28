@@ -353,8 +353,7 @@ theme.push(["font-sans", fontStack("font-family/sans", ["system-ui", "sans-serif
 theme.push(["font-heading", "var(--font-sans)"])
 theme.push(["font-mono", fontStack("font-family/mono", ["ui-monospace", "monospace"])])
 const WEIGHT = { Regular: 400, Medium: 500, Bold: 700 }
-// A text style's real weight: the variable-font axis value when Figma sets one (Paragraph renders
-// Regular at 440), otherwise the named style.
+// A text style's real weight: the variable-font axis value when Figma sets one, otherwise the named style.
 const styleWeight = (s) => s.fontWeightValue ?? WEIGHT[s.fontWeight]
 theme.push(["font-weight-label-strong", String(WEIGHT[deep("font-weight/label-strong")])])
 const paragraphStyle = T.textStyles.find((s) => s.name.startsWith("4. Paragraph/Medium"))

@@ -22,7 +22,7 @@ Lessons from building the Wright kit through the Figma Plugin API (the Figma con
 **Text**
 - Labels bound to one text property share their styling. Setting a text style or `textDecoration` on one spreads to every bound label, and binding the property again resets it. Draw a look that belongs to one state (the link Button's hover underline) as its own layer. Afterwards, check that every variant kept its text style.
 - After a font or a text style changes, text inside instances keeps its old drawing and width until it is touched. Run `scripts/figma/refresh-instance-text.js`.
-- A `fontWeight` that isn't one of the font's named styles (Paragraph's 440) only holds when a number variable is bound to `fontWeight`. With a `fontStyle` variable bound, Figma goes back to the named weight.
+- A `fontWeight` that isn't one of the font's named styles (such as 440) only holds when a number variable is bound to `fontWeight`. With a `fontStyle` variable bound, Figma goes back to the named weight.
 - Component descriptions read back HTML-escaped, so writing one back escapes it twice. Write descriptions from clean strings, without `<`, `>` or straight quotes.
 
 **Instances and properties**
