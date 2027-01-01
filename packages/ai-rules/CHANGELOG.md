@@ -1,5 +1,11 @@
 # @wright-ui/ai-rules
 
+## 0.6.0
+
+### Minor Changes
+
+- [#106](https://github.com/kaungu/Wright/pull/106) [`c1a46f5`](https://github.com/kaungu/Wright/commit/c1a46f58ce493dd026787ff926eecdedf278d85c) Thanks [@kaungu](https://github.com/kaungu)! - Typography: one weight per role, with no exceptions. Labels have no bold version any more, and a style group never gets a second weight or a "Strong" sibling. Matches kit v0.34.0.
+
 ## 0.5.0
 
 ### Minor Changes
