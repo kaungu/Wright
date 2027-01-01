@@ -355,7 +355,6 @@ theme.push(["font-mono", fontStack("font-family/mono", ["ui-monospace", "monospa
 const WEIGHT = { Regular: 400, Medium: 500, Bold: 700 }
 // A text style's real weight: the variable-font axis value when Figma sets one, otherwise the named style.
 const styleWeight = (s) => s.fontWeightValue ?? WEIGHT[s.fontWeight]
-theme.push(["font-weight-label-strong", String(WEIGHT[deep("font-weight/label-strong")])])
 const paragraphStyle = T.textStyles.find((s) => s.name.startsWith("4. Paragraph/Medium"))
 theme.push(["font-weight-paragraph", String(styleWeight(paragraphStyle))])
 
@@ -366,15 +365,13 @@ for (const s of T.textStyles) {
   const group = m[1]
   if (group.startsWith("Mono")) continue
   const size = SIZE_SUFFIX[m[2]]
-  const base = group === "Label Strong" ? `text-label-${size}-strong` : `text-${kebab(group)}-${size}`
+  const base = `text-${kebab(group)}-${size}`
   // cross-check the text style against the typography variables
-  if (group !== "Label Strong") {
-    const g = kebab(group)
-    const word = { lg: "large", md: "medium", sm: "small", xs: "x-small", xl: "x-large", "2xl": "xx-large" }[size]
-    const fs = deep(`${g}/${word}/font-size`)
-    const lh = deep(`${g}/${word}/line-height`)
-    if (fs !== s.fontSize || lh !== s.lineHeight) report.notes.push(`${s.name}: text style ${s.fontSize}/${s.lineHeight} but variables say ${fs}/${lh}`)
-  }
+  const g = kebab(group)
+  const word = { lg: "large", md: "medium", sm: "small", xs: "x-small", xl: "x-large", "2xl": "xx-large" }[size]
+  const fs = deep(`${g}/${word}/font-size`)
+  const lh = deep(`${g}/${word}/line-height`)
+  if (fs !== s.fontSize || lh !== s.lineHeight) report.notes.push(`${s.name}: text style ${s.fontSize}/${s.lineHeight} but variables say ${fs}/${lh}`)
   theme.push([base, rem(s.fontSize)])
   theme.push([`${base}--line-height`, rem(s.lineHeight)])
   theme.push([`${base}--font-weight`, String(styleWeight(s))])

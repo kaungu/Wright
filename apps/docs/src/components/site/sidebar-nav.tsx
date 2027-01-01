@@ -107,7 +107,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               type="button"
               aria-expanded={open}
               onClick={() => setToggled((t) => ({ ...t, [section.title]: !open }))}
-              className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-label-sm-strong text-foreground outline-none focus-visible:ring-3 focus-visible:ring-border-focus-ring"
+              className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-label-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-border-focus-ring"
             >
               {section.title}
               {soon && (

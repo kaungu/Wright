@@ -35,7 +35,7 @@ export function Grid<R extends string, C extends string>({
         <tr>
           <th />
           {columns.map((column) => (
-            <th key={column} className="text-left text-label-sm-strong text-foreground">
+            <th key={column} className="text-left text-label-sm text-foreground">
               {name(column)}
             </th>
           ))}
@@ -44,7 +44,7 @@ export function Grid<R extends string, C extends string>({
       <tbody>
         {rows.map((row) => (
           <tr key={row}>
-            <th className="pr-2 text-left text-label-sm-strong text-foreground">{name(row)}</th>
+            <th className="pr-2 text-left text-label-sm text-foreground">{name(row)}</th>
             {columns.map((column) => (
               <td key={column} data-force={force?.(column)} className="align-middle">
                 {cell(row, column)}

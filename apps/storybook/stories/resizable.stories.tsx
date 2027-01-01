@@ -103,7 +103,7 @@ export const Layouts: Story = {
     <div className="grid grid-cols-3 gap-6">
       {(["Horizontal", "Vertical", "Nested"] as const).map((layout) => (
         <div key={layout} className="flex w-96 flex-col gap-3">
-          <p className="text-label-sm-strong text-foreground">{layout}</p>
+          <p className="text-label-sm text-foreground">{layout}</p>
           <Example layout={layout} withHandle />
           <Example layout={layout} withHandle={false} />
         </div>

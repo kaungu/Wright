@@ -69,7 +69,7 @@ export const EmptyState: Story = {
         <InboxIcon />
       </FeaturedIcon>
       <div className="flex flex-col gap-1">
-        <p className="text-label-md-strong text-foreground">No notifications yet</p>
+        <p className="text-label-md text-foreground">No notifications yet</p>
         <p className="text-paragraph-sm text-muted-foreground">When something needs your attention, it shows up here.</p>
       </div>
     </div>

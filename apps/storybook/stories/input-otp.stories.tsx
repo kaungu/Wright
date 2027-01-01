@@ -90,14 +90,14 @@ export const States: Story = {
         <tr>
           <th className="text-left text-label-xs text-muted-foreground">Pattern</th>
           {(["default", "disabled", "invalid"] as const).map((s) => (
-            <th key={s} className="text-left text-label-sm-strong text-foreground">{s}</th>
+            <th key={s} className="text-left text-label-sm text-foreground">{s}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {(Object.keys(patterns) as Pattern[]).map((p) => (
           <tr key={p}>
-            <th className="pr-2 text-left text-label-sm-strong text-foreground">{p}</th>
+            <th className="pr-2 text-left text-label-sm text-foreground">{p}</th>
             {(["default", "disabled", "invalid"] as const).map((s) => (
               <td key={s}>
                 <Example pattern={p} state={s} />

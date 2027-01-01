@@ -26,7 +26,7 @@ function Example({ open, showPeek }: Args) {
   return (
     <Collapsible open={open} className="flex w-88 flex-col gap-2">
       <div className="flex items-center justify-between gap-4 px-4">
-        <h4 className="text-label-sm-strong text-foreground">Order #4189</h4>
+        <h4 className="text-label-sm text-foreground">Order #4189</h4>
         <CollapsibleTrigger render={<FancyButton variant="ghost" size="icon-sm" />}>
           <ChevronsUpDownIcon />
           <span className="sr-only">Toggle details</span>
@@ -53,7 +53,7 @@ const meta = {
     design: { type: "figma", url: figmaUrl("2463:1888") },
     docs: {
       description: {
-        component: `The Collapsible from the Figma kit (Collapsibles page, Collapsible 2463:1888, State Closed | Open): shadcn's Base UI Collapsible, which is behaviour only. The look is the docs example built from Wright parts: a Label Strong/Small title with a ghost 36 icon Button as the trigger, a Peek row that stays visible, and bordered rows 8 apart in the content. Install with \`npx shadcn add kaungu/Wright/collapsible\`. [Open in Figma](${figmaUrl("2463:1888")})`,
+        component: `The Collapsible from the Figma kit (Collapsibles page, Collapsible 2463:1888, State Closed | Open): shadcn's Base UI Collapsible, which is behaviour only. The look is the docs example built from Wright parts: a Label/Small title with a ghost 36 icon Button as the trigger, a Peek row that stays visible, and bordered rows 8 apart in the content. Install with \`npx shadcn add kaungu/Wright/collapsible\`. [Open in Figma](${figmaUrl("2463:1888")})`,
       },
     },
   },
@@ -76,7 +76,7 @@ export const States: Story = {
     <div className="flex items-start gap-12">
       {([false, true] as const).map((open) => (
         <div key={String(open)} className="flex flex-col gap-4">
-          <p className="text-label-sm-strong text-foreground">{open ? "Open" : "Closed"}</p>
+          <p className="text-label-sm text-foreground">{open ? "Open" : "Closed"}</p>
           <Example {...args} open={open} />
         </div>
       ))}

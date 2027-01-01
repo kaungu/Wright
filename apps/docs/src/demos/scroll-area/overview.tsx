@@ -7,7 +7,7 @@ export default function ScrollAreaOverview() {
   return (
     <ScrollArea className="h-72 w-48 rounded-md border border-border">
       <div className="p-4">
-        <h4 className="mb-4 text-label-sm-strong text-foreground">Releases</h4>
+        <h4 className="mb-4 text-label-sm text-foreground">Releases</h4>
         {releases.map((tag, i) => (
           <div key={tag}>
             {i > 0 && <Separator className="my-2" />}

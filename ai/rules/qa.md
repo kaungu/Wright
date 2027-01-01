@@ -5,7 +5,7 @@ Design-system verification is a required part of QA. Run this before calling UI 
 - [ ] Every component comes from Wright (or is a flagged Wright gap). In Figma, so does every style, variable and light/dark mode.
 - [ ] No raw colour, spacing, radius, border width, size or duration. Sizes and spacing are multiples of 4, apart from the exceptions in `tokens.md`; radii use the radius tokens.
 - [ ] No fixed heights where padding + hug should size it.
-- [ ] Every text element uses a Wright text style; figures use Mono Label; Strong styles only where needed; numbers have thousands separators.
+- [ ] Every text element uses a Wright text style; figures use Mono Label; no label is bold; numbers have thousands separators.
 - [ ] Intent components take colour from Intent, not overrides. Chevrons are content-secondary.
 - [ ] All interaction states work: default, hover, focus-visible, active, disabled, loading, error.
 - [ ] Light and dark both exist and both read well.

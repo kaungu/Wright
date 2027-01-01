@@ -81,7 +81,7 @@ export const Variants: Story = {
     <div className="flex flex-col gap-8">
       {(["default", "outline"] as const).map((variant) => (
         <div key={variant} className="flex flex-col gap-4">
-          <p className="text-label-sm-strong text-foreground">{variant === "default" ? "Default" : "Outline"}</p>
+          <p className="text-label-sm text-foreground">{variant === "default" ? "Default" : "Outline"}</p>
           <Example {...args} variant={variant} />
         </div>
       ))}
