@@ -57,7 +57,7 @@ const components: MDXComponents = {
   ),
   h4: ({ className, ...props }) => <h4 className={cn("mt-8 mb-2 text-label-md", className)} {...props} />,
   p: ({ className, ...props }) => (
-    <p className={cn("my-4 text-paragraph-md text-muted-foreground [&_strong]:text-foreground", className)} {...props} />
+    <p className={cn("my-4 text-paragraph-md text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground", className)} {...props} />
   ),
   a: ({ href = "", className, ...props }) => {
     const external = href.startsWith("http")
@@ -77,7 +77,7 @@ const components: MDXComponents = {
   ol: ({ className, ...props }) => (
     <ol className={cn("my-4 ml-5 list-decimal space-y-2 text-paragraph-md text-muted-foreground marker:text-content-tertiary", className)} {...props} />
   ),
-  li: ({ className, ...props }) => <li className={cn("pl-1 [&_strong]:text-foreground", className)} {...props} />,
+  li: ({ className, ...props }) => <li className={cn("pl-1 [&_strong]:font-medium [&_strong]:text-foreground", className)} {...props} />,
   hr: () => <hr className="my-12 border-dashed border-border" />,
   blockquote: ({ className, ...props }) => (
     <blockquote className={cn("my-6 border-l-2 border-content-brand pl-4 text-paragraph-lg text-foreground", className)} {...props} />
@@ -106,7 +106,7 @@ const components: MDXComponents = {
   tr: ({ className, ...props }) => <tr className={cn("border-b border-border last:border-b-0", className)} {...props} />,
   th: ({ className, ...props }) => <th className={cn("px-4 py-3 text-label-sm", className)} {...props} />,
   td: ({ className, ...props }) => (
-    <td className={cn("px-4 py-3 align-top text-paragraph-sm text-muted-foreground [&_strong]:text-foreground", className)} {...props} />
+    <td className={cn("px-4 py-3 align-top text-paragraph-sm text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground", className)} {...props} />
   ),
   Anatomy,
   Callout,

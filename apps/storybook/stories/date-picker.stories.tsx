@@ -49,14 +49,14 @@ export const States: Story = {
         <tr>
           <th className="text-left text-label-xs text-muted-foreground">Type</th>
           {(["empty", "filled"] as const).map((s) => (
-            <th key={s} className="text-left text-label-sm-strong text-foreground">{s}</th>
+            <th key={s} className="text-left text-label-sm text-foreground">{s}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {(["Single", "Range"] as const).map((t) => (
           <tr key={t}>
-            <th className="pr-2 text-left text-label-sm-strong text-foreground">{t}</th>
+            <th className="pr-2 text-left text-label-sm text-foreground">{t}</th>
             {(["empty", "filled"] as const).map((s) => (
               <td key={s}>
                 <Example type={t} state={s} />

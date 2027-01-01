@@ -29,7 +29,6 @@ const twMerge = extendTailwindMerge({
             "display-lg", "display-md", "display-sm", "display-xs",
             "heading-2xl", "heading-xl", "heading-lg", "heading-md", "heading-sm", "heading-xs",
             "label-lg", "label-md", "label-sm", "label-xs",
-            "label-lg-strong", "label-md-strong", "label-sm-strong", "label-xs-strong",
             "paragraph-lg", "paragraph-md", "paragraph-sm", "paragraph-xs",
           ],
         },

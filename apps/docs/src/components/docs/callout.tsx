@@ -23,7 +23,7 @@ export function Callout({
   return (
     <div className={cn("my-6 flex gap-3 rounded-xl border p-4", t.className)}>
       <Icon className={cn("mt-0.5 size-4 shrink-0", t.iconClass)} />
-      <div className="text-paragraph-sm text-muted-foreground [&_p]:m-0 [&_strong]:text-foreground">
+      <div className="text-paragraph-sm text-muted-foreground [&_p]:m-0 [&_strong]:font-medium [&_strong]:text-foreground">
         {title && <p className="mb-1 text-label-sm text-foreground">{title}</p>}
         {children}
       </div>

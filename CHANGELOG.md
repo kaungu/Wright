@@ -6,6 +6,10 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 
 ## Unreleased
 
+### 1 Jan 2027
+
+- **Removed: the bold labels (Label Strong).** A label now has one weight, 500, in the Figma kit, the tokens, the docs site and Storybook. The four `text-label-*-strong` classes and `--font-weight-label-strong` are gone, and the agent rules say one weight per role, with no exceptions. **Projects have one thing to do before they update the tokens or the theme:** change each class to the one without `-strong`, so `text-label-sm-strong` becomes `text-label-sm`. Sizes and line heights are the same. Until you do, that text loses its size and weight. `cn` in `utils` no longer lists the old classes. Matches kit v0.34.0. ([#106](https://github.com/kaungu/Wright/pull/106))
+
 ### 28 Dec 2026
 
 - **Fancy button: the glow no longer stretches on long buttons.** On default and brand, the soft glow in the top left keeps its size at any width, and a faint trail of the same light runs along the rest. The top left edge catches a little more light, so the ridges stand out. It works in every size, shape and state, light and dark, in all six brand colours. Label contrast is the same on short buttons and higher on long ones (blue goes from 3.7:1 to 4.8:1). Secondary, outline and the rest don't change yet, and every component with one of these buttons inside changes with it. Three new tokens say where the glow fades out: `--sheen-primary-fade`, `--sheen-brand-fade` and `--brand-sheen-fade`. To update a project, run `npx shadcn add kaungu/Wright/fancy-button --overwrite`; the gradients are in your global CSS, so check that the `button-default`, `button-brand` and `button-hairline` utilities changed there too. Matches kit v0.33.3. ([#104](https://github.com/kaungu/Wright/pull/104))

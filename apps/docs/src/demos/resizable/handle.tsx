@@ -21,7 +21,7 @@ export default function ResizableWithHandle() {
         <ResizableHandle withHandle aria-label="Resize file list" />
         <ResizablePanel defaultSize="70%" minSize="40%">
           <div className="flex h-full flex-col gap-2 p-4">
-            <span className="text-label-sm-strong text-foreground">invoice.tsx</span>
+            <span className="text-label-sm text-foreground">invoice.tsx</span>
             <div className="h-2 w-3/4 rounded-full bg-muted" />
             <div className="h-2 w-1/2 rounded-full bg-muted" />
             <div className="h-2 w-2/3 rounded-full bg-muted" />

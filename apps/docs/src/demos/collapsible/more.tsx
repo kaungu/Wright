@@ -25,7 +25,7 @@ export default function CollapsibleMore() {
   const [open, setOpen] = React.useState(false)
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="flex w-56 flex-col gap-3">
-      <span className="text-label-sm-strong text-foreground">Status</span>
+      <span className="text-label-sm text-foreground">Status</span>
       {shown.map((name) => <Option key={name} name={name} />)}
       <CollapsibleContent className="flex flex-col gap-3">
         {hidden.map((name) => <Option key={name} name={name} />)}

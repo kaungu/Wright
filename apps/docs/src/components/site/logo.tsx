@@ -15,7 +15,7 @@ export function Logo() {
           />
         </svg>
       </span>
-      <span className="text-label-lg-strong tracking-tight">Wright</span>
+      <span className="text-label-lg tracking-tight">Wright</span>
       <span className="rounded-md border border-border px-1.5 py-0.5 max-sm:hidden font-mono text-label-xs text-muted-foreground">
         Alpha
       </span>

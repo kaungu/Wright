@@ -45,7 +45,7 @@ export const Ratios: Story = {
     <div className="flex flex-wrap items-start gap-6">
       {(Object.keys(ratios) as Ratio[]).map((r) => (
         <div key={r} className="flex flex-col gap-2">
-          <p className="text-label-sm-strong text-foreground">{r}</p>
+          <p className="text-label-sm text-foreground">{r}</p>
           <Example ratio={r} />
         </div>
       ))}
