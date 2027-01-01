@@ -5,8 +5,9 @@ const groups: Record<string, string> = { Display: "display", Heading: "heading",
 
 /** "3. Label/Small (14/16)" → the Tailwind class that sets it. */
 function classFor(name: string) {
-  const [group, rest] = name.replace(/^\d+(\.\d+)?\.?\s*/, "").split("/")
-  const size = sizes[rest.replace(/\s*\(.*\)$/, "")]
+  // The size in brackets goes first: it has a slash of its own.
+  const [group, step] = name.replace(/^\d+(\.\d+)?\.?\s*/, "").replace(/\s*\(.*\)$/, "").split("/")
+  const size = sizes[step]
   const mono = group.startsWith("Mono ")
   const base = groups[group.replace(/^Mono /, "")]
   return `text-${base}-${size}${mono ? " font-mono" : ""}`

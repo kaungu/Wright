@@ -9,6 +9,7 @@ Nothing is published to npm yet, so everything sits under **Unreleased** until t
 ### 1 Jan 2027
 
 - **Removed: the bold labels (Label Strong).** A label now has one weight, 500, in the Figma kit, the tokens, the docs site and Storybook. The four `text-label-*-strong` classes and `--font-weight-label-strong` are gone, and the agent rules say one weight per role, with no exceptions. **Projects have one thing to do before they update the tokens or the theme:** change each class to the one without `-strong`, so `text-label-sm-strong` becomes `text-label-sm`. Sizes and line heights are the same. Until you do, that text loses its size and weight. `cn` in `utils` no longer lists the old classes. Matches kit v0.34.0. ([#106](https://github.com/kaungu/Wright/pull/106))
+- **Docs site: the Typography page shows each style at its real size again.** Every sample was drawn at the same size, with a class name ending in `undefined`. ([#106](https://github.com/kaungu/Wright/pull/106))
 
 ### 28 Dec 2026
 
