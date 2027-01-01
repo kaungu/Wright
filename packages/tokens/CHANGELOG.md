@@ -1,5 +1,11 @@
 # @wright-ui/tokens
 
+## 0.7.0
+
+### Minor Changes
+
+- [#106](https://github.com/kaungu/Wright/pull/106) [`c1a46f5`](https://github.com/kaungu/Wright/commit/c1a46f58ce493dd026787ff926eecdedf278d85c) Thanks [@kaungu](https://github.com/kaungu)! - **Removed: the bold labels.** `text-label-lg-strong`, `text-label-md-strong`, `text-label-sm-strong`, `text-label-xs-strong` and `--font-weight-label-strong` are gone. A label has one weight, 500. Before you update, change each class to the one without `-strong` (`text-label-sm-strong` becomes `text-label-sm`): sizes and line heights are the same. Until you do, that text loses its size and weight. No other value changed. Matches kit v0.34.0.
+
 ## 0.6.0
 
 ### Minor Changes
